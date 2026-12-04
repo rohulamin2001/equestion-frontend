@@ -14,7 +14,7 @@ const QUICK_ACTIONS = [
     subtitle: "দ্রুত নতুন প্রশ্নসেট",
     to: "/dashboard/generate",
     icon: Sparkles,
-    primary: true,
+    accent: "text-[#900EB0] bg-purple-50 border-purple-200/70",
   },
   {
     title: "নতুন স্মার্টবোর্ড",
@@ -61,26 +61,6 @@ export default function SubscriberQuickActions() {
     <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-bengali">
       {QUICK_ACTIONS.map((action) => {
         const IconComp = action.icon;
-        if (action.primary) {
-          return (
-            <Link
-              key={action.to}
-              to={action.to}
-              className="group rounded-2xl p-3.5 bg-gradient-to-br from-[#720A7B] via-[#830D97] to-[#B010CA] text-white shadow-md shadow-purple-600/20 hover:shadow-lg hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-2.5"
-            >
-              <span className="size-9 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center">
-                <IconComp className="size-4.5" />
-              </span>
-              <div>
-                <p className="text-xs font-bold leading-snug">{action.title}</p>
-                <p className="text-[10px] text-purple-100 mt-0.5">
-                  {action.subtitle}
-                </p>
-              </div>
-            </Link>
-          );
-        }
-
         return (
           <Link
             key={action.to}
@@ -93,10 +73,10 @@ export default function SubscriberQuickActions() {
               <IconComp className="size-4.5" />
             </span>
             <div>
-              <p className="text-xs font-bold text-slate-800 group-hover:text-[#720A7B] leading-snug transition-colors">
+              <p className="text-[13px] font-normal text-slate-800 group-hover:text-[#720A7B] leading-relaxed transition-colors">
                 {action.title}
               </p>
-              <p className="text-[10px] text-slate-500 mt-0.5">
+              <p className="text-[11px] font-normal text-slate-500 leading-normal mt-0.5">
                 {action.subtitle}
               </p>
             </div>

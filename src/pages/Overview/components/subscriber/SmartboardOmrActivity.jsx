@@ -34,10 +34,10 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
                 <Presentation className="size-4.5" />
               </span>
               <div>
-                <h2 className="text-sm font-bold text-slate-800">
+                <h2 className="text-sm sm:text-[15px] font-semibold text-slate-800 leading-snug">
                   সাম্প্রতিক স্মার্টবোর্ড লেসন
                 </h2>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs font-normal text-slate-500 leading-relaxed">
                   মোট {toBanglaDigits(smartboard?.totalLessons ?? 0)} টি লেসন •{" "}
                   {toBanglaDigits(smartboard?.totalSlides ?? 0)} টি স্লাইড
                 </p>
@@ -46,7 +46,7 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
 
             <Link
               to="/dashboard/smartboard"
-              className="text-xs font-bold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-xl transition"
+              className="text-xs font-normal text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-xl transition"
             >
               বোর্ড খুলুন
             </Link>
@@ -54,12 +54,12 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
 
           {recentLessons.length === 0 ? (
             <div className="py-8 text-center space-y-2">
-              <p className="text-xs text-slate-500">
+              <p className="text-xs font-normal text-slate-500">
                 এখনো কোনো স্মার্টবোর্ড লেসন সংরক্ষিত নেই।
               </p>
               <Link
                 to="/dashboard/smartboard"
-                className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-normal text-indigo-600 hover:underline"
               >
                 নতুন ক্লাস লেসন তৈরি করুন <ArrowUpRight className="size-3.5" />
               </Link>
@@ -73,10 +73,10 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
                   className="p-3 rounded-2xl border border-slate-200/75 bg-white hover:border-indigo-300 hover:bg-indigo-50/25 transition flex items-center justify-between gap-3 group"
                 >
                   <div className="min-w-0 space-y-0.5">
-                    <p className="text-xs sm:text-[13px] font-bold text-slate-800 group-hover:text-indigo-700 truncate">
+                    <p className="text-[13px] sm:text-sm font-normal text-slate-800 group-hover:text-indigo-700 leading-relaxed py-0.5 truncate">
                       {lesson.title || "শিরোনামহীন লেসন"}
                     </p>
-                    <p className="text-[11px] text-slate-500 flex flex-wrap items-center gap-2">
+                    <p className="text-xs font-normal text-slate-500 leading-relaxed flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span>{toBanglaDigits(lesson.slideCount || 1)} টি স্লাইড</span>
                       {lesson.subjectName && <span>• {lesson.subjectName}</span>}
                       {lesson.className && (
@@ -91,7 +91,7 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
                       )}
                     </p>
                   </div>
-                  <span className="px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-indigo-600 text-slate-600 group-hover:text-white text-[11px] font-bold transition shrink-0">
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-100 group-hover:bg-indigo-600 text-slate-600 group-hover:text-white text-xs font-normal transition shrink-0">
                     খুলুন
                   </span>
                 </Link>
@@ -100,14 +100,14 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
           )}
 
           {(smartboard?.activeShares ?? 0) > 0 && (
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-normal text-slate-500">
               <span className="inline-flex items-center gap-1.5">
                 <Share2 className="size-3.5 text-indigo-500" />
                 শিক্ষার্থীদের সাথে শেয়ারকৃত নোট লিংক
               </span>
-              <strong className="text-indigo-700">
+              <span className="text-indigo-700">
                 {toBanglaDigits(smartboard.activeShares)} টি সক্রিয়
-              </strong>
+              </span>
             </div>
           )}
         </div>
@@ -120,10 +120,10 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
                 <ScanLine className="size-4.5" />
               </span>
               <div>
-                <h2 className="text-sm font-bold text-slate-800">
+                <h2 className="text-sm sm:text-[15px] font-semibold text-slate-800 leading-snug">
                   ওএমআর টোকেন ও মূল্যায়ন
                 </h2>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs font-normal text-slate-500 leading-relaxed">
                   {toBanglaDigits(omr?.totalTokens ?? 0)} টি টোকেন •{" "}
                   {toBanglaDigits(omr?.totalEvaluated ?? 0)} টি খাতা মূল্যায়িত
                 </p>
@@ -132,7 +132,7 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
 
             <Link
               to="/dashboard/omr/evaluator"
-              className="text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl transition"
+              className="text-xs font-normal text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl transition"
             >
               খাতা মূল্যায়ন
             </Link>
@@ -140,12 +140,12 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
 
           {recentTokens.length === 0 ? (
             <div className="py-8 text-center space-y-2">
-              <p className="text-xs text-slate-500">
+              <p className="text-xs font-normal text-slate-500">
                 এখনো কোনো OMR টোকেন তৈরি করা হয়নি।
               </p>
               <Link
                 to="/dashboard/omr/tokens"
-                className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-normal text-emerald-600 hover:underline"
               >
                 নতুন OMR উত্তরমালা টোকেন তৈরি করুন{" "}
                 <ArrowUpRight className="size-3.5" />
@@ -160,20 +160,20 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
                 >
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono font-bold text-[10px]">
+                      <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-mono font-normal text-[11px]">
                         {tkn.tokenId}
                       </span>
-                      <p className="text-xs sm:text-[13px] font-bold text-slate-800 truncate">
+                      <p className="text-[13px] sm:text-sm font-normal text-slate-800 leading-relaxed py-0.5 truncate">
                         {tkn.examTitle}
                       </p>
                     </div>
-                    <p className="text-[11px] text-slate-500 flex flex-wrap items-center gap-2">
+                    <p className="text-xs font-normal text-slate-500 leading-relaxed flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span>{toBanglaDigits(tkn.totalQuestions)} প্রশ্ন</span>
                       <span>
                         • {toBanglaDigits(tkn.evaluatedCount)} টি খাতা স্ক্যানড
                       </span>
                       {tkn.avgScore !== null && (
-                        <span className="text-emerald-700 font-bold">
+                        <span className="text-emerald-700 font-normal">
                           • গড়: {toBanglaDigits(tkn.avgScore)} /{" "}
                           {toBanglaDigits(tkn.maxMarks)}
                         </span>
@@ -183,7 +183,7 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
 
                   <Link
                     to="/dashboard/omr/evaluator"
-                    className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white text-[11px] font-bold transition shrink-0"
+                    className="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white text-xs font-normal transition shrink-0"
                   >
                     দেখুন
                   </Link>
@@ -207,15 +207,15 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
             <HelpCircle className="size-4.5" />
           </span>
           <div className="min-w-0 text-xs">
-            <p className="font-bold text-slate-800">
+            <p className="font-semibold text-slate-800">
               সাপোর্ট ও সহায়তা কেন্দ্র
               {openTicketsCount > 0 && (
-                <span className="ml-2 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">
+                <span className="ml-2 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-normal">
                   {toBanglaDigits(openTicketsCount)} টি সক্রিয় টিকিট
                 </span>
               )}
             </p>
-            <p className="text-[11px] text-slate-500 truncate">
+            <p className="text-xs font-normal text-slate-500 leading-relaxed py-0.5 truncate">
               {latestTicket
                 ? `সর্বশেষ টিকিট (#${latestTicket.ticketId}): ${latestTicket.subject} — ${latestTicket.status}`
                 : "যেকোনো প্রশ্ন, প্যাকেজ বা কারিগরি সহায়তার জন্য সাপোর্ট টিকিট খুলুন।"}
@@ -225,7 +225,7 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
 
         <Link
           to="/dashboard/support"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-purple-200 bg-purple-50 hover:bg-[#900EB0] text-[#720A7B] hover:text-white text-xs font-bold transition shrink-0 self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-purple-200 bg-purple-50 hover:bg-[#900EB0] text-[#720A7B] hover:text-white text-xs font-normal transition shrink-0 self-start sm:self-auto"
         >
           <MessageSquare className="size-3.5" />
           <span>সাপোর্ট সেন্টার</span>

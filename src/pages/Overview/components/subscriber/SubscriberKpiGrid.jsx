@@ -76,18 +76,18 @@ export default function SubscriberKpiGrid({ kpis, subscription }) {
             </div>
 
             <div className="min-w-0 flex-1 space-y-1">
-              <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider truncate">
+              <p className="text-xs font-normal text-slate-500 leading-relaxed py-0.5 truncate">
                 {card.label}
               </p>
               <div className="flex items-baseline gap-1">
-                <span className="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">
+                <span className="text-2xl sm:text-3xl font-semibold text-slate-800 tracking-tight">
                   {card.value}
                 </span>
-                <span className="text-xs font-semibold text-slate-500">
+                <span className="text-xs font-normal text-slate-500">
                   {card.unit}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 font-medium truncate">
+              <p className="text-xs font-normal text-slate-500 leading-relaxed py-0.5 truncate">
                 {card.subtext}
               </p>
             </div>

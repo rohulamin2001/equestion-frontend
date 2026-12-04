@@ -36,13 +36,13 @@ export default function SubscriptionCoverageCard({
           <span className="size-8 rounded-xl bg-purple-100 text-[#720A7B] flex items-center justify-center">
             <Shield className="size-4" />
           </span>
-          <h2 className="text-sm font-bold text-slate-800">
+          <h2 className="text-sm sm:text-base font-semibold text-slate-800">
             প্যাকেজ কভারেজ ও বিশ্লেষণ
           </h2>
         </div>
         <Link
           to="/dashboard/subscription"
-          className="text-[11px] font-bold text-[#720A7B] hover:underline"
+          className="text-xs font-normal text-[#720A7B] hover:underline"
         >
           বিস্তারিত
         </Link>
@@ -50,13 +50,13 @@ export default function SubscriptionCoverageCard({
 
       {/* Unlocked Versions & Classes */}
       <div className="space-y-2.5">
-        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+        <p className="text-xs font-normal text-slate-500 leading-relaxed flex items-center gap-1.5">
           <GraduationCap className="size-3.5 text-[#900EB0]" />
           সক্রিয় শ্রেণি ও ভার্সন
         </p>
 
         {unlockedClasses.length === 0 && unlockedSubjects.length === 0 ? (
-          <p className="text-xs text-slate-400 bg-slate-50 rounded-xl p-3 border border-slate-100">
+          <p className="text-xs font-normal text-slate-400 bg-slate-50 rounded-xl p-3 border border-slate-100">
             বর্তমানে কোনো সক্রিয় শ্রেণি বা বিষয় আনলক নেই।
           </p>
         ) : (
@@ -66,7 +66,7 @@ export default function SubscriptionCoverageCard({
                 {unlockedVersions.map((ver) => (
                   <span
                     key={ver}
-                    className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-[10px] font-bold"
+                    className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-[11px] font-normal"
                   >
                     {VERSION_LABELS[ver] || ver}
                   </span>
@@ -79,7 +79,7 @@ export default function SubscriptionCoverageCard({
                 {unlockedClasses.map((cls) => (
                   <span
                     key={cls}
-                    className="px-2.5 py-1 rounded-lg bg-purple-50 text-[#720A7B] border border-purple-200/70 text-[11px] font-semibold"
+                    className="px-2.5 py-1 rounded-lg bg-purple-50 text-[#720A7B] border border-purple-200/70 text-xs font-normal"
                   >
                     {translateSubscriptionKey(cls)}
                   </span>
@@ -92,14 +92,14 @@ export default function SubscriptionCoverageCard({
                 {unlockedSubjects.slice(0, 6).map((sub) => (
                   <span
                     key={sub._id}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-semibold"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-normal"
                   >
                     <BookOpen className="size-2.5 text-slate-500" />
                     {sub.subjectName}
                   </span>
                 ))}
                 {unlockedSubjects.length > 6 && (
-                  <span className="text-[10px] font-bold text-slate-500 px-1.5 py-0.5">
+                  <span className="text-[11px] font-normal text-slate-500 px-1.5 py-0.5">
                     +{toBanglaDigits(unlockedSubjects.length - 6)} আরও
                   </span>
                 )}
@@ -111,13 +111,13 @@ export default function SubscriptionCoverageCard({
 
       {/* Category Distribution */}
       <div className="pt-3 border-t border-slate-100 space-y-2.5">
-        <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+        <p className="text-xs font-normal text-slate-500 leading-relaxed flex items-center gap-1.5">
           <Layers className="size-3.5 text-[#900EB0]" />
           ক্যাটাগরিভিত্তিক প্রশ্নপত্র
         </p>
 
         {categoryBreakdown.length === 0 ? (
-          <p className="text-xs text-slate-400">কোনো তথ্য নেই।</p>
+          <p className="text-xs font-normal text-slate-400">কোনো তথ্য নেই।</p>
         ) : (
           <div className="space-y-2">
             {categoryBreakdown.map((item) => {
@@ -132,11 +132,11 @@ export default function SubscriptionCoverageCard({
 
               return (
                 <div key={item.category} className="space-y-1">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-700 truncate pr-2">
+                  <div className="flex items-center justify-between text-xs font-normal">
+                    <span className="text-slate-700 leading-relaxed py-0.5 truncate pr-2">
                       {label}
                     </span>
-                    <span className="font-bold text-slate-600 shrink-0 text-[11px]">
+                    <span className="text-slate-600 shrink-0 text-[11px]">
                       {toBanglaDigits(item.count)} টি ({toBanglaDigits(pct)}%)
                     </span>
                   </div>
@@ -156,7 +156,7 @@ export default function SubscriptionCoverageCard({
       {/* Top Classes Distribution */}
       {classBreakdown.length > 0 && (
         <div className="pt-3 border-t border-slate-100 space-y-2">
-          <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+          <p className="text-xs font-normal text-slate-500 leading-relaxed">
             শ্রেণিভিত্তিক ব্যবহার
           </p>
           <div className="space-y-2">
@@ -168,9 +168,9 @@ export default function SubscriptionCoverageCard({
               return (
                 <div
                   key={item.className}
-                  className="flex items-center gap-2.5 text-xs"
+                  className="flex items-center gap-2.5 text-xs font-normal"
                 >
-                  <span className="w-24 shrink-0 font-semibold text-slate-700 truncate">
+                  <span className="w-24 shrink-0 text-slate-700 leading-relaxed py-0.5 truncate">
                     {translateSubscriptionKey(item.className)}
                   </span>
                   <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden">
@@ -179,7 +179,7 @@ export default function SubscriptionCoverageCard({
                       className="h-full rounded-full bg-emerald-500"
                     />
                   </div>
-                  <span className="w-9 text-right font-bold text-slate-600 text-[11px] shrink-0">
+                  <span className="w-9 text-right text-slate-600 text-[11px] shrink-0">
                     {toBanglaDigits(item.count)}
                   </span>
                 </div>
