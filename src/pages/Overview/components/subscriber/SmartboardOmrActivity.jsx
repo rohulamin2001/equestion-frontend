@@ -1,6 +1,7 @@
 import { translateSubscriptionKey } from "@/constants/subscriptions";
 import {
   ArrowUpRight,
+  Headphones,
   HelpCircle,
   MessageSquare,
   Presentation,
@@ -223,13 +224,23 @@ export default function SmartboardOmrActivity({ smartboard, omr, support }) {
           </div>
         </div>
 
-        <Link
-          to="/dashboard/support"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-purple-200 bg-purple-50 hover:bg-[#900EB0] text-[#720A7B] hover:text-white text-xs font-normal transition shrink-0 self-start sm:self-auto"
-        >
-          <MessageSquare className="size-3.5" />
-          <span>সাপোর্ট সেন্টার</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-auto">
+          <Link
+            to="/dashboard/live-chat"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white text-xs font-normal transition shrink-0"
+          >
+            <Headphones className="size-3.5" />
+            <span>লাইভ চ্যাট</span>
+          </Link>
+
+          <Link
+            to="/dashboard/support"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-purple-200 bg-purple-50 hover:bg-[#900EB0] text-[#720A7B] hover:text-white text-xs font-normal transition shrink-0"
+          >
+            <MessageSquare className="size-3.5" />
+            <span>সাপোর্ট সেন্টার</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

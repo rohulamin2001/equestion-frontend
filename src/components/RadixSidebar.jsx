@@ -32,6 +32,7 @@ import {
   CreditCard,
   Database,
   FolderOpen,
+  Headphones,
   HelpCircle,
   Home as HomeIcon,
   KeyRound,
@@ -236,6 +237,19 @@ const DATA = {
     {
       label: "সহায়তা",
       items: [
+        {
+          title: "লাইভ চ্যাট",
+          url: "/dashboard/live-chat",
+          icon: Headphones,
+          roles: [
+            "Super Admin",
+            "Admin",
+            "Content Manager",
+            "Question Creator",
+            "Support Team",
+            "Subscriber",
+          ],
+        },
         {
           title: "সাপোর্ট সেন্টার",
           url: "/dashboard/support",

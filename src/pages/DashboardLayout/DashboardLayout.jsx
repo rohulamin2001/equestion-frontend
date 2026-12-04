@@ -16,8 +16,8 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useUserContext } from "@/context/UserContext";
-import { ArrowLeft, Eye } from "lucide-react";
-import { Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { ArrowLeft, Eye, Headphones } from "lucide-react";
+import { Link, Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 const ROUTE_TITLES = {
   "/dashboard": "ড্যাশবোর্ড ওভারভিউ",
@@ -45,6 +45,7 @@ const ROUTE_TITLES = {
   "/dashboard/institution": "আমার প্রতিষ্ঠান",
   "/dashboard/subscription": "সাবস্ক্রিপশন ও প্যাকেজ",
   "/dashboard/support": "সহায়তা ও সাপোর্ট সেন্টার",
+  "/dashboard/live-chat": "লাইভ চ্যাট",
   "/dashboard/support-management": "এডমিন সাপোর্ট হেল্পডেস্ক",
   "/dashboard/profile": "আমার প্রোফাইল",
   "/dashboard/questions": "প্রশ্ন নির্বাচন ও জেনারেট",
@@ -161,6 +162,16 @@ export default function DashboardLayout() {
                   </BreadcrumbList>
                 </Breadcrumb>
               </div>
+
+              {!isSmartboardRoute && !isQuestionSelectRoute && (
+                <Link
+                  to="/dashboard/live-chat"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-purple-200/80 bg-purple-50/90 hover:bg-[#900EB0] text-[#720A7B] hover:text-white text-xs font-normal font-bengali transition shrink-0"
+                >
+                  <Headphones className="size-3.5" />
+                  <span>লাইভ চ্যাট</span>
+                </Link>
+              )}
             </header>
 
             {/* Dashboard Content Workspace */}

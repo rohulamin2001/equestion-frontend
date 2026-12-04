@@ -46,6 +46,7 @@ import SubjectSetup from "./pages/SubjectSetup/SubjectSetup";
 import SubscriberManagement from "./pages/Subscribers/SubscriberManagement";
 import Subscription from "./pages/Subscription/Subscription";
 import AdminSupportCenter from "./pages/Support/AdminSupportCenter";
+import LiveChat from "./pages/Support/LiveChat";
 import SupportDesk from "./pages/Support/SupportDesk";
 import SyllabusManagement from "./pages/Syllabus/SyllabusManagement";
 
@@ -341,6 +342,24 @@ export default function App() {
             element={
               <RoleRouteGuard allowedRoles={["Subscriber"]}>
                 <QuestionPreview />
+              </RoleRouteGuard>
+            }
+          />
+
+          <Route
+            path="live-chat"
+            element={
+              <RoleRouteGuard
+                allowedRoles={[
+                  "Super Admin",
+                  "Admin",
+                  "Content Manager",
+                  "Question Creator",
+                  "Support Team",
+                  "Subscriber",
+                ]}
+              >
+                <LiveChat />
               </RoleRouteGuard>
             }
           />
