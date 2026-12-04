@@ -6,6 +6,7 @@ export const NAV_LINKS = [
   { href: "#pricing", label: "প্রাইসিং" },
   { href: "/books", label: "বই" },
   { href: "#faq", label: "FAQ" },
+  { href: "/contact", label: "যোগাযোগ" },
 ];
 
 export const HERO_HIGHLIGHTS = [
@@ -405,7 +406,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "আমাদের সম্পর্কে", href: "#home" },
       { label: "অ্যাফিলিয়েট পার্টনার", href: "/affiliate" },
-      { label: "যোগাযোগ", href: "mailto:support@smartproshnobank.com" },
+      { label: "যোগাযোগ", href: "/contact" },
       { label: "Privacy Policy", href: "/privacypolicy" },
       { label: "Terms & Conditions", href: "/termsandcondition" },
     ],

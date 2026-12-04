@@ -16,6 +16,7 @@ import { AdminTicketCard } from "./components/AdminTicketCard";
 import { AdminTicketFilters } from "./components/AdminTicketFilters";
 import { AdminTicketManageModal } from "./components/AdminTicketManageModal";
 import { CannedResponseModal } from "./components/CannedResponseModal";
+import { ContactMessagesTab } from "./components/ContactMessagesTab";
 import { SupportStatsCards } from "./components/SupportStatsCards";
 import { useAdminSupport } from "./hook/useAdminSupport";
 
@@ -99,7 +100,8 @@ export default function AdminSupportCenter() {
     deleteCannedResponseMutation,
   } = useAdminSupport();
 
-  // Reply Form State
+  // Tab & Reply Form State
+  const [activeTab, setActiveTab] = useState("tickets");
   const [replyMessage, setReplyMessage] = useState("");
   const [isInternalNote, setIsInternalNote] = useState(false);
   const [replyAttachmentUrls, setReplyAttachmentUrls] = useState([""]);
@@ -263,50 +265,84 @@ export default function AdminSupportCenter() {
         </div>
       </div>
 
-      {/* Stats Header Cards Component */}
-      <SupportStatsCards stats={stats} isStatsLoading={isStatsLoading} />
+      {/* Summary / Tab Switcher */}
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setActiveTab("tickets")}
+          className={`px-4 py-2 rounded-xl text-xs font-medium border transition cursor-pointer ${
+            activeTab === "tickets"
+              ? "bg-[#900EB0] text-white border-[#900EB0]"
+              : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+          }`}
+        >
+          সাপোর্ট টিকেট
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("contacts")}
+          className={`px-4 py-2 rounded-xl text-xs font-medium border transition cursor-pointer ${
+            activeTab === "contacts"
+              ? "bg-[#900EB0] text-white border-[#900EB0]"
+              : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+          }`}
+        >
+          ওয়েবসাইট কন্টাক্ট বার্তা
+        </button>
+      </div>
 
-      {/* Admin Filters Component */}
-      <AdminTicketFilters
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        statusFilter={statusFilter}
-        setStatusFilter={setStatusFilter}
-        priorityFilter={priorityFilter}
-        setPriorityFilter={setPriorityFilter}
-        categoryFilter={categoryFilter}
-        setCategoryFilter={setCategoryFilter}
-        statusConfig={STATUS_CONFIG}
-        priorityConfig={PRIORITY_CONFIG}
-        categoryLabels={CATEGORY_LABELS}
-      />
-
-      {/* Admin Tickets List / Grid */}
-      {isTicketsLoading ? (
-        <div className="p-12 flex flex-col items-center justify-center text-slate-400 gap-3">
-          <Loader2 className="size-8 animate-spin text-purple-600" />
-          <span className="text-sm font-semibold">সকল টিকেট লোড হচ্ছে...</span>
-        </div>
-      ) : tickets.length === 0 ? (
-        <div className="p-6 sm:p-10 bg-white/[0.3] rounded-2xl border border-black/[0.05] text-center space-y-2">
-          <HelpCircle className="size-7 sm:size-9 text-slate-300 mx-auto" />
-          <h3 className="text-xs sm:text-sm font-bold text-slate-700">
-            কোনো সাপোর্ট টিকেট পাওয়া যায়নি
-          </h3>
-        </div>
+      {activeTab === "contacts" ? (
+        <ContactMessagesTab formatBengaliDateTime={formatBengaliDateTime} />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {tickets.map((ticket) => (
-            <AdminTicketCard
-              key={ticket._id}
-              ticket={ticket}
-              statusConfig={STATUS_CONFIG}
-              priorityConfig={PRIORITY_CONFIG}
-              categoryLabels={CATEGORY_LABELS}
-              onSelectTicket={setActiveTicketId}
-            />
-          ))}
-        </div>
+        <>
+          {/* Stats Header Cards Component */}
+          <SupportStatsCards stats={stats} isStatsLoading={isStatsLoading} />
+
+          {/* Admin Filters Component */}
+          <AdminTicketFilters
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            statusFilter={statusFilter}
+            setStatusFilter={setStatusFilter}
+            priorityFilter={priorityFilter}
+            setPriorityFilter={setPriorityFilter}
+            categoryFilter={categoryFilter}
+            setCategoryFilter={setCategoryFilter}
+            statusConfig={STATUS_CONFIG}
+            priorityConfig={PRIORITY_CONFIG}
+            categoryLabels={CATEGORY_LABELS}
+          />
+
+          {/* Admin Tickets List / Grid */}
+          {isTicketsLoading ? (
+            <div className="p-12 flex flex-col items-center justify-center text-slate-400 gap-3">
+              <Loader2 className="size-8 animate-spin text-purple-600" />
+              <span className="text-sm font-semibold">
+                সকল টিকেট লোড হচ্ছে...
+              </span>
+            </div>
+          ) : tickets.length === 0 ? (
+            <div className="p-6 sm:p-10 bg-white/[0.3] rounded-2xl border border-black/[0.05] text-center space-y-2">
+              <HelpCircle className="size-7 sm:size-9 text-slate-300 mx-auto" />
+              <h3 className="text-xs sm:text-sm font-bold text-slate-700">
+                কোনো সাপোর্ট টিকেট পাওয়া যায়নি
+              </h3>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {tickets.map((ticket) => (
+                <AdminTicketCard
+                  key={ticket._id}
+                  ticket={ticket}
+                  statusConfig={STATUS_CONFIG}
+                  priorityConfig={PRIORITY_CONFIG}
+                  categoryLabels={CATEGORY_LABELS}
+                  onSelectTicket={setActiveTicketId}
+                />
+              ))}
+            </div>
+          )}
+        </>
       )}
 
       {/* Admin Ticket Manage & Thread Modal Component */}

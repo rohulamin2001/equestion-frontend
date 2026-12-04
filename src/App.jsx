@@ -12,6 +12,7 @@ import AddQuestion from "./pages/AddQuestion/AddQuestion";
 import BoardQuestionBank from "./pages/BoardQuestionBank/BoardQuestionBank";
 import Books from "./pages/Books/Books";
 import CampaignSettings from "./pages/Campaign/CampaignSettings";
+import Contact from "./pages/Contact/Contact";
 import DashboardLayout from "./pages/DashboardLayout/DashboardLayout";
 import Exams from "./pages/Exams/Exams";
 import Generator from "./pages/Generator/Generator";
@@ -59,6 +60,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/books" element={<Books />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/board-notes/:shareToken" element={<SmartboardPublicNote />} />
         <Route path="/termsandcondition" element={<Terms />} />
         <Route path="/terms" element={<Navigate to="/termsandcondition" replace />} />
