@@ -1,17 +1,34 @@
 import apiClient from "@/lib/apiClient";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 export function useAdminSupport() {
   const queryClient = useQueryClient();
+  const [searchParams] = useSearchParams();
 
-  // Filters State
-  const [statusFilter, setStatusFilter] = useState("");
+  const statusParam = searchParams.get("status") || "";
+  const assignedParam = searchParams.get("assignedTo") || "";
+  const ticketIdParam = searchParams.get("ticketId") || null;
+
+  // Filters State (seeded from URL search params for direct dashboard deep-links)
+  const [statusFilter, setStatusFilter] = useState(statusParam);
   const [priorityFilter, setPriorityFilter] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
-  const [assignedFilter, setAssignedFilter] = useState("");
+  const [assignedFilter, setAssignedFilter] = useState(assignedParam);
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeTicketId, setActiveTicketId] = useState(null);
+  const [activeTicketId, setActiveTicketId] = useState(ticketIdParam);
+
+  const [prevQueryKey, setPrevQueryKey] = useState(
+    `${statusParam}|${assignedParam}|${ticketIdParam || ""}`,
+  );
+  const currentQueryKey = `${statusParam}|${assignedParam}|${ticketIdParam || ""}`;
+  if (currentQueryKey !== prevQueryKey) {
+    setPrevQueryKey(currentQueryKey);
+    if (statusParam) setStatusFilter(statusParam);
+    if (assignedParam) setAssignedFilter(assignedParam);
+    if (ticketIdParam) setActiveTicketId(ticketIdParam);
+  }
 
   // Fetch admin support stats
   const { data: statsData, isLoading: isStatsLoading } = useQuery({

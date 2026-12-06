@@ -4,11 +4,12 @@ import AdminDashboard from "./components/admin/AdminDashboard";
 import ContentManagerDashboard from "./components/content-manager/ContentManagerDashboard";
 import CreatorDashboard from "./components/creator/CreatorDashboard";
 import SubscriberDashboard from "./components/subscriber/SubscriberDashboard";
+import SupportDashboard from "./components/support/SupportDashboard";
 
 /**
  * Role-aware Dashboard entry point (`/dashboard`).
  * Renders dedicated dashboards for Subscriber, Admin/Super Admin, Question Creator,
- * and Content Manager roles; remaining roles keep a clean overview shell.
+ * Content Manager, and Support Team roles.
  */
 export default function Overview() {
   const { role, userProfile } = useUserContext();
@@ -28,6 +29,10 @@ export default function Overview() {
 
   if (activeRole === "Content Manager") {
     return <ContentManagerDashboard />;
+  }
+
+  if (activeRole === "Support Team") {
+    return <SupportDashboard />;
   }
 
   return (

@@ -11,6 +11,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { AdminTicketCard } from "./components/AdminTicketCard";
 import { AdminTicketFilters } from "./components/AdminTicketFilters";
@@ -100,8 +101,20 @@ export default function AdminSupportCenter() {
     deleteCannedResponseMutation,
   } = useAdminSupport();
 
+  const [searchParams] = useSearchParams();
+  const tabParam = searchParams.get("tab");
+
   // Tab & Reply Form State
-  const [activeTab, setActiveTab] = useState("tickets");
+  const [activeTab, setActiveTab] = useState(
+    tabParam === "contacts" ? "contacts" : "tickets",
+  );
+  const [prevTabParam, setPrevTabParam] = useState(tabParam);
+  if (tabParam !== prevTabParam) {
+    setPrevTabParam(tabParam);
+    if (tabParam === "contacts" || tabParam === "tickets") {
+      setActiveTab(tabParam);
+    }
+  }
   const [replyMessage, setReplyMessage] = useState("");
   const [isInternalNote, setIsInternalNote] = useState(false);
   const [replyAttachmentUrls, setReplyAttachmentUrls] = useState([""]);
