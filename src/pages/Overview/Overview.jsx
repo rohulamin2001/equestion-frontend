@@ -1,11 +1,12 @@
 import { useUserContext } from "@/context/UserContext";
 import { LayoutDashboard } from "lucide-react";
+import AdminDashboard from "./components/admin/AdminDashboard";
 import SubscriberDashboard from "./components/subscriber/SubscriberDashboard";
 
 /**
  * Role-aware Dashboard entry point (`/dashboard`).
- * Renders the dedicated Subscriber Dashboard for Subscriber users; other roles
- * keep a clean overview shell until their role-specific dashboards are built.
+ * Renders dedicated dashboards for Subscriber and Admin/Super Admin roles;
+ * other staff roles keep a clean overview shell until their dashboards are built.
  */
 export default function Overview() {
   const { role, userProfile } = useUserContext();
@@ -13,6 +14,10 @@ export default function Overview() {
 
   if (activeRole === "Subscriber") {
     return <SubscriberDashboard />;
+  }
+
+  if (activeRole === "Super Admin" || activeRole === "Admin") {
+    return <AdminDashboard />;
   }
 
   return (
