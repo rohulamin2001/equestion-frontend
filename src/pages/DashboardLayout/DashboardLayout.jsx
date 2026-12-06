@@ -21,6 +21,7 @@ import { Link, Navigate, Outlet, useLocation, useNavigate } from "react-router-d
 
 const ROUTE_TITLES = {
   "/dashboard": "ড্যাশবোর্ড ওভারভিউ",
+  "/dashboard/create-question": "প্রশ্ন তৈরি করুন",
   "/dashboard/generate": "১ ক্লিকে প্রশ্ন তৈরি",
   "/dashboard/smartboard": "স্মার্টবোর্ড",
   "/dashboard/board-question-bank": "বোর্ড প্রশ্ন ব্যাংক",

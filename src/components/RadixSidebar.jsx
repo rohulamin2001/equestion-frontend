@@ -31,6 +31,7 @@ import {
   ChevronsUpDown,
   CreditCard,
   Database,
+  FilePlus2,
   FolderOpen,
   Headphones,
   HelpCircle,
@@ -78,6 +79,12 @@ const DATA = {
             "Support Team",
             "Subscriber",
           ],
+        },
+        {
+          title: "প্রশ্ন তৈরি করুন",
+          url: "/dashboard/create-question",
+          icon: FilePlus2,
+          roles: ["Subscriber"],
         },
         {
           title: "১ ক্লিকে প্রশ্ন তৈরি",

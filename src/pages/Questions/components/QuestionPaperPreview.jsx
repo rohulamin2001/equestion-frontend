@@ -1,6 +1,15 @@
 import { resolveImageUrl } from "@/lib/imageUtils";
 import { getStructuredGeneralData } from "@/utils/generalQuestionUtils";
-import { Info, Monitor, Plus, Settings } from "lucide-react";
+import {
+  AlertTriangle,
+  Info,
+  Loader2,
+  Monitor,
+  Pencil,
+  Plus,
+  RefreshCw,
+  Settings,
+} from "lucide-react";
 import { useState } from "react";
 import InlineEditable from "../../../components/InlineEditable.jsx";
 import RichTextRender from "../../../components/RichTextRender.jsx";
@@ -42,6 +51,9 @@ export default function QuestionPaperPreview({
   handleSaveSetField,
   handleSaveSubjectCodeDigit,
   handleSaveQuestionEdit,
+  handleSwapQuestion,
+  swappingQuestionId,
+  generationSummary,
   handleEditorActivate,
   handleEditorDeactivate,
   handleGoBackToSelect,
@@ -52,9 +64,39 @@ export default function QuestionPaperPreview({
   const [customSerials, setCustomSerials] = useState({});
   const [customOptionLabels, setCustomOptionLabels] = useState({});
   const [customSubLabels, setCustomSubLabels] = useState({});
+  const [dismissedShortfall, setDismissedShortfall] = useState(false);
+
+  const handleTriggerInlineEdit = (questionId) => {
+    const bodyEl = document.querySelector(`[data-q-body="${questionId}"]`);
+    if (!bodyEl) return;
+    const editableTarget = bodyEl.querySelector('[title="এডিট করতে ক্লিক করুন"]');
+    if (editableTarget) {
+      editableTarget.click();
+    }
+  };
 
   return (
     <div className="flex-1 lg:col-span-8 flex flex-col items-center">
+      {generationSummary?.hasShortfall && !dismissedShortfall && (
+        <div className="w-full max-w-[850px] mb-3 px-4 py-2.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center justify-between gap-3 print:hidden font-bengali">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="size-4 shrink-0 text-amber-600" />
+            <span>
+              নির্বাচিত অধ্যায়গুলোতে পর্যাপ্ত অনুমোদিত প্রশ্ন না থাকায়{" "}
+              <strong>{generationSummary.totalAchievedMarks}</strong> নম্বরের (চাহিদা:{" "}
+              {generationSummary.totalRequestedMarks}) প্রশ্ন স্বয়ংক্রিয়ভাবে যুক্ত হয়েছে। চাইলে
+              “আরও প্রশ্ন যুক্ত করুন” থেকে বাকি প্রশ্ন যোগ করতে পারেন।
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setDismissedShortfall(true)}
+            className="text-amber-700 hover:text-amber-900 font-semibold shrink-0 cursor-pointer"
+          >
+            বন্ধ করুন
+          </button>
+        </div>
+      )}
       <div
         className="w-full max-w-[850px] mb-4 flex items-center justify-between p-1 rounded shrink-0 print:hidden"
         style={{
@@ -888,16 +930,53 @@ export default function QuestionPaperPreview({
                         );
                       }
 
+                      const isSwappingThis = swappingQuestionId === q._id;
+
                       return (
                         <div
                           key={q._id}
-                          className="relative transition print:border-none print:hover:border-none print:hover:bg-transparent print:p-0"
+                          className="group/qitem relative transition rounded-md hover:bg-purple-50/35 px-1.5 -mx-1.5 print:border-none print:hover:border-none print:hover:bg-transparent print:p-0 print:m-0"
                           style={{
                             marginBottom: `${layoutSettings.lineSpacing}px`,
                             breakInside: "avoid",
                             pageBreakInside: "avoid",
                           }}
                         >
+                          {/* Per-question Swap & Edit floating actions (screen only) */}
+                          <div className="absolute right-1 top-0.5 z-20 flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover/qitem:opacity-100 sm:focus-within:opacity-100 transition-opacity print:hidden font-bengali">
+                            {handleSwapQuestion && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleSwapQuestion(q._id);
+                                }}
+                                disabled={Boolean(swappingQuestionId)}
+                                title="এই প্রশ্নটি বদলে অন্য প্রশ্ন নিন"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/95 hover:bg-purple-50 text-purple-700 border border-purple-200 shadow-xs text-[11px] font-medium cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition"
+                              >
+                                {isSwappingThis ? (
+                                  <Loader2 className="size-3 animate-spin" />
+                                ) : (
+                                  <RefreshCw className="size-3" />
+                                )}
+                                <span>বদলান</span>
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleTriggerInlineEdit(q._id);
+                              }}
+                              title="প্রশ্ন এডিট করুন"
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/95 hover:bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-xs text-[11px] font-medium cursor-pointer transition"
+                            >
+                              <Pencil className="size-3" />
+                              <span>এডিট</span>
+                            </button>
+                          </div>
+
                           {groupHeader}
                           <div className="flex items-start gap-2 text-inherit text-black">
                             <InlineEditable
@@ -919,7 +998,10 @@ export default function QuestionPaperPreview({
                               inline={true}
                               placeholder="সিরিয়াল"
                             />
-                            <div className="flex-1 space-y-1">
+                            <div
+                              className="flex-1 space-y-1"
+                              data-q-body={q._id}
+                            >
                               {/* MCQ format */}
                               {q.category === "MCQ" && q.mcqData && (
                                 <div className="space-y-1">

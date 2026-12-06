@@ -6,7 +6,7 @@ import { GENERATOR_CLASSES as classes } from "../../../constants/classes";
 import { useUserContext } from "../../../context/UserContext";
 import apiClient from "../../../lib/apiClient";
 
-export const useGenerator = () => {
+export const useGenerator = (mode = "manual") => {
   const navigate = useNavigate();
   const { role: userRole } = useUserContext();
   const isAdminOrSuperAdmin = userRole === "Super Admin" || userRole === "Admin";
@@ -19,6 +19,8 @@ export const useGenerator = () => {
   const [selectedChapters, setSelectedChapters] = useState([]);
   const [questionType, setQuestionType] = useState("MCQ");
   const [totalMarks, setTotalMarks] = useState("100");
+  const [selectedAutoCategories, setSelectedAutoCategories] = useState([]);
+  const [categoryMarks, setCategoryMarks] = useState({});
 
   // Modal and filter states
   const [showSubjectModal, setShowSubjectModal] = useState(false);
@@ -212,6 +214,8 @@ export const useGenerator = () => {
     setSelectedSubjects([]);
     setSelectedChapters([]);
     setTotalMarks("100");
+    setSelectedAutoCategories([]);
+    setCategoryMarks({});
   };
 
   // Handle subjects change: update subjects and synchronously update default total marks
@@ -224,10 +228,39 @@ export const useGenerator = () => {
     setSelectedSubjects(nextSubjects);
 
     if (nextSubjects && nextSubjects.length > 0) {
-      const defaultMarks = nextSubjects[0].subjectId?.totalMarks || "100";
+      const defaultMarks = String(nextSubjects[0].subjectId?.totalMarks || "100");
       setTotalMarks(defaultMarks);
+
+      const catSet = new Set();
+      nextSubjects.forEach((sub) => {
+        (sub.subjectId?.categories || sub.categories || []).forEach((c) =>
+          catSet.add(c),
+        );
+      });
+      const validCats = Array.from(catSet);
+      setSelectedAutoCategories((prev) => {
+        const kept = prev.filter((c) => validCats.includes(c));
+        if (kept.length > 0) return kept;
+        return validCats.length > 0 ? [validCats[0]] : [];
+      });
+      if (validCats.length > 0) {
+        setCategoryMarks((prev) => {
+          const next = { ...prev };
+          if (!next[validCats[0]]) {
+            next[validCats[0]] =
+              validCats[0] === "Creative"
+                ? "50"
+                : validCats[0] === "MCQ"
+                  ? "25"
+                  : defaultMarks;
+          }
+          return next;
+        });
+      }
     } else {
       setTotalMarks("100");
+      setSelectedAutoCategories([]);
+      setCategoryMarks({});
     }
   };
 
@@ -463,6 +496,75 @@ export const useGenerator = () => {
     },
   });
 
+  // Auto-generate mutation: picks questions automatically & redirects straight to Print/Preview
+  const autoGenerateMutation = useMutation({
+    mutationFn: async ({
+      examName,
+      selectedClass,
+      selectedSubjects,
+      selectedChapters,
+      allocations,
+      autoTotalMarks,
+    }) => {
+      const promises = selectedSubjects.map(async (subject) => {
+        const subId = subject.subjectId?._id || subject.subjectId;
+        const subjectChapters = selectedChapters
+          .filter((key) => key.startsWith(subId))
+          .map((key) => parseInt(key.split("_")[1], 10));
+
+        if (subjectChapters.length === 0) {
+          throw new Error(
+            `দয়া করে ${subject.subjectName} বিষয়ের জন্য অন্তত একটি অধ্যায় সিলেক্ট করুন।`,
+          );
+        }
+
+        return apiClient.post("/question-sets/auto-generate", {
+          examName,
+          className: selectedClass,
+          subjectId: subId,
+          chapters: subjectChapters,
+          allocations,
+          totalMarks: autoTotalMarks,
+        });
+      });
+
+      return Promise.all(promises);
+    },
+    onSuccess: (results) => {
+      const ids = results
+        .map((r) => r.data?.questionSet?._id)
+        .filter(Boolean)
+        .join(",");
+      const shortfallResult = results.find(
+        (r) => r.data?.generationSummary?.hasShortfall,
+      );
+
+      if (shortfallResult) {
+        toast.warning(shortfallResult.data.message);
+      } else {
+        toast.success("১ ক্লিকে প্রশ্ন সেট সফলভাবে তৈরি করা হয়েছে!");
+      }
+
+      if (ids) {
+        navigate(`/dashboard/questions/preview?setId=${ids}`, {
+          state: {
+            generationSummary: results[0]?.data?.generationSummary || null,
+          },
+        });
+      } else {
+        navigate("/dashboard/created-questions");
+      }
+    },
+    onError: (err) => {
+      console.error("Error auto-generating question set:", err);
+      toast.error(
+        err.message ||
+          err.response?.data?.error ||
+          "স্বয়ংক্রিয়ভাবে প্রশ্ন সেট তৈরি করতে ব্যর্থ হয়েছে",
+      );
+    },
+  });
+
   const activeCategories = (() => {
     if (!selectedSubjects || selectedSubjects.length === 0) return [];
     const catSet = new Set();
@@ -472,6 +574,48 @@ export const useGenerator = () => {
     });
     return Array.from(catSet);
   })();
+
+  const toggleAutoCategory = (catValue) => {
+    setSelectedAutoCategories((prev) => {
+      if (prev.includes(catValue)) {
+        return prev.filter((c) => c !== catValue);
+      }
+      return [...prev, catValue];
+    });
+    setCategoryMarks((prev) => {
+      if (prev[catValue] && Number(prev[catValue]) > 0) return prev;
+      const defaultVal =
+        catValue === "Creative" ? "50" : catValue === "MCQ" ? "25" : "20";
+      return { ...prev, [catValue]: defaultVal };
+    });
+  };
+
+  const setAutoCategoryMarks = (catValue, value) => {
+    setCategoryMarks((prev) => ({
+      ...prev,
+      [catValue]: value,
+    }));
+  };
+
+  const applyAutoSplitPreset = (allocMap) => {
+    const validKeys = Object.keys(allocMap).filter((k) =>
+      activeCategories.includes(k),
+    );
+    if (validKeys.length === 0) return;
+    setSelectedAutoCategories(validKeys);
+    setCategoryMarks((prev) => {
+      const next = { ...prev };
+      validKeys.forEach((k) => {
+        next[k] = String(allocMap[k]);
+      });
+      return next;
+    });
+  };
+
+  const autoTotalMarks = selectedAutoCategories.reduce(
+    (sum, cat) => sum + (parseInt(categoryMarks[cat], 10) || 0),
+    0,
+  );
 
   // Reset questionType if it's invalid for current subjects
   const isQuestionTypeValid =
@@ -497,6 +641,12 @@ export const useGenerator = () => {
     activeCategories,
     totalMarks,
     setTotalMarks,
+    selectedAutoCategories,
+    categoryMarks,
+    autoTotalMarks,
+    toggleAutoCategory,
+    setAutoCategoryMarks,
+    applyAutoSplitPreset,
     showSubjectModal,
     setShowSubjectModal,
     showChapterModal,
@@ -512,7 +662,10 @@ export const useGenerator = () => {
     // Loading/Fetching states
     loadingSubs,
     fetchingSyllabus,
-    generating: generateMutation.isPending,
+    generating:
+      mode === "auto"
+        ? autoGenerateMutation.isPending
+        : generateMutation.isPending,
 
     // Helper status
     hasLockedSubject,
@@ -532,6 +685,37 @@ export const useGenerator = () => {
       }
       if (selectedChapters.length === 0) {
         toast.error("দয়া করে অন্তত একটি অধ্যায় সিলেক্ট করুন!");
+        return;
+      }
+
+      if (mode === "auto") {
+        if (selectedAutoCategories.length === 0) {
+          toast.error("দয়া করে অন্তত একটি প্রশ্নের ক্যাটাগরি নির্বাচন করুন!");
+          return;
+        }
+        const allocations = selectedAutoCategories
+          .map((cat) => ({
+            category: cat,
+            marks: parseInt(categoryMarks[cat], 10) || 0,
+          }))
+          .filter((a) => a.marks > 0);
+
+        if (
+          allocations.length !== selectedAutoCategories.length ||
+          autoTotalMarks <= 0
+        ) {
+          toast.error("প্রতিটি নির্বাচিত ক্যাটাগরির জন্য সঠিক নম্বর লিখুন!");
+          return;
+        }
+
+        autoGenerateMutation.mutate({
+          examName,
+          selectedClass,
+          selectedSubjects,
+          selectedChapters,
+          allocations,
+          autoTotalMarks,
+        });
         return;
       }
 

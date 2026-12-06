@@ -146,7 +146,16 @@ export default function App() {
             path="generate"
             element={
               <RoleRouteGuard allowedRoles={["Subscriber"]}>
-                <Generator />
+                <Generator mode="auto" />
+              </RoleRouteGuard>
+            }
+          />
+
+          <Route
+            path="create-question"
+            element={
+              <RoleRouteGuard allowedRoles={["Subscriber"]}>
+                <Generator mode="manual" />
               </RoleRouteGuard>
             }
           />

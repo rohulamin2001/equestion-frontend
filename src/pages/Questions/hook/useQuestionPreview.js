@@ -1,5 +1,6 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import {
   CATEGORY_LABELS,
@@ -9,6 +10,7 @@ import {
 } from "../../../constants/categories";
 import { CLASSES_MAP } from "../../../constants/classes";
 import { useUserContext } from "../../../context/UserContext.jsx";
+import apiClient from "../../../lib/apiClient";
 import { useQuestions } from "./useQuestions";
 
 const DEFAULT_SETTINGS = {
@@ -99,11 +101,16 @@ const DEFAULT_SETTINGS = {
 
 export function useQuestionPreview() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
 
-  const targetId = searchParams.get("setId") || "";
+  const targetId =
+    (searchParams.get("setId") || "").split(",").filter(Boolean)[0] || "";
   const idsParam =
     searchParams.get("setId") || searchParams.get("setIds") || "";
+  const generationSummary = location.state?.generationSummary || null;
+  const [swappingQuestionId, setSwappingQuestionId] = useState(null);
 
   const {
     loadingSets,
@@ -330,6 +337,44 @@ export function useQuestionPreview() {
     toast.success("প্রশ্নটি সাময়িকভাবে সরানো হয়েছে");
   };
 
+  const swapQuestionMutation = useMutation({
+    mutationFn: async (questionId) => {
+      if (!activeSet?._id) {
+        throw new Error("প্রশ্ন সেট পাওয়া যায়নি");
+      }
+      const res = await apiClient.post(
+        `/question-sets/${activeSet._id}/swap-question`,
+        { questionId },
+      );
+      return res.data;
+    },
+    onMutate: (questionId) => {
+      setSwappingQuestionId(questionId);
+    },
+    onSuccess: (data) => {
+      if (data?.questionSet) {
+        setActiveSet(data.questionSet);
+      }
+      queryClient.invalidateQueries({ queryKey: ["questionSets"] });
+      toast.success(data?.message || "প্রশ্নটি সফলভাবে বদলানো হয়েছে!");
+    },
+    onError: (err) => {
+      toast.error(
+        err.response?.data?.error ||
+          err.message ||
+          "প্রশ্নটি বদলাতে ব্যর্থ হয়েছে",
+      );
+    },
+    onSettled: () => {
+      setSwappingQuestionId(null);
+    },
+  });
+
+  const handleSwapQuestion = (questionId) => {
+    if (!questionId || swappingQuestionId) return;
+    swapQuestionMutation.mutate(questionId);
+  };
+
   const handlePrint = () => {
     window.print();
   };
@@ -357,6 +402,9 @@ export function useQuestionPreview() {
     handleSaveQuestionEdit,
     updateSettingField,
     handleRemoveQuestion,
+    handleSwapQuestion,
+    swappingQuestionId,
+    generationSummary,
     handlePrint,
     handleGoBackToSelect,
     userProfile,
