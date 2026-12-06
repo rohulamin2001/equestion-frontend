@@ -10,7 +10,6 @@ import {
   Loader2,
   Lock,
   PencilLine,
-  X,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -99,6 +98,33 @@ export default function Generator({ mode = "manual" }) {
     const catObj = CATEGORIES_MAP.find((c) => c.value === questionType);
     return catObj ? catObj.label : questionType;
   };
+
+  const getSelectedSubjectsText = () =>
+    selectedSubjects
+      .map((s) => {
+        const verLabel =
+          s.version === "Bangla"
+            ? "বাংলা"
+            : s.version === "Madrasah"
+              ? "মাদ্রাসা"
+              : "ইংরেজি";
+        return `${s.subjectName} (${verLabel})`;
+      })
+      .join(", ");
+
+  const getSelectedChaptersText = () =>
+    selectedChapters
+      .map((key) => {
+        const [subId, chNum] = key.split("_");
+        const sub = selectedSubjects.find(
+          (s) => String(s.subjectId?._id || s.subjectId) === subId,
+        );
+        const ch = sub?.chapters?.find(
+          (c) => String(c.chapterNumber) === String(chNum),
+        );
+        return ch?.chapterName || `অধ্যায় ${chNum}`;
+      })
+      .join(", ");
 
   // Determine active step based on form state
   const getActiveStep = () => {
@@ -256,83 +282,30 @@ export default function Generator({ mode = "manual" }) {
                 type="button"
                 aria-label="বিষয় সিলেক্ট করুন"
                 onClick={handleOpenSubjectModal}
-                className="w-full min-h-10 sm:min-h-11 py-1.5 px-3.5 sm:px-4 rounded-xl border border-slate-200 text-left text-xs sm:text-sm flex items-center justify-between hover:border-purple-300 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 transition bg-white/80 cursor-pointer select-none text-slate-800 shadow-2xs"
+                className="w-full h-10 sm:h-11 px-3.5 sm:px-4 rounded-xl border border-slate-200 text-left text-xs sm:text-sm flex items-center justify-between gap-2 hover:border-purple-300 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 transition bg-white/80 cursor-pointer select-none text-slate-800 shadow-2xs"
               >
-                <div className="flex-1 flex flex-wrap gap-1.5 items-center min-h-[24px]">
-                  <BookOpenCheck className="size-4 text-purple-500/80 shrink-0 mr-1" />
-                  {selectedSubjects.length > 0 ? (
-                    selectedSubjects.map((s) => {
-                      const itemId = s.subjectId?._id || s.subjectId;
-                      return (
-                        <span
-                          key={itemId}
-                          className="inline-flex items-center gap-1 bg-purple-50 text-purple-700 border border-purple-200/60 px-2.5 py-0.5 rounded-lg text-xs font-medium"
-                        >
-                          <span>
-                            {s.subjectName} (
-                            {s.version === "Bangla"
-                              ? "বাংলা"
-                              : s.version === "Madrasah"
-                                ? "মাদ্রাসা"
-                                : "ইংরেজি"}
-                            )
-                          </span>
-                          <span
-                            role="button"
-                            tabIndex={0}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedSubjects((prev) =>
-                                prev.filter(
-                                  (item) =>
-                                    (item.subjectId?._id || item.subjectId) !==
-                                    itemId,
-                                ),
-                              );
-                              setSelectedChapters((prev) =>
-                                prev.filter(
-                                  (key) => key.split("_")[0] !== itemId,
-                                ),
-                              );
-                            }}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter" || e.key === " ") {
-                                e.stopPropagation();
-                                setSelectedSubjects((prev) =>
-                                  prev.filter(
-                                    (item) =>
-                                      (item.subjectId?._id ||
-                                        item.subjectId) !== itemId,
-                                  ),
-                                );
-                                setSelectedChapters((prev) =>
-                                  prev.filter(
-                                    (key) => key.split("_")[0] !== itemId,
-                                  ),
-                                );
-                              }
-                            }}
-                            className="hover:bg-purple-100/80 p-0.5 rounded-md transition text-purple-400 hover:text-purple-700 cursor-pointer ml-0.5 flex items-center justify-center size-3.5"
-                          >
-                            <X className="size-3" />
-                          </span>
-                        </span>
-                      );
-                    })
-                  ) : (
-                    <span className="text-slate-400 text-xs sm:text-sm">
-                      বিষয় সিলেক্ট করুন
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                <span className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <BookOpenCheck className="size-4 text-purple-500/80 shrink-0" />
+                  <span
+                    className={`truncate ${
+                      selectedSubjects.length > 0
+                        ? "text-slate-800 font-medium"
+                        : "text-slate-400"
+                    }`}
+                  >
+                    {selectedSubjects.length > 0
+                      ? getSelectedSubjectsText()
+                      : "বিষয় সিলেক্ট করুন"}
+                  </span>
+                </span>
+                <span className="flex items-center gap-1.5 shrink-0">
                   {selectedSubjects.length > 0 && (
                     <span className="text-[10px] sm:text-xs font-medium bg-purple-600 text-white px-2 py-0.5 rounded-full">
                       {selectedSubjects.length} টি
                     </span>
                   )}
                   <ChevronDown className="size-4 text-slate-400" />
-                </div>
+                </span>
               </button>
             </div>
 
@@ -343,13 +316,13 @@ export default function Generator({ mode = "manual" }) {
                 aria-label="অধ্যায় সিলেক্ট করুন"
                 disabled={selectedSubjects.length === 0}
                 onClick={() => setShowChapterModal(true)}
-                className={`w-full h-10 sm:h-11 px-3.5 sm:px-4 rounded-xl border text-left text-xs sm:text-sm flex items-center justify-between transition shadow-2xs ${
+                className={`w-full h-10 sm:h-11 px-3.5 sm:px-4 rounded-xl border text-left text-xs sm:text-sm flex items-center justify-between gap-2 transition shadow-2xs ${
                   selectedSubjects.length === 0
                     ? "bg-slate-50 text-slate-300 cursor-not-allowed border-slate-100"
                     : "bg-white/80 border-slate-200 hover:border-purple-300 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 cursor-pointer text-slate-800"
                 }`}
               >
-                <span className="flex items-center gap-2.5 min-w-0">
+                <span className="flex items-center gap-2.5 min-w-0 flex-1">
                   <FolderTree
                     className={`size-4 shrink-0 ${
                       selectedSubjects.length === 0
@@ -358,20 +331,27 @@ export default function Generator({ mode = "manual" }) {
                     }`}
                   />
                   <span
-                    className={
+                    className={`truncate ${
                       selectedChapters.length > 0
-                        ? "text-slate-800 font-medium truncate"
+                        ? "text-slate-800 font-medium"
                         : selectedSubjects.length === 0
-                          ? "text-slate-300 truncate"
-                          : "text-slate-400 truncate"
-                    }
+                          ? "text-slate-300"
+                          : "text-slate-400"
+                    }`}
                   >
                     {selectedChapters.length > 0
-                      ? `${selectedChapters.length} টি অধ্যায় সিলেক্ট করা হয়েছে`
+                      ? getSelectedChaptersText()
                       : "অধ্যায় সিলেক্ট করুন"}
                   </span>
                 </span>
-                <ChevronDown className="size-4 text-slate-400 shrink-0" />
+                <span className="flex items-center gap-1.5 shrink-0">
+                  {selectedChapters.length > 0 && (
+                    <span className="text-[10px] sm:text-xs font-medium bg-purple-600 text-white px-2 py-0.5 rounded-full">
+                      {selectedChapters.length} টি
+                    </span>
+                  )}
+                  <ChevronDown className="size-4 text-slate-400 shrink-0" />
+                </span>
               </button>
             </div>
 
