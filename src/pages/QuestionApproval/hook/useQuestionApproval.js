@@ -9,12 +9,28 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
+
+const VALID_STATUSES = ["Pending", "Approved", "Rejected"];
 
 export function useQuestionApproval() {
   const queryClient = useQueryClient();
-  const [filterStatus, setFilterStatus] = useState("Pending");
+  const [searchParams] = useSearchParams();
+  const statusParam = searchParams.get("status");
+  const initialStatus = VALID_STATUSES.includes(statusParam)
+    ? statusParam
+    : "Pending";
+  const [filterStatus, setFilterStatus] = useState(initialStatus);
+  const [prevStatusParam, setPrevStatusParam] = useState(statusParam);
   const [pageSize, setPageSize] = useState(10);
+
+  if (statusParam !== prevStatusParam) {
+    setPrevStatusParam(statusParam);
+    if (statusParam && VALID_STATUSES.includes(statusParam)) {
+      setFilterStatus(statusParam);
+    }
+  }
 
   const qm = useQuestionManagement({
     isPersonalOnly: false,
