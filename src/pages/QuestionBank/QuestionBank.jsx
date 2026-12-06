@@ -1397,8 +1397,7 @@ export default function QuestionBank() {
                 <motion.div
                   key={q._id}
                   variants={cardVariants}
-                  whileHover={{ y: -4 }}
-                  className="bg-glass border border-black/[0.06] hover:border-black/[0.12] rounded-2xl shadow-sm hover:shadow-md transition-colors duration-200 p-3.5 sm:p-5 flex flex-col gap-3 sm:gap-4 relative overflow-hidden backdrop-blur-md group"
+                  className="bg-glass border border-black/[0.06] hover:border-black/[0.12] rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-3.5 sm:p-5 flex flex-col gap-3 sm:gap-4 relative overflow-hidden backdrop-blur-md group"
                 >
                   {/* Badge Header Row */}
                   <div

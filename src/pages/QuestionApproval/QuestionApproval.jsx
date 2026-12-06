@@ -1298,8 +1298,7 @@ export default function QuestionApproval() {
               <motion.div
                 key={q._id}
                 variants={cardVariants}
-                whileHover={{ y: -4 }}
-                className="group bg-white/[0.45] hover:bg-white/[0.75] rounded-2xl border border-black/[0.04] hover:border-black/[0.08] p-3.5 sm:p-5 shadow-sm hover:shadow-md transition-colors duration-200 backdrop-blur-md flex flex-col gap-3 sm:gap-4 overflow-hidden"
+                className="group bg-white/[0.45] hover:bg-white/[0.75] rounded-2xl border border-black/[0.04] hover:border-black/[0.08] p-3.5 sm:p-5 shadow-sm hover:shadow-md transition-all duration-200 backdrop-blur-md flex flex-col gap-3 sm:gap-4 overflow-hidden"
               >
                 {/* Badge Header Row */}
                 <div className="flex items-center justify-between gap-1 sm:gap-2 flex-nowrap w-full">
