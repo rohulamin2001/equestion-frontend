@@ -18,10 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../../components/ui/dropdown-menu";
-import {
-  CATEGORIES_MAP,
-  CATEGORY_LABELS,
-} from "../../constants/categories";
+import { CATEGORIES_MAP, CATEGORY_LABELS } from "../../constants/categories";
 import { ChapterSelectModal } from "./components/ChapterSelectModal";
 import { GeneratorHeader } from "./components/GeneratorHeader";
 import { StepIndicators } from "./components/StepIndicators";
@@ -77,13 +74,7 @@ export default function Generator({ mode = "manual" }) {
     handleGenerate,
   } = useGenerator(mode);
 
-  const getCombinedLabel = () => {
-    if (!activeCategories || activeCategories.length === 0) return "সমন্বিত";
-    const categoryNames = activeCategories
-      .map((cat) => CATEGORY_LABELS[cat] || cat)
-      .filter(Boolean);
-    return `সমন্বিত (${categoryNames.join(", ")})`;
-  };
+  const getCombinedLabel = () => "সমন্বিত (সকল টাইপ)";
 
   const getSelectedTypeLabel = () => {
     if (activeCategories.length === 0) {
@@ -382,7 +373,8 @@ export default function Generator({ mode = "manual" }) {
               <div className="space-y-2.5">
                 {activeCategories.length === 0 ? (
                   <div className="px-3.5 py-2.5 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 text-xs text-slate-400">
-                    প্রথমে বিষয় সিলেক্ট করলে ক্যাটাগরি ও নম্বর দেওয়ার অপশন দেখাবে
+                    প্রথমে বিষয় সিলেক্ট করলে ক্যাটাগরি ও নম্বর দেওয়ার অপশন
+                    দেখাবে
                   </div>
                 ) : (
                   <>
@@ -440,10 +432,7 @@ export default function Generator({ mode = "manual" }) {
                                 aria-label={`${label} নম্বর`}
                                 value={categoryMarks[catValue] ?? ""}
                                 onChange={(e) =>
-                                  setAutoCategoryMarks(
-                                    catValue,
-                                    e.target.value,
-                                  )
+                                  setAutoCategoryMarks(catValue, e.target.value)
                                 }
                                 placeholder="নম্বর"
                                 className="w-24 h-8 sm:h-9 px-2.5 rounded-lg border border-purple-200 focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-100 text-xs sm:text-sm font-semibold text-slate-800 bg-white text-center placeholder:text-slate-400 placeholder:font-normal shrink-0"
