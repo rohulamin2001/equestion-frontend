@@ -359,8 +359,11 @@ export function useAddQuestion() {
     qm.formCategory,
   ]);
 
-  // Handler to remove a specific duplicate question from rawPastedJsonText
-  const handleRemoveDuplicateItem = (itemIndexToRemove) => {
+  // Shared helper to remove one or more 1-based flat question indices from rawPastedJsonText
+  const removeDuplicateIndices = (indicesToRemove, successMessage) => {
+    const removeSet = new Set(indicesToRemove);
+    if (removeSet.size === 0) return;
+
     try {
       const parsed = JSON.parse(qm.rawPastedJsonText);
       if (Array.isArray(parsed)) {
@@ -374,7 +377,7 @@ export function useAddQuestion() {
             const remainingSubQuestions = [];
             for (const subQ of item.questions) {
               flatIndex++;
-              if (flatIndex !== itemIndexToRemove) {
+              if (!removeSet.has(flatIndex)) {
                 remainingSubQuestions.push(subQ);
               }
             }
@@ -383,17 +386,58 @@ export function useAddQuestion() {
             }
           } else {
             flatIndex++;
-            if (flatIndex !== itemIndexToRemove) {
+            if (!removeSet.has(flatIndex)) {
               updated.push(item);
             }
           }
         }
         qm.setRawPastedJsonText(JSON.stringify(updated, null, 2));
-        toast.success(`প্রশ্ন #${itemIndexToRemove} রিমুভ করা হয়েছে`);
+        toast.success(successMessage);
       }
     } catch {
       toast.error("JSON ফরম্যাট সঠিক নয়");
     }
+  };
+
+  // Handler to remove a specific duplicate question from rawPastedJsonText
+  const handleRemoveDuplicateItem = (itemIndexToRemove) => {
+    removeDuplicateIndices(
+      [itemIndexToRemove],
+      `প্রশ্ন #${itemIndexToRemove} রিমুভ করা হয়েছে`,
+    );
+  };
+
+  const handleRemoveAllClientDuplicates = () => {
+    if (clientDuplicates.length === 0) return;
+    removeDuplicateIndices(
+      clientDuplicates.map((d) => d.index),
+      `সবগুলো অভ্যন্তরীণ ডুপ্লিকেট (${clientDuplicates.length}টি) রিমুভ করা হয়েছে`,
+    );
+  };
+
+  const handleRemoveAllServerDuplicates = () => {
+    if (serverDuplicates.length === 0) return;
+    const count = serverDuplicates.length;
+    removeDuplicateIndices(
+      serverDuplicates.map((d) => d.index),
+      `ডাটাবেজের সবগুলো ডুপ্লিকেট (${count}টি) রিমুভ করা হয়েছে`,
+    );
+    setServerDuplicates([]);
+  };
+
+  const handleRemoveAllDuplicates = () => {
+    const allIndices = Array.from(
+      new Set([
+        ...clientDuplicates.map((d) => d.index),
+        ...serverDuplicates.map((d) => d.index),
+      ]),
+    );
+    if (allIndices.length === 0) return;
+    removeDuplicateIndices(
+      allIndices,
+      `সবগুলো ডুপ্লিকেট প্রশ্ন (${allIndices.length}টি) একসাথে রিমুভ করা হয়েছে`,
+    );
+    setServerDuplicates([]);
   };
 
   return {
@@ -426,5 +470,8 @@ export function useAddQuestion() {
     serverDuplicates,
     isCheckingServerDuplicates,
     handleRemoveDuplicateItem,
+    handleRemoveAllClientDuplicates,
+    handleRemoveAllServerDuplicates,
+    handleRemoveAllDuplicates,
   };
 }

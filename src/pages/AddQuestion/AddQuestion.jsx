@@ -180,6 +180,9 @@ export default function AddQuestion() {
     serverDuplicates,
     isCheckingServerDuplicates,
     handleRemoveDuplicateItem,
+    handleRemoveAllClientDuplicates,
+    handleRemoveAllServerDuplicates,
+    handleRemoveAllDuplicates,
   } = useAddQuestion();
 
   return (
@@ -1265,15 +1268,43 @@ export default function AddQuestion() {
                     </div>
                   )}
 
+                  {/* Combined Remove-All Bar when both duplicate types exist */}
+                  {clientDuplicates.length > 0 &&
+                    serverDuplicates.length > 0 && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 bg-rose-50/90 border border-rose-200 rounded-2xl px-3.5 py-2.5 font-bengali">
+                        <span className="text-xs font-semibold text-rose-800">
+                          অভ্যন্তরীণ ও ডাটাবেজ ডুপ্লিকেট একসাথে রিমুভ করতে পারেন
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleRemoveAllDuplicates}
+                          className="text-[11px] font-bold text-white bg-rose-600 hover:bg-rose-700 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm cursor-pointer shrink-0"
+                        >
+                          <Trash2 className="size-3.5" />
+                          <span>সব ডুপ্লিকেট একসাথে রিমুভ করুন</span>
+                        </button>
+                      </div>
+                    )}
+
                   {/* Client-Side In-Payload Duplicate Alert Box */}
                   {clientDuplicates.length > 0 && (
                     <div className="bg-amber-500/10 backdrop-blur-md border border-amber-500/30 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2 font-bengali">
-                      <div className="flex items-center gap-2 text-amber-800 font-bold text-[11px] sm:text-sm">
-                        <AlertCircle className="size-4 text-amber-600 shrink-0" />
-                        <span>
-                          পেস্টকৃত টেক্সটের অভ্যন্তরীণ ডুপ্লিকেট প্রশ্ন (
-                          {clientDuplicates.length}টি)
-                        </span>
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-2 text-amber-800 font-bold text-[11px] sm:text-sm">
+                          <AlertCircle className="size-4 text-amber-600 shrink-0" />
+                          <span>
+                            পেস্টকৃত টেক্সটের অভ্যন্তরীণ ডুপ্লিকেট প্রশ্ন (
+                            {clientDuplicates.length}টি)
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleRemoveAllClientDuplicates}
+                          className="text-[11px] font-bold text-rose-600 hover:text-white bg-white/90 hover:bg-rose-600 px-2.5 py-1 rounded-lg border border-rose-200 hover:border-rose-600 transition shrink-0 flex items-center gap-1 cursor-pointer shadow-2xs"
+                        >
+                          <Trash2 className="size-3" />
+                          <span>সবগুলো রিমুভ করুন</span>
+                        </button>
                       </div>
                       <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                         {clientDuplicates.map((dup) => (
@@ -1309,12 +1340,22 @@ export default function AddQuestion() {
                   {/* Server-Side Database Duplicate Alert Box */}
                   {serverDuplicates.length > 0 && (
                     <div className="bg-rose-500/10 backdrop-blur-md border border-rose-500/30 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2 font-bengali">
-                      <div className="flex items-center gap-2 text-rose-800 font-bold text-[11px] sm:text-sm">
-                        <AlertCircle className="size-4 text-rose-600 shrink-0" />
-                        <span>
-                          ডাটাবেজে ইতিমধ্যে বিদ্যমান ডুপ্লিকেট প্রশ্ন (
-                          {serverDuplicates.length}টি)
-                        </span>
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-2 text-rose-800 font-bold text-[11px] sm:text-sm">
+                          <AlertCircle className="size-4 text-rose-600 shrink-0" />
+                          <span>
+                            ডাটাবেজে ইতিমধ্যে বিদ্যমান ডুপ্লিকেট প্রশ্ন (
+                            {serverDuplicates.length}টি)
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={handleRemoveAllServerDuplicates}
+                          className="text-[11px] font-bold text-rose-600 hover:text-white bg-white/90 hover:bg-rose-600 px-2.5 py-1 rounded-lg border border-rose-200 hover:border-rose-600 transition shrink-0 flex items-center gap-1 cursor-pointer shadow-2xs"
+                        >
+                          <Trash2 className="size-3" />
+                          <span>সবগুলো রিমুভ করুন</span>
+                        </button>
                       </div>
                       <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                         {serverDuplicates.map((dup) => (
