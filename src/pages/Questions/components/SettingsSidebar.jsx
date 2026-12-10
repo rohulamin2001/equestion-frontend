@@ -2,20 +2,31 @@ import {
   Award,
   ChevronDown,
   Download,
+  Eye,
+  EyeOff,
   FileText,
   LayoutGrid,
   Loader2,
+  Lock,
   Printer,
   Settings,
+  ShieldCheck,
   Sliders,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../../../components/ui/dropdown-menu.jsx";
+import PasswordStrength from "../../PdfProtect/components/PasswordStrength.jsx";
+import {
+  evaluatePasswordStrength,
+  validatePasswordPair,
+} from "../../PdfProtect/utils/validatePassword.js";
 import { FONT_OPTIONS, PAPER_SIZES_META } from "../constants/paperSettings.js";
 
 export default function SettingsSidebar({
@@ -34,6 +45,35 @@ export default function SettingsSidebar({
   activeFont,
   isMobileDrawer = false,
 }) {
+  const [protectWithPassword, setProtectWithPassword] = useState(false);
+  const [pdfPassword, setPdfPassword] = useState("");
+  const [pdfConfirmPassword, setPdfConfirmPassword] = useState("");
+  const [showPdfPassword, setShowPdfPassword] = useState(false);
+  const [showPdfConfirmPassword, setShowPdfConfirmPassword] = useState(false);
+
+  const pdfPasswordStrength = useMemo(
+    () => evaluatePasswordStrength(pdfPassword),
+    [pdfPassword],
+  );
+  const pdfPasswordValidation = useMemo(() => {
+    if (!protectWithPassword) return { valid: true, message: null };
+    return validatePasswordPair(pdfPassword, pdfConfirmPassword);
+  }, [protectWithPassword, pdfPassword, pdfConfirmPassword]);
+
+  const handleDownloadAction = async () => {
+    if (isDownloadingPdf) return;
+    if (protectWithPassword) {
+      if (!pdfPasswordValidation.valid) return;
+      const ok = await handleDownloadPdf(pdfPassword);
+      if (ok) {
+        setPdfPassword("");
+        setPdfConfirmPassword("");
+      }
+      return;
+    }
+    await handleDownloadPdf("");
+  };
+
   return (
     <div
       className={
@@ -931,11 +971,134 @@ export default function SettingsSidebar({
                 </span>
               </div>
 
+              {/* Optional AES-256 Password Protection */}
+              <div
+                className="rounded-xl p-3 space-y-2.5 text-left"
+                style={{
+                  background: "var(--q-card-bg)",
+                  border: "1px solid var(--q-card-border-soft)",
+                }}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Lock className="size-3.5 text-[#900EB0] shrink-0" />
+                    <span className="text-xs font-bold text-slate-700">
+                      Password দিয়ে সুরক্ষিত করুন
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const next = !protectWithPassword;
+                      setProtectWithPassword(next);
+                      if (!next) {
+                        setPdfPassword("");
+                        setPdfConfirmPassword("");
+                      }
+                    }}
+                    className="relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 focus:outline-none"
+                    style={{
+                      background: protectWithPassword
+                        ? "var(--q-toggle-on)"
+                        : "var(--q-toggle-off)",
+                    }}
+                    aria-label="Password দিয়ে PDF সুরক্ষিত করুন"
+                  >
+                    <span
+                      className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition duration-200 ${
+                        protectWithPassword ? "translate-x-4" : "translate-x-0"
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {protectWithPassword && (
+                  <div className="space-y-2.5 pt-1 border-t border-purple-200/50">
+                    <p className="text-[11px] text-slate-500 leading-snug">
+                      AES-256 পাসওয়ার্ড ব্রাউজারেই যুক্ত হবে (সার্ভারে সংরক্ষণ হয়
+                      না)।
+                    </p>
+
+                    <div className="relative">
+                      <input
+                        type={showPdfPassword ? "text" : "password"}
+                        autoComplete="new-password"
+                        value={pdfPassword}
+                        disabled={isDownloadingPdf}
+                        onChange={(e) => setPdfPassword(e.target.value)}
+                        placeholder="Password লিখুন (কমপক্ষে ৮ অক্ষর)"
+                        className="w-full h-9 pl-3 pr-8 rounded-lg border border-slate-200 bg-white text-xs font-sans text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#900EB0]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPdfPassword((p) => !p)}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                        aria-label={
+                          showPdfPassword
+                            ? "Password লুকান"
+                            : "Password দেখুন"
+                        }
+                      >
+                        {showPdfPassword ? (
+                          <EyeOff className="size-3.5" />
+                        ) : (
+                          <Eye className="size-3.5" />
+                        )}
+                      </button>
+                    </div>
+
+                    <PasswordStrength
+                      password={pdfPassword}
+                      strength={pdfPasswordStrength}
+                    />
+
+                    <div className="relative">
+                      <input
+                        type={showPdfConfirmPassword ? "text" : "password"}
+                        autoComplete="new-password"
+                        value={pdfConfirmPassword}
+                        disabled={isDownloadingPdf}
+                        onChange={(e) => setPdfConfirmPassword(e.target.value)}
+                        placeholder="আবার Password লিখুন"
+                        className="w-full h-9 pl-3 pr-8 rounded-lg border border-slate-200 bg-white text-xs font-sans text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#900EB0]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPdfConfirmPassword((p) => !p)}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                        aria-label={
+                          showPdfConfirmPassword
+                            ? "Password লুকান"
+                            : "Password দেখুন"
+                        }
+                      >
+                        {showPdfConfirmPassword ? (
+                          <EyeOff className="size-3.5" />
+                        ) : (
+                          <Eye className="size-3.5" />
+                        )}
+                      </button>
+                    </div>
+
+                    {(pdfPassword || pdfConfirmPassword) &&
+                      !pdfPasswordValidation.valid &&
+                      pdfPasswordValidation.message && (
+                        <p className="text-[11px] font-semibold text-rose-600">
+                          {pdfPasswordValidation.message}
+                        </p>
+                      )}
+                  </div>
+                )}
+              </div>
+
               <div className="space-y-2.5 pt-1">
                 <button
                   type="button"
-                  onClick={handleDownloadPdf}
-                  disabled={isDownloadingPdf}
+                  onClick={handleDownloadAction}
+                  disabled={
+                    isDownloadingPdf ||
+                    (protectWithPassword && !pdfPasswordValidation.valid)
+                  }
                   className="w-full py-3 text-white rounded-xl text-sm font-black flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-65 disabled:cursor-not-allowed"
                   style={{
                     background: "var(--q-header-gradient)",
@@ -945,7 +1108,16 @@ export default function SettingsSidebar({
                   {isDownloadingPdf ? (
                     <>
                       <Loader2 className="size-4 animate-spin" />
-                      <span>PDF তৈরি হচ্ছে...</span>
+                      <span>
+                        {protectWithPassword
+                          ? "সুরক্ষিত PDF তৈরি হচ্ছে..."
+                          : "PDF তৈরি হচ্ছে..."}
+                      </span>
+                    </>
+                  ) : protectWithPassword ? (
+                    <>
+                      <ShieldCheck className="size-4" />
+                      <span>Password সহ PDF ডাউনলোড করুন</span>
                     </>
                   ) : (
                     <>
@@ -963,6 +1135,13 @@ export default function SettingsSidebar({
                   <Printer className="size-3.5" />
                   <span>প্রিন্ট করুন</span>
                 </button>
+
+                <Link
+                  to="/dashboard/pdf-protect"
+                  className="block pt-1 text-[11px] font-semibold text-[#720A7B] hover:underline"
+                >
+                  অন্য যেকোনো PDF-এ Password দিতে → PDF সুরক্ষা টুল
+                </Link>
               </div>
             </motion.div>
           )}

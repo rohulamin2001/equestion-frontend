@@ -186,7 +186,9 @@ export default function QuestionPreview() {
           onOpenFooterSettings={() => setIsFooterSettingsOpen(true)}
           onOpenWatermarkSettings={() => setIsWatermarkSettingsOpen(true)}
           handlePrint={handlePrint}
-          handleDownloadPdf={() => handleDownloadPdf(activeFont)}
+          handleDownloadPdf={(userPassword) =>
+            handleDownloadPdf(activeFont, userPassword)
+          }
           isDownloadingPdf={isDownloadingPdf}
           activeFont={activeFont}
         />
@@ -206,7 +208,9 @@ export default function QuestionPreview() {
         onOpenFooterSettings={() => setIsFooterSettingsOpen(true)}
         onOpenWatermarkSettings={() => setIsWatermarkSettingsOpen(true)}
         handlePrint={handlePrint}
-        handleDownloadPdf={() => handleDownloadPdf(activeFont)}
+        handleDownloadPdf={(userPassword) =>
+          handleDownloadPdf(activeFont, userPassword)
+        }
         isDownloadingPdf={isDownloadingPdf}
         activeFont={activeFont}
       />

@@ -52,6 +52,7 @@ const ROUTE_TITLES = {
   "/dashboard/questions": "প্রশ্ন নির্বাচন ও জেনারেট",
   "/dashboard/questions/select": "প্রশ্ন বাছাইকরণ",
   "/dashboard/questions/preview": "প্রশ্ন প্রিভিউ",
+  "/dashboard/pdf-protect": "PDF Password Protect",
 };
 
 export default function DashboardLayout() {

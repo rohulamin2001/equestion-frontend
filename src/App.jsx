@@ -34,6 +34,7 @@ import Overview from "./pages/Overview/Overview";
 import PaymentStatus from "./pages/Payment/PaymentStatus";
 import PricingManagement from "./pages/PricingManagement/PricingManagement";
 import Profile from "./pages/Profile/Profile";
+import PdfProtect from "./pages/PdfProtect/PdfProtect";
 import QuestionApproval from "./pages/QuestionApproval/QuestionApproval";
 import QuestionBank from "./pages/QuestionBank/QuestionBank";
 import QuestionPreview from "./pages/Questions/QuestionPreview";
@@ -353,6 +354,17 @@ export default function App() {
             element={
               <RoleRouteGuard allowedRoles={["Subscriber"]}>
                 <QuestionPreview />
+              </RoleRouteGuard>
+            }
+          />
+
+          <Route
+            path="pdf-protect"
+            element={
+              <RoleRouteGuard
+                allowedRoles={["Super Admin", "Admin", "Subscriber"]}
+              >
+                <PdfProtect />
               </RoleRouteGuard>
             }
           />

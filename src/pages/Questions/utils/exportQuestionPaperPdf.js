@@ -1,6 +1,11 @@
 import { toCanvas } from "html-to-image";
 import { jsPDF } from "jspdf";
 import { resolveImageUrl } from "../../../lib/imageUtils.js";
+import { encryptPdfWithWorker } from "../../PdfProtect/services/pdfEncryption.service.js";
+import {
+  buildProtectedFilename,
+  triggerProtectedPdfDownload,
+} from "../../PdfProtect/utils/downloadPdf.js";
 
 const PAPER_DIMENSIONS = {
   A4: { widthMm: 210, heightMm: 297, pxWidth: 794 },
@@ -239,6 +244,7 @@ export async function exportQuestionPaperPdf({
   layoutSettings,
   activeSet,
   activeFont = "SolaimanLipi",
+  userPassword = "",
 }) {
   if (!paperElement) {
     throw new Error("প্রশ্নপত্র প্রিভিউ খুঁজে পাওয়া যায়নি।");
@@ -439,7 +445,20 @@ export async function exportQuestionPaperPdf({
       pageIndex += 1;
     }
 
-    pdf.save(buildPdfFilename(activeSet));
+    const outputFilename = buildPdfFilename(activeSet);
+    if (userPassword) {
+      const rawBuffer = pdf.output("arraybuffer");
+      const { encryptedBuffer } = await encryptPdfWithWorker({
+        fileBuffer: rawBuffer,
+        userPassword,
+      });
+      triggerProtectedPdfDownload(
+        encryptedBuffer,
+        buildProtectedFilename(outputFilename),
+      );
+    } else {
+      pdf.save(outputFilename);
+    }
   } finally {
     if (host.parentNode) {
       host.parentNode.removeChild(host);

@@ -39,6 +39,7 @@ import {
   KeyRound,
   LayoutDashboard,
   Library,
+  Lock,
   LogOut,
   Megaphone,
   Monitor,
@@ -172,6 +173,12 @@ const DATA = {
           title: "তৈরিকৃত প্রশ্ন",
           url: "/dashboard/created-questions",
           icon: FolderOpen,
+          roles: ["Super Admin", "Admin", "Subscriber"],
+        },
+        {
+          title: "PDF সুরক্ষা",
+          url: "/dashboard/pdf-protect",
+          icon: Lock,
           roles: ["Super Admin", "Admin", "Subscriber"],
         },
         {

@@ -108,9 +108,9 @@ export default function MobileSettingsDrawer({
                   onClose();
                   handlePrint();
                 }}
-                handleDownloadPdf={() => {
+                handleDownloadPdf={(userPassword) => {
                   onClose();
-                  handleDownloadPdf();
+                  return handleDownloadPdf(userPassword);
                 }}
                 isDownloadingPdf={isDownloadingPdf}
                 activeFont={activeFont}

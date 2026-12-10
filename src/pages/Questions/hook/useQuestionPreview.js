@@ -11,6 +11,7 @@ import {
 import { CLASSES_MAP } from "../../../constants/classes";
 import { useUserContext } from "../../../context/UserContext.jsx";
 import apiClient from "../../../lib/apiClient";
+import { validatePasswordPair } from "../../PdfProtect/utils/validatePassword.js";
 import { exportQuestionPaperPdf } from "../utils/exportQuestionPaperPdf";
 import { useQuestions } from "./useQuestions";
 
@@ -381,31 +382,54 @@ export function useQuestionPreview() {
     window.print();
   };
 
-  const handleDownloadPdf = async (activeFont = "SolaimanLipi") => {
-    if (isDownloadingPdf) return;
+  const handleDownloadPdf = async (
+    activeFont = "SolaimanLipi",
+    userPassword = "",
+  ) => {
+    if (isDownloadingPdf) return false;
     const paperElement = document.getElementById("question-paper-printable");
     if (!paperElement) {
       toast.error("প্রশ্নপত্র প্রিভিউ খুঁজে পাওয়া যায়নি।");
-      return;
+      return false;
+    }
+
+    if (userPassword) {
+      const pwdCheck = validatePasswordPair(userPassword, userPassword);
+      if (!pwdCheck.valid) {
+        toast.error(pwdCheck.message);
+        return false;
+      }
     }
 
     setIsDownloadingPdf(true);
-    const toastId = toast.loading("PDF তৈরি হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...");
+    const toastId = toast.loading(
+      userPassword
+        ? "AES-256 পাসওয়ার্ডসহ সুরক্ষিত PDF তৈরি হচ্ছে..."
+        : "PDF তৈরি হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...",
+    );
     try {
       await exportQuestionPaperPdf({
         paperElement,
         layoutSettings,
         activeSet,
         activeFont,
+        userPassword,
       });
-      toast.success("প্রশ্নপত্র সফলভাবে PDF হিসেবে ডাউনলোড হয়েছে!", {
-        id: toastId,
-      });
+      toast.success(
+        userPassword
+          ? "পাসওয়ার্ডসহ সুরক্ষিত PDF ডাউনলোড শুরু হয়েছে!"
+          : "প্রশ্নপত্র সফলভাবে PDF হিসেবে ডাউনলোড হয়েছে!",
+        { id: toastId },
+      );
+      return true;
     } catch (err) {
-      console.error("PDF export failed:", err);
-      toast.error("PDF তৈরি করতে সমস্যা হয়েছে। প্রিন্ট অপশন ব্যবহার করে দেখতে পারেন।", {
-        id: toastId,
-      });
+      console.error("PDF export failed:", err?.message || "PDF export failed");
+      toast.error(
+        err?.message ||
+          "PDF তৈরি করতে সমস্যা হয়েছে। প্রিন্ট অপশন ব্যবহার করে দেখতে পারেন।",
+        { id: toastId },
+      );
+      return false;
     } finally {
       setIsDownloadingPdf(false);
     }
