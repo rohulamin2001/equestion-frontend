@@ -227,9 +227,13 @@ export function QuestionCardBody({
                 </div>
 
                 {reveal.answerVisible && sq.answer && (
-                  <div className="ml-6 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-2 text-[0.88em] text-emerald-950">
-                    <span className="font-bold text-emerald-700">উত্তর: </span>
-                    <RichTextRender content={sq.answer} inline />
+                  <div className="ml-6 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-2 flex items-start gap-1.5 text-[0.88em] text-emerald-950">
+                    <span className="font-bold text-emerald-700 shrink-0">
+                      উত্তর:
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <RichTextRender content={sq.answer} inline />
+                    </div>
                   </div>
                 )}
               </div>
@@ -256,20 +260,27 @@ export function QuestionCardBody({
               </div>
             )}
             {snapshot.suggestedAnswer && (
-              <div className="text-[0.92em]">
-                <span className="font-bold text-emerald-700">
-                  নমুনা উত্তর:{" "}
+              <div className="flex items-start gap-1.5 text-[0.92em]">
+                <span className="font-bold text-emerald-700 shrink-0">
+                  নমুনা উত্তর:
                 </span>
-                <RichTextRender
-                  content={String(snapshot.suggestedAnswer)}
-                  inline
-                />
+                <div className="flex-1 min-w-0">
+                  <RichTextRender
+                    content={String(snapshot.suggestedAnswer)}
+                    inline
+                  />
+                </div>
               </div>
             )}
             {snapshot.explanation && (
-              <div className="text-[0.88em] text-emerald-900 border-t border-emerald-200/80 pt-1.5">
-                <span className="font-bold">ব্যাখ্যা: </span>
-                <RichTextRender content={String(snapshot.explanation)} inline />
+              <div className="flex items-start gap-1.5 text-[0.88em] text-emerald-900 border-t border-emerald-200/80 pt-1.5">
+                <span className="font-bold shrink-0">ব্যাখ্যা:</span>
+                <div className="flex-1 min-w-0">
+                  <RichTextRender
+                    content={String(snapshot.explanation)}
+                    inline
+                  />
+                </div>
               </div>
             )}
           </div>

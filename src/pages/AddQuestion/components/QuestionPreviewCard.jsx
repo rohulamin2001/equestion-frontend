@@ -919,11 +919,13 @@ export default function QuestionPreviewCard({
                         </span>
                       </div>
                       {subQ.answer && (
-                        <div className="ml-8 text-xs text-green-800 leading-relaxed">
-                          <span className="font-bold text-green-700 mr-1.5">
+                        <div className="ml-8 flex items-start gap-1.5 text-xs text-green-800 leading-relaxed">
+                          <span className="font-bold text-green-700 shrink-0">
                             উত্তর:
                           </span>
-                          <RichTextRender html={subQ.answer} inline={true} />
+                          <div className="flex-1 min-w-0">
+                            <RichTextRender html={subQ.answer} inline={true} />
+                          </div>
                         </div>
                       )}
                     </div>

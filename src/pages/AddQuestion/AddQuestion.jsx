@@ -3138,7 +3138,8 @@ export default function AddQuestion() {
                                         </span>
                                         <RichTextRender
                                           content={opt || "অপশন..."}
-                                          className="inline-block font-sans [&_p]:inline [&_p]:m-0 font-normal text-[14px]"
+                                          inline
+                                          className="font-sans font-normal text-[14px]"
                                         />
                                       </div>
                                     ))}
@@ -3164,15 +3165,17 @@ export default function AddQuestion() {
                             {q.category === "Creative" && q.creativeData && (
                               <div className="space-y-5">
                                 {q.creativeData.stem && (
-                                  <div className="text-[14px] leading-relaxed font-serif text-slate-800">
-                                    <strong className="font-bold text-slate-900 mr-1.5">
+                                  <div className="flex items-start gap-1.5 text-[14px] leading-relaxed font-serif text-slate-800">
+                                    <strong className="font-bold text-slate-900 shrink-0">
                                       উদ্দীপক:
                                     </strong>
-                                    <RichTextRender
-                                      content={q.creativeData.stem}
-                                      inline={true}
-                                      className="inline text-[14px] leading-relaxed font-serif text-slate-800"
-                                    />
+                                    <div className="flex-1 min-w-0">
+                                      <RichTextRender
+                                        content={q.creativeData.stem}
+                                        inline={true}
+                                        className="text-[14px] leading-relaxed font-serif text-slate-800"
+                                      />
+                                    </div>
                                   </div>
                                 )}
 
@@ -3195,18 +3198,20 @@ export default function AddQuestion() {
                                     </div>
                                     {q.creativeData.subQuestions?.cognitiveA
                                       ?.answer && (
-                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg text-[14px] text-green-800 font-serif">
-                                        <span className="font-bold text-green-700 mr-1.5 text-[14px]">
+                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
+                                        <span className="font-bold text-green-700 shrink-0 text-[14px]">
                                           উত্তর:
                                         </span>
-                                        <RichTextRender
-                                          content={
-                                            q.creativeData.subQuestions
-                                              .cognitiveA.answer
-                                          }
-                                          inline={true}
-                                          className="inline text-[14px] font-serif [&_*]:!text-[14px] [&_p]:inline [&_p]:m-0"
-                                        />
+                                        <div className="flex-1 min-w-0">
+                                          <RichTextRender
+                                            content={
+                                              q.creativeData.subQuestions
+                                                .cognitiveA.answer
+                                            }
+                                            inline={true}
+                                            className="text-[14px] font-serif [&_*]:!text-[14px]"
+                                          />
+                                        </div>
                                       </div>
                                     )}
                                   </div>
@@ -3228,18 +3233,20 @@ export default function AddQuestion() {
                                     </div>
                                     {q.creativeData.subQuestions?.cognitiveB
                                       ?.answer && (
-                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg text-[14px] text-green-800 font-serif">
-                                        <span className="font-bold text-green-700 mr-1.5 text-[14px]">
+                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
+                                        <span className="font-bold text-green-700 shrink-0 text-[14px]">
                                           উত্তর:
                                         </span>
-                                        <RichTextRender
-                                          content={
-                                            q.creativeData.subQuestions
-                                              .cognitiveB.answer
-                                          }
-                                          inline={true}
-                                          className="inline text-[14px] font-serif [&_*]:!text-[14px] [&_p]:inline [&_p]:m-0"
-                                        />
+                                        <div className="flex-1 min-w-0">
+                                          <RichTextRender
+                                            content={
+                                              q.creativeData.subQuestions
+                                                .cognitiveB.answer
+                                            }
+                                            inline={true}
+                                            className="text-[14px] font-serif [&_*]:!text-[14px]"
+                                          />
+                                        </div>
                                       </div>
                                     )}
                                   </div>
@@ -3261,17 +3268,19 @@ export default function AddQuestion() {
                                     </div>
                                     {q.creativeData.subQuestions?.cognitiveC
                                       ?.answer && (
-                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg text-[15px] text-green-800 font-serif">
-                                        <span className="font-bold text-green-700 mr-1.5">
+                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[15px] text-green-800 font-serif">
+                                        <span className="font-bold text-green-700 shrink-0">
                                           উত্তর:
                                         </span>
-                                        <RichTextRender
-                                          content={
-                                            q.creativeData.subQuestions
-                                              .cognitiveC.answer
-                                          }
-                                          inline={true}
-                                        />
+                                        <div className="flex-1 min-w-0">
+                                          <RichTextRender
+                                            content={
+                                              q.creativeData.subQuestions
+                                                .cognitiveC.answer
+                                            }
+                                            inline={true}
+                                          />
+                                        </div>
                                       </div>
                                     )}
                                   </div>
@@ -3294,17 +3303,19 @@ export default function AddQuestion() {
                                     </div>
                                     {q.creativeData.subQuestions?.cognitiveD
                                       ?.answer && (
-                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg text-[15px] text-green-800 font-serif">
-                                        <span className="font-bold text-green-700 mr-1.5">
+                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[15px] text-green-800 font-serif">
+                                        <span className="font-bold text-green-700 shrink-0">
                                           উত্তর:
                                         </span>
-                                        <RichTextRender
-                                          content={
-                                            q.creativeData.subQuestions
-                                              .cognitiveD.answer
-                                          }
-                                          inline={true}
-                                        />
+                                        <div className="flex-1 min-w-0">
+                                          <RichTextRender
+                                            content={
+                                              q.creativeData.subQuestions
+                                                .cognitiveD.answer
+                                            }
+                                            inline={true}
+                                          />
+                                        </div>
                                       </div>
                                     )}
                                   </div>
@@ -3553,7 +3564,8 @@ export default function AddQuestion() {
                                         </span>
                                         <RichTextRender
                                           content={opt || "অপশন..."}
-                                          className="inline-block font-sans [&_p]:inline [&_p]:m-0 font-normal text-black"
+                                          inline
+                                          className="font-sans font-normal text-black"
                                         />
                                       </div>
                                     ))}
@@ -3581,15 +3593,17 @@ export default function AddQuestion() {
                         !qm.isGroupedMcq ? (
                         <div className="space-y-4">
                           {qm.mcqType === "Contextual" && qm.mcqStem && (
-                            <div className="text-[14px] leading-relaxed font-serif text-slate-800">
-                              <strong className="font-bold text-slate-900 mr-1.5">
+                            <div className="flex items-start gap-1.5 text-[14px] leading-relaxed font-serif text-slate-800">
+                              <strong className="font-bold text-slate-900 shrink-0">
                                 উদ্দীপক:
                               </strong>
-                              <RichTextRender
-                                content={qm.mcqStem}
-                                inline={true}
-                                className="inline text-[14px] leading-relaxed font-serif text-slate-800"
-                              />
+                              <div className="flex-1 min-w-0">
+                                <RichTextRender
+                                  content={qm.mcqStem}
+                                  inline={true}
+                                  className="text-[14px] leading-relaxed font-serif text-slate-800"
+                                />
+                              </div>
                             </div>
                           )}
 
@@ -3654,7 +3668,8 @@ export default function AddQuestion() {
                                   </span>
                                   <RichTextRender
                                     content={opt || "অপশন..."}
-                                    className="inline-block font-sans [&_p]:inline [&_p]:m-0 font-normal text-black"
+                                    inline
+                                    className="font-sans font-normal text-black"
                                   />
                                 </div>
                               ))}
@@ -3681,15 +3696,17 @@ export default function AddQuestion() {
                       {qm.formCategory === "Creative" && qm.creativeStem && (
                         <div className="space-y-4">
                           {qm.creativeStem && (
-                            <div className="text-[14px] leading-relaxed font-serif text-slate-800">
-                              <strong className="font-bold text-slate-900 mr-1.5">
+                            <div className="flex items-start gap-1.5 text-[14px] leading-relaxed font-serif text-slate-800">
+                              <strong className="font-bold text-slate-900 shrink-0">
                                 উদ্দীপক:
                               </strong>
-                              <RichTextRender
-                                content={qm.creativeStem}
-                                inline={true}
-                                className="inline text-[14px] leading-relaxed font-serif text-slate-800"
-                              />
+                              <div className="flex-1 min-w-0">
+                                <RichTextRender
+                                  content={qm.creativeStem}
+                                  inline={true}
+                                  className="text-[14px] leading-relaxed font-serif text-slate-800"
+                                />
+                              </div>
                             </div>
                           )}
 
@@ -3708,15 +3725,17 @@ export default function AddQuestion() {
                                 </span>
                               </div>
                               {qm.creativeCognitiveA_Answer && (
-                                <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg text-[14px] text-green-800 font-serif">
-                                  <span className="font-bold text-green-700 mr-1.5 text-[14px]">
+                                <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
+                                  <span className="font-bold text-green-700 shrink-0 text-[14px]">
                                     উত্তর:
                                   </span>
-                                  <RichTextRender
-                                    content={qm.creativeCognitiveA_Answer}
-                                    inline={true}
-                                    className="inline text-[14px] font-serif [&_*]:!text-[14px] [&_p]:inline [&_p]:m-0"
-                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <RichTextRender
+                                      content={qm.creativeCognitiveA_Answer}
+                                      inline={true}
+                                      className="text-[14px] font-serif [&_*]:!text-[14px]"
+                                    />
+                                  </div>
                                 </div>
                               )}
                             </div>
@@ -3734,15 +3753,17 @@ export default function AddQuestion() {
                                 </span>
                               </div>
                               {qm.creativeCognitiveB_Answer && (
-                                <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg text-[14px] text-green-800 font-serif">
-                                  <span className="font-bold text-green-700 mr-1.5 text-[14px]">
+                                <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
+                                  <span className="font-bold text-green-700 shrink-0 text-[14px]">
                                     উত্তর:
                                   </span>
-                                  <RichTextRender
-                                    content={qm.creativeCognitiveB_Answer}
-                                    inline={true}
-                                    className="inline text-[14px] font-serif [&_*]:!text-[14px] [&_p]:inline [&_p]:m-0"
-                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <RichTextRender
+                                      content={qm.creativeCognitiveB_Answer}
+                                      inline={true}
+                                      className="text-[14px] font-serif [&_*]:!text-[14px]"
+                                    />
+                                  </div>
                                 </div>
                               )}
                             </div>
@@ -3760,15 +3781,17 @@ export default function AddQuestion() {
                                 </span>
                               </div>
                               {qm.creativeCognitiveC_Answer && (
-                                <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg text-[14px] text-green-800 font-serif">
-                                  <span className="font-bold text-green-700 mr-1.5 text-[14px]">
+                                <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
+                                  <span className="font-bold text-green-700 shrink-0 text-[14px]">
                                     উত্তর:
                                   </span>
-                                  <RichTextRender
-                                    content={qm.creativeCognitiveC_Answer}
-                                    inline={true}
-                                    className="inline text-[14px] font-serif [&_*]:!text-[14px] [&_p]:inline [&_p]:m-0"
-                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <RichTextRender
+                                      content={qm.creativeCognitiveC_Answer}
+                                      inline={true}
+                                      className="text-[14px] font-serif [&_*]:!text-[14px]"
+                                    />
+                                  </div>
                                 </div>
                               )}
                             </div>
@@ -3786,15 +3809,17 @@ export default function AddQuestion() {
                                 </span>
                               </div>
                               {qm.creativeCognitiveD_Answer && (
-                                <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg text-[14px] text-green-800 font-serif">
-                                  <span className="font-bold text-green-700 mr-1.5 text-[14px]">
+                                <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
+                                  <span className="font-bold text-green-700 shrink-0 text-[14px]">
                                     উত্তর:
                                   </span>
-                                  <RichTextRender
-                                    content={qm.creativeCognitiveD_Answer}
-                                    inline={true}
-                                    className="inline text-[14px] font-serif [&_*]:!text-[14px] [&_p]:inline [&_p]:m-0"
-                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <RichTextRender
+                                      content={qm.creativeCognitiveD_Answer}
+                                      inline={true}
+                                      className="text-[14px] font-serif [&_*]:!text-[14px]"
+                                    />
+                                  </div>
                                 </div>
                               )}
                             </div>

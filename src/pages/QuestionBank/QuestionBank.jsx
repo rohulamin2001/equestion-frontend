@@ -1637,17 +1637,19 @@ export default function QuestionBank() {
                                 {isAnswerVisible &&
                                   q.creativeData.subQuestions?.cognitiveA
                                     ?.answer && (
-                                    <div className="ml-6 mt-1 text-sm text-green-800 leading-relaxed">
-                                      <span className="font-bold text-green-700 mr-1.5">
+                                    <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
+                                      <span className="font-bold text-green-700 shrink-0">
                                         উত্তর:
                                       </span>
-                                      <RichTextRender
-                                        content={
-                                          q.creativeData.subQuestions.cognitiveA
-                                            .answer
-                                        }
-                                        inline={true}
-                                      />
+                                      <div className="flex-1 min-w-0">
+                                        <RichTextRender
+                                          content={
+                                            q.creativeData.subQuestions.cognitiveA
+                                              .answer
+                                          }
+                                          inline={true}
+                                        />
+                                      </div>
                                     </div>
                                   )}
                               </div>
@@ -1671,17 +1673,19 @@ export default function QuestionBank() {
                                 {isAnswerVisible &&
                                   q.creativeData.subQuestions?.cognitiveB
                                     ?.answer && (
-                                    <div className="ml-6 mt-1 text-sm text-green-800 leading-relaxed">
-                                      <span className="font-bold text-green-700 mr-1.5">
+                                    <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
+                                      <span className="font-bold text-green-700 shrink-0">
                                         উত্তর:
                                       </span>
-                                      <RichTextRender
-                                        content={
-                                          q.creativeData.subQuestions.cognitiveB
-                                            .answer
-                                        }
-                                        inline={true}
-                                      />
+                                      <div className="flex-1 min-w-0">
+                                        <RichTextRender
+                                          content={
+                                            q.creativeData.subQuestions.cognitiveB
+                                              .answer
+                                          }
+                                          inline={true}
+                                        />
+                                      </div>
                                     </div>
                                   )}
                               </div>
@@ -1705,17 +1709,19 @@ export default function QuestionBank() {
                                 {isAnswerVisible &&
                                   q.creativeData.subQuestions?.cognitiveC
                                     ?.answer && (
-                                    <div className="ml-6 mt-1 text-sm text-green-800 leading-relaxed">
-                                      <span className="font-bold text-green-700 mr-1.5">
+                                    <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
+                                      <span className="font-bold text-green-700 shrink-0">
                                         উত্তর:
                                       </span>
-                                      <RichTextRender
-                                        content={
-                                          q.creativeData.subQuestions.cognitiveC
-                                            .answer
-                                        }
-                                        inline={true}
-                                      />
+                                      <div className="flex-1 min-w-0">
+                                        <RichTextRender
+                                          content={
+                                            q.creativeData.subQuestions.cognitiveC
+                                              .answer
+                                          }
+                                          inline={true}
+                                        />
+                                      </div>
                                     </div>
                                   )}
                               </div>
@@ -1739,17 +1745,19 @@ export default function QuestionBank() {
                                 {isAnswerVisible &&
                                   q.creativeData.subQuestions?.cognitiveD
                                     ?.answer && (
-                                    <div className="ml-6 mt-1 text-sm text-green-800 leading-relaxed">
-                                      <span className="font-bold text-green-700 mr-1.5">
+                                    <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
+                                      <span className="font-bold text-green-700 shrink-0">
                                         উত্তর:
                                       </span>
-                                      <RichTextRender
-                                        content={
-                                          q.creativeData.subQuestions.cognitiveD
-                                            .answer
-                                        }
-                                        inline={true}
-                                      />
+                                      <div className="flex-1 min-w-0">
+                                        <RichTextRender
+                                          content={
+                                            q.creativeData.subQuestions.cognitiveD
+                                              .answer
+                                          }
+                                          inline={true}
+                                        />
+                                      </div>
                                     </div>
                                   )}
                               </div>
@@ -1822,14 +1830,16 @@ export default function QuestionBank() {
                                           </span>
                                         </div>
                                         {isAnswerVisible && subQ.answer && (
-                                          <div className="ml-6 mt-1 text-sm text-green-800 leading-relaxed">
-                                            <span className="font-bold text-green-700 mr-1.5">
+                                          <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
+                                            <span className="font-bold text-green-700 shrink-0">
                                               উত্তর:
                                             </span>
-                                            <RichTextRender
-                                              content={subQ.answer}
-                                              inline={true}
-                                            />
+                                            <div className="flex-1 min-w-0">
+                                              <RichTextRender
+                                                content={subQ.answer}
+                                                inline={true}
+                                              />
+                                            </div>
                                           </div>
                                         )}
                                       </div>
@@ -2432,17 +2442,19 @@ export default function QuestionBank() {
                             {showModalAnswers &&
                               selectedPreviewQuestion.creativeData.subQuestions
                                 ?.cognitiveA?.answer && (
-                                <div className="ml-6 mt-1 text-sm text-green-800 leading-relaxed">
-                                  <span className="font-bold text-green-700 mr-1.5">
+                                <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
+                                  <span className="font-bold text-green-700 shrink-0">
                                     উত্তর:
                                   </span>
-                                  <RichTextRender
-                                    content={
-                                      selectedPreviewQuestion.creativeData
-                                        .subQuestions.cognitiveA.answer
-                                    }
-                                    inline={true}
-                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <RichTextRender
+                                      content={
+                                        selectedPreviewQuestion.creativeData
+                                          .subQuestions.cognitiveA.answer
+                                      }
+                                      inline={true}
+                                    />
+                                  </div>
                                 </div>
                               )}
                           </div>
@@ -2466,17 +2478,19 @@ export default function QuestionBank() {
                             {showModalAnswers &&
                               selectedPreviewQuestion.creativeData.subQuestions
                                 ?.cognitiveB?.answer && (
-                                <div className="ml-6 mt-1 text-sm text-green-800 leading-relaxed">
-                                  <span className="font-bold text-green-700 mr-1.5">
+                                <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
+                                  <span className="font-bold text-green-700 shrink-0">
                                     উত্তর:
                                   </span>
-                                  <RichTextRender
-                                    content={
-                                      selectedPreviewQuestion.creativeData
-                                        .subQuestions.cognitiveB.answer
-                                    }
-                                    inline={true}
-                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <RichTextRender
+                                      content={
+                                        selectedPreviewQuestion.creativeData
+                                          .subQuestions.cognitiveB.answer
+                                      }
+                                      inline={true}
+                                    />
+                                  </div>
                                 </div>
                               )}
                           </div>
@@ -2500,17 +2514,19 @@ export default function QuestionBank() {
                             {showModalAnswers &&
                               selectedPreviewQuestion.creativeData.subQuestions
                                 ?.cognitiveC?.answer && (
-                                <div className="ml-6 mt-1 text-sm text-green-800 leading-relaxed">
-                                  <span className="font-bold text-green-700 mr-1.5">
+                                <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
+                                  <span className="font-bold text-green-700 shrink-0">
                                     উত্তর:
                                   </span>
-                                  <RichTextRender
-                                    content={
-                                      selectedPreviewQuestion.creativeData
-                                        .subQuestions.cognitiveC.answer
-                                    }
-                                    inline={true}
-                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <RichTextRender
+                                      content={
+                                        selectedPreviewQuestion.creativeData
+                                          .subQuestions.cognitiveC.answer
+                                      }
+                                      inline={true}
+                                    />
+                                  </div>
                                 </div>
                               )}
                           </div>
@@ -2534,17 +2550,19 @@ export default function QuestionBank() {
                             {showModalAnswers &&
                               selectedPreviewQuestion.creativeData.subQuestions
                                 ?.cognitiveD?.answer && (
-                                <div className="ml-6 mt-1 text-sm text-green-800 leading-relaxed">
-                                  <span className="font-bold text-green-700 mr-1.5">
+                                <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
+                                  <span className="font-bold text-green-700 shrink-0">
                                     উত্তর:
                                   </span>
-                                  <RichTextRender
-                                    content={
-                                      selectedPreviewQuestion.creativeData
-                                        .subQuestions.cognitiveD.answer
-                                    }
-                                    inline={true}
-                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <RichTextRender
+                                      content={
+                                        selectedPreviewQuestion.creativeData
+                                          .subQuestions.cognitiveD.answer
+                                      }
+                                      inline={true}
+                                    />
+                                  </div>
                                 </div>
                               )}
                           </div>

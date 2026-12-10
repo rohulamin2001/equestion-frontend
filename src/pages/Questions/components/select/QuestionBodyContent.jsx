@@ -184,11 +184,13 @@ export default function QuestionBodyContent({
                         </span>
                       </div>
                       {isAnswerVisible && sub.answer && (
-                        <div className="ml-6 p-2.5 rounded-lg bg-emerald-50/80 border border-emerald-200/70 text-sm text-emerald-900 leading-relaxed">
-                          <span className="font-bold text-emerald-700 mr-1.5">
+                        <div className="ml-6 p-2.5 rounded-lg bg-emerald-50/80 border border-emerald-200/70 flex items-start gap-1.5 text-sm text-emerald-900 leading-relaxed">
+                          <span className="font-bold text-emerald-700 shrink-0">
                             উত্তর:
                           </span>
-                          <RichTextRender content={sub.answer} inline />
+                          <div className="flex-1 min-w-0">
+                            <RichTextRender content={sub.answer} inline />
+                          </div>
                         </div>
                       )}
                     </div>
@@ -251,11 +253,13 @@ export default function QuestionBodyContent({
                     </span>
                   </div>
                   {isAnswerVisible && subQ.answer && (
-                    <div className="ml-6 p-2 rounded-lg bg-emerald-50/80 border border-emerald-200/70 text-sm text-emerald-900 leading-relaxed">
-                      <span className="font-bold text-emerald-700 mr-1.5">
+                    <div className="ml-6 p-2 rounded-lg bg-emerald-50/80 border border-emerald-200/70 flex items-start gap-1.5 text-sm text-emerald-900 leading-relaxed">
+                      <span className="font-bold text-emerald-700 shrink-0">
                         উত্তর:
                       </span>
-                      <RichTextRender content={subQ.answer} inline />
+                      <div className="flex-1 min-w-0">
+                        <RichTextRender content={subQ.answer} inline />
+                      </div>
                     </div>
                   )}
                 </div>
@@ -280,14 +284,16 @@ export default function QuestionBodyContent({
               </div>
             )}
             {isAnswerVisible && question.generalData?.suggestedAnswer && (
-              <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-sm text-emerald-950 leading-relaxed">
-                <span className="font-bold text-emerald-700 mr-1.5">
+              <div className="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200/80 flex items-start gap-1.5 text-sm text-emerald-950 leading-relaxed">
+                <span className="font-bold text-emerald-700 shrink-0">
                   উত্তর:
                 </span>
-                <RichTextRender
-                  content={question.generalData.suggestedAnswer}
-                  inline
-                />
+                <div className="flex-1 min-w-0">
+                  <RichTextRender
+                    content={question.generalData.suggestedAnswer}
+                    inline
+                  />
+                </div>
               </div>
             )}
           </>

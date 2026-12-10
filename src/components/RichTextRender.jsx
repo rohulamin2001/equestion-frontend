@@ -137,14 +137,85 @@ function parseAndRenderMath(html, isInline = false) {
 }
 
 /**
- * Strips a single wrapping <p>...</p> so content can flow inline.
+ * Converts plain-text newlines (\n) outside HTML block tags and LaTeX math
+ * into <br /> so line-by-line plain text or pasted solutions keep line breaks.
+ */
+function normalizePlainTextNewlines(html) {
+  if (!html || typeof html !== "string" || !html.includes("\n")) {
+    return html;
+  }
+
+  const protectedSegments = [];
+  const hold = (match) => {
+    const idx = protectedSegments.length;
+    protectedSegments.push(match);
+    return `__MATH_SEG_${idx}__`;
+  };
+
+  const text = html
+    .replace(
+      /<(span|div)[^>]*\bclass=["'][^"']*math-formula-pill[^"']*["'][^>]*>[\s\S]*?<\/\1>/gi,
+      hold,
+    )
+    .replace(/<(pre|code|style)\b[^>]*>[\s\S]*?<\/\1>/gi, hold)
+    .replace(/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]/g, hold)
+    .replace(/\$([^$\n]+?)\$|\\\(([\s\S]*?)\\\)/g, hold);
+
+  const blockBoundaryBefore =
+    /<\/?(?:p|div|ul|ol|li|table|thead|tbody|tr|td|th|blockquote|pre|h[1-6]|hr|br)\b[^>]*>$/i;
+  const blockBoundaryAfter =
+    /^<\/?(?:p|div|ul|ol|li|table|thead|tbody|tr|td|th|blockquote|pre|h[1-6]|hr|br)\b[^>]*>/i;
+
+  const normalized = text.replace(
+    /(?:[ \t]*\r?\n[ \t]*)+/g,
+    (match, offset, fullStr) => {
+      const before = fullStr.slice(0, offset).trimEnd();
+      const after = fullStr.slice(offset + match.length).trimStart();
+      if (!before || !after) return match;
+      if (blockBoundaryBefore.test(before) || blockBoundaryAfter.test(after)) {
+        return "\n";
+      }
+      const breakCount = Math.min((match.match(/\n/g) || []).length, 2);
+      return "<br />".repeat(breakCount);
+    },
+  );
+
+  return normalized.replace(
+    /__MATH_SEG_(\d+)__/g,
+    (_, idx) => protectedSegments[Number(idx)],
+  );
+}
+
+/**
+ * Returns true if HTML contains multiple paragraphs, explicit line breaks,
+ * block-level tags, or display-mode math that should never be collapsed inline.
+ */
+function hasMultiLineOrBlockContent(html) {
+  if (!html || typeof html !== "string") return false;
+  if ((html.match(/<p\b/gi) || []).length > 1) return true;
+  if (/<(br|div|ul|ol|li|table|blockquote|pre|h[1-6]|hr)\b/i.test(html)) {
+    return true;
+  }
+  if (
+    /\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|data-display-mode=["']block["']/i.test(
+      html,
+    )
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Strips a single wrapping <p>...</p> so single-line content can flow inline.
  * Jodit always wraps text in <p> tags, which causes block-level line breaks.
- * Using this allows the content to sit next to a label on the same line.
+ * Only strips when there is a single <p> element so multi-paragraph content is never broken.
  */
 function stripOuterP(html) {
   if (!html) return "";
   let trimmed = html.trim();
   while (
+    (trimmed.match(/<p\b/gi) || []).length === 1 &&
     trimmed.toLowerCase().startsWith("<p") &&
     trimmed.toLowerCase().endsWith("</p>")
   ) {
@@ -163,8 +234,9 @@ function stripOuterP(html) {
  * Props:
  *  - content: HTML string from editor
  *  - className: extra CSS classes
- *  - inline: if true, strips the outer <p> wrapper and renders as <span>
- *            so text flows on the same line as adjacent labels (e.g. "উত্তর:")
+ *  - inline: if true, strips a single outer <p> wrapper and renders as <span>
+ *            so single-line text flows on the same line as adjacent labels (e.g. "উত্তর:").
+ *            Multi-line or block content automatically preserves its line breaks.
  */
 export default function RichTextRender({
   content,
@@ -173,16 +245,22 @@ export default function RichTextRender({
   inline = false,
   ...props
 }) {
-  const renderedContent = useMemo(() => {
-    const rawContent = content || html;
+  const { renderedContent, shouldRenderInline } = useMemo(() => {
+    const rawContent = content || html || "";
     const resolvedHtml = resolveRelativeHtmlImages(rawContent);
     const sanitizedHtml = sanitizeQuestionImageHtml(resolvedHtml);
     const cleanedArtifacts = sanitizePastedWebArtifacts(sanitizedHtml);
-    const parsed = parseAndRenderMath(cleanedArtifacts, inline);
-    return inline ? stripOuterP(parsed) : parsed;
+    const normalizedHtml = normalizePlainTextNewlines(cleanedArtifacts);
+    const effectiveInline =
+      inline && !hasMultiLineOrBlockContent(normalizedHtml);
+    const parsed = parseAndRenderMath(normalizedHtml, effectiveInline);
+    return {
+      renderedContent: effectiveInline ? stripOuterP(parsed) : parsed,
+      shouldRenderInline: effectiveInline,
+    };
   }, [content, html, inline]);
 
-  if (inline) {
+  if (shouldRenderInline) {
     return (
       <span
         className={`inline [&_p]:inline [&_p]:m-0 [&_p]:p-0 [&_img]:!rounded-none [&_img]:!shadow-none [&_img]:!max-w-full [&_img]:h-auto [&_img]:object-contain text-inherit select-text break-normal jodit-rendered-content ${className}`}
@@ -194,7 +272,7 @@ export default function RichTextRender({
 
   return (
     <div
-      className={`max-w-none overflow-x-auto [&_img]:!rounded-none [&_img]:!shadow-none [&_img]:!max-w-full [&_img]:h-auto [&_img]:object-contain text-inherit select-text break-words jodit-rendered-content ${className}`}
+      className={`block max-w-none overflow-x-auto [&_p]:m-0 [&_p:not(:last-child)]:mb-1 [&_img]:!rounded-none [&_img]:!shadow-none [&_img]:!max-w-full [&_img]:h-auto [&_img]:object-contain text-inherit select-text break-words jodit-rendered-content ${className}`}
       dangerouslySetInnerHTML={{ __html: renderedContent }}
       {...props}
     />
