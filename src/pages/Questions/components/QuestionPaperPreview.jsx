@@ -302,22 +302,35 @@ export default function QuestionPaperPreview({
                 )}
               {layoutSettings.attachments.marksGrid ? (
                 <div
-                  className="flex items-stretch border border-black overflow-hidden h-7 select-none"
-                  style={{ fontSize: "16px", fontWeight: 400 }}
+                  className="flex items-stretch border border-black overflow-hidden h-7 select-none bg-white"
+                  style={{
+                    fontSize: "16px",
+                    fontWeight: 400,
+                    WebkitPrintColorAdjust: "exact",
+                    printColorAdjust: "exact",
+                  }}
                 >
-                  <InlineEditable
-                    value={activeSet.obtainedMarksLabel || "প্রাপ্ত নম্বর"}
-                    onSave={(val) =>
-                      handleSaveSetField("obtainedMarksLabel", val)
-                    }
-                    onActivate={handleEditorActivate}
-                    onDeactivate={handleEditorDeactivate}
-                    className="bg-black text-white px-2 flex items-center justify-center font-normal leading-none h-full"
-                    style={{ fontSize: "16px", fontWeight: 400 }}
-                    placeholder="প্রাপ্ত নম্বর"
-                    renderRichText={false}
-                    inline={false}
-                  />
+                  <div
+                    className="bg-black text-white px-2 flex items-center justify-center h-full rounded-none"
+                    style={{
+                      WebkitPrintColorAdjust: "exact",
+                      printColorAdjust: "exact",
+                    }}
+                  >
+                    <InlineEditable
+                      value={activeSet.obtainedMarksLabel || "প্রাপ্ত নম্বর"}
+                      onSave={(val) =>
+                        handleSaveSetField("obtainedMarksLabel", val)
+                      }
+                      onActivate={handleEditorActivate}
+                      onDeactivate={handleEditorDeactivate}
+                      className="!border-none !rounded-none !p-0 !m-0 bg-transparent text-white font-normal leading-none hover:!bg-transparent"
+                      style={{ fontSize: "16px", fontWeight: 400 }}
+                      placeholder="প্রাপ্ত নম্বর"
+                      renderRichText={false}
+                      inline={false}
+                    />
+                  </div>
                   <span className="w-10 bg-white flex items-center justify-center border-l border-black"></span>
                 </div>
               ) : (
@@ -491,18 +504,20 @@ export default function QuestionPaperPreview({
                   style={{ fontSize: "16px", fontWeight: 400 }}
                 >
                   <span>সেট কোড:</span>
-                  <InlineEditable
-                    value={activeSet.setCode || "ক"}
-                    onSave={(val) => handleSaveSetField("setCode", val)}
-                    onActivate={handleEditorActivate}
-                    onDeactivate={handleEditorDeactivate}
-                    renderRichText={false}
-                    className="w-6 h-6 flex items-center justify-center text-base font-bold text-center px-0 mx-0 border-2 border-black bg-white rounded-none select-text"
-                    style={{ fontSize: "16px", fontWeight: 700 }}
-                    placeholder="ক"
-                    inline={false}
-                    singleLine={true}
-                  />
+                  <div className="w-6 h-6 flex items-center justify-center border-2 border-black bg-white rounded-none box-border">
+                    <InlineEditable
+                      value={activeSet.setCode || "ক"}
+                      onSave={(val) => handleSaveSetField("setCode", val)}
+                      onActivate={handleEditorActivate}
+                      onDeactivate={handleEditorDeactivate}
+                      renderRichText={false}
+                      className="w-full h-full flex items-center justify-center text-base font-bold text-center !p-0 !m-0 !border-none !rounded-none bg-transparent select-text"
+                      style={{ fontSize: "16px", fontWeight: 700 }}
+                      placeholder="ক"
+                      inline={false}
+                      singleLine={true}
+                    />
+                  </div>
                 </div>
               ) : (
                 <div className="h-5"></div>
@@ -524,19 +539,23 @@ export default function QuestionPaperPreview({
                           ? "border-2 border-black"
                           : "border-2 border-l-0 border-black";
                       return (
-                        <InlineEditable
+                        <div
                           key={i}
-                          value={digit}
-                          onSave={(val) => handleSaveSubjectCodeDigit(i, val)}
-                          onActivate={handleEditorActivate}
-                          onDeactivate={handleEditorDeactivate}
-                          renderRichText={false}
-                          className={`w-6 h-6 flex items-center justify-center text-base font-bold text-center px-0 mx-0 bg-white rounded-none select-text ${borderClass}`}
-                          style={{ fontSize: "16px", fontWeight: 700 }}
-                          placeholder=""
-                          inline={false}
-                          singleLine={true}
-                        />
+                          className={`w-6 h-6 flex items-center justify-center bg-white rounded-none box-border ${borderClass}`}
+                        >
+                          <InlineEditable
+                            value={digit}
+                            onSave={(val) => handleSaveSubjectCodeDigit(i, val)}
+                            onActivate={handleEditorActivate}
+                            onDeactivate={handleEditorDeactivate}
+                            renderRichText={false}
+                            className="w-full h-full flex items-center justify-center text-base font-bold text-center !p-0 !m-0 !border-none !rounded-none bg-transparent select-text"
+                            style={{ fontSize: "16px", fontWeight: 700 }}
+                            placeholder=""
+                            inline={false}
+                            singleLine={true}
+                          />
+                        </div>
                       );
                     })}
                   </div>

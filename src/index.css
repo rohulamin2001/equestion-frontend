@@ -841,6 +841,11 @@ img[class*="question-image"],
     background: #ffffff !important;
     box-shadow: none !important;
   }
+  .question-paper-container,
+  .question-paper-container * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
   .katex {
     font-size: 1.05em;
     text-rendering: optimizeLegibility;

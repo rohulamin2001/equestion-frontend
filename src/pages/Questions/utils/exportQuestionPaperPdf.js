@@ -295,11 +295,18 @@ export async function exportQuestionPaperPdf({
     .querySelectorAll(".print\\:hidden, [data-paper-watermark='true']")
     .forEach((el) => el.remove());
 
-  // Clean editable hints/hover styles on the clone
+  // Clean editable hints/hover styles on the clone without erasing real component borders
   clone.querySelectorAll('[title="এডিট করতে ক্লিক করুন"]').forEach((el) => {
-    el.style.border = "none";
-    el.style.margin = "0";
-    el.style.padding = "0";
+    const classStr = typeof el.className === "string" ? el.className : "";
+    const hasExplicitBorder =
+      /border-(?:black|slate|gray|zinc|neutral|stone|red|purple|indigo|emerald|2|4)\b/.test(
+        classStr,
+      ) && !classStr.includes("!border-none");
+    if (!hasExplicitBorder) {
+      el.style.border = "none";
+      el.style.margin = "0";
+      el.style.padding = "0";
+    }
   });
 
   host.appendChild(clone);
