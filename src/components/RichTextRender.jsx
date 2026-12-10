@@ -54,8 +54,7 @@ function sanitizePastedWebArtifacts(html) {
       "",
     )
     .replace(/<source-footnote\b[^>]*\/?>/gi, "")
-    .replace(/<p\b[^>]*>\s*<br\s*\/?>\s*<\/p>/gi, "")
-    .replace(/<span\b[^>]*>\s*<br\s*\/?>\s*<\/span>/gi, "");
+    .replace(/<(p|div|span)\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/\1>/gi, "");
 }
 
 // Utility to find LaTeX syntax in HTML and render it to KaTeX HTML
@@ -245,7 +244,7 @@ export default function RichTextRender({
   inline = false,
   ...props
 }) {
-  const { renderedContent, shouldRenderInline } = useMemo(() => {
+  const { renderedContent, shouldRenderInline, hasTable } = useMemo(() => {
     const rawContent = content || html || "";
     const resolvedHtml = resolveRelativeHtmlImages(rawContent);
     const sanitizedHtml = sanitizeQuestionImageHtml(resolvedHtml);
@@ -257,6 +256,7 @@ export default function RichTextRender({
     return {
       renderedContent: effectiveInline ? stripOuterP(parsed) : parsed,
       shouldRenderInline: effectiveInline,
+      hasTable: /<table\b/i.test(normalizedHtml),
     };
   }, [content, html, inline]);
 
@@ -272,7 +272,7 @@ export default function RichTextRender({
 
   return (
     <div
-      className={`block max-w-none overflow-x-auto [&_p]:m-0 [&_p:not(:last-child)]:mb-1 [&_img]:!rounded-none [&_img]:!shadow-none [&_img]:!max-w-full [&_img]:h-auto [&_img]:object-contain text-inherit select-text break-words jodit-rendered-content ${className}`}
+      className={`block max-w-none ${hasTable ? "overflow-x-auto" : "overflow-visible"} [&_p]:m-0 [&_p:not(:last-child)]:mb-1 [&_img]:!rounded-none [&_img]:!shadow-none [&_img]:!max-w-full [&_img]:h-auto [&_img]:object-contain text-inherit select-text break-words jodit-rendered-content ${className}`}
       dangerouslySetInnerHTML={{ __html: renderedContent }}
       {...props}
     />

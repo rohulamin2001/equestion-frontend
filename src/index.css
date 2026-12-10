@@ -907,6 +907,11 @@ div[data-ml-keyboard] {
   height: 0 !important;
 }
 
+.jodit-rendered-content .katex,
+.jodit-rendered-content .katex-html {
+  overflow: visible !important;
+}
+
 .mcq-option-render .katex,
 .mcq-option-render .katex-html {
   overflow: visible !important;
@@ -920,6 +925,7 @@ div[data-ml-keyboard] {
   padding-bottom: 2px;
 }
 
+.jodit-rendered-content sup,
 .mcq-option-render sup {
   vertical-align: super;
   font-size: 0.75em;
@@ -927,6 +933,7 @@ div[data-ml-keyboard] {
   overflow: visible !important;
 }
 
+.jodit-rendered-content sub,
 .mcq-option-render sub {
   vertical-align: sub;
   font-size: 0.75em;

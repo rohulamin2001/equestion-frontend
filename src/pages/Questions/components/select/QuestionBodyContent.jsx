@@ -126,13 +126,13 @@ export default function QuestionBodyContent({
         )}
 
         {isAnswerVisible && mcq.explanation && (
-          <div className="mt-2 p-3 bg-[#900EB0]/5 border border-[#900EB0]/15 rounded-xl text-[15px] text-slate-700">
-            <span className="font-semibold text-[#720A7B]">বিশ্লেষণ: </span>
-            <RichTextRender
-              content={mcq.explanation}
-              inline
-              className="inline-block"
-            />
+          <div className="mt-2 p-3 bg-[#900EB0]/5 border border-[#900EB0]/15 rounded-xl flex items-start gap-1.5 text-[15px] text-slate-700 leading-relaxed">
+            <span className="font-semibold text-[#720A7B] shrink-0">
+              বিশ্লেষণ:
+            </span>
+            <div className="flex-1 min-w-0">
+              <RichTextRender content={mcq.explanation} inline />
+            </div>
           </div>
         )}
       </div>

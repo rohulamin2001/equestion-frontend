@@ -1517,15 +1517,16 @@ export default function MyQuestions() {
                               </div>
 
                               {isAnswerVisible && q.mcqData?.explanation && (
-                                <div className="mt-3 p-3 bg-[#900EB0]/5 border border-[#900EB0]/10 rounded-xl text-[15px] text-slate-700">
-                                  <span className="font-semibold text-[15px]">
-                                    বিশ্লেষণ:{" "}
+                                <div className="mt-3 p-3 bg-[#900EB0]/5 border border-[#900EB0]/10 rounded-xl flex items-start gap-1.5 text-[15px] text-slate-700 leading-relaxed">
+                                  <span className="font-semibold text-[15px] shrink-0">
+                                    বিশ্লেষণ:
                                   </span>
-                                  <RichTextRender
-                                    content={q.mcqData.explanation}
-                                    className="inline-block"
-                                    inline
-                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <RichTextRender
+                                      content={q.mcqData.explanation}
+                                      inline
+                                    />
+                                  </div>
                                 </div>
                               )}
                             </div>
@@ -1943,15 +1944,16 @@ export default function MyQuestions() {
                         </div>
 
                         {isAnswerVisible && q.mcqData.explanation && (
-                          <div className="mt-3 p-3 bg-[#900EB0]/5 border border-[#900EB0]/10 rounded-xl text-[15px] text-slate-700">
-                            <span className="font-semibold text-[15px] ">
-                              বিশ্লেষণ:{" "}
+                          <div className="mt-3 p-3 bg-[#900EB0]/5 border border-[#900EB0]/10 rounded-xl flex items-start gap-1.5 text-[15px] text-slate-700 leading-relaxed">
+                            <span className="font-semibold text-[15px] shrink-0">
+                              বিশ্লেষণ:
                             </span>
-                            <RichTextRender
-                              content={q.mcqData.explanation}
-                              className="inline-block"
-                              inline
-                            />
+                            <div className="flex-1 min-w-0">
+                              <RichTextRender
+                                content={q.mcqData.explanation}
+                                inline
+                              />
+                            </div>
                           </div>
                         )}
                       </div>

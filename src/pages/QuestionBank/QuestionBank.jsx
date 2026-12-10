@@ -1296,15 +1296,16 @@ export default function QuestionBank() {
                               </div>
 
                               {isAnswerVisible && q.mcqData?.explanation && (
-                                <div className="mt-2.5 sm:mt-3 p-2.5 sm:p-3 bg-[#4F46E5]/5 border border-[#4F46E5]/10 rounded-xl text-xs sm:text-[15px] text-slate-700">
-                                  <span className="font-semibold">
-                                    বিশ্লেষণ:{" "}
+                                <div className="mt-2.5 sm:mt-3 p-2.5 sm:p-3 bg-[#4F46E5]/5 border border-[#4F46E5]/10 rounded-xl flex items-start gap-1.5 text-xs sm:text-[15px] text-slate-700 leading-relaxed">
+                                  <span className="font-semibold shrink-0">
+                                    বিশ্লেষণ:
                                   </span>
-                                  <RichTextRender
-                                    content={q.mcqData.explanation}
-                                    className="inline-block"
-                                    inline
-                                  />
+                                  <div className="flex-1 min-w-0">
+                                    <RichTextRender
+                                      content={q.mcqData.explanation}
+                                      inline
+                                    />
+                                  </div>
                                 </div>
                               )}
                             </div>
@@ -1583,15 +1584,16 @@ export default function QuestionBank() {
                         </div>
 
                         {isAnswerVisible && q.mcqData.explanation && (
-                          <div className="mt-3 p-3 bg-[#4F46E5]/5 border border-[#4F46E5]/10 rounded-xl text-[15px] text-slate-700">
-                            <span className="font-semibold text-[15px] ">
-                              বিশ্লেষণ:{" "}
+                          <div className="mt-3 p-3 bg-[#4F46E5]/5 border border-[#4F46E5]/10 rounded-xl flex items-start gap-1.5 text-[15px] text-slate-700 leading-relaxed">
+                            <span className="font-semibold text-[15px] shrink-0">
+                              বিশ্লেষণ:
                             </span>
-                            <RichTextRender
-                              content={q.mcqData.explanation}
-                              className="inline-block"
-                              inline
-                            />
+                            <div className="flex-1 min-w-0">
+                              <RichTextRender
+                                content={q.mcqData.explanation}
+                                inline
+                              />
+                            </div>
                           </div>
                         )}
                       </div>
@@ -2385,17 +2387,18 @@ export default function QuestionBank() {
 
                           {showModalAnswers &&
                             selectedPreviewQuestion.mcqData.explanation && (
-                              <div className="mt-6 p-4 bg-[#4F46E5]/5 border border-[#4F46E5]/10 rounded-xl text-[15px] text-slate-700 backdrop-blur-sm">
-                                <span className="font-semibold">
-                                  বিশ্লেষণ:{" "}
+                              <div className="mt-6 p-4 bg-[#4F46E5]/5 border border-[#4F46E5]/10 rounded-xl flex items-start gap-1.5 text-[15px] text-slate-700 leading-relaxed backdrop-blur-sm">
+                                <span className="font-semibold shrink-0">
+                                  বিশ্লেষণ:
                                 </span>
-                                <RichTextRender
-                                  content={
-                                    selectedPreviewQuestion.mcqData.explanation
-                                  }
-                                  className="inline-block"
-                                  inline
-                                />
+                                <div className="flex-1 min-w-0">
+                                  <RichTextRender
+                                    content={
+                                      selectedPreviewQuestion.mcqData.explanation
+                                    }
+                                    inline
+                                  />
+                                </div>
                               </div>
                             )}
                         </div>
