@@ -627,29 +627,29 @@
   visibility: hidden !important;
 }
 
-/* Question Paper Font Override to bypass global Noto Sans Bengali */
+/* Question Paper Font Override to bypass global Noto Sans Bengali (preserving KaTeX math fonts) */
 .question-paper-container.font-family-Purno,
-.question-paper-container.font-family-Purno * {
+.question-paper-container.font-family-Purno *:not(.katex):not(.katex *) {
   font-family:
     "Purno", "SutonnyMJ", "SutonnyMJ-Regular", "Kalpurush", "SolaimanLipi",
     sans-serif !important;
 }
 
 .question-paper-container.font-family-SutonnyMJ,
-.question-paper-container.font-family-SutonnyMJ * {
+.question-paper-container.font-family-SutonnyMJ *:not(.katex):not(.katex *) {
   font-family:
     "SutonnyMJ", "SutonnyMJ-Regular", "Purno", "Kalpurush", "SolaimanLipi",
     sans-serif !important;
 }
 
 .question-paper-container.font-family-Kalpurush,
-.question-paper-container.font-family-Kalpurush * {
+.question-paper-container.font-family-Kalpurush *:not(.katex):not(.katex *) {
   font-family:
     "Kalpurush", "SolaimanLipi", "Purno", "SutonnyMJ", sans-serif !important;
 }
 
 .question-paper-container.font-family-SolaimanLipi,
-.question-paper-container.font-family-SolaimanLipi * {
+.question-paper-container.font-family-SolaimanLipi *:not(.katex):not(.katex *) {
   font-family:
     "SolaimanLipi", "Kalpurush", "Purno", "SutonnyMJ", sans-serif !important;
 }
@@ -662,19 +662,19 @@
 }
 
 .question-paper-container.font-family-Nikosh,
-.question-paper-container.font-family-Nikosh * {
+.question-paper-container.font-family-Nikosh *:not(.katex):not(.katex *) {
   font-family:
     "Nikosh", "SolaimanLipi", "Kalpurush", "Purno", "SutonnyMJ", sans-serif !important;
 }
 
 .question-paper-container.font-family-TiroBangla,
-.question-paper-container.font-family-TiroBangla * {
+.question-paper-container.font-family-TiroBangla *:not(.katex):not(.katex *) {
   font-family:
     "TiroBangla", "SolaimanLipi", "Kalpurush", "Purno", "SutonnyMJ", sans-serif !important;
 }
 
 .question-paper-container.is-english,
-.question-paper-container.is-english * {
+.question-paper-container.is-english *:not(.katex):not(.katex *) {
   font-family: "Outfit", sans-serif !important;
 }
 
@@ -827,6 +827,20 @@ img[class*="question-image"],
 
 /* Prevent formula splitting across pages and ensure crisp typography in print */
 @media print {
+  [data-slot="sidebar"] {
+    display: none !important;
+  }
+  [data-slot="sidebar-wrapper"],
+  [data-slot="sidebar-inset"] {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
   .katex {
     font-size: 1.05em;
     text-rendering: optimizeLegibility;

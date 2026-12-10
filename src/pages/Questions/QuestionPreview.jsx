@@ -42,6 +42,8 @@ export default function QuestionPreview() {
     swappingQuestionId,
     generationSummary,
     handlePrint,
+    handleDownloadPdf,
+    isDownloadingPdf,
     handleGoBackToSelect,
     userProfile,
     syllabusList,
@@ -122,8 +124,27 @@ export default function QuestionPreview() {
     ? layoutSettings.fontFamily
     : "SolaimanLipi";
 
+  const pxToMm = (px) => Math.max(0, Math.round(Number(px ?? 32) * 0.264583 * 10) / 10);
+  const printPageSize = ["A4", "Letter", "Legal", "A5"].includes(
+    layoutSettings?.paperSize,
+  )
+    ? layoutSettings.paperSize
+    : "A4";
+  const printMarginTop = pxToMm(layoutSettings?.pagePaddingTop);
+  const printMarginRight = pxToMm(layoutSettings?.pagePaddingRight);
+  const printMarginBottom = pxToMm(layoutSettings?.pagePaddingBottom);
+  const printMarginLeft = pxToMm(layoutSettings?.pagePaddingLeft);
+
   return (
-    <div className="space-y-6 pb-12 font-bengali text-left">
+    <div className="space-y-6 pb-12 font-bengali text-left print:space-y-0 print:pb-0">
+      <style>{`
+        @media print {
+          @page {
+            size: ${printPageSize} portrait;
+            margin: ${printMarginTop}mm ${printMarginRight}mm ${printMarginBottom}mm ${printMarginLeft}mm;
+          }
+        }
+      `}</style>
       {/* Main Preview Grid */}
       <div className="flex flex-col lg:flex-row gap-6 items-start justify-center max-w-[1220px] mx-auto w-full print:block print:w-full print:m-0 print:p-0">
         {/* Left Pane (A4 Printable paper preview) */}
@@ -165,6 +186,8 @@ export default function QuestionPreview() {
           onOpenFooterSettings={() => setIsFooterSettingsOpen(true)}
           onOpenWatermarkSettings={() => setIsWatermarkSettingsOpen(true)}
           handlePrint={handlePrint}
+          handleDownloadPdf={() => handleDownloadPdf(activeFont)}
+          isDownloadingPdf={isDownloadingPdf}
           activeFont={activeFont}
         />
       </div>
@@ -183,6 +206,8 @@ export default function QuestionPreview() {
         onOpenFooterSettings={() => setIsFooterSettingsOpen(true)}
         onOpenWatermarkSettings={() => setIsWatermarkSettingsOpen(true)}
         handlePrint={handlePrint}
+        handleDownloadPdf={() => handleDownloadPdf(activeFont)}
+        isDownloadingPdf={isDownloadingPdf}
         activeFont={activeFont}
       />
 

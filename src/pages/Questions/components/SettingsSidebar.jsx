@@ -4,6 +4,7 @@ import {
   Download,
   FileText,
   LayoutGrid,
+  Loader2,
   Printer,
   Settings,
   Sliders,
@@ -28,6 +29,8 @@ export default function SettingsSidebar({
   onOpenFooterSettings,
   onOpenWatermarkSettings,
   handlePrint,
+  handleDownloadPdf,
+  isDownloadingPdf = false,
   activeFont,
   isMobileDrawer = false,
 }) {
@@ -891,30 +894,76 @@ export default function SettingsSidebar({
                   color: "var(--q-selected-text)",
                 }}
               >
-                <Printer className="size-8" />
+                <Download className="size-8" />
               </div>
               <h3
                 className="text-[15px] font-bold font-bengali"
                 style={{ color: "var(--purple-800)" }}
               >
-                প্রশ্নপত্র প্রিন্ট অথবা ডাউনলোড করুন
+                প্রশ্নপত্র PDF ডাউনলোড অথবা প্রিন্ট করুন
               </h3>
               <p className="text-[12px] text-slate-500 leading-relaxed font-medium font-bengali">
-                আপনার নির্বাচিত সেটিংস অনুযায়ী প্রশ্নপত্রটি ডাউনলোড করতে নিচের
+                আপনার নির্বাচিত সেটিংস অনুযায়ী সরাসরি PDF ফাইল ডাউনলোড করতে নিচের
                 বাটনে ক্লিক করুন। প্রিন্ট লেআউটে সাইডবার ও সেটিংস অংশ
                 স্বয়ংক্রিয়ভাবে বাদ পড়বে।
               </p>
-              <button
-                onClick={handlePrint}
-                className="w-full py-3 text-white rounded-xl text-sm font-black flex items-center justify-center gap-1.5 cursor-pointer mt-4 transition-all hover:scale-[1.02] active:scale-[0.98]"
+
+              {/* Active Paper Setup Summary */}
+              <div
+                className="flex flex-wrap items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-[11px] font-semibold text-slate-600"
                 style={{
-                  background: "var(--q-header-gradient)",
-                  boxShadow: "var(--q-print-btn-shadow)",
+                  background: "var(--q-card-bg)",
+                  border: "1px solid var(--q-card-border-soft)",
                 }}
               >
-                <Printer className="size-4" />
-                প্রিন্ট / PDF ডাউনলোড
-              </button>
+                <span>কাগজ: {layoutSettings.paperSize || "A4"}</span>
+                <span>•</span>
+                <span>
+                  কলাম:{" "}
+                  {(layoutSettings.columns || 1).toLocaleString("bn-BD")}টি
+                </span>
+                <span>•</span>
+                <span>
+                  ফন্ট:{" "}
+                  {FONT_OPTIONS.find((f) => f.value === activeFont)?.label?.split(
+                    " (",
+                  )[0] || activeFont}
+                </span>
+              </div>
+
+              <div className="space-y-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  disabled={isDownloadingPdf}
+                  className="w-full py-3 text-white rounded-xl text-sm font-black flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-65 disabled:cursor-not-allowed"
+                  style={{
+                    background: "var(--q-header-gradient)",
+                    boxShadow: "var(--q-print-btn-shadow)",
+                  }}
+                >
+                  {isDownloadingPdf ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" />
+                      <span>PDF তৈরি হচ্ছে...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Download className="size-4" />
+                      <span>PDF ডাউনলোড করুন</span>
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handlePrint}
+                  className="w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all border border-purple-200 bg-white hover:bg-purple-50 text-purple-800"
+                >
+                  <Printer className="size-3.5" />
+                  <span>প্রিন্ট করুন</span>
+                </button>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>

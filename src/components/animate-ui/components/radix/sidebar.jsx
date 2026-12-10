@@ -116,7 +116,7 @@ function SidebarProvider({
             }
           }
           className={cn(
-            'group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full',
+            'group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex min-h-svh w-full print:block print:min-h-0',
             className
           )}
           {...props}>
@@ -152,7 +152,7 @@ function Sidebar({
         <div
           data-slot="sidebar"
           className={cn(
-            'bg-sidebar text-sidebar-foreground flex h-svh sticky top-0 w-[var(--sidebar-width)] flex-col',
+            'bg-sidebar text-sidebar-foreground flex h-svh sticky top-0 w-[var(--sidebar-width)] flex-col print:hidden',
             className
           )}
           {...props}>
@@ -199,7 +199,7 @@ function Sidebar({
 
   return (
     <div
-      className="group peer text-sidebar-foreground hidden lg:block"
+      className="group peer text-sidebar-foreground hidden lg:block print:hidden"
       data-state={state}
       data-collapsible={state === 'collapsed' ? collapsible : ''}
       data-variant={variant}

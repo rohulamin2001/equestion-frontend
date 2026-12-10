@@ -95,13 +95,13 @@ export default function DashboardLayout() {
   return (
     <TooltipProvider>
       <SidebarProvider>
-        <div className="flex h-screen w-full bg-[#F5F5F7] text-[#1E293B] relative overflow-hidden">
+        <div className="flex h-screen w-full bg-[#F5F5F7] text-[#1E293B] relative overflow-hidden print:block print:h-auto print:overflow-visible print:bg-white">
           {/* Compulsory Onboarding Modal overlay - only for Subscribers */}
           {userProfile && role === "Subscriber" && !userProfile.isOnboarded && (
             <OnboardingModal />
           )}
           {/* Ambient Glowing Background Orbs */}
-          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden print:hidden">
             {/* Top-Left Orb: Royal Purple */}
             <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-[#4F46E5]/[0.06] blur-[120px]" />
             {/* Top-Right Orb: Violet */}
@@ -110,10 +110,10 @@ export default function DashboardLayout() {
             <div className="absolute bottom-[-10%] left-[30%] w-[400px] h-[400px] rounded-full bg-[#F97316]/[0.02] blur-[80px]" />
           </div>
 
-          <RadixSidebar className="relative z-10" />
-          <SidebarInset className="flex-1 flex flex-col min-w-0 bg-transparent relative z-10">
+          <RadixSidebar className="relative z-10 print:hidden" />
+          <SidebarInset className="flex-1 flex flex-col min-w-0 bg-transparent relative z-10 print:block print:overflow-visible">
             {isImpersonation && (
-              <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bengali shadow-md z-50">
+              <div className="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 text-white px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bengali shadow-md z-50 print:hidden">
                 <div className="flex items-center gap-2 font-semibold">
                   <Eye className="size-4 shrink-0 animate-pulse" />
                   <span>
@@ -140,7 +140,7 @@ export default function DashboardLayout() {
               </div>
             )}
             {/* Top Header - Saturated Light Glass Layer */}
-            <header className="flex h-16 shrink-0 items-center justify-between border-b border-black/[0.05] bg-white/[0.40] backdrop-blur-[20px] saturate-[180%] px-6 sticky top-0 z-50 transition-[width,height] ease-linear">
+            <header className="flex h-16 shrink-0 items-center justify-between border-b border-black/[0.05] bg-white/[0.40] backdrop-blur-[20px] saturate-[180%] px-6 sticky top-0 z-50 transition-[width,height] ease-linear print:hidden">
               <div className="flex items-center gap-2">
                 <SidebarTrigger className="lg:hidden -ml-1 text-slate-500 hover:text-slate-800" />
                 <Separator
@@ -179,10 +179,10 @@ export default function DashboardLayout() {
             <main
               className={
                 isSmartboardRoute
-                  ? "flex-1 overflow-hidden p-0 w-full relative z-10"
+                  ? "flex-1 overflow-hidden p-0 w-full relative z-10 print:overflow-visible print:p-0"
                   : isQuestionSelectRoute
-                    ? "flex-1 overflow-y-auto lg:overflow-hidden p-0 w-full relative z-10"
-                    : "flex-1 overflow-y-auto p-6 lg:p-8 w-full relative z-10"
+                    ? "flex-1 overflow-y-auto lg:overflow-hidden p-0 w-full relative z-10 print:overflow-visible print:p-0"
+                    : "flex-1 overflow-y-auto p-6 lg:p-8 w-full relative z-10 print:overflow-visible print:p-0"
               }
             >
               <Outlet />

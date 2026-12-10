@@ -11,6 +11,7 @@ import {
 import { CLASSES_MAP } from "../../../constants/classes";
 import { useUserContext } from "../../../context/UserContext.jsx";
 import apiClient from "../../../lib/apiClient";
+import { exportQuestionPaperPdf } from "../utils/exportQuestionPaperPdf";
 import { useQuestions } from "./useQuestions";
 
 const DEFAULT_SETTINGS = {
@@ -130,6 +131,7 @@ export function useQuestionPreview() {
 
   const [toolbarVisible, setToolbarVisible] = useState(false);
   const [toolbarPos, setToolbarPos] = useState({ top: 0, left: 0 });
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
 
   if (dbActiveSet && dbActiveSet._id !== initializedSetId) {
     setInitializedSetId(dbActiveSet._id);
@@ -379,6 +381,36 @@ export function useQuestionPreview() {
     window.print();
   };
 
+  const handleDownloadPdf = async (activeFont = "SolaimanLipi") => {
+    if (isDownloadingPdf) return;
+    const paperElement = document.getElementById("question-paper-printable");
+    if (!paperElement) {
+      toast.error("প্রশ্নপত্র প্রিভিউ খুঁজে পাওয়া যায়নি।");
+      return;
+    }
+
+    setIsDownloadingPdf(true);
+    const toastId = toast.loading("PDF তৈরি হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...");
+    try {
+      await exportQuestionPaperPdf({
+        paperElement,
+        layoutSettings,
+        activeSet,
+        activeFont,
+      });
+      toast.success("প্রশ্নপত্র সফলভাবে PDF হিসেবে ডাউনলোড হয়েছে!", {
+        id: toastId,
+      });
+    } catch (err) {
+      console.error("PDF export failed:", err);
+      toast.error("PDF তৈরি করতে সমস্যা হয়েছে। প্রিন্ট অপশন ব্যবহার করে দেখতে পারেন।", {
+        id: toastId,
+      });
+    } finally {
+      setIsDownloadingPdf(false);
+    }
+  };
+
   const handleGoBackToSelect = () => {
     navigate(
       `/dashboard/questions/select?setId=${activeSetId}&setIds=${idsParam}`,
@@ -406,6 +438,8 @@ export function useQuestionPreview() {
     swappingQuestionId,
     generationSummary,
     handlePrint,
+    handleDownloadPdf,
+    isDownloadingPdf,
     handleGoBackToSelect,
     userProfile,
     syllabusList,

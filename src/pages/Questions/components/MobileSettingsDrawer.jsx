@@ -16,6 +16,8 @@ export default function MobileSettingsDrawer({
   onOpenFooterSettings,
   onOpenWatermarkSettings,
   handlePrint,
+  handleDownloadPdf,
+  isDownloadingPdf = false,
   activeFont,
 }) {
   return createPortal(
@@ -106,6 +108,11 @@ export default function MobileSettingsDrawer({
                   onClose();
                   handlePrint();
                 }}
+                handleDownloadPdf={() => {
+                  onClose();
+                  handleDownloadPdf();
+                }}
+                isDownloadingPdf={isDownloadingPdf}
                 activeFont={activeFont}
               />
             </div>

@@ -146,7 +146,8 @@ export default function QuestionPaperPreview({
       </div>
 
       <div
-        className={`question-paper-container w-full max-w-[850px] relative ${layoutSettings.fontFamily === "English" ? "is-english" : `font-family-${activeFont}`} bg-white text-black border border-slate-200/60 p-8 shadow-sm print:border-none print:shadow-none print:p-0 select-none print:select-text`}
+        id="question-paper-printable"
+        className={`question-paper-container w-full max-w-[850px] relative ${layoutSettings.fontFamily === "English" ? "is-english" : `font-family-${activeFont}`} bg-white text-black border border-slate-200/60 p-8 shadow-sm print:max-w-none print:w-full print:border-none print:shadow-none print:!p-0 select-none print:select-text`}
         style={{
           fontFamily:
             layoutSettings.fontFamily === "English"
@@ -162,6 +163,7 @@ export default function QuestionPaperPreview({
         {/* Watermark Overlay */}
         {layoutSettings.branding?.watermark && (
           <div
+            data-paper-watermark="true"
             className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0 select-none"
             aria-hidden="true"
           >

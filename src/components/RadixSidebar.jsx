@@ -53,6 +53,7 @@ import {
   UserCheck,
   Users,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const DATA = {
@@ -281,7 +282,7 @@ const DATA = {
   ],
 };
 
-export const RadixSidebar = () => {
+export const RadixSidebar = ({ className = "" }) => {
   const isMobile = useIsMobile();
   const location = useLocation();
   const navigate = useNavigate();
@@ -317,7 +318,10 @@ export const RadixSidebar = () => {
   return (
     <Sidebar
       collapsible={isMobile ? "icon" : "none"}
-      className="border-r border-black/[0.05] bg-glass-sidebar"
+      className={cn(
+        "border-r border-black/[0.05] bg-glass-sidebar print:hidden",
+        className,
+      )}
     >
       <SidebarHeader>
         <SidebarMenu>
