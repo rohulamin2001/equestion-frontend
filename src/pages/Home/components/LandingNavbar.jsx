@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useUserContext } from "../../../context/UserContext";
 import { NAV_LINKS } from "../data/landingContent";
 
 export default function LandingNavbar({ onLogin }) {
@@ -8,6 +9,17 @@ export default function LandingNavbar({ onLogin }) {
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { userProfile } = useUserContext();
+  const isDashboardUser = Boolean(
+    userProfile && userProfile.role !== "Affiliate",
+  );
+  const handleAuthAction = () => {
+    if (isDashboardUser) {
+      navigate("/dashboard");
+      return;
+    }
+    onLogin?.();
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -103,10 +115,10 @@ export default function LandingNavbar({ onLogin }) {
         <div className="hidden lg:flex items-center gap-3">
           <button
             type="button"
-            onClick={onLogin}
+            onClick={handleAuthAction}
             className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-5 py-2 text-sm font-bold text-white shadow-soft transition-all hover:opacity-95 active:scale-[0.98] cursor-pointer font-bengali bg-[var(--purple-600)] hover:bg-[var(--purple-700)]"
           >
-            লগইন
+            {isDashboardUser ? "ড্যাশবোর্ড" : "লগইন"}
           </button>
         </div>
 
@@ -155,11 +167,11 @@ export default function LandingNavbar({ onLogin }) {
               type="button"
               onClick={() => {
                 setOpen(false);
-                onLogin();
+                handleAuthAction();
               }}
               className="w-full min-h-11 rounded-xl text-sm font-bold text-white font-bengali cursor-pointer bg-[var(--purple-600)] hover:bg-[var(--purple-700)]"
             >
-              লগইন
+              {isDashboardUser ? "ড্যাশবোর্ড" : "লগইন"}
             </button>
           </div>
         </div>

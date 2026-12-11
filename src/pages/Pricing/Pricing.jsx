@@ -132,8 +132,14 @@ export default function Pricing() {
   };
 
   const handlePurchaseAction = () => {
-    if (userProfile?.role === "Subscriber") {
-      navigate("/dashboard/subscription");
+    if (userProfile) {
+      navigate(
+        userProfile.role === "Affiliate"
+          ? "/affiliate/dashboard"
+          : userProfile.role === "Subscriber"
+            ? "/dashboard/subscription"
+            : "/dashboard",
+      );
       return;
     }
     toast.info("প্যাকেজটি ক্রয় করতে অনুগ্রহ করে রেজিস্টার অথবা লগইন করুন।", {

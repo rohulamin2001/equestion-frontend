@@ -2,15 +2,12 @@ import { X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import Sms2FALoginModal from "../../components/auth/Sms2FALoginModal";
-import { useUserContext } from "../../context/UserContext";
 import { AuthForgotPasswordMode } from "./components/AuthForgotPasswordMode";
 import { AuthLoginTab } from "./components/AuthLoginTab";
 import { AuthRegisterTab } from "./components/AuthRegisterTab";
 import { useAuthDrawer } from "./hook/useAuthDrawer";
 
 export default function AuthDrawer() {
-  const { complete2FALogin } = useUserContext();
-
   const {
     isAuthDrawerOpen,
     closeAuthDrawer,
@@ -31,6 +28,7 @@ export default function AuthDrawer() {
     setLoginPassword,
     handleLoginNext,
     handleLoginSubmit,
+    handle2FASuccess,
     tempToken2FA,
     phoneNumberMasked2FA,
     is2FALoginModalOpen,
@@ -448,13 +446,7 @@ export default function AuthDrawer() {
         onOpenChange={setIs2FALoginModalOpen}
         tempToken={tempToken2FA}
         phoneNumberMasked={phoneNumberMasked2FA}
-        onLoginSuccess={(data) => {
-          setIs2FALoginModalOpen(false);
-          closeAuthDrawer();
-          if (data?.accessToken) {
-            complete2FALogin(data.accessToken);
-          }
-        }}
+        onLoginSuccess={handle2FASuccess}
       />
     </>
   );

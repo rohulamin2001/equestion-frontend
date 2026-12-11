@@ -61,6 +61,30 @@ export const UserProvider = ({ children }) => {
     setIsAuthDrawerOpen(false);
   };
 
+  const establishSession = async (accessToken, fallbackUser = null) => {
+    if (!accessToken) return null;
+    setAccessToken(accessToken);
+    try {
+      const profile = await queryClient.fetchQuery({
+        queryKey: ["userProfile", accessToken],
+        queryFn: async () => {
+          const response = await apiClient.get("/auth/me");
+          return response.data.user;
+        },
+        staleTime: 5 * 60 * 1000,
+      });
+      setIsAuthDrawerOpen(false);
+      return profile || fallbackUser;
+    } catch (err) {
+      if (fallbackUser) {
+        queryClient.setQueryData(["userProfile", accessToken], fallbackUser);
+        setIsAuthDrawerOpen(false);
+        return fallbackUser;
+      }
+      throw err;
+    }
+  };
+
   const login = async (phoneNumber, password) => {
     const response = await apiClient.post("/auth/login", {
       phoneNumber,
@@ -70,19 +94,20 @@ export const UserProvider = ({ children }) => {
       return response.data; // Needs OTP or 2FA verification
     }
     if (response.data?.accessToken) {
-      setAccessToken(response.data.accessToken);
-      await refetch();
-      setIsAuthDrawerOpen(false);
+      const profile = await establishSession(
+        response.data.accessToken,
+        response.data.user,
+      );
+      return {
+        ...response.data,
+        user: profile || response.data.user,
+      };
     }
     return response.data;
   };
 
-  const complete2FALogin = async (accessToken) => {
-    if (accessToken) {
-      setAccessToken(accessToken);
-      await refetch();
-      setIsAuthDrawerOpen(false);
-    }
+  const complete2FALogin = async (accessToken, fallbackUser = null) => {
+    return establishSession(accessToken, fallbackUser);
   };
 
   const startImpersonation = async (impersonationToken) => {

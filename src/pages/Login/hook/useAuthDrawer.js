@@ -11,7 +11,14 @@ export function useAuthDrawer() {
     closeAuthDrawer,
     drawerDefaultTab,
     login: loginContext,
+    complete2FALogin,
   } = useUserContext();
+
+  const navigateAfterAuth = (user) => {
+    const destination =
+      user?.role === "Affiliate" ? "/affiliate/dashboard" : "/dashboard";
+    navigate(destination, { replace: true });
+  };
 
   const [mode, setMode] = useState("auth"); // 'auth' | 'forgotPassword'
   const [activeTab, setActiveTab] = useState("login"); // 'login' | 'register'
@@ -143,6 +150,8 @@ export function useAuthDrawer() {
         setPhoneNumberMasked2FA(data.phoneNumberMasked);
         closeAuthDrawer();
         setIs2FALoginModalOpen(true);
+      } else if (data?.accessToken) {
+        navigateAfterAuth(data.user);
       }
     } catch (err) {
       console.error("Login error:", err);
@@ -168,6 +177,15 @@ export function useAuthDrawer() {
       );
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handle2FASuccess = async (data) => {
+    setIs2FALoginModalOpen(false);
+    closeAuthDrawer();
+    if (data?.accessToken) {
+      const profile = await complete2FALogin(data.accessToken, data.user);
+      navigateAfterAuth(profile || data.user);
     }
   };
 
@@ -266,9 +284,12 @@ export function useAuthDrawer() {
       });
 
       if (res.data.accessToken) {
+        const profile = await complete2FALogin(
+          res.data.accessToken,
+          res.data.user,
+        );
         toast.success("রেজিস্ট্রেশন সফলভাবে সম্পন্ন হয়েছে!");
-        closeAuthDrawer();
-        window.location.reload();
+        navigateAfterAuth(profile || res.data.user);
       }
     } catch (err) {
       toast.error(
@@ -407,6 +428,7 @@ export function useAuthDrawer() {
     setLoginPassword,
     handleLoginNext,
     handleLoginSubmit,
+    handle2FASuccess,
     tempToken2FA,
     phoneNumberMasked2FA,
     is2FALoginModalOpen,
