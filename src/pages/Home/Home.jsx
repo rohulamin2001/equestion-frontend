@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useUserContext } from "../../context/UserContext";
 import apiClient from "../../lib/apiClient";
 import AffiliateCallout from "./components/AffiliateCallout";
@@ -15,7 +15,6 @@ import LandingNavbar from "./components/LandingNavbar";
 import OMRSection from "./components/OMRSection";
 import OnlineExamSection from "./components/OnlineExamSection";
 import PlatformSection from "./components/PlatformSection";
-import PricingSection from "./components/PricingSection";
 import QuestionGeneratorSection from "./components/QuestionGeneratorSection";
 import TargetUsers from "./components/TargetUsers";
 import TemplateShowcaseSection from "./components/TemplateShowcaseSection";
@@ -26,6 +25,7 @@ import WorkflowSection from "./components/WorkflowSection";
 export default function Home() {
   const { userProfile, openAuthDrawer } = useUserContext();
   const { hash } = useLocation();
+  const navigate = useNavigate();
   const [campaignSettings, setCampaignSettings] = useState(null);
 
   useEffect(() => {
@@ -48,11 +48,15 @@ export default function Home() {
 
   useEffect(() => {
     if (!hash) return;
+    if (hash === "#pricing") {
+      navigate("/pricing", { replace: true });
+      return;
+    }
     const el = document.querySelector(hash);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-  }, [hash]);
+  }, [hash, navigate]);
 
   // Only redirect regular Subscribers, Admins, and Staff to their dashboard
   // Allow Affiliates and guests to view the Home landing page freely
@@ -120,7 +124,6 @@ export default function Home() {
           <WorkflowSection />
           <TargetUsers />
           <TrustSection />
-          <PricingSection onSelectPackage={onSubscribe} />
           <CTASection onDemo={scrollToFeatures} onSubscribe={onSubscribe} />
           <FAQSection />
           <AffiliateCallout />

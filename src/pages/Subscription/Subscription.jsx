@@ -6,7 +6,6 @@ import {
 } from "@/components/ui/dialog";
 import {
   BookOpen,
-  Building2,
   Calendar,
   Check,
   ChevronRight,
@@ -14,14 +13,11 @@ import {
   CreditCard,
   Crown,
   Gift,
-  GraduationCap,
   Grid,
-  Layers,
   Loader2,
   Lock,
   Package,
   PackageOpen,
-  School,
   ShieldCheck,
   Tag,
 } from "lucide-react";
@@ -33,6 +29,11 @@ import { useUserContext } from "../../context/UserContext";
 import apiClient from "../../lib/apiClient";
 import { useAcademicConfig } from "../../hooks/useAcademicConfig";
 import PricingCardGrid from "./components/PricingCardGrid";
+import {
+  getAvailableVersions,
+  getCategoryIcon,
+  PACKAGE_CATEGORIES,
+} from "./constants/pricingConstants";
 import { useSubscription } from "./hook/useSubscription";
 
 export default function Subscription() {
@@ -51,18 +52,7 @@ export default function Subscription() {
   } = useSubscription();
 
   const { config } = useAcademicConfig();
-  const activeVersionIds =
-    config?.versions && config.versions.length > 0
-      ? config.versions
-      : packageActiveVersions && packageActiveVersions.length > 0
-        ? packageActiveVersions
-        : ["Bangla"];
-
-  const availableVersions = [
-    { id: "Bangla", label: "বাংলা ভার্সন" },
-    { id: "English", label: "English Version" },
-    { id: "Madrasah", label: "মাদ্রাসা" },
-  ].filter((ver) => activeVersionIds.includes(ver.id));
+  const availableVersions = getAvailableVersions(config, packageActiveVersions);
 
   const activeSubs = userSubs.filter(
     (sub) =>
@@ -118,30 +108,7 @@ export default function Subscription() {
 
   const classes = GENERATOR_CLASSES;
 
-  const packageCategories = [
-    { id: "tutor", label: "১। শিক্ষক/টিউটর প্যাকেজ" },
-    { id: "bundle", label: "২। একাডেমিক বান্ডেল প্যাকেজ" },
-    { id: "coaching", label: "৩। কোচিং/প্রতিষ্ঠান প্যাকেজ" },
-    { id: "school", label: "৪। শ্রেণি ভিত্তিক প্যাকেজ" },
-    { id: "teacher-subject", label: "৫। বিষয়ভিত্তিক শিক্ষক প্যাকেজ" },
-  ];
-
-  const getCategoryIcon = (catId) => {
-    switch (catId) {
-      case "tutor":
-        return GraduationCap;
-      case "bundle":
-        return Layers;
-      case "coaching":
-        return Building2;
-      case "school":
-        return School;
-      case "teacher-subject":
-        return BookOpen;
-      default:
-        return Package;
-    }
-  };
+  const packageCategories = PACKAGE_CATEGORIES;
 
   // Auto-apply referral/affiliate coupon stored in session/local storage on package select
   useEffect(() => {

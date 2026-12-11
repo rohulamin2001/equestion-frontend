@@ -32,6 +32,7 @@ import OMRGeneratorPage from "./pages/OMREvaluation/OMRGeneratorPage";
 import OMRTokenPage from "./pages/OMREvaluation/OMRTokenPage";
 import Overview from "./pages/Overview/Overview";
 import PaymentStatus from "./pages/Payment/PaymentStatus";
+import Pricing from "./pages/Pricing/Pricing";
 import PricingManagement from "./pages/PricingManagement/PricingManagement";
 import Profile from "./pages/Profile/Profile";
 import PdfProtect from "./pages/PdfProtect/PdfProtect";
@@ -60,6 +61,7 @@ export default function App() {
       <AuthDrawer />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/pricing" element={<Pricing />} />
         <Route path="/books" element={<Books />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/board-notes/:shareToken" element={<SmartboardPublicNote />} />

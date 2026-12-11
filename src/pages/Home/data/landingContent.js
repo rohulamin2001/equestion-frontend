@@ -3,7 +3,7 @@ export const NAV_LINKS = [
   { href: "#platform", label: "ফিচার" },
   { href: "#workflow", label: "কীভাবে কাজ করে" },
   { href: "#omr", label: "মূল্যায়ন" },
-  { href: "#pricing", label: "প্রাইসিং" },
+  { href: "/pricing", label: "প্রাইসিং" },
   { href: "/books", label: "বই" },
   { href: "#faq", label: "FAQ" },
   { href: "/contact", label: "যোগাযোগ" },
@@ -401,7 +401,7 @@ export const FOOTER_COLUMNS = [
       { label: "OMR মূল্যায়ন", href: "#omr" },
       { label: "অনলাইন পরীক্ষা", href: "#exam" },
       { label: "প্রশ্নব্যাংক", href: "#platform" },
-      { label: "প্রাইসিং", href: "#pricing" },
+      { label: "প্রাইসিং", href: "/pricing" },
     ],
   },
   {
