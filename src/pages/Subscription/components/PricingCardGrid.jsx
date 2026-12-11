@@ -12,8 +12,22 @@ export default function PricingCardGrid({
   categoryIcon: Icon,
   isPurchasing,
   onSelectPackage,
+  layoutMode = "card",
 }) {
   if (loading) {
+    if (layoutMode === "list") {
+      return (
+        <div className="flex flex-col gap-3.5">
+          {[1, 2, 3].map((n) => (
+            <div
+              key={n}
+              className="h-28 w-full animate-pulse rounded-2xl border border-slate-200/60 bg-glass-elevated p-5 shadow-soft"
+            />
+          ))}
+        </div>
+      );
+    }
+
     return (
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
         {[1, 2, 3].map((n) => (
@@ -46,7 +60,13 @@ export default function PricingCardGrid({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
+    <div
+      className={
+        layoutMode === "list"
+          ? "flex flex-col gap-3.5"
+          : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3"
+      }
+    >
       {filteredPackages.map((pkg, idx) => {
         const isSubscribed = activeSubs.some(
           (s) => s.packageId === pkg.id && s.version === pkg.version,
@@ -58,7 +78,7 @@ export default function PricingCardGrid({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.06, duration: 0.35 }}
-            className="h-full"
+            className={layoutMode === "list" ? "w-full" : "h-full"}
           >
             <PricingCard
               pkg={pkg}
@@ -66,6 +86,7 @@ export default function PricingCardGrid({
               isSubscribed={isSubscribed}
               isPurchasing={isPurchasing}
               onSelect={() => onSelectPackage(pkg)}
+              layout={layoutMode}
             />
           </motion.div>
         );

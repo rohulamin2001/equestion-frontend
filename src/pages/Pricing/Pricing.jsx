@@ -3,6 +3,8 @@ import {
   BookOpen,
   ChevronRight,
   Grid,
+  LayoutGrid,
+  LayoutList,
   Loader2,
   Package,
   Sparkles,
@@ -25,12 +27,52 @@ import {
   SUBJECT_PRICE_BDT,
 } from "../Subscription/constants/pricingConstants";
 
+function LayoutModeToggle({ layoutMode, onChange }) {
+  return (
+    <div
+      role="group"
+      aria-label="লেআউট নির্বাচন করুন"
+      className="inline-flex items-center gap-1 rounded-xl border border-slate-200/80 bg-slate-100/90 p-1 shadow-inner shrink-0"
+    >
+      <button
+        type="button"
+        onClick={() => onChange("card")}
+        aria-label="কার্ড লেআউট"
+        aria-pressed={layoutMode === "card"}
+        title="কার্ড লেআউট"
+        className={`inline-flex size-8 items-center justify-center rounded-lg transition-all cursor-pointer ${
+          layoutMode === "card"
+            ? "bg-[var(--purple-700)] text-white shadow-sm"
+            : "text-slate-600 hover:bg-white/70 hover:text-slate-900"
+        }`}
+      >
+        <LayoutGrid className="size-4" />
+      </button>
+      <button
+        type="button"
+        onClick={() => onChange("list")}
+        aria-label="গ্রিড লেআউট"
+        aria-pressed={layoutMode === "list"}
+        title="গ্রিড লেআউট"
+        className={`inline-flex size-8 items-center justify-center rounded-lg transition-all cursor-pointer ${
+          layoutMode === "list"
+            ? "bg-[var(--purple-700)] text-white shadow-sm"
+            : "text-slate-600 hover:bg-white/70 hover:text-slate-900"
+        }`}
+      >
+        <LayoutList className="size-4" />
+      </button>
+    </div>
+  );
+}
+
 export default function Pricing() {
   const { userProfile, openAuthDrawer } = useUserContext();
   const { config } = useAcademicConfig();
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState("packages"); // 'packages' | 'subjects'
+  const [layoutMode, setLayoutMode] = useState("card"); // 'card' | 'list'
   const [selectedCategory, setSelectedCategory] = useState("tutor");
   const [selectedVersion, setSelectedVersion] = useState("Bangla");
   const [selectedClass, setSelectedClass] = useState("Class 7");
@@ -233,9 +275,9 @@ export default function Pricing() {
                 })}
               </div>
 
-              {/* Version Switcher */}
-              {availableVersions.length > 0 && (
-                <div className="flex justify-center">
+              {/* Version Switcher & Layout Mode Toggle */}
+              <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                {availableVersions.length > 0 ? (
                   <div className="flex gap-1.5 bg-slate-100/90 p-1.5 border border-slate-200/80 rounded-xl shadow-inner">
                     {availableVersions.map((ver) => {
                       const isActive = effectiveVersion === ver.id;
@@ -255,10 +297,17 @@ export default function Pricing() {
                       );
                     })}
                   </div>
-                </div>
-              )}
+                ) : (
+                  <div />
+                )}
 
-              {/* Filtered Packages Grid */}
+                <LayoutModeToggle
+                  layoutMode={layoutMode}
+                  onChange={setLayoutMode}
+                />
+              </div>
+
+              {/* Filtered Packages Grid / List */}
               <div className="max-w-6xl mx-auto">
                 <PricingCardGrid
                   packages={packages}
@@ -269,6 +318,7 @@ export default function Pricing() {
                   categoryIcon={getCategoryIcon(selectedCategory)}
                   isPurchasing={false}
                   onSelectPackage={handlePurchaseAction}
+                  layoutMode={layoutMode}
                 />
               </div>
             </div>
@@ -314,9 +364,15 @@ export default function Pricing() {
                       <BookOpen className="size-4 text-primary" />
                       <span>{selectedClassLabel} - বিষয় তালিকা</span>
                     </h2>
-                    <p className="text-xs text-slate-500 font-medium">
-                      প্রতিটি বিষয়ের মূল্য: {SUBJECT_PRICE_BDT}/- টাকা (১ বছর)
-                    </p>
+                    <div className="flex items-center gap-3">
+                      <p className="text-xs text-slate-500 font-medium">
+                        প্রতিটি বিষয়ের মূল্য: {SUBJECT_PRICE_BDT}/- টাকা (১ বছর)
+                      </p>
+                      <LayoutModeToggle
+                        layoutMode={layoutMode}
+                        onChange={setLayoutMode}
+                      />
+                    </div>
                   </div>
 
                   {/* Version filter pills when multiple versions are active */}
@@ -364,7 +420,13 @@ export default function Pricing() {
                       কোনো বিষয় পাওয়া যায়নি।
                     </p>
                   ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div
+                      className={
+                        layoutMode === "list"
+                          ? "flex flex-col gap-2.5"
+                          : "grid grid-cols-1 sm:grid-cols-2 gap-3"
+                      }
+                    >
                       {visibleSubjects.map((sub) => {
                         const isChecked = selectedSubjects.includes(sub._id);
                         return (
