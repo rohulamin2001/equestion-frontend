@@ -395,7 +395,7 @@ export default function QuestionFilterSidebar({
                     এই বিষয়ের কোনো অধ্যায় সিলেবাসে যুক্ত নেই।
                   </p>
                 ) : (
-                  <div className="max-h-40 overflow-y-auto space-y-1 pr-1">
+                  <div className="max-h-72 overflow-y-auto space-y-1 pr-1">
                     {availableChapters.map((chap) => {
                       const num = Number(chap.chapterNumber);
                       const checked = selectedChapters.includes(num);
