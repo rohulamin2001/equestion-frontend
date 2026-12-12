@@ -268,7 +268,7 @@ export default function QuestionBankCard({
       <div
         className={`border-2 p-4 sm:p-5 rounded-2xl transition-all duration-200 space-y-4 font-bengali ${
           allGroupSelected || someGroupSelected
-            ? "ring-2 ring-[#900EB0]/20 border-[#900EB0]/45 bg-[#900EB0]/[0.02] shadow-sm"
+            ? "border-[#900EB0]/45 bg-[#900EB0]/[0.02]"
             : "bg-white/80 hover:bg-white border-[#900EB0]/20 hover:border-[#900EB0]/35"
         }`}
       >
@@ -325,7 +325,7 @@ export default function QuestionBankCard({
                 onClick={() => onToggleQuestion(subQ, { standalone: true })}
                 className={`p-3.5 sm:p-4 rounded-xl border transition-all cursor-pointer space-y-3 ${
                   isSubSelected
-                    ? "bg-[#900EB0]/[0.05] border-[#900EB0]/40 ring-1 ring-[#900EB0]/20"
+                    ? "bg-[#900EB0]/[0.05] border-[#900EB0]/40"
                     : "bg-slate-50/70 border-slate-200/70 hover:bg-white hover:border-purple-200"
                 }`}
               >
@@ -382,8 +382,8 @@ export default function QuestionBankCard({
       onClick={() => onToggleQuestion(q)}
       className={`p-4 sm:p-5 rounded-2xl border backdrop-blur-md transition-all duration-200 cursor-pointer space-y-3.5 font-bengali ${
         isSelected
-          ? "ring-2 ring-[#900EB0]/25 border-[#900EB0]/45 bg-[#900EB0]/[0.03] shadow-sm"
-          : "bg-white/85 hover:bg-white border-black/[0.06] hover:border-[#900EB0]/35 hover:shadow-xs"
+          ? "border-[#900EB0]/45 bg-[#900EB0]/[0.03]"
+          : "bg-white/85 hover:bg-white border-black/[0.06] hover:border-[#900EB0]/35"
       }`}
     >
       <QuestionCardMetaBadges
