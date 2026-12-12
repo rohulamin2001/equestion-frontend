@@ -431,26 +431,53 @@ export default function QuestionFilterSidebar({
                 )}
 
                 {availableTopics.length > 0 && (
-                  <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                    <div className="text-[11px] font-bold text-slate-500 flex items-center gap-1">
-                      <Hash className="size-3 text-[#900EB0]" />
-                      টপিকসমূহ
+                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                    <div className="text-[11px] font-bold text-slate-500 flex items-center justify-between gap-1">
+                      <span className="flex items-center gap-1">
+                        <Hash className="size-3 text-[#900EB0]" />
+                        টপিকসমূহ
+                      </span>
+                      {selectedTopics.length > 0 && (
+                        <span className="text-[10px] font-normal text-[#720A7B]">
+                          {toBnNumber(selectedTopics.length)} টি নির্বাচিত
+                        </span>
+                      )}
                     </div>
-                    <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
+                    <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
                       {availableTopics.map((topic) => {
                         const checked = selectedTopics.includes(topic);
                         return (
                           <button
                             key={topic}
                             type="button"
-                            onClick={() => toggleArrayItem(setSelectedTopics, topic)}
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer transition ${
+                            role="checkbox"
+                            aria-checked={checked}
+                            onClick={() =>
+                              toggleArrayItem(setSelectedTopics, topic)
+                            }
+                            className={`w-full px-2.5 py-2 rounded-xl border text-left text-xs font-normal flex items-center gap-2.5 cursor-pointer transition ${
                               checked
-                                ? "bg-[#900EB0] text-white border-[#900EB0]"
-                                : "bg-purple-50/60 text-[#720A7B] border-purple-200/70 hover:bg-purple-100"
+                                ? "bg-[#900EB0]/8 border-[#900EB0]/30 text-[#720A7B]"
+                                : "bg-white border-slate-200/80 text-slate-700 hover:bg-purple-50/40 hover:border-purple-200"
                             }`}
                           >
-                            #{topic}
+                            <span
+                              className={`size-4 rounded border flex items-center justify-center shrink-0 transition ${
+                                checked
+                                  ? "bg-[#900EB0] border-[#900EB0] text-white"
+                                  : "bg-white border-slate-300"
+                              }`}
+                            >
+                              {checked && (
+                                <Check
+                                  className="size-3 stroke-[3]"
+                                  aria-hidden="true"
+                                />
+                              )}
+                            </span>
+                            <span className="flex-1 leading-snug break-words">
+                              {topic}
+                            </span>
                           </button>
                         );
                       })}
