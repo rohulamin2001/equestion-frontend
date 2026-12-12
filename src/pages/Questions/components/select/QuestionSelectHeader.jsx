@@ -1,5 +1,4 @@
 import { getCategoryDisplayName } from "@/constants/categories";
-import { CLASSES_MAP } from "@/constants/classes";
 import { Check, ChevronLeft, Eye, EyeOff, Loader2, Save } from "lucide-react";
 import {
   getQuestionMarks,
@@ -35,10 +34,6 @@ export default function QuestionSelectHeader({
   const isOverLimit = targetMarks > 0 && selectedMarks > targetMarks;
   const isExactMatch = targetMarks > 0 && selectedMarks === targetMarks;
 
-  const classLabel =
-    CLASSES_MAP.find((c) => c.value === activeSet?.className)?.label ||
-    activeSet?.className ||
-    "";
   const categoryLabel =
     activeSet?.category === "Combined"
       ? "সমন্বিত প্রশ্নপত্র"
@@ -50,29 +45,23 @@ export default function QuestionSelectHeader({
     <div className="bg-white/95 backdrop-blur-xl border border-purple-200/70 rounded-2xl p-3.5 sm:px-4 sm:py-3.5 shadow-sm space-y-2.5 font-bengali">
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         {/* Left: Back Button + Compact Exam Metadata */}
-        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <button
             type="button"
             onClick={onCancel}
-            className="size-8 mt-0.5 bg-slate-50 hover:bg-purple-50 text-slate-600 hover:text-[#900EB0] border border-slate-200/80 transition rounded-xl flex items-center justify-center cursor-pointer shrink-0"
+            className="size-8 bg-slate-50 hover:bg-purple-50 text-slate-600 hover:text-[#900EB0] border border-slate-200/80 transition rounded-xl flex items-center justify-center cursor-pointer shrink-0"
             title="প্রশ্ন সেট তালিকায় ফিরে যান"
           >
             <ChevronLeft className="size-4" />
           </button>
 
-          <div className="min-w-0 flex-1 space-y-1">
+          <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-[14px] sm:text-[15px] font-bold text-slate-800 tracking-tight truncate">
                 {activeSet?.examName} • {activeSet?.subjectName}
               </h1>
               <span className="px-2 py-0.5 rounded-full bg-[#900EB0]/10 text-[#720A7B] border border-[#900EB0]/20 text-[10px] font-bold shrink-0">
                 {categoryLabel}
-              </span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-slate-500 leading-snug">
-              <span className="shrink-0">
-                শ্রেণী: <strong className="text-slate-700">{classLabel}</strong>
               </span>
             </div>
           </div>

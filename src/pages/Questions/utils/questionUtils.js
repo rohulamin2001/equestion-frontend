@@ -101,6 +101,38 @@ export const EDUCATION_LEVEL_LABELS = {
   Alim: "আলিম (Alim)",
 };
 
+/**
+ * Groups raw level strings (English cognitive keys + DB metadata entries) by
+ * normalized display label so equivalent Bangla/English levels render as one badge.
+ */
+export function buildMergedLevelOptions(dynamicNames = []) {
+  const groups = new Map();
+  const orderedRaw = [...Object.keys(COGNITIVE_LEVEL_LABELS), ...dynamicNames];
+
+  for (const item of orderedRaw) {
+    const raw = item != null ? String(item).trim() : "";
+    if (!raw) continue;
+
+    const mapped =
+      COGNITIVE_LEVEL_LABELS[raw] || EDUCATION_LEVEL_LABELS[raw] || raw;
+    const label = mapped.normalize("NFC").trim();
+
+    if (!groups.has(label)) {
+      groups.set(label, { label, values: [] });
+    }
+    const entry = groups.get(label);
+    if (!entry.values.includes(raw)) {
+      entry.values.push(raw);
+    }
+    const normalizedRaw = raw.normalize("NFC");
+    if (!entry.values.includes(normalizedRaw)) {
+      entry.values.push(normalizedRaw);
+    }
+  }
+
+  return Array.from(groups.values());
+}
+
 export const MCQ_TYPE_LABELS = {
   Simple: "সাধারণ MCQ",
   MultipleCompletion: "বহুপদী সমাপ্তিসূচক",

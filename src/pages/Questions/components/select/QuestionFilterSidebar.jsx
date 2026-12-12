@@ -28,10 +28,9 @@ import {
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
-  COGNITIVE_LEVEL_LABELS,
   DIFFICULTY_BADGES,
-  EDUCATION_LEVEL_LABELS,
   MCQ_TYPE_LABELS,
+  buildMergedLevelOptions,
   extractQuestionMetadata,
   getQuestionMarks,
   toBnNumber,
@@ -166,12 +165,38 @@ export default function QuestionFilterSidebar({
   const [schoolSearch, setSchoolSearch] = useState("");
   const [specialTagSearch, setSpecialTagSearch] = useState("");
 
+  const mergedLevels = useMemo(
+    () =>
+      buildMergedLevelOptions(
+        (metadataOptions?.levels || []).map((l) => l.name),
+      ),
+    [metadataOptions?.levels],
+  );
+
+  const activeLevelCount = useMemo(
+    () =>
+      mergedLevels.filter((g) =>
+        g.values.some((v) => selectedLevels.includes(v)),
+      ).length,
+    [mergedLevels, selectedLevels],
+  );
+
+  const toggleMergedLevel = (groupValues) => {
+    setSelectedLevels((prev) => {
+      const isSelected = groupValues.some((v) => prev.includes(v));
+      if (isSelected) {
+        return prev.filter((v) => !groupValues.includes(v));
+      }
+      return Array.from(new Set([...prev, ...groupValues]));
+    });
+  };
+
   const activeFilterCount =
     (searchKeyword ? 1 : 0) +
     (uniqueMode ? 1 : 0) +
     selectedTopics.length +
     selectedDifficulties.length +
-    selectedLevels.length +
+    activeLevelCount +
     selectedBoards.length +
     selectedYears.length +
     selectedSchools.length +
@@ -206,12 +231,6 @@ export default function QuestionFilterSidebar({
     if (!q) return mergedSpecialTags;
     return mergedSpecialTags.filter((t) => t.toLowerCase().includes(q));
   }, [mergedSpecialTags, specialTagSearch]);
-
-  const mergedLevels = useMemo(() => {
-    const dynamicNames = (metadataOptions?.levels || []).map((l) => l.name);
-    const cognitiveKeys = Object.keys(COGNITIVE_LEVEL_LABELS);
-    return Array.from(new Set([...dynamicNames, ...cognitiveKeys]));
-  }, [metadataOptions?.levels]);
 
   const inspectedMeta = useMemo(
     () =>
@@ -621,9 +640,7 @@ export default function QuestionFilterSidebar({
               <FilterAccordionSection
                 title="কাঠিন্য ও লেভেল"
                 icon={Award}
-                badgeCount={
-                  selectedDifficulties.length + selectedLevels.length
-                }
+                badgeCount={selectedDifficulties.length + activeLevelCount}
                 defaultOpen={false}
               >
                 <div className="space-y-2">
@@ -659,26 +676,22 @@ export default function QuestionFilterSidebar({
                       লেভেল (মেটাডাটা / কগনিটিভ)
                     </span>
                     <div className="flex flex-wrap gap-1.5">
-                      {mergedLevels.map((lvl) => {
-                        const checked = selectedLevels.includes(lvl);
-                        const label =
-                          COGNITIVE_LEVEL_LABELS[lvl] ||
-                          EDUCATION_LEVEL_LABELS[lvl] ||
-                          lvl;
+                      {mergedLevels.map((group) => {
+                        const checked = group.values.some((v) =>
+                          selectedLevels.includes(v),
+                        );
                         return (
                           <button
-                            key={lvl}
+                            key={group.label}
                             type="button"
-                            onClick={() =>
-                              toggleArrayItem(setSelectedLevels, lvl)
-                            }
+                            onClick={() => toggleMergedLevel(group.values)}
                             className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer transition ${
                               checked
                                 ? "bg-indigo-600 text-white border-indigo-600"
                                 : "bg-indigo-50/60 text-indigo-800 border-indigo-200/70 hover:bg-indigo-100"
                             }`}
                           >
-                            {label}
+                            {group.label}
                           </button>
                         );
                       })}
@@ -802,15 +815,15 @@ export default function QuestionFilterSidebar({
             /* TAB 2: Inspected Question Full Metadata & Selected Cart Queue */
             <div className="space-y-4">
               {/* Inspected Question Full Authoring Metadata */}
-              <div className="border border-purple-200/80 bg-gradient-to-br from-purple-50/60 via-white to-white rounded-2xl p-3.5 space-y-3">
-                <div className="flex items-center justify-between gap-2 border-b border-purple-100 pb-2">
-                  <span className="text-xs font-bold text-[#720A7B] flex items-center gap-1.5">
-                    <Tag className="size-3.5" />
-                    প্রশ্নের পূর্ণ মেটাডাটা ও কীওয়ার্ড
+              <div className="border border-purple-200/70 bg-white rounded-2xl p-4 space-y-3.5 shadow-sm">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                  <span className="text-[13px] font-semibold text-slate-800 flex items-center gap-1.5">
+                    <Tag className="size-3.5 text-[#900EB0]" aria-hidden="true" />
+                    প্রশ্নের পূর্ণ মেটাডাটা
                   </span>
                   <div className="flex items-center gap-1.5 shrink-0">
                     {inspectedMeta?.institutionTypeLabel && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#900EB0]/10 text-[#900EB0] border border-[#900EB0]/20">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-normal bg-[#900EB0]/10 text-[#720A7B] border border-[#900EB0]/20">
                         {inspectedMeta.institutionTypeLabel}
                       </span>
                     )}
@@ -821,99 +834,116 @@ export default function QuestionFilterSidebar({
                           navigator.clipboard.writeText(inspectedMeta.uid);
                           toast.success(`#${inspectedMeta.uid} কপি করা হয়েছে`);
                         }}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-purple-100 text-[#720A7B] text-[10px] font-mono font-bold cursor-pointer hover:bg-purple-200 transition"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-50 text-[#720A7B] border border-purple-200/70 text-[11px] font-mono font-normal cursor-pointer hover:bg-purple-100 transition"
+                        title="প্রশ্ন আইডি কপি করুন"
                       >
-                        <Copy className="size-2.5" />#{inspectedMeta.uid}
+                        <Copy className="size-2.5" aria-hidden="true" />#
+                        {inspectedMeta.uid}
                       </button>
                     )}
                   </div>
                 </div>
 
                 {!inspectedQuestion || !inspectedMeta ? (
-                  <p className="text-xs text-slate-400 text-center py-4">
-                    বাম পাশের যেকোনো প্রশ্নের{" "}
-                    <strong className="text-slate-600">“মেটাডাটা”</strong>{" "}
-                    বাটনে ক্লিক করলে এখানে তার সব কীওয়ার্ড, বোর্ড, সাল ও স্কুল
-                    দেখাবে।
+                  <p className="text-xs text-slate-400 font-normal text-center py-4 leading-relaxed">
+                    বাম পাশের যেকোনো প্রশ্নের “মেটাডাটা” বাটনে ক্লিক করলে এখানে
+                    তার সব তথ্য, বোর্ড, সাল ও স্কুল দেখাবে।
                   </p>
                 ) : (
-                  <div className="space-y-2.5 text-xs">
-                    <p className="text-slate-700 font-semibold line-clamp-2 leading-snug bg-slate-50 px-2.5 py-2 rounded-xl border border-slate-200/70">
+                  <div className="space-y-3 text-xs font-normal">
+                    <p className="text-slate-700 font-normal line-clamp-2 leading-relaxed bg-slate-50/80 px-3 py-2 rounded-xl border border-slate-200/70">
                       {getQuestionHeadline(inspectedQuestion) ||
                         "নির্বাচিত প্রশ্ন"}
                     </p>
 
-                    <div className="grid grid-cols-2 gap-1.5 text-[11px]">
-                      <div className="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/60">
-                        <span className="text-slate-400 block text-[10px]">
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="px-3 py-2 rounded-xl bg-slate-50/80 border border-slate-200/60 space-y-0.5">
+                        <span className="text-slate-400 block text-[11px] font-normal">
                           শ্রেণি ও অধ্যায়
                         </span>
-                        <strong className="text-slate-800">
+                        <span className="text-slate-800 text-xs font-normal block">
                           {CLASSES_MAP.find(
                             (c) => c.value === inspectedQuestion.className,
                           )?.label || inspectedQuestion.className}{" "}
                           • অধ্যায় {toBnNumber(inspectedQuestion.chapterNumber)}
-                        </strong>
+                        </span>
                       </div>
-                      <div className="px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/60">
-                        <span className="text-slate-400 block text-[10px]">
+                      <div className="px-3 py-2 rounded-xl bg-slate-50/80 border border-slate-200/60 space-y-0.5">
+                        <span className="text-slate-400 block text-[11px] font-normal">
                           নম্বর ও কাঠিন্য
                         </span>
-                        <strong className="text-slate-800">
+                        <span className="text-slate-800 text-xs font-normal block">
                           {toBnNumber(inspectedMeta.marks)} নম্বর •{" "}
                           {inspectedMeta.difficultyMeta.label}
-                        </strong>
+                        </span>
                       </div>
                     </div>
 
-                    {inspectedMeta.categoryLabel && (
-                      <div className="text-[11px] flex items-center gap-1.5">
-                        <span className="font-bold text-slate-500 shrink-0">
-                          ক্যাটাগরি:
-                        </span>
-                        <span className="px-2 py-0.5 rounded bg-[#900EB0]/10 text-[#720A7B] border border-[#900EB0]/20 font-semibold">
-                          {inspectedMeta.categoryLabel}
-                        </span>
-                      </div>
-                    )}
+                    {(inspectedMeta.categoryLabel ||
+                      inspectedMeta.subjectName ||
+                      inspectedMeta.chapterName ||
+                      inspectedMeta.levelLabel) && (
+                      <div className="divide-y divide-slate-100 rounded-xl border border-slate-200/70 bg-slate-50/35 px-3">
+                        {inspectedMeta.categoryLabel && (
+                          <div className="grid grid-cols-[76px_1fr] items-center gap-2 py-2 text-xs">
+                            <span className="text-slate-500 font-normal">
+                              ক্যাটাগরি
+                            </span>
+                            <div>
+                              <span className="inline-flex px-2 py-0.5 rounded-md bg-[#900EB0]/10 text-[#720A7B] border border-[#900EB0]/20 text-[11px] font-normal">
+                                {inspectedMeta.categoryLabel}
+                              </span>
+                            </div>
+                          </div>
+                        )}
 
-                    {inspectedMeta.subjectName && (
-                      <div className="text-[11px] text-slate-600 flex items-baseline gap-1.5">
-                        <span className="font-bold text-slate-500 shrink-0">
-                          বই/বিষয়:{" "}
-                        </span>
-                        <span className="font-semibold text-slate-700">
-                          {inspectedMeta.subjectName}
-                        </span>
-                      </div>
-                    )}
+                        {inspectedMeta.subjectName && (
+                          <div className="grid grid-cols-[76px_1fr] items-baseline gap-2 py-2 text-xs">
+                            <span className="text-slate-500 font-normal">
+                              বই / বিষয়
+                            </span>
+                            <span className="text-slate-800 font-normal leading-snug">
+                              {inspectedMeta.subjectName}
+                            </span>
+                          </div>
+                        )}
 
-                    {inspectedMeta.chapterName && (
-                      <div className="text-[11px] text-slate-600">
-                        <span className="font-bold text-slate-500">অধ্যায়: </span>
-                        {inspectedMeta.chapterName}
-                      </div>
-                    )}
+                        {inspectedMeta.chapterName && (
+                          <div className="grid grid-cols-[76px_1fr] items-baseline gap-2 py-2 text-xs">
+                            <span className="text-slate-500 font-normal">
+                              অধ্যায়
+                            </span>
+                            <span className="text-slate-800 font-normal leading-snug">
+                              {inspectedMeta.chapterName}
+                            </span>
+                          </div>
+                        )}
 
-                    {inspectedMeta.levelLabel && (
-                      <div className="text-[11px]">
-                        <span className="font-bold text-slate-500">লেভেল: </span>
-                        <span className="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold">
-                          {inspectedMeta.levelLabel}
-                        </span>
+                        {inspectedMeta.levelLabel && (
+                          <div className="grid grid-cols-[76px_1fr] items-center gap-2 py-2 text-xs">
+                            <span className="text-slate-500 font-normal">
+                              লেভেল
+                            </span>
+                            <div>
+                              <span className="inline-flex px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200/80 text-[11px] font-normal">
+                                {inspectedMeta.levelLabel}
+                              </span>
+                            </div>
+                          </div>
+                        )}
                       </div>
                     )}
 
                     {inspectedMeta.boardYearPairs.length > 0 && (
-                      <div className="space-y-1">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase block">
+                      <div className="space-y-1.5 pt-0.5">
+                        <span className="text-[11px] font-normal text-slate-500 block">
                           বোর্ড ও সাল ইতিহাস
                         </span>
-                        <div className="flex flex-wrap gap-1">
+                        <div className="flex flex-wrap gap-1.5">
                           {inspectedMeta.boardYearPairs.map((by, idx) => (
                             <span
                               key={idx}
-                              className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold"
+                              className="px-2.5 py-1 rounded-lg bg-slate-100/90 text-slate-700 border border-slate-200/80 text-[11px] font-normal"
                             >
                               {by}
                             </span>
@@ -923,20 +953,23 @@ export default function QuestionFilterSidebar({
                     )}
 
                     {inspectedMeta.schools.length > 0 && (
-                      <div className="space-y-1">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase block">
+                      <div className="space-y-1.5 pt-0.5">
+                        <span className="text-[11px] font-normal text-slate-500 block">
                           শীর্ষস্থানীয় স্কুল
                         </span>
-                        <div className="flex flex-wrap gap-1">
+                        <div className="flex flex-wrap gap-1.5">
                           {inspectedMeta.schools.map((sch, idx) => (
                             <button
                               key={idx}
                               type="button"
                               onClick={() => onQuickTagFilter?.("school", sch)}
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 border border-sky-200 text-[11px] font-semibold hover:bg-sky-100 cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200/80 text-[11px] font-normal hover:bg-sky-100 transition cursor-pointer"
                             >
-                              <Building2 className="size-3" />
-                              {sch}
+                              <Building2
+                                className="size-3 shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>{sch}</span>
                             </button>
                           ))}
                         </div>
@@ -944,19 +977,24 @@ export default function QuestionFilterSidebar({
                     )}
 
                     {inspectedMeta.topics.length > 0 && (
-                      <div className="space-y-1">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase block">
-                          টপিকসমূহ (ক্লিক করে ফিল্টার করুন)
-                        </span>
-                        <div className="flex flex-wrap gap-1">
+                      <div className="space-y-1.5 pt-0.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-normal text-slate-500">
+                            টপিকসমূহ
+                          </span>
+                          <span className="text-[10px] font-normal text-slate-400">
+                            ক্লিক করে ফিল্টার করুন
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
                           {inspectedMeta.topics.map((tp, idx) => (
                             <button
                               key={idx}
                               type="button"
                               onClick={() => onQuickTagFilter?.("topic", tp)}
-                              className="px-2 py-0.5 rounded-md bg-[#900EB0]/10 text-[#720A7B] border border-[#900EB0]/20 text-[11px] font-semibold hover:bg-[#900EB0]/20 cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-purple-50 text-[#720A7B] border border-purple-200/80 text-[11px] font-normal hover:bg-purple-100 transition cursor-pointer"
                             >
-                              #{tp}
+                              {tp}
                             </button>
                           ))}
                         </div>
@@ -964,17 +1002,22 @@ export default function QuestionFilterSidebar({
                     )}
 
                     {inspectedMeta.specialSearches.length > 0 && (
-                      <div className="space-y-1">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase block">
-                          স্পেশাল সার্চ কীওয়ার্ড (ক্লিক করে ফিল্টার করুন)
-                        </span>
-                        <div className="flex flex-wrap gap-1">
+                      <div className="space-y-1.5 pt-0.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-normal text-slate-500">
+                            স্পেশাল সার্চ কীওয়ার্ড
+                          </span>
+                          <span className="text-[10px] font-normal text-slate-400">
+                            ক্লিক করে ফিল্টার করুন
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
                           {inspectedMeta.specialSearches.map((tag, idx) => (
                             <button
                               key={idx}
                               type="button"
                               onClick={() => onQuickTagFilter?.("special", tag)}
-                              className="px-2 py-0.5 rounded-md bg-violet-50 text-violet-800 border border-violet-200 text-[11px] font-semibold hover:bg-violet-100 cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-violet-50 text-violet-800 border border-violet-200/80 text-[11px] font-normal hover:bg-violet-100 transition cursor-pointer"
                             >
                               {tag}
                             </button>
