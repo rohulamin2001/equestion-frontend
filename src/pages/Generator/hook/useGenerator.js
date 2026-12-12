@@ -476,14 +476,15 @@ export const useGenerator = (mode = "manual") => {
     },
     onSuccess: (results) => {
       toast.success("প্রশ্ন সেট সফলভাবে তৈরি করা হয়েছে!");
+      const navOptions = { state: { justCreated: true } };
       if (results.length > 0) {
         const ids = results
           .map((r) => r.data?.questionSet?._id)
           .filter(Boolean)
           .join(",");
-        navigate(`/dashboard/questions?setId=${ids}`);
+        navigate(`/dashboard/questions?setId=${ids}`, navOptions);
       } else {
-        navigate("/dashboard/questions");
+        navigate("/dashboard/questions", navOptions);
       }
     },
     onError: (err) => {
