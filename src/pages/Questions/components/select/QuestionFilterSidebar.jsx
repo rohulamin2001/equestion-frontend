@@ -839,6 +839,17 @@ export default function QuestionFilterSidebar({
                       </div>
                     </div>
 
+                    {inspectedMeta.categoryLabel && (
+                      <div className="text-[11px] flex items-center gap-1.5">
+                        <span className="font-bold text-slate-500 shrink-0">
+                          ক্যাটাগরি:
+                        </span>
+                        <span className="px-2 py-0.5 rounded bg-[#900EB0]/10 text-[#720A7B] border border-[#900EB0]/20 font-semibold">
+                          {inspectedMeta.categoryLabel}
+                        </span>
+                      </div>
+                    )}
+
                     {inspectedMeta.subjectName && (
                       <div className="text-[11px] text-slate-600 flex items-baseline gap-1.5">
                         <span className="font-bold text-slate-500 shrink-0">

@@ -1,4 +1,5 @@
 // Utility functions for Questions pages and components
+import { getCategoryDisplayName } from "../../../constants/categories";
 
 export const parseBanglaNumber = (val) => {
   if (!val) return 0;
@@ -159,6 +160,7 @@ export function extractQuestionMetadata(q, availableChapters = []) {
   if (!q || typeof q !== "object") {
     return {
       uid: "",
+      categoryLabel: "",
       institutionTypeLabel: "",
       subjectName: "",
       schools: [],
@@ -235,6 +237,12 @@ export function extractQuestionMetadata(q, availableChapters = []) {
 
   return {
     uid: q.questionUid || "",
+    categoryLabel: q.category
+      ? getCategoryDisplayName(
+          q.category,
+          q.subjectId?.subjectName || q.subjectName,
+        ) || q.category
+      : "",
     institutionTypeLabel: INSTITUTION_TYPE_LABELS[rawInstType] || rawInstType,
     subjectName: q.subjectId?.subjectName || q.subjectName || "",
     schools,

@@ -1,5 +1,4 @@
 import RichTextRender from "@/components/RichTextRender";
-import { getCategoryDisplayName } from "@/constants/categories";
 import {
   BookOpenText,
   Calendar,
@@ -9,7 +8,6 @@ import {
   PanelRightOpen,
 } from "lucide-react";
 import { useState } from "react";
-import { toast } from "sonner";
 import { extractQuestionMetadata, toBnNumber } from "../../utils/questionUtils";
 import QuestionBodyContent from "./QuestionBodyContent";
 
@@ -18,7 +16,6 @@ import QuestionBodyContent from "./QuestionBodyContent";
  */
 function QuestionCardMetaBadges({
   question,
-  meta,
   isSelected,
   isAnswerVisible,
   isInspected,
@@ -27,12 +24,6 @@ function QuestionCardMetaBadges({
   onInspectQuestion,
   serialLabel,
 }) {
-  const catLabel =
-    getCategoryDisplayName(
-      question.category,
-      question.subjectId?.subjectName || question.subjectName,
-    ) || question.category;
-
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-black/[0.05]">
       {/* Left Badges */}
@@ -60,30 +51,10 @@ function QuestionCardMetaBadges({
             {serialLabel}
           </span>
         )}
-
-        {meta.uid && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              navigator.clipboard.writeText(meta.uid);
-              toast.success(`প্রশ্ন আইডি #${meta.uid} কপি করা হয়েছে`);
-            }}
-            className="bg-slate-100 hover:bg-slate-200/90 text-slate-700 border border-slate-200/90 px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider flex items-center gap-0.5 cursor-pointer transition"
-            title="প্রশ্ন আইডি কপি করতে ক্লিক করুন"
-          >
-            <span className="text-slate-400">#</span>
-            <span>{meta.uid}</span>
-          </button>
-        )}
       </div>
 
-      {/* Right Badges & Quick Actions */}
+      {/* Right Quick Actions */}
       <div className="flex items-center flex-wrap gap-1.5 text-[10px] sm:text-[11px] font-sans font-bold">
-        <span className="bg-[#900EB0]/8 text-[#900EB0] border border-[#900EB0]/20 px-2 py-0.5 rounded">
-          {catLabel}
-        </span>
-
         <button
           type="button"
           onClick={(e) => {
@@ -237,7 +208,6 @@ export default function QuestionBankCard({
               >
                 <QuestionCardMetaBadges
                   question={subQ}
-                  meta={subMeta}
                   isSelected={isSubSelected}
                   isAnswerVisible={isSubAnsVisible}
                   isInspected={inspectedQuestionId === subQ._id}
@@ -285,7 +255,6 @@ export default function QuestionBankCard({
     >
       <QuestionCardMetaBadges
         question={q}
-        meta={meta}
         isSelected={isSelected}
         isAnswerVisible={isAnsVisible}
         isInspected={inspectedQuestionId === q._id}
