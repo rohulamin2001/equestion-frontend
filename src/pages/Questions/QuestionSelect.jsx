@@ -1,12 +1,10 @@
 import { groupPassageQuestions } from "@/lib/questionUtils";
 import {
   BookOpen,
-  Filter,
   Info,
   Loader2,
   RotateCcw,
   SlidersHorizontal,
-  X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -138,7 +136,10 @@ export default function QuestionSelect() {
   }, [groupedBankItems]);
 
   const returnSetsParam =
-    searchParams.get("setIds") || searchParams.get("setId") || activeSetId || "";
+    searchParams.get("setIds") ||
+    searchParams.get("setId") ||
+    activeSetId ||
+    "";
 
   const handleSaveQuestions = async () => {
     if (!activeSetId) return;
@@ -260,9 +261,7 @@ export default function QuestionSelect() {
   const handleQuickTagFilter = useCallback(
     (type, value) => {
       const toggleVal = (setter) =>
-        setter((prev) =>
-          prev.includes(value) ? prev : [...prev, value],
-        );
+        setter((prev) => (prev.includes(value) ? prev : [...prev, value]));
 
       if (type === "topic") {
         toggleVal(setSelectedTopics);
@@ -278,111 +277,6 @@ export default function QuestionSelect() {
     },
     [setSelectedSchools, setSelectedTags, setSelectedTopics],
   );
-
-  // Active filter summary chips displayed above feed
-  const activeFilterChips = useMemo(() => {
-    const chips = [];
-    selectedChapters.forEach((chNum) => {
-      chips.push({
-        key: `ch-${chNum}`,
-        label: `অধ্যায় ${toBnNumber(chNum)}`,
-        onRemove: () =>
-          setSelectedChapters((prev) => prev.filter((c) => c !== chNum)),
-      });
-    });
-    selectedTopics.forEach((t) =>
-      chips.push({
-        key: `tp-${t}`,
-        label: `#${t}`,
-        onRemove: () =>
-          setSelectedTopics((prev) => prev.filter((x) => x !== t)),
-      }),
-    );
-    selectedTags.forEach((t) =>
-      chips.push({
-        key: `ss-${t}`,
-        label: t === "Exercise" ? "অনুশীলনী" : t,
-        onRemove: () =>
-          setSelectedTags((prev) => prev.filter((x) => x !== t)),
-      }),
-    );
-    selectedBoards.forEach((b) =>
-      chips.push({
-        key: `bd-${b}`,
-        label: b,
-        onRemove: () =>
-          setSelectedBoards((prev) => prev.filter((x) => x !== b)),
-      }),
-    );
-    selectedYears.forEach((y) =>
-      chips.push({
-        key: `yr-${y}`,
-        label: y,
-        onRemove: () =>
-          setSelectedYears((prev) => prev.filter((x) => x !== y)),
-      }),
-    );
-    selectedSchools.forEach((s) =>
-      chips.push({
-        key: `sch-${s}`,
-        label: s,
-        onRemove: () =>
-          setSelectedSchools((prev) => prev.filter((x) => x !== s)),
-      }),
-    );
-    selectedDifficulties.forEach((d) =>
-      chips.push({
-        key: `df-${d}`,
-        label: d === "Easy" ? "সহজ" : d === "Medium" ? "মধ্যম" : "কঠিন",
-        onRemove: () =>
-          setSelectedDifficulties((prev) => prev.filter((x) => x !== d)),
-      }),
-    );
-    selectedLevels.forEach((l) =>
-      chips.push({
-        key: `lv-${l}`,
-        label: l,
-        onRemove: () =>
-          setSelectedLevels((prev) => prev.filter((x) => x !== l)),
-      }),
-    );
-    if (hasImageOnly) {
-      chips.push({
-        key: "img-only",
-        label: "চিত্রযুক্ত প্রশ্ন",
-        onRemove: () => setHasImageOnly(false),
-      });
-    }
-    if (uniqueMode) {
-      chips.push({
-        key: "unique-mode",
-        label: "ইউনিক মোড",
-        onRemove: () => setUniqueMode(false),
-      });
-    }
-    return chips;
-  }, [
-    selectedChapters,
-    selectedTopics,
-    selectedTags,
-    selectedBoards,
-    selectedYears,
-    selectedSchools,
-    selectedDifficulties,
-    selectedLevels,
-    hasImageOnly,
-    uniqueMode,
-    setSelectedChapters,
-    setSelectedTopics,
-    setSelectedTags,
-    setSelectedBoards,
-    setSelectedYears,
-    setSelectedSchools,
-    setSelectedDifficulties,
-    setSelectedLevels,
-    setHasImageOnly,
-    setUniqueMode,
-  ]);
 
   if (loadingSets || !activeSet) {
     return (
@@ -431,199 +325,161 @@ export default function QuestionSelect() {
         />
 
         <div className="bg-white/75 backdrop-blur-md border border-slate-200/70 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
-            {/* Feed Sub-Header */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-xl bg-[#900EB0]/10 text-[#900EB0]">
-                  <BookOpen className="size-4" />
-                </span>
-                <div>
-                  <h2 className="text-sm sm:text-base font-bold text-slate-800">
-                    প্রশ্নব্যাংক থেকে প্রশ্ন নির্বাচন করুন
-                  </h2>
-                  <p className="text-[11px] text-slate-500">
-                    মোট{" "}
-                    <strong className="text-slate-700">
-                      {toBnNumber(totalBankCount)}
-                    </strong>{" "}
-                    টি অনুমোদিত প্রশ্ন পাওয়া গেছে (প্রদর্শিত:{" "}
-                    {toBnNumber(bankQuestions.length)} টি)
-                  </p>
-                </div>
+          {/* Feed Sub-Header */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div className="flex items-center gap-2">
+              <span className="p-1.5 rounded-xl bg-[#900EB0]/10 text-[#900EB0]">
+                <BookOpen className="size-4" />
+              </span>
+              <div>
+                <h2 className="text-sm sm:text-base font-bold text-slate-800">
+                  প্রশ্নব্যাংক থেকে প্রশ্ন নির্বাচন করুন
+                </h2>
               </div>
-
-              {isFetchingBank && !loadingBank && (
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#900EB0] bg-purple-50 px-2.5 py-1 rounded-full">
-                  <Loader2 className="size-3 animate-spin" />
-                  আপডেট হচ্ছে...
-                </span>
-              )}
             </div>
 
-            {/* Active Filter Chips Bar */}
-            {activeFilterChips.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 bg-purple-50/40 p-2.5 rounded-2xl border border-purple-100/80">
-                <span className="text-[11px] font-bold text-slate-500 flex items-center gap-1 mr-1">
-                  <Filter className="size-3 text-[#900EB0]" />
-                  সক্রিয়:
-                </span>
-                {activeFilterChips.map((chip) => (
-                  <button
-                    key={chip.key}
-                    type="button"
-                    onClick={chip.onRemove}
-                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-purple-200 text-[#720A7B] text-[11px] font-semibold hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 cursor-pointer transition"
-                  >
-                    <span>{chip.label}</span>
-                    <X className="size-3" />
-                  </button>
-                ))}
+            {isFetchingBank && !loadingBank && (
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#900EB0] bg-purple-50 px-2.5 py-1 rounded-full">
+                <Loader2 className="size-3 animate-spin" />
+                আপডেট হচ্ছে...
+              </span>
+            )}
+          </div>
+
+          {/* Question List States */}
+          {loadingBank ? (
+            <div className="h-72 flex flex-col items-center justify-center space-y-3">
+              <Loader2 className="h-7 w-7 animate-spin text-[#900EB0]" />
+              <p className="text-xs font-semibold text-slate-500">
+                প্রশ্নসমূহ লোড হচ্ছে...
+              </p>
+            </div>
+          ) : bankQuestions.length === 0 ? (
+            <div className="border border-dashed border-purple-200 bg-purple-50/20 p-10 sm:p-14 rounded-2xl text-center space-y-3">
+              <Info className="h-9 w-9 text-purple-300 mx-auto" />
+              <h3 className="text-sm font-bold text-slate-700">
+                এই ফিল্টারের সাথে কোনো প্রশ্ন পাওয়া যায়নি
+              </h3>
+              <p className="text-xs text-slate-500 max-w-md mx-auto">
+                {selectedChapters.length > 0
+                  ? "নির্বাচিত অধ্যায়গুলোতে পর্যাপ্ত প্রশ্ন না থাকলে সব অধ্যায় থেকে খুঁজে দেখতে পারেন।"
+                  : "দয়া করে অন্য কীওয়ার্ড, বোর্ড, টপিক বা স্পেশাল সার্চ ফিল্টার পরিবর্তন করুন।"}
+              </p>
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
                 {selectedChapters.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setSelectedChapters([])}
-                    className="ml-auto text-[11px] font-bold text-[#900EB0] hover:underline cursor-pointer px-2"
+                    className="px-4 py-2 rounded-xl bg-[#900EB0] hover:bg-[#720A7B] text-white text-xs font-bold cursor-pointer transition"
                   >
-                    সব অধ্যায় দেখুন
+                    সব অধ্যায় থেকে দেখুন
                   </button>
                 )}
+                <button
+                  type="button"
+                  onClick={resetAllFilters}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer transition"
+                >
+                  <RotateCcw className="size-3.5" />
+                  সব ফিল্টার রিসেট
+                </button>
               </div>
-            )}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {groupedBankItems.map((item, idx) => (
+                <QuestionBankCard
+                  key={
+                    item.isGroup
+                      ? `grp-${item.passageGroupId}`
+                      : `q-${item.question?._id}`
+                  }
+                  item={item}
+                  indexOffset={itemStartSerials[idx]}
+                  selectedIdsSet={selectedIdsSet}
+                  globalShowAnswers={globalShowAnswers}
+                  inspectedQuestionId={inspectedQuestion?._id || null}
+                  availableChapters={availableChapters}
+                  onToggleQuestion={handleToggleQuestion}
+                  onToggleGroup={handleToggleGroup}
+                  onInspectQuestion={handleInspectQuestion}
+                  onQuickTagFilter={handleQuickTagFilter}
+                />
+              ))}
 
-            {/* Question List States */}
-            {loadingBank ? (
-              <div className="h-72 flex flex-col items-center justify-center space-y-3">
-                <Loader2 className="h-7 w-7 animate-spin text-[#900EB0]" />
-                <p className="text-xs font-semibold text-slate-500">
-                  প্রশ্নসমূহ লোড হচ্ছে...
-                </p>
-              </div>
-            ) : bankQuestions.length === 0 ? (
-              <div className="border border-dashed border-purple-200 bg-purple-50/20 p-10 sm:p-14 rounded-2xl text-center space-y-3">
-                <Info className="h-9 w-9 text-purple-300 mx-auto" />
-                <h3 className="text-sm font-bold text-slate-700">
-                  এই ফিল্টারের সাথে কোনো প্রশ্ন পাওয়া যায়নি
-                </h3>
-                <p className="text-xs text-slate-500 max-w-md mx-auto">
-                  {selectedChapters.length > 0
-                    ? "নির্বাচিত অধ্যায়গুলোতে পর্যাপ্ত প্রশ্ন না থাকলে সব অধ্যায় থেকে খুঁজে দেখতে পারেন।"
-                    : "দয়া করে অন্য কীওয়ার্ড, বোর্ড, টপিক বা স্পেশাল সার্চ ফিল্টার পরিবর্তন করুন।"}
-                </p>
-                <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
-                  {selectedChapters.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedChapters([])}
-                      className="px-4 py-2 rounded-xl bg-[#900EB0] hover:bg-[#720A7B] text-white text-xs font-bold cursor-pointer transition"
-                    >
-                      সব অধ্যায় থেকে দেখুন
-                    </button>
-                  )}
+              {hasMoreBankQuestions && (
+                <div className="pt-3 flex justify-center">
                   <button
                     type="button"
-                    onClick={resetAllFilters}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer transition"
+                    disabled={isFetchingNextBankPage}
+                    onClick={() => fetchNextBankPage()}
+                    className="px-7 py-2.5 bg-purple-50 hover:bg-[#900EB0] text-[#720A7B] hover:text-white border border-purple-200 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-2xs"
                   >
-                    <RotateCcw className="size-3.5" />
-                    সব ফিল্টার রিসেট
+                    {isFetchingNextBankPage && (
+                      <Loader2 className="size-3.5 animate-spin" />
+                    )}
+                    <span>আরও প্রশ্ন লোড করুন</span>
                   </button>
                 </div>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                {groupedBankItems.map((item, idx) => (
-                  <QuestionBankCard
-                    key={
-                      item.isGroup
-                        ? `grp-${item.passageGroupId}`
-                        : `q-${item.question?._id}`
-                    }
-                    item={item}
-                    indexOffset={itemStartSerials[idx]}
-                    selectedIdsSet={selectedIdsSet}
-                    globalShowAnswers={globalShowAnswers}
-                    inspectedQuestionId={inspectedQuestion?._id || null}
-                    availableChapters={availableChapters}
-                    onToggleQuestion={handleToggleQuestion}
-                    onToggleGroup={handleToggleGroup}
-                    onInspectQuestion={handleInspectQuestion}
-                    onQuickTagFilter={handleQuickTagFilter}
-                  />
-                ))}
-
-                {hasMoreBankQuestions && (
-                  <div className="pt-3 flex justify-center">
-                    <button
-                      type="button"
-                      disabled={isFetchingNextBankPage}
-                      onClick={() => fetchNextBankPage()}
-                      className="px-7 py-2.5 bg-purple-50 hover:bg-[#900EB0] text-[#720A7B] hover:text-white border border-purple-200 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-2xs"
-                    >
-                      {isFetchingNextBankPage && (
-                        <Loader2 className="size-3.5 animate-spin" />
-                      )}
-                      <span>আরও প্রশ্ন লোড করুন</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          )}
         </div>
+      </div>
 
-        {/* Right Fixed-Height Docked Sidebar: Filters & Metadata Inspector */}
-        <QuestionFilterSidebar
-          className={
-            showMobileSidebar
-              ? "block px-4 pt-3 lg:p-0 order-2"
-              : "hidden lg:block lg:order-2"
-          }
-          activeTab={sidebarTab}
-            onChangeTab={setSidebarTab}
-            activeSet={activeSet}
-            searchKeyword={searchKeyword}
-            setSearchKeyword={setSearchKeyword}
-            sortOrder={sortOrder}
-            setSortOrder={setSortOrder}
-            uniqueMode={uniqueMode}
-            setUniqueMode={setUniqueMode}
-            selectedChapters={selectedChapters}
-            setSelectedChapters={setSelectedChapters}
-            setChapterNumbers={setChapterNumbers}
-            selectedTopics={selectedTopics}
-            setSelectedTopics={setSelectedTopics}
-            selectedDifficulties={selectedDifficulties}
-            setSelectedDifficulties={setSelectedDifficulties}
-            selectedLevels={selectedLevels}
-            setSelectedLevels={setSelectedLevels}
-            selectedBoards={selectedBoards}
-            setSelectedBoards={setSelectedBoards}
-            selectedYears={selectedYears}
-            setSelectedYears={setSelectedYears}
-            selectedSchools={selectedSchools}
-            setSelectedSchools={setSelectedSchools}
-            selectedTags={selectedTags}
-            setSelectedTags={setSelectedTags}
-            selectedMcqTypes={selectedMcqTypes}
-            setSelectedMcqTypes={setSelectedMcqTypes}
-            selectedCategories={selectedCategories}
-            setSelectedCategories={setSelectedCategories}
-            hasImageOnly={hasImageOnly}
-            setHasImageOnly={setHasImageOnly}
-            resetAllFilters={resetAllFilters}
-            metadataOptions={metadataOptions}
-            availableChapters={availableChapters}
-            availableTopics={availableTopics}
-            allowedSubjectCategories={allowedSubjectCategories}
-            totalBankCount={totalBankCount}
-            selectedQuestions={selectedQuestions}
-            inspectedQuestion={inspectedQuestion}
-            onReorderSelected={handleReorderSelected}
-            onRemoveSelected={handleRemoveSelected}
-            onClearSelected={() => setSelectedQuestions([])}
-            onInspectQuestion={handleInspectQuestion}
-            onQuickTagFilter={handleQuickTagFilter}
-          />
+      {/* Right Fixed-Height Docked Sidebar: Filters & Metadata Inspector */}
+      <QuestionFilterSidebar
+        className={
+          showMobileSidebar
+            ? "block px-4 pt-3 lg:p-0 order-2"
+            : "hidden lg:block lg:order-2"
+        }
+        activeTab={sidebarTab}
+        onChangeTab={setSidebarTab}
+        activeSet={activeSet}
+        searchKeyword={searchKeyword}
+        setSearchKeyword={setSearchKeyword}
+        sortOrder={sortOrder}
+        setSortOrder={setSortOrder}
+        uniqueMode={uniqueMode}
+        setUniqueMode={setUniqueMode}
+        selectedChapters={selectedChapters}
+        setSelectedChapters={setSelectedChapters}
+        setChapterNumbers={setChapterNumbers}
+        selectedTopics={selectedTopics}
+        setSelectedTopics={setSelectedTopics}
+        selectedDifficulties={selectedDifficulties}
+        setSelectedDifficulties={setSelectedDifficulties}
+        selectedLevels={selectedLevels}
+        setSelectedLevels={setSelectedLevels}
+        selectedBoards={selectedBoards}
+        setSelectedBoards={setSelectedBoards}
+        selectedYears={selectedYears}
+        setSelectedYears={setSelectedYears}
+        selectedSchools={selectedSchools}
+        setSelectedSchools={setSelectedSchools}
+        selectedTags={selectedTags}
+        setSelectedTags={setSelectedTags}
+        selectedMcqTypes={selectedMcqTypes}
+        setSelectedMcqTypes={setSelectedMcqTypes}
+        selectedCategories={selectedCategories}
+        setSelectedCategories={setSelectedCategories}
+        hasImageOnly={hasImageOnly}
+        setHasImageOnly={setHasImageOnly}
+        resetAllFilters={resetAllFilters}
+        metadataOptions={metadataOptions}
+        availableChapters={availableChapters}
+        availableTopics={availableTopics}
+        allowedSubjectCategories={allowedSubjectCategories}
+        totalBankCount={totalBankCount}
+        selectedQuestions={selectedQuestions}
+        inspectedQuestion={inspectedQuestion}
+        onReorderSelected={handleReorderSelected}
+        onRemoveSelected={handleRemoveSelected}
+        onClearSelected={() => setSelectedQuestions([])}
+        onInspectQuestion={handleInspectQuestion}
+        onQuickTagFilter={handleQuickTagFilter}
+      />
 
       {/* Modern Preview, Arrange & Save Confirmation Modal */}
       <QuestionPreviewModal
