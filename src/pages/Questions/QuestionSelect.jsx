@@ -42,6 +42,10 @@ export default function QuestionSelect() {
     setSearchKeyword,
     uniqueMode,
     setUniqueMode,
+    excludedSetIds,
+    setExcludedSetIds,
+    uniqueEligibleSets,
+    loadingUniqueSets,
     selectedChapters,
     setSelectedChapters,
     setChapterNumbers,
@@ -440,6 +444,10 @@ export default function QuestionSelect() {
         setSortOrder={setSortOrder}
         uniqueMode={uniqueMode}
         setUniqueMode={setUniqueMode}
+        excludedSetIds={excludedSetIds}
+        setExcludedSetIds={setExcludedSetIds}
+        uniqueEligibleSets={uniqueEligibleSets}
+        loadingUniqueSets={loadingUniqueSets}
         selectedChapters={selectedChapters}
         setSelectedChapters={setSelectedChapters}
         setChapterNumbers={setChapterNumbers}

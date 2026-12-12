@@ -17,6 +17,7 @@ import {
   Image as ImageIcon,
   Layers,
   ListOrdered,
+  Loader2,
   RotateCcw,
   School,
   Search,
@@ -125,6 +126,10 @@ export default function QuestionFilterSidebar({
   setSortOrder,
   uniqueMode,
   setUniqueMode,
+  excludedSetIds = [],
+  setExcludedSetIds,
+  uniqueEligibleSets = [],
+  loadingUniqueSets = false,
   selectedChapters,
   setSelectedChapters,
   setChapterNumbers,
@@ -231,6 +236,14 @@ export default function QuestionFilterSidebar({
     if (!q) return mergedSpecialTags;
     return mergedSpecialTags.filter((t) => t.toLowerCase().includes(q));
   }, [mergedSpecialTags, specialTagSearch]);
+
+  const selectableUniqueSetIds = useMemo(
+    () =>
+      uniqueEligibleSets
+        .filter((s) => (s.questions?.length || 0) > 0)
+        .map((s) => s._id),
+    [uniqueEligibleSets],
+  );
 
   const inspectedMeta = useMemo(
     () =>
@@ -353,7 +366,7 @@ export default function QuestionFilterSidebar({
               </div>
 
               {/* Unique Mode Card */}
-              <div className="border border-purple-200/60 bg-purple-50/40 p-3 rounded-2xl space-y-1.5">
+              <div className="border border-purple-200/60 bg-purple-50/40 p-3 rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                     <Sparkles className="size-3.5 text-[#900EB0]" />
@@ -361,6 +374,8 @@ export default function QuestionFilterSidebar({
                   </span>
                   <button
                     type="button"
+                    role="switch"
+                    aria-checked={uniqueMode}
                     onClick={() => setUniqueMode((v) => !v)}
                     className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
                       uniqueMode ? "bg-[#900EB0]" : "bg-slate-300"
@@ -373,10 +388,111 @@ export default function QuestionFilterSidebar({
                     />
                   </button>
                 </div>
-                <p className="text-[11px] text-slate-500 leading-snug">
-                  আপনার আগের তৈরি প্রশ্নসেটগুলোতে ব্যবহৃত প্রশ্ন বাদ দিয়ে শুধুমাত্র
-                  নতুন প্রশ্ন দেখাবে।
+                <p className="text-[11px] text-slate-500 font-normal leading-snug">
+                  নির্বাচিত প্রশ্নসেটগুলোর প্রশ্ন বাদ দিয়ে বাকি প্রশ্ন দেখাবে।
                 </p>
+
+                {uniqueMode && (
+                  <div className="pt-2 border-t border-purple-200/50 space-y-2">
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="text-slate-600 font-normal">
+                        বাদ দেওয়ার সেট ({toBnNumber(excludedSetIds.length)} /{" "}
+                        {toBnNumber(selectableUniqueSetIds.length)})
+                      </span>
+                      {selectableUniqueSetIds.length > 0 && (
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExcludedSetIds?.(selectableUniqueSetIds)
+                            }
+                            className="text-[10px] font-normal text-[#720A7B] hover:underline cursor-pointer"
+                          >
+                            সবগুলো
+                          </button>
+                          <span className="text-slate-300">•</span>
+                          <button
+                            type="button"
+                            onClick={() => setExcludedSetIds?.([])}
+                            className="text-[10px] font-normal text-slate-500 hover:underline cursor-pointer"
+                          >
+                            সব বাদ
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    {loadingUniqueSets ? (
+                      <div className="py-3 flex items-center justify-center gap-1.5 text-[11px] text-slate-500 font-normal">
+                        <Loader2
+                          className="size-3.5 animate-spin text-[#900EB0]"
+                          aria-hidden="true"
+                        />
+                        <span>প্রশ্ন সেট লোড হচ্ছে...</span>
+                      </div>
+                    ) : uniqueEligibleSets.length === 0 ? (
+                      <p className="text-[11px] text-slate-400 font-normal py-2 text-center bg-white/60 rounded-xl border border-dashed border-slate-200">
+                        এই শ্রেণি ও বিষয়ে পূর্বের কোনো প্রশ্ন সেট নেই।
+                      </p>
+                    ) : (
+                      <div className="space-y-1.5 max-h-44 overflow-y-auto pr-1">
+                        {uniqueEligibleSets.map((set) => {
+                          const qCount = set.questions?.length || 0;
+                          const checked = excludedSetIds.includes(set._id);
+                          return (
+                            <button
+                              key={set._id}
+                              type="button"
+                              role="checkbox"
+                              aria-checked={checked}
+                              disabled={qCount === 0}
+                              onClick={() =>
+                                setExcludedSetIds &&
+                                toggleArrayItem(setExcludedSetIds, set._id)
+                              }
+                              className={`w-full px-2.5 py-2 rounded-xl border text-left text-xs font-normal flex items-center gap-2 transition ${
+                                qCount === 0
+                                  ? "bg-slate-50/70 border-slate-200/60 text-slate-400 cursor-not-allowed opacity-70"
+                                  : checked
+                                    ? "bg-[#900EB0]/10 border-[#900EB0]/35 text-[#720A7B] cursor-pointer"
+                                    : "bg-white border-slate-200/80 text-slate-700 hover:bg-purple-50/40 hover:border-purple-200 cursor-pointer"
+                              }`}
+                            >
+                              <span
+                                className={`size-4 rounded border flex items-center justify-center shrink-0 transition ${
+                                  checked
+                                    ? "bg-[#900EB0] border-[#900EB0] text-white"
+                                    : "bg-white border-slate-300"
+                                }`}
+                              >
+                                {checked && (
+                                  <Check
+                                    className="size-3 stroke-[3]"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                              </span>
+                              <span className="flex-1 truncate">
+                                {set.examName}
+                              </span>
+                              <span
+                                className={`text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${
+                                  checked
+                                    ? "bg-[#900EB0]/15 text-[#720A7B]"
+                                    : "bg-slate-100 text-slate-500"
+                                }`}
+                              >
+                                {qCount === 0
+                                  ? "খালি"
+                                  : `${toBnNumber(qCount)} টি`}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Chapters & Syllabus Topics */}

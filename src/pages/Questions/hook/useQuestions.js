@@ -28,6 +28,10 @@ export function useQuestions() {
   const [searchKeyword, setSearchKeyword] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [uniqueMode, setUniqueMode] = useState(false);
+  const [excludedSetsOverride, setExcludedSetsOverride] = useState({
+    setId: null,
+    ids: [],
+  });
   const [chapterFilterOverride, setChapterFilterOverride] = useState({
     setId: null,
     chapters: null,
@@ -152,6 +156,47 @@ export function useQuestions() {
     [activeSetId, selectedChapters],
   );
 
+  const excludedSetIds = useMemo(
+    () =>
+      excludedSetsOverride.setId === activeSetId
+        ? excludedSetsOverride.ids
+        : [],
+    [excludedSetsOverride, activeSetId],
+  );
+
+  const setExcludedSetIds = useCallback(
+    (updater) => {
+      const next =
+        typeof updater === "function" ? updater(excludedSetIds) : updater;
+      setExcludedSetsOverride({ setId: activeSetId, ids: next });
+    },
+    [activeSetId, excludedSetIds],
+  );
+
+  // Fetch user's previously created question sets when Unique Mode is enabled
+  const userQuestionSetsQuery = useQuery({
+    queryKey: ["userQuestionSetsForUnique"],
+    queryFn: async () => {
+      const res = await apiClient.get("/question-sets");
+      return res.data.questionSets || [];
+    },
+    enabled: Boolean(uniqueMode && activeSet),
+    staleTime: 60 * 1000,
+  });
+
+  const uniqueEligibleSets = useMemo(() => {
+    if (!activeSet) return [];
+    const targetSubId = String(
+      activeSet.subjectId?._id || activeSet.subjectId || "",
+    );
+    return (userQuestionSetsQuery.data || []).filter((s) => {
+      if (!s || String(s._id) === String(activeSetId)) return false;
+      if (s.className !== activeSet.className) return false;
+      const sSubId = String(s.subjectId?._id || s.subjectId || "");
+      return Boolean(targetSubId) && sSubId === targetSubId;
+    });
+  }, [activeSet, activeSetId, userQuestionSetsQuery.data]);
+
   const availableTopics = useMemo(() => {
     const topicSet = new Set();
     const targetChapters =
@@ -178,6 +223,7 @@ export function useQuestions() {
     setSearchKeyword("");
     setDebouncedSearch("");
     setUniqueMode(false);
+    setExcludedSetsOverride({ setId: activeSetId, ids: [] });
     setChapterFilterOverride({ setId: activeSetId, chapters: setChapterNumbers });
     setSelectedTopics([]);
     setSelectedDifficulties([]);
@@ -202,6 +248,7 @@ export function useQuestions() {
       activeSet?.category,
       debouncedSearch,
       uniqueMode,
+      uniqueMode ? excludedSetIds : [],
       selectedChapters,
       selectedTopics,
       selectedDifficulties,
@@ -234,6 +281,7 @@ export function useQuestions() {
       if (uniqueMode) {
         params.uniqueOnly = "true";
         params.excludeSetId = activeSetId;
+        params.excludeFromSetIds = JSON.stringify(excludedSetIds);
       }
       if (selectedChapters.length > 0) {
         params.chapters = selectedChapters.join(",");
@@ -305,6 +353,7 @@ export function useQuestions() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["questionSets", setIds] });
+      queryClient.invalidateQueries({ queryKey: ["userQuestionSetsForUnique"] });
     },
   });
 
@@ -316,6 +365,7 @@ export function useQuestions() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["questionSets", setIds] });
+      queryClient.invalidateQueries({ queryKey: ["userQuestionSetsForUnique"] });
     },
   });
 
@@ -350,6 +400,10 @@ export function useQuestions() {
     setSearchKeyword,
     uniqueMode,
     setUniqueMode,
+    excludedSetIds,
+    setExcludedSetIds,
+    uniqueEligibleSets,
+    loadingUniqueSets: userQuestionSetsQuery.isLoading,
     selectedChapters,
     setSelectedChapters,
     setChapterNumbers,
