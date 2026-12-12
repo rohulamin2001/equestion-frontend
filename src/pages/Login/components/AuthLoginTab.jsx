@@ -4,6 +4,7 @@ import {
   EyeOff,
   Loader2,
   Lock,
+  LogIn,
   Smartphone,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -156,8 +157,8 @@ export function AuthLoginTab({
                 </>
               ) : (
                 <>
+                  <LogIn className="h-[18px] w-[18px]" />
                   <span>লগইন করুন</span>
-                  <ArrowRight className="h-[18px] w-[18px]" />
                 </>
               )}
             </button>

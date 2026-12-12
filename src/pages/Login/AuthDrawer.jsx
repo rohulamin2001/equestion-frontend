@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { LogIn, UserPlus, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import Sms2FALoginModal from "../../components/auth/Sms2FALoginModal";
@@ -277,7 +277,10 @@ export default function AuthDrawer() {
                             }}
                           />
                         )}
-                        <span className="relative z-10">লগইন</span>
+                        <span className="relative z-10 inline-flex items-center justify-center gap-1.5">
+                          <LogIn className="size-4" />
+                          <span>লগইন</span>
+                        </span>
                       </button>
                       <button
                         type="button"
@@ -310,7 +313,10 @@ export default function AuthDrawer() {
                             }}
                           />
                         )}
-                        <span className="relative z-10">নতুন একাউন্ট</span>
+                        <span className="relative z-10 inline-flex items-center justify-center gap-1.5">
+                          <UserPlus className="size-4" />
+                          <span>নতুন একাউন্ট</span>
+                        </span>
                       </button>
                     </div>
                   )}

@@ -1,28 +1,60 @@
 import { ExternalLink, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
+
+const STORAGE_PREFIX = "sp_campaign_popup_dismissed:";
+const dismissedFallbackKeys = new Set();
+
+function getPopupStorageKey(imageUrl) {
+  return `${STORAGE_PREFIX}${imageUrl || "default"}`;
+}
+
+function isPopupDismissedInSession(storageKey) {
+  if (dismissedFallbackKeys.has(storageKey)) return true;
+  if (typeof window === "undefined") return false;
+  try {
+    return window.sessionStorage.getItem(storageKey) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markPopupDismissedInSession(storageKey) {
+  dismissedFallbackKeys.add(storageKey);
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(storageKey, "1");
+  } catch {
+    // Ignore storage quota/privacy mode errors; in-memory fallback already updated.
+  }
+}
 
 export default function CampaignPopupModal({
   modal,
   isOpen: controlledIsOpen,
   onClose,
 }) {
-  const [dismissed, setDismissed] = useState(false);
+  const [dismissedKey, setDismissedKey] = useState(null);
 
   const isControlled = controlledIsOpen !== undefined;
-  // If controlled (e.g. test preview), use controlledIsOpen.
-  // If uncontrolled (live website), show if active, has image, and not dismissed yet.
+  const storageKey = getPopupStorageKey(modal?.imageUrl);
+  const alreadyDismissed =
+    dismissedKey === storageKey || isPopupDismissedInSession(storageKey);
+
+  // If controlled (e.g. admin preview), use controlledIsOpen.
+  // If uncontrolled (live website), show once per session if active and not dismissed.
   const isOpen = isControlled
     ? Boolean(controlledIsOpen)
-    : Boolean(modal?.isActive && modal?.imageUrl && !dismissed);
+    : Boolean(modal?.isActive && modal?.imageUrl && !alreadyDismissed);
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     if (!isControlled) {
-      setDismissed(true);
+      markPopupDismissedInSession(storageKey);
+      setDismissedKey(storageKey);
     }
     onClose?.();
-  };
+  }, [isControlled, onClose, storageKey]);
 
   // Sync external DOM and listeners only when modal is open
   useEffect(() => {
@@ -41,7 +73,7 @@ export default function CampaignPopupModal({
       window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
-  }, [isOpen]);
+  }, [isOpen, handleClose]);
 
   if (typeof document === "undefined" || !modal || !modal.imageUrl || !isOpen) {
     return null;

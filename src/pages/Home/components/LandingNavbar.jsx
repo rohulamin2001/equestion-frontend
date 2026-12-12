@@ -1,4 +1,4 @@
-import { Menu, X } from "lucide-react";
+import { LayoutDashboard, LogIn, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useUserContext } from "../../../context/UserContext";
@@ -118,7 +118,17 @@ export default function LandingNavbar({ onLogin }) {
             onClick={handleAuthAction}
             className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-5 py-2 text-sm font-bold text-white shadow-soft transition-all hover:opacity-95 active:scale-[0.98] cursor-pointer font-bengali bg-[var(--purple-600)] hover:bg-[var(--purple-700)]"
           >
-            {isDashboardUser ? "ড্যাশবোর্ড" : "লগইন"}
+            {isDashboardUser ? (
+              <>
+                <LayoutDashboard className="size-4" />
+                <span>ড্যাশবোর্ড</span>
+              </>
+            ) : (
+              <>
+                <LogIn className="size-4" />
+                <span>লগইন</span>
+              </>
+            )}
           </button>
         </div>
 
@@ -169,9 +179,19 @@ export default function LandingNavbar({ onLogin }) {
                 setOpen(false);
                 handleAuthAction();
               }}
-              className="w-full min-h-11 rounded-xl text-sm font-bold text-white font-bengali cursor-pointer bg-[var(--purple-600)] hover:bg-[var(--purple-700)]"
+              className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-xl text-sm font-bold text-white font-bengali cursor-pointer bg-[var(--purple-600)] hover:bg-[var(--purple-700)]"
             >
-              {isDashboardUser ? "ড্যাশবোর্ড" : "লগইন"}
+              {isDashboardUser ? (
+                <>
+                  <LayoutDashboard className="size-4" />
+                  <span>ড্যাশবোর্ড</span>
+                </>
+              ) : (
+                <>
+                  <LogIn className="size-4" />
+                  <span>লগইন</span>
+                </>
+              )}
             </button>
           </div>
         </div>

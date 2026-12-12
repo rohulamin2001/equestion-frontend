@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, UserPlus } from "lucide-react";
 import { PrimaryButton, SecondaryButton } from "./ui";
 
 export default function CTASection({ onDemo, onSubscribe }) {
@@ -34,6 +34,7 @@ export default function CTASection({ onDemo, onSubscribe }) {
             style={{ background: "var(--primary-foreground)", color: "var(--purple-900)" }}
             onClick={onSubscribe}
           >
+            <UserPlus className="size-4" />
             রেজিস্ট্রেশন করুন
             <ArrowRight className="size-4" />
           </PrimaryButton>

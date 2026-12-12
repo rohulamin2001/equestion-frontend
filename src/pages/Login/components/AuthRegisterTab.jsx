@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Smartphone,
   User,
+  UserPlus,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -260,7 +261,7 @@ export function AuthRegisterTab({
               {loading ? (
                 <><Loader2 className="h-5 w-5 animate-spin" /><span>সম্পন্ন হচ্ছে...</span></>
               ) : (
-                <><span>নিবন্ধন সম্পন্ন করুন</span><ArrowRight className="h-[18px] w-[18px]" /></>
+                <><UserPlus className="h-[18px] w-[18px]" /><span>নিবন্ধন সম্পন্ন করুন</span></>
               )}
             </button>
           </motion.form>
