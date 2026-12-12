@@ -2,7 +2,6 @@ import { getCategoryDisplayName } from "@/constants/categories";
 import { CLASSES_MAP } from "@/constants/classes";
 import { Check, ChevronLeft, Eye, EyeOff, Loader2, Save } from "lucide-react";
 import {
-  getChapterNames,
   getQuestionMarks,
   toBnNumber,
 } from "../../utils/questionUtils";
@@ -13,7 +12,6 @@ import {
  */
 export default function QuestionSelectHeader({
   activeSet,
-  syllabusList,
   selectedQuestions,
   allShownSelected,
   hasVisibleQuestions,
@@ -47,7 +45,6 @@ export default function QuestionSelectHeader({
       : getCategoryDisplayName(activeSet?.category, activeSet?.subjectName) ||
         activeSet?.category ||
         "";
-  const chapterText = activeSet ? getChapterNames(activeSet, syllabusList) : "";
 
   return (
     <div className="bg-white/95 backdrop-blur-xl border border-purple-200/70 rounded-2xl p-3.5 sm:px-4 sm:py-3.5 shadow-sm space-y-2.5 font-bengali">
@@ -77,12 +74,6 @@ export default function QuestionSelectHeader({
               <span className="shrink-0">
                 শ্রেণী: <strong className="text-slate-700">{classLabel}</strong>
               </span>
-              {chapterText && (
-                <span className="truncate max-w-full sm:max-w-lg" title={chapterText}>
-                  <span className="text-slate-300 mr-2">•</span>
-                  অধ্যায়: <strong className="text-slate-700">{chapterText}</strong>
-                </span>
-              )}
             </div>
           </div>
         </div>

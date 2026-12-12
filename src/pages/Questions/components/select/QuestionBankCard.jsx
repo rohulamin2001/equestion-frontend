@@ -1,17 +1,12 @@
 import RichTextRender from "@/components/RichTextRender";
 import { getCategoryDisplayName } from "@/constants/categories";
-import { CLASSES_MAP } from "@/constants/classes";
-import QuestionMetadataTooltip from "@/pages/MyQuestions/components/QuestionMetadataTooltip";
 import {
   BookOpenText,
-  Building2,
   Calendar,
   Check,
   Eye,
   EyeOff,
-  Hash,
   PanelRightOpen,
-  Tag,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -24,7 +19,6 @@ import QuestionBodyContent from "./QuestionBodyContent";
 function QuestionCardMetaBadges({
   question,
   meta,
-  classLabel,
   isSelected,
   isAnswerVisible,
   isInspected,
@@ -82,15 +76,6 @@ function QuestionCardMetaBadges({
             <span>{meta.uid}</span>
           </button>
         )}
-
-        {question.chapterNumber !== undefined &&
-          question.chapterNumber !== null && (
-            <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200/70 text-[10px]">
-              অধ্যায় {toBnNumber(question.chapterNumber)}
-            </span>
-          )}
-
-        <QuestionMetadataTooltip question={question} classLabel={classLabel} />
       </div>
 
       {/* Right Badges & Quick Actions */}
@@ -98,18 +83,6 @@ function QuestionCardMetaBadges({
         <span className="bg-[#900EB0]/8 text-[#900EB0] border border-[#900EB0]/20 px-2 py-0.5 rounded">
           {catLabel}
         </span>
-
-        <span
-          className={`px-2 py-0.5 rounded border ${meta.difficultyMeta.className}`}
-        >
-          {meta.difficultyMeta.label}
-        </span>
-
-        {meta.levelLabel && (
-          <span className="px-2 py-0.5 rounded border bg-indigo-50 text-indigo-700 border-indigo-200/70">
-            {meta.levelLabel}
-          </span>
-        )}
 
         <button
           type="button"
@@ -153,16 +126,10 @@ function QuestionCardMetaBadges({
 }
 
 /**
- * Clickable footer chips summarizing author-attached Board/Year, School, Topics & Special Keywords.
+ * Footer chips showing Board & Year history on the question card.
  */
-function QuestionKeywordFooter({ meta, onQuickTagFilter }) {
-  const hasFooterItems =
-    meta.boardYearPairs.length > 0 ||
-    meta.schools.length > 0 ||
-    meta.topics.length > 0 ||
-    meta.specialSearches.length > 0;
-
-  if (!hasFooterItems) return null;
+function QuestionKeywordFooter({ meta }) {
+  if (!meta.boardYearPairs || meta.boardYearPairs.length === 0) return null;
 
   return (
     <div className="pt-2.5 border-t border-black/[0.05] flex flex-wrap items-center gap-1.5 text-[10px] sm:text-[11px] font-sans">
@@ -174,54 +141,6 @@ function QuestionKeywordFooter({ meta, onQuickTagFilter }) {
           <Calendar className="size-3 text-slate-500" />
           {by}
         </span>
-      ))}
-
-      {meta.schools.map((sch, idx) => (
-        <button
-          key={`sch-${idx}`}
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onQuickTagFilter?.("school", sch);
-          }}
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 border border-sky-200/70 font-semibold hover:bg-sky-100 transition cursor-pointer"
-          title={`স্কুল দিয়ে ফিল্টার করুন: ${sch}`}
-        >
-          <Building2 className="size-3 text-sky-600" />
-          {sch}
-        </button>
-      ))}
-
-      {meta.topics.map((tp, idx) => (
-        <button
-          key={`tp-${idx}`}
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onQuickTagFilter?.("topic", tp);
-          }}
-          className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-[#900EB0]/8 text-[#720A7B] border border-[#900EB0]/20 font-semibold hover:bg-[#900EB0]/15 transition cursor-pointer"
-          title={`টপিক দিয়ে ফিল্টার করুন: #${tp}`}
-        >
-          <Hash className="size-2.5" />
-          {tp}
-        </button>
-      ))}
-
-      {meta.specialSearches.map((tag, idx) => (
-        <button
-          key={`ss-${idx}`}
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onQuickTagFilter?.("special", tag);
-          }}
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-200/70 font-semibold hover:bg-violet-100 transition cursor-pointer"
-          title={`স্পেশাল কীওয়ার্ডে ফিল্টার করুন: ${tag}`}
-        >
-          <Tag className="size-2.5" />
-          {tag}
-        </button>
       ))}
     </div>
   );
@@ -240,7 +159,6 @@ export default function QuestionBankCard({
   onToggleQuestion,
   onToggleGroup,
   onInspectQuestion,
-  onQuickTagFilter,
 }) {
   const [expandedAnswerIds, setExpandedAnswerIds] = useState({});
 
@@ -251,9 +169,6 @@ export default function QuestionBankCard({
   if (item.isGroup) {
     const groupQuestions = item.questions || [];
     const qMeta = item.meta || groupQuestions[0] || {};
-    const classLabel =
-      CLASSES_MAP.find((c) => c.value === qMeta.className)?.label ||
-      qMeta.className;
 
     const allGroupSelected =
       groupQuestions.length > 0 &&
@@ -279,15 +194,6 @@ export default function QuestionBankCard({
               <BookOpenText className="size-3.5" />
               উদ্দীপকভিত্তিক প্রশ্নগুচ্ছ ({toBnNumber(groupQuestions.length)} টি)
             </span>
-            {qMeta.chapterNumber !== undefined && qMeta.chapterNumber !== null && (
-              <span className="bg-amber-50 text-amber-800 border border-amber-200/70 px-2 py-0.5 rounded">
-                অধ্যায় {toBnNumber(qMeta.chapterNumber)}
-              </span>
-            )}
-            <QuestionMetadataTooltip
-              question={qMeta}
-              classLabel={classLabel}
-            />
           </div>
 
           <button
@@ -332,7 +238,6 @@ export default function QuestionBankCard({
                 <QuestionCardMetaBadges
                   question={subQ}
                   meta={subMeta}
-                  classLabel={classLabel}
                   isSelected={isSubSelected}
                   isAnswerVisible={isSubAnsVisible}
                   isInspected={inspectedQuestionId === subQ._id}
@@ -350,19 +255,13 @@ export default function QuestionBankCard({
                   isAnswerVisible={isSubAnsVisible}
                 />
 
-                <QuestionKeywordFooter
-                  meta={subMeta}
-                  onQuickTagFilter={onQuickTagFilter}
-                />
+                <QuestionKeywordFooter meta={subMeta} />
               </div>
             );
           })}
         </div>
 
-        <QuestionKeywordFooter
-          meta={groupMeta}
-          onQuickTagFilter={onQuickTagFilter}
-        />
+        <QuestionKeywordFooter meta={groupMeta} />
       </div>
     );
   }
@@ -373,8 +272,6 @@ export default function QuestionBankCard({
 
   const isSelected = selectedIdsSet.has(q._id);
   const isAnsVisible = globalShowAnswers || Boolean(expandedAnswerIds[q._id]);
-  const classLabel =
-    CLASSES_MAP.find((c) => c.value === q.className)?.label || q.className;
   const meta = extractQuestionMetadata(q, availableChapters);
 
   return (
@@ -389,7 +286,6 @@ export default function QuestionBankCard({
       <QuestionCardMetaBadges
         question={q}
         meta={meta}
-        classLabel={classLabel}
         isSelected={isSelected}
         isAnswerVisible={isAnsVisible}
         isInspected={inspectedQuestionId === q._id}
@@ -406,10 +302,7 @@ export default function QuestionBankCard({
         isAnswerVisible={isAnsVisible}
       />
 
-      <QuestionKeywordFooter
-        meta={meta}
-        onQuickTagFilter={onQuickTagFilter}
-      />
+      <QuestionKeywordFooter meta={meta} />
     </div>
   );
 }

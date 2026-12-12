@@ -30,6 +30,7 @@ import { toast } from "sonner";
 import {
   COGNITIVE_LEVEL_LABELS,
   DIFFICULTY_BADGES,
+  EDUCATION_LEVEL_LABELS,
   MCQ_TYPE_LABELS,
   extractQuestionMetadata,
   getQuestionMarks,
@@ -633,7 +634,10 @@ export default function QuestionFilterSidebar({
                     <div className="flex flex-wrap gap-1.5">
                       {mergedLevels.map((lvl) => {
                         const checked = selectedLevels.includes(lvl);
-                        const label = COGNITIVE_LEVEL_LABELS[lvl] || lvl;
+                        const label =
+                          COGNITIVE_LEVEL_LABELS[lvl] ||
+                          EDUCATION_LEVEL_LABELS[lvl] ||
+                          lvl;
                         return (
                           <button
                             key={lvl}
@@ -777,18 +781,25 @@ export default function QuestionFilterSidebar({
                     <Tag className="size-3.5" />
                     প্রশ্নের পূর্ণ মেটাডাটা ও কীওয়ার্ড
                   </span>
-                  {inspectedMeta?.uid && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        navigator.clipboard.writeText(inspectedMeta.uid);
-                        toast.success(`#${inspectedMeta.uid} কপি করা হয়েছে`);
-                      }}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-purple-100 text-[#720A7B] text-[10px] font-mono font-bold cursor-pointer hover:bg-purple-200 transition"
-                    >
-                      <Copy className="size-2.5" />#{inspectedMeta.uid}
-                    </button>
-                  )}
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {inspectedMeta?.institutionTypeLabel && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#900EB0]/10 text-[#900EB0] border border-[#900EB0]/20">
+                        {inspectedMeta.institutionTypeLabel}
+                      </span>
+                    )}
+                    {inspectedMeta?.uid && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText(inspectedMeta.uid);
+                          toast.success(`#${inspectedMeta.uid} কপি করা হয়েছে`);
+                        }}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-purple-100 text-[#720A7B] text-[10px] font-mono font-bold cursor-pointer hover:bg-purple-200 transition"
+                      >
+                        <Copy className="size-2.5" />#{inspectedMeta.uid}
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 {!inspectedQuestion || !inspectedMeta ? (
@@ -827,6 +838,17 @@ export default function QuestionFilterSidebar({
                         </strong>
                       </div>
                     </div>
+
+                    {inspectedMeta.subjectName && (
+                      <div className="text-[11px] text-slate-600 flex items-baseline gap-1.5">
+                        <span className="font-bold text-slate-500 shrink-0">
+                          বই/বিষয়:{" "}
+                        </span>
+                        <span className="font-semibold text-slate-700">
+                          {inspectedMeta.subjectName}
+                        </span>
+                      </div>
+                    )}
 
                     {inspectedMeta.chapterName && (
                       <div className="text-[11px] text-slate-600">

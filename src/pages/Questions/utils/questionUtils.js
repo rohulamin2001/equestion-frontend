@@ -85,6 +85,21 @@ export const COGNITIVE_LEVEL_LABELS = {
   "Higher Order": "উচ্চতর দক্ষতা",
 };
 
+export const INSTITUTION_TYPE_LABELS = {
+  School: "স্কুল",
+  College: "কলেজ",
+  Madrasah: "মাদ্রাসা",
+};
+
+export const EDUCATION_LEVEL_LABELS = {
+  Primary: "প্রাথমিক (Primary)",
+  Secondary: "মাধ্যমিক (Secondary)",
+  "Higher Secondary": "উচ্চমাধ্যমিক (Higher Secondary)",
+  Ebtedayee: "ইবতেদায়ী (Ebtedayee)",
+  Dakhil: "দাখিল (Dakhil)",
+  Alim: "আলিম (Alim)",
+};
+
 export const MCQ_TYPE_LABELS = {
   Simple: "সাধারণ MCQ",
   MultipleCompletion: "বহুপদী সমাপ্তিসূচক",
@@ -144,6 +159,8 @@ export function extractQuestionMetadata(q, availableChapters = []) {
   if (!q || typeof q !== "object") {
     return {
       uid: "",
+      institutionTypeLabel: "",
+      subjectName: "",
       schools: [],
       boardYearPairs: [],
       topics: [],
@@ -214,14 +231,20 @@ export function extractQuestionMetadata(q, availableChapters = []) {
   );
 
   const rawLevel = q.level ? String(q.level).trim() : "";
+  const rawInstType = q.institutionType ? String(q.institutionType).trim() : "";
 
   return {
     uid: q.questionUid || "",
+    institutionTypeLabel: INSTITUTION_TYPE_LABELS[rawInstType] || rawInstType,
+    subjectName: q.subjectId?.subjectName || q.subjectName || "",
     schools,
     boardYearPairs,
     topics,
     specialSearches,
-    levelLabel: COGNITIVE_LEVEL_LABELS[rawLevel] || rawLevel,
+    levelLabel:
+      COGNITIVE_LEVEL_LABELS[rawLevel] ||
+      EDUCATION_LEVEL_LABELS[rawLevel] ||
+      rawLevel,
     difficultyMeta: DIFFICULTY_BADGES[q.difficulty] || {
       label: q.difficulty || "সাধারণ",
       className: "bg-slate-50 text-slate-600 border-slate-200",

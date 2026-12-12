@@ -72,7 +72,6 @@ export default function QuestionSelect() {
     availableChapters,
     availableTopics,
     allowedSubjectCategories,
-    syllabusList,
     updateQuestionSet,
   } = useQuestions();
 
@@ -311,7 +310,6 @@ export default function QuestionSelect() {
       <div className="flex-1 min-w-0 lg:h-full lg:overflow-y-auto p-4 sm:p-6 lg:p-7 space-y-5 order-3 lg:order-1">
         <QuestionSelectHeader
           activeSet={activeSet}
-          syllabusList={syllabusList}
           selectedQuestions={selectedQuestions}
           allShownSelected={allShownSelected}
           hasVisibleQuestions={bankQuestions.length > 0}
@@ -403,7 +401,6 @@ export default function QuestionSelect() {
                   onToggleQuestion={handleToggleQuestion}
                   onToggleGroup={handleToggleGroup}
                   onInspectQuestion={handleInspectQuestion}
-                  onQuickTagFilter={handleQuickTagFilter}
                 />
               ))}
 
