@@ -122,9 +122,9 @@ export default function Home() {
           <WorkflowSection />
           <TargetUsers />
           <TrustSection />
-          <CTASection onDemo={scrollToFeatures} onSubscribe={onSubscribe} />
           <FAQSection />
           <AffiliateCallout />
+          <CTASection onDemo={scrollToFeatures} onSubscribe={onSubscribe} />
         </main>
         <LandingFooter />
       </div>
