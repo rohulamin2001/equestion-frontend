@@ -39,7 +39,7 @@ const FOOTER_TEXT_COLUMNS = [
 
 export default function LandingFooter() {
   const socialBadgeClass =
-    "inline-flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[var(--fmain-social-border)] bg-[var(--fmain-surface)] [box-shadow:0_1px_3px_var(--fmain-social-shadow)]";
+    "inline-flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[var(--fmain-social-border)] bg-[var(--primary-foreground)] [box-shadow:var(--fmain-social-shadow)]";
 
   return (
     <footer className="fmain-font-scope border-t border-[var(--fmain-footer-border)] bg-[var(--fmain-footer-bg)]">
@@ -84,7 +84,7 @@ export default function LandingFooter() {
                     r="11"
                   />
                   <path
-                    className="fill-[var(--fmain-surface)]"
+                    className="fill-[var(--primary-foreground)]"
                     d="M13.3 19v-6.2h2.1l.4-2.4h-2.5V9c0-.7.3-1.2 1.3-1.2h1.3V5.7c-.2 0-1-.1-1.9-.1-1.9 0-3.1 1.1-3.1 3.2v1.6H8.8v2.4h2.1V19z"
                   />
                 </svg>
@@ -105,7 +105,7 @@ export default function LandingFooter() {
                     rx="4.5"
                   />
                   <path
-                    className="fill-[var(--fmain-surface)]"
+                    className="fill-[var(--primary-foreground)]"
                     d="M10 9l5 3-5 3z"
                   />
                 </svg>

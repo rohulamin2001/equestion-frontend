@@ -7,7 +7,7 @@ const CTA_PILLS = [
 export default function CTASection({ onSubscribe }) {
   return (
     <section className="fmain-font-scope bg-[var(--fmain-page-bg)] px-4 py-9 sm:px-6 sm:py-[68px]">
-      <div className="relative mx-auto flex min-h-[338px] max-w-[1085px] flex-col items-center justify-center overflow-hidden rounded-[16px] border border-[var(--fmain-card-border)] bg-[var(--fmain-surface)] px-4 py-7 text-center [box-shadow:0_11px_25px_var(--fmain-card-shadow)] sm:rounded-[20px] sm:px-7 sm:py-9 lg:px-[104px] lg:py-10">
+      <div className="relative mx-auto flex min-h-[338px] max-w-[1085px] flex-col items-center justify-center overflow-hidden rounded-[16px] border border-[var(--fmain-card-border)] bg-[var(--primary-foreground)] px-4 py-7 text-center [box-shadow:0_11px_25px_var(--fmain-card-shadow)] sm:rounded-[20px] sm:px-7 sm:py-9 lg:px-[104px] lg:py-10">
         {/* Top-right corner geometric decoration */}
         <svg
           className="pointer-events-none absolute right-0 top-0 h-[96px] w-[96px] opacity-90 sm:h-[145px] sm:w-[145px] sm:opacity-100 lg:h-[204px] lg:w-[204px]"
@@ -90,7 +90,7 @@ export default function CTASection({ onSubscribe }) {
                 className="inline-flex h-[29px] items-center justify-center gap-[6px] whitespace-nowrap rounded-[15px] border border-[var(--fmain-pill-border)] bg-[var(--fmain-pill-bg)] px-[14px] text-[13px] text-[var(--fmain-pill-text)]"
               >
                 <svg
-                  className="h-3 w-3 flex-none text-[var(--fmain-pill-check)]"
+                  className="h-3 w-3 flex-none text-[var(--landing-gray-dim)]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -109,7 +109,7 @@ export default function CTASection({ onSubscribe }) {
           <div className="mt-[25px] flex w-full flex-wrap items-center justify-center gap-[17px] sm:w-auto">
             <button
               type="button"
-              className="inline-flex h-[43px] w-full cursor-pointer items-center justify-center gap-[7px] rounded-[7px] border-0 bg-[var(--fmain-cta-orange)] px-6 text-[14.5px] font-semibold text-[var(--fmain-surface)] [box-shadow:0_5px_11px_var(--fmain-cta-orange-shadow)] sm:w-auto sm:text-[16px]"
+              className="inline-flex h-[43px] w-full cursor-pointer items-center justify-center gap-[7px] rounded-[7px] border-0 bg-[var(--fmain-cta-orange)] px-6 text-[14.5px] font-semibold text-[var(--primary-foreground)] [box-shadow:0_5px_11px_var(--fmain-cta-orange-shadow)] sm:w-auto sm:text-[16px]"
               onClick={onSubscribe}
             >
               <span>বোর্ড-স্ট্যান্ডার্ড প্রশ্ন তৈরি শুরু করুন</span>
@@ -132,7 +132,7 @@ export default function CTASection({ onSubscribe }) {
               href="https://wa.me/8801986876600"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-[43px] w-full cursor-pointer items-center justify-center gap-2 rounded-[7px] border [border-width:1.5px] border-[var(--fmain-wa-btn-border)] bg-[var(--fmain-surface)] px-[22px] text-[14.5px] font-bold text-[var(--fmain-wa-btn-text)] no-underline [box-shadow:0_2px_5px_var(--fmain-wa-btn-shadow)] sm:w-auto sm:text-[17px]"
+              className="inline-flex h-[43px] w-full cursor-pointer items-center justify-center gap-2 rounded-[7px] border [border-width:1.5px] border-[var(--fmain-wa-btn-border)] bg-[var(--primary-foreground)] px-[22px] text-[14.5px] font-bold text-[var(--fmain-wa-btn-text)] no-underline [box-shadow:0_2px_5px_var(--fmain-wa-btn-shadow)] sm:w-auto sm:text-[17px]"
             >
               <svg
                 width="20"
@@ -147,13 +147,13 @@ export default function CTASection({ onSubscribe }) {
                   r="15"
                 />
                 <path
-                  className="stroke-[var(--fmain-surface)]"
+                  className="stroke-[var(--primary-foreground)]"
                   d="M16 6.5a9.4 9.4 0 0 0-8.1 14.2L6.7 25.5l4.9-1.3A9.4 9.4 0 1 0 16 6.5z"
                   fill="none"
                   strokeWidth="1.8"
                 />
                 <path
-                  className="fill-[var(--fmain-surface)]"
+                  className="fill-[var(--primary-foreground)]"
                   d="M12.7 11.6c.3-.5.7-.4 1 .2l.7 1.5c.1.3 0 .6-.3.9l-.5.6c.8 1.5 1.9 2.5 3.4 3.2l.7-.8c.2-.3.5-.3.8-.2l1.5.8c.4.2.5.5.2.9-.6 1.1-1.7 1.4-2.8 1.1-3-.9-5-3-5.8-5.6-.2-.9.1-1.8.6-2.6z"
                 />
               </svg>

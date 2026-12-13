@@ -15,6 +15,7 @@ import OMRSection from "./components/OMRSection";
 import OnlineExamSection from "./components/OnlineExamSection";
 import PlatformSection from "./components/PlatformSection";
 import QuestionGeneratorSection from "./components/QuestionGeneratorSection";
+import QuickWorkflowSection from "./components/QuickWorkflowSection";
 import TargetUsers from "./components/TargetUsers";
 import TemplateShowcaseSection from "./components/TemplateShowcaseSection";
 import TopAnnouncementBanner from "./components/TopAnnouncementBanner";
@@ -112,6 +113,7 @@ export default function Home() {
         <LandingNavbar onLogin={onLogin} />
         <main className="overflow-x-hidden">
           <HeroSection onDemo={scrollToFeatures} onSubscribe={onSubscribe} />
+          <QuickWorkflowSection />
           <CurriculumCoverageSection />
           <PlatformSection onStart={onSubscribe} />
           <QuestionGeneratorSection onStart={onSubscribe} />

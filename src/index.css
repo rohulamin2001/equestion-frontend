@@ -155,7 +155,7 @@
       --purple-600
     ); /* was #4f46e5 — everything else kept distinct for readability */
     --chart-2: #10b981;
-    --chart-3: #f97316;
+    --chart-3: var(--landing-orange);
     --chart-4: #06b6d4;
     --chart-5: #f43f5e;
 
@@ -383,39 +383,42 @@
       transparent 45%
     );
 
+    /* ---- Shared Landing Page Colors (deduplicated) ---- */
+    --landing-bg-snow: #fdfdff;
+    --landing-orange: #f97316;
+    --landing-ink-black: #111111;
+    --landing-ink-navy: #1f1f2e;
+    --landing-gray-dim: #555555;
+    --landing-border-soft: #dcdde6;
+    --landing-gray-pale: #e9ebf0;
+
     /* ---- Smart Proshnobank Hero Section Tokens ---- */
     --hero-font-family:
       "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
-    --hero-bg-start: #fdfdff;
     --hero-bg-mid: #f5f6fb;
     --hero-bg-end: #f3f4fa;
     --hero-grid-line: #e9ebf3;
     --hero-grid-mask: #000000;
-    --hero-surface: #ffffff;
     --hero-badge-border: #e5e6ee;
     --hero-badge-text: #2a2a3a;
     --hero-shadow-soft: rgba(60, 60, 100, 0.08);
     --hero-diamond-purple: #c4b5fd;
     --hero-diamond-yellow: #fde68a;
     --hero-heading: #3b0f78;
-    --hero-orange: #f97316;
     --hero-orange-shadow: rgba(249, 115, 22, 0.3);
     --hero-text-muted: #3d3a52;
     --hero-btn-secondary-border: #d6d7e2;
-    --hero-btn-secondary-text: #1f1f2e;
     --hero-ink-dark: #222222;
     --hero-green: #16a34a;
     --hero-purple-deep: #4c1d95;
     --hero-amber-light: #fbbf24;
     --hero-amber-dark: #f59e0b;
-    --hero-browser-border: #dcdde6;
     --hero-browser-shadow: rgba(60, 60, 100, 0.15);
     --hero-browser-topbar-bg: #f6f7fa;
     --hero-browser-topbar-border: #e6e7ee;
     --hero-browser-dot: #9ca3af;
     --hero-browser-address: #e5e7eb;
     --hero-paper-shadow: rgba(60, 60, 100, 0.12);
-    --hero-paper-title: #111111;
     --hero-paper-divider: #d4d4d8;
     --hero-chip-border: #e3e4ec;
     --hero-chip-shadow: rgba(60, 60, 100, 0.1);
@@ -431,14 +434,11 @@
     --hero-cell-pointer: #444444;
     --hero-card-border: #e6e7ef;
     --hero-card-icon-bg: #eceaf7;
-    --hero-card-title: #1f1f2e;
-    --hero-card-subtitle: #555555;
 
     /* ---- Fmain CTA & Footer Tokens ---- */
     --fmain-font-family:
       "Inter", "Hind Siliguri", "Noto Sans Bengali", sans-serif;
     --fmain-page-bg: #f8f9fb;
-    --fmain-surface: #ffffff;
     --fmain-card-border: #ececf2;
     --fmain-card-shadow: rgba(70, 50, 110, 0.13);
     --fmain-deco-yellow: #fdc22a;
@@ -453,7 +453,6 @@
     --fmain-pill-bg: #f8f8fb;
     --fmain-pill-border: #d9d9e2;
     --fmain-pill-text: #33333f;
-    --fmain-pill-check: #555555;
     --fmain-cta-orange: #fb7a1a;
     --fmain-cta-orange-shadow: rgba(251, 122, 26, 0.28);
     --fmain-wa-btn-border: #d8d8df;
@@ -464,7 +463,7 @@
     --fmain-footer-border: #ececf0;
     --fmain-footer-link: #2d2d3a;
     --fmain-social-border: #dcdce4;
-    --fmain-social-shadow: rgba(0, 0, 0, 0.05);
+    --fmain-social-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     --fmain-fb-blue: #1877f2;
     --fmain-yt-red: #ff0000;
     --fmain-wa-footer-green: #25a244;
@@ -473,6 +472,39 @@
     --fmain-divider: #e3e3ea;
     --fmain-bottom-text: #55555f;
     --fmain-sep: #d4d4dc;
+
+    /* ---- Question Bank Exact Workflow Section Tokens ---- */
+    --qbe-font-family:
+      "Hind Siliguri", "SolaimanLipi", "Kalpurush", "Noto Sans Bengali",
+      sans-serif;
+    --qbe-bg-end: #f3f4f9;
+    --qbe-muted: #5b5f6a;
+    --qbe-orange-soft: #ffe9d2;
+    --qbe-orange-text: #c2570c;
+    --qbe-orange-preview-start: #fff3e6;
+    --qbe-orange-preview-end: #fde8d0;
+    --qbe-orange-preview-border: #fbd9b6;
+    --qbe-orange-tag-bg: #fde3c6;
+    --qbe-orange-tag-text: #9a4a10;
+    --qbe-orange-cta-bg: #fb6b0d;
+    --qbe-orange-cta-shadow: rgba(249, 115, 22, 0.25);
+    --qbe-purple: #4a1d96;
+    --qbe-purple-soft: #f3effb;
+    --qbe-purple-line: #ddd3f3;
+    --qbe-purple-sel-bg: #f6f2fd;
+    --qbe-green: #12a37f;
+    --qbe-green-soft: #e6f7ef;
+    --qbe-green-line: #c8ecdb;
+    --qbe-card-border: #e6e8ef;
+    --qbe-step-shadow: rgba(60, 60, 120, 0.08);
+    --qbe-mini-shadow: rgba(0, 0, 0, 0.09);
+    --qbe-ic-bg: #eeeaf8;
+    --qbe-ic-color: #4b3a9c;
+    --qbe-cb-border: #8a8d98;
+    --qbe-field-border: #dcdee6;
+    --qbe-chevron-color: #666666;
+    --qbe-stat-label: #777777;
+    --qbe-scrollbar: #cfd1d8;
   }
 
   .dark {
@@ -1061,4 +1093,9 @@ div[data-ml-keyboard] {
 .fmain-font-scope,
 .fmain-font-scope * {
   font-family: var(--fmain-font-family);
+}
+
+.qbe-font-scope,
+.qbe-font-scope * {
+  font-family: var(--qbe-font-family);
 }
