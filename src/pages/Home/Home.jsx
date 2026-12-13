@@ -8,7 +8,6 @@ import ComparisonSavingsSection from "./components/ComparisonSavingsSection";
 import CTASection from "./components/CTASection";
 import CurriculumCoverageSection from "./components/CurriculumCoverageSection";
 import FAQSection from "./components/FAQSection";
-import HeroHighlights from "./components/HeroHighlights";
 import HeroSection from "./components/HeroSection";
 import LandingFooter from "./components/LandingFooter";
 import LandingNavbar from "./components/LandingNavbar";
@@ -113,7 +112,6 @@ export default function Home() {
         <LandingNavbar onLogin={onLogin} />
         <main className="overflow-x-hidden">
           <HeroSection onDemo={scrollToFeatures} onSubscribe={onSubscribe} />
-          <HeroHighlights />
           <CurriculumCoverageSection />
           <PlatformSection onStart={onSubscribe} />
           <QuestionGeneratorSection onStart={onSubscribe} />

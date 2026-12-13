@@ -1,139 +1,498 @@
-import { ArrowRight, Camera, Printer, Sparkles, Zap } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import ProductPreview from "./ProductPreview";
-import { PrimaryButton, SecondaryButton } from "./ui";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+const MOCKUP_WIDTH = 562;
+const MOCKUP_HEIGHT = 456;
 
 export default function HeroSection({ onDemo, onSubscribe }) {
-  const reduce = useReducedMotion();
+  const navigate = useNavigate();
+  const wrapRef = useRef(null);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return undefined;
+
+    const updateScale = () => {
+      const nextScale = Math.min(1, el.clientWidth / MOCKUP_WIDTH);
+      setScale(nextScale > 0 ? nextScale : 1);
+    };
+
+    updateScale();
+
+    let observer;
+    if (typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(updateScale);
+      observer.observe(el);
+    }
+    window.addEventListener("resize", updateScale);
+
+    return () => {
+      if (observer) observer.disconnect();
+      window.removeEventListener("resize", updateScale);
+    };
+  }, []);
+
+  const handlePackagesClick = () => {
+    navigate("/pricing");
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleDemoClick = () => {
+    if (onDemo) {
+      onDemo();
+      return;
+    }
+    if (onSubscribe) {
+      onSubscribe();
+    }
+  };
 
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden py-12 sm:py-16 md:py-20 lg:py-24"
-    >
-      {/* Ambient Glow Orbs */}
-      <div
-        className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full blur-3xl opacity-80"
-        style={{ background: "var(--landing-glow)" }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 right-0 h-[320px] w-[320px] rounded-full blur-3xl opacity-70"
-        style={{ background: "var(--landing-glow-soft)" }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-40"
-        style={{
-          backgroundImage:
-            "linear-gradient(var(--landing-grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--landing-grid-color) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
-          maskImage:
-            "radial-gradient(ellipse at center, black 30%, transparent 75%)",
-        }}
-        aria-hidden
-      />
+    <div id="home" className="hero-page">
+      <div className="hero-grid" aria-hidden="true" />
+      <div className="hero-in">
+        <section className="hero-section">
+          {/* Left column: badge, headline, description, buttons, trust line */}
+          <div className="hero-left">
+            <div className="hero-badge">
+              <i
+                className="hero-abs hero-badge-diamond-purple"
+                aria-hidden="true"
+              />
+              <i
+                className="hero-abs hero-badge-diamond-yellow"
+                aria-hidden="true"
+              />
+              <span className="hero-badge-text" aria-hidden="true">
+                ✨
+              </span>
+              <span className="hero-badge-text">
+                NCTB ২০২৭–২০২৮ নতুন কারিকুলাম অনুযায়ী
+              </span>
+            </div>
 
-      <div className="relative z-10 mx-auto grid max-w-7xl gap-10 lg:gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
-        {/* Left Side: Text Content */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="text-center lg:text-left space-y-5 sm:space-y-6"
-        >
-          {/* Shimmer Pill Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-purple-200/80 bg-purple-50/90 px-3 py-1.5 text-[10px] xs:text-[11px] sm:text-xs font-bold text-purple-800 font-bengali shadow-sm backdrop-blur-sm">
-            <Sparkles className="size-3.5 text-purple-600 shrink-0" />
-            বাংলাদেশের ১ নম্বর প্রশ্নব্যাংক ও অটোমেটেড ওএমআর সিস্টেম
-          </div>
+            <h1 className="hero-title">
+              <span className="hero-title-line">
+                ঘণ্টার কাজ, <span className="hero-or">মাত্র ৩ মিনিটে:</span>
+              </span>
+              <span className="hero-title-line">
+                বোর্ড-স্ট্যান্ডার্ড প্রশ্নপত্র তৈরির
+              </span>
+              <span className="hero-title-line">সহজ সমাধান</span>
+            </h1>
 
-          {/* Hero Headline */}
-          <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-snug text-foreground font-bengali">
-            প্রশ্নপত্র তৈরি ও OMR মূল্যায়ন
-            <br />
-            ঘণ্টার কাজ, এখন{" "}
-            <span
-              className="bg-clip-text text-transparent"
-              style={{ backgroundImage: "var(--landing-hero-gradient)" }}
-            >
-              মুহূর্তেই
-            </span>
-            ।
-          </h1>
+            <p className="hero-desc">
+              আর ঘণ্টার পর ঘণ্টা টাইপিং বা ফন্ট ভেঙে যাওয়ার ঝামেলা নয়। অধ্যায়
+              ও টপিক নির্বাচন করুন, আর মাত্র ৩ মিনিটে পেয়ে যান নিখুঁত
+              SolaimanLipi ও Kalpurush ফন্টের প্রিন্ট-রেডি প্রশ্নপত্র ও
+              উত্তরপত্র।
+            </p>
 
-          {/* Subtitle */}
-          <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed font-bengali">
-            অধ্যায়ভিত্তিক প্রশ্নপত্র তৈরি, OMR তৈরি ও মূল্যায়ন, লেকচার শীট,
-            ক্লাস রুটিন—সবকিছু এক প্ল্যাটফর্মে।
-          </p>
-
-          {/* Feature Bullet Chips */}
-          <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
-            {[
-              {
-                icon: Zap,
-                text: "১-ক্লিকে অটো প্রশ্ন নির্বাচন",
-                color: "text-amber-600",
-              },
-              {
-                icon: Camera,
-                text: "ওএমআর স্ক্যানার ও রেজাল্ট",
-                color: "text-purple-700",
-              },
-              {
-                icon: Printer,
-                text: "প্রিন্ট-রেডি PDF",
-                color: "text-emerald-700",
-              },
-            ].map((feat) => (
-              <div
-                key={feat.text}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-slate-200/80 px-2.5 py-1.5 text-[10px] sm:text-[11px] font-bold text-slate-700 font-bengali shadow-sm"
+            <div className="hero-bts">
+              <button
+                type="button"
+                className="hero-btn hero-b1"
+                onClick={handlePackagesClick}
               >
-                <feat.icon
-                  className={`size-3 sm:size-3.5 ${feat.color} shrink-0`}
+                <span>প্যাকেজ দেখুন ও শুরু করুন</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button
+                type="button"
+                className="hero-btn hero-b2"
+                onClick={handleDemoClick}
+              >
+                <svg
+                  className="hero-play-icon"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="8.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                  />
+                  <path d="M8 6.3v7.4l6-3.7z" fill="currentColor" />
+                </svg>
+                <span>কীভাবে কাজ করে (ভিডিও দেখুন)</span>
+              </button>
+            </div>
+
+            <div className="hero-trust">
+              <span className="hero-tk" aria-hidden="true">
+                ✓
+              </span>
+              <span>
+                ৫,০০০+ শিক্ষক ও শিক্ষাপ্রতিষ্ঠানের বিশ্বস্ত প্ল্যাটফর্ম
+              </span>
+            </div>
+          </div>
+
+          {/* Right column: proportional browser + question paper mockup */}
+          <div
+            ref={wrapRef}
+            className="hero-mockwrap"
+            style={{ height: `${MOCKUP_HEIGHT * scale}px` }}
+          >
+            <div
+              className="hero-mockbox"
+              style={{ transform: `scale(${scale})` }}
+            >
+              <div className="hero-mockin">
+                {/* Top-right decorative shapes */}
+                <div
+                  className="hero-abs hero-shape-top-purple"
+                  aria-hidden="true"
                 />
-                {feat.text}
+                <div
+                  className="hero-abs hero-shape-top-orange"
+                  aria-hidden="true"
+                />
+                <div
+                  className="hero-abs hero-shape-top-amber"
+                  aria-hidden="true"
+                />
+
+                {/* Bottom-left decorative shapes */}
+                <div
+                  className="hero-abs hero-shape-bottom-purple"
+                  aria-hidden="true"
+                />
+                <div
+                  className="hero-abs hero-shape-bottom-amber"
+                  aria-hidden="true"
+                />
+                <div
+                  className="hero-abs hero-shape-bottom-orange"
+                  aria-hidden="true"
+                />
+
+                {/* Browser window */}
+                <div className="hero-abs hero-browser" aria-hidden="true">
+                  <div className="hero-browser-topbar" />
+                  <i className="hero-abs hero-browser-dot hero-browser-dot-1" />
+                  <i className="hero-abs hero-browser-dot hero-browser-dot-2" />
+                  <i className="hero-abs hero-browser-dot hero-browser-dot-3" />
+                  <div className="hero-abs hero-browser-address" />
+                </div>
+
+                {/* Question paper sheet */}
+                <div className="hero-abs hero-paper" aria-hidden="true" />
+                <div className="hero-abs hero-paper-title">
+                  স্মার্ট প্রশ্নব্যাংক
+                </div>
+                <div className="hero-abs hero-paper-meta">
+                  বার্ষিক পরীক্ষা ২০২৭ | বিষয়: বিজ্ঞান (উদ্ভিদ বিজ্ঞান) |
+                  পূর্ণমান: ১০০, সময়: ৩ ঘণ্টা
+                </div>
+                <div
+                  className="hero-abs hero-paper-divider"
+                  aria-hidden="true"
+                />
+
+                {/* Question 1 */}
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "779px", top: "276px" }}
+                >
+                  ১.&nbsp;&nbsp;উদ্দীপকের চিত্রটি লক্ষ করো এবং প্রশ্নের উত্তর
+                  দাও:
+                </div>
+
+                {/* Plant cell diagram */}
+                <svg
+                  className="hero-abs"
+                  style={{ left: "880px", top: "296px" }}
+                  width="125"
+                  height="90"
+                  viewBox="0 0 125 90"
+                  role="img"
+                  aria-label="উদ্ভিদ কোষের চিহ্নিত চিত্র"
+                >
+                  <path
+                    className="hero-cell-wall"
+                    d="M2 8 L6 3 L10 7 L72 3 L76 8 L74 84 L68 88 L10 86 L4 80Z"
+                    strokeWidth="2"
+                  />
+                  <path
+                    className="hero-cell-cyto"
+                    d="M10 14 L68 11 L68 78 L12 80Z"
+                  />
+                  <ellipse
+                    className="hero-cell-vacuole"
+                    cx="45"
+                    cy="45"
+                    rx="14"
+                    ry="26"
+                  />
+                  <circle className="hero-cell-nucleus" cx="26" cy="40" r="8" />
+                  <circle
+                    className="hero-cell-nucleolus"
+                    cx="26"
+                    cy="40"
+                    r="3"
+                  />
+                  <ellipse
+                    className="hero-cell-chloro"
+                    cx="14"
+                    cy="24"
+                    rx="5"
+                    ry="3"
+                  />
+                  <ellipse
+                    className="hero-cell-chloro"
+                    cx="62"
+                    cy="62"
+                    rx="5"
+                    ry="3"
+                  />
+                  <ellipse
+                    className="hero-cell-chloro"
+                    cx="20"
+                    cy="66"
+                    rx="5"
+                    ry="3"
+                  />
+                  <ellipse
+                    className="hero-cell-organelle"
+                    cx="60"
+                    cy="24"
+                    rx="4"
+                    ry="3"
+                  />
+                  <path
+                    className="hero-cell-pointer"
+                    d="M76 10 L84 10 M70 24 L84 28 M70 40 L84 42 M72 56 L84 58 M60 70 L84 76"
+                    strokeWidth=".8"
+                  />
+                  <g className="hero-cell-label">
+                    <text x="86" y="13">
+                      কোষপ্রাচীর
+                    </text>
+                    <text x="86" y="31">
+                      ক্লোরোপ্লাস্ট
+                    </text>
+                    <text x="86" y="45">
+                      নিউক্লিয়াস
+                    </text>
+                    <text x="86" y="61">
+                      সাইটোপ্লাজম
+                    </text>
+                    <text x="86" y="79">
+                      কোষগহ্বর
+                    </text>
+                  </g>
+                </svg>
+
+                {/* Question 2 */}
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "779px", top: "393px" }}
+                >
+                  ২.&nbsp;&nbsp;উদ্দীপকের পরিলাম থুকে আগ বছে?
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "794px", top: "406px" }}
+                >
+                  ক. কোষপ্রাচীর
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "947px", top: "406px" }}
+                >
+                  খ. কোরোপ্লাস্ট
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "794px", top: "418px" }}
+                >
+                  গ. গ্রকয়টি শ্বাভিয়
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "947px", top: "418px" }}
+                >
+                  ঘ. কোষগহ্বর
+                </div>
+
+                {/* Question 3 */}
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "779px", top: "435px" }}
+                >
+                  ৩.&nbsp;&nbsp;উদ্ভিদ কোষ ডিগ্নিলপয়কে বিলের প্রপটি পগে হয়?
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "794px", top: "448px" }}
+                >
+                  ক. নিউক্লিয়াস
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "947px", top: "448px" }}
+                >
+                  খ. নিউক্লিয়াস
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "794px", top: "460px" }}
+                >
+                  গ. সাইটোপ্লাজম
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "947px", top: "460px" }}
+                >
+                  ঘ. সাইটোপ্লাজম
+                </div>
+
+                {/* Question 4 */}
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "779px", top: "477px" }}
+                >
+                  ৪.&nbsp;&nbsp;তাদ্দিন সণিয়ের সংশে জাহির নিস্পাণ করর্ছে?
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "794px", top: "490px" }}
+                >
+                  ক. বৃত্তিতা
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "947px", top: "490px" }}
+                >
+                  খ. বিশ্বমলোশেন
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "794px", top: "502px" }}
+                >
+                  গ. উদ্ভিদর কোষ
+                </div>
+                <div
+                  className="hero-abs hero-q-text"
+                  style={{ left: "947px", top: "502px" }}
+                >
+                  ঘ. আদনিমাগের
+                </div>
+
+                {/* Bottom checkmark chips */}
+                <div
+                  className="hero-abs hero-chip"
+                  style={{ left: "743px", top: "519px" }}
+                >
+                  <span className="hero-tk" aria-hidden="true">
+                    ✓
+                  </span>
+                  <span>SolaimanLipi ফন্ট সমর্থিত</span>
+                </div>
+                <div
+                  className="hero-abs hero-chip"
+                  style={{ left: "906px", top: "519px" }}
+                >
+                  <span className="hero-tk" aria-hidden="true">
+                    ✓
+                  </span>
+                  <span>১০০% প্রিন্ট-রেডি PDF</span>
+                </div>
+                <div
+                  className="hero-abs hero-chip"
+                  style={{ left: "1049px", top: "519px" }}
+                >
+                  <span className="hero-tk" aria-hidden="true">
+                    ✓
+                  </span>
+                  <span>উত্তরপত্র সহ</span>
+                </div>
               </div>
-            ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom 3 feature cards */}
+        <section className="hero-cards">
+          <div className="hero-card">
+            <div className="hero-card-icon-box" aria-hidden="true">
+              <svg
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <circle cx="12" cy="12" r="9.5" />
+                <path d="M12 6.5V12l3.5 2.2" />
+              </svg>
+            </div>
+            <div>
+              <div className="hero-card-title">
+                গড় প্রশ্ন তৈরির সময়: ~৩ মিনিট
+              </div>
+              <div className="hero-card-sub">
+                টাইপিং ও ফরম্যাটিংসহ প্রিন্ট-রেডি
+              </div>
+            </div>
           </div>
 
-          {/* CTA Buttons */}
-          <div className="flex flex-row gap-2 sm:gap-3 justify-center lg:justify-start">
-            <PrimaryButton
-              className="flex-1 sm:flex-none !min-h-9 sm:!min-h-11 !px-3 sm:!px-5 !py-2 sm:!py-2.5 !text-xs sm:!text-sm"
-              onClick={onDemo}
-            >
-              ডেমো দেখুন
-              <ArrowRight className="size-3.5 sm:size-4" />
-            </PrimaryButton>
-            <SecondaryButton
-              className="flex-1 sm:flex-none !min-h-9 sm:!min-h-11 !px-3 sm:!px-5 !py-2 sm:!py-2.5 !text-xs sm:!text-sm"
-              onClick={onSubscribe}
-            >
-              বিনামূল্যে ট্রায়াল শুরু করুন
-            </SecondaryButton>
+          <div className="hero-card">
+            <div className="hero-card-icon-box" aria-hidden="true">
+              <svg
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <path d="M6 2.5h8l5 5V21.5H6z" />
+                <path d="M14 2.5v5h5M9 12h7M9 15.5h7M9 19h5" />
+              </svg>
+            </div>
+            <div>
+              <div className="hero-card-title">
+                ১০০% বোর্ড-স্ট্যান্ডার্ড ফরম্যাট
+              </div>
+              <div className="hero-card-sub">
+                SolaimanLipi ও Kalpurush ফন্ট সাপোর্ট
+              </div>
+            </div>
           </div>
 
-          {/* Trust Line */}
-          <p className="text-[11px] xs:text-xs sm:text-sm font-semibold text-muted-foreground font-bengali">
-            শিক্ষক • কোচিং সেন্টার • শিক্ষা প্রতিষ্ঠান
-          </p>
-        </motion.div>
-
-        {/* Right Side: Product Preview */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="lg:[perspective:1200px]"
-        >
-          <div className="lg:[transform:rotateY(-6deg)_rotateX(2deg)]">
-            <ProductPreview />
+          <div className="hero-card">
+            <div className="hero-card-icon-box" aria-hidden="true">
+              <svg
+                width="23"
+                height="23"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <path d="M2 5c4-1 7-.5 10 2 3-2.500 6-3 10-2v14c-4-1-7-.5-10 2-3-2.500-6-3-10-2zM12 7v14" />
+              </svg>
+            </div>
+            <div>
+              <div className="hero-card-title">NCTB ২০২৭–২০২৮ সিলেবাস</div>
+              <div className="hero-card-sub">
+                আপডেটেড প্রশ্নভাণ্ডার ও উত্তরপত্র
+              </div>
+            </div>
           </div>
-        </motion.div>
+        </section>
       </div>
-    </section>
+    </div>
   );
 }
