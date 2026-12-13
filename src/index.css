@@ -390,6 +390,7 @@
     --landing-ink-navy: #1f1f2e;
     --landing-gray-dim: #555555;
     --landing-border-soft: #dcdde6;
+    --landing-card-border: #e6e8ef;
     --landing-gray-pale: #e9ebf0;
 
     /* ---- Smart Proshnobank Hero Section Tokens ---- */
@@ -495,7 +496,6 @@
     --qbe-green: #12a37f;
     --qbe-green-soft: #e6f7ef;
     --qbe-green-line: #c8ecdb;
-    --qbe-card-border: #e6e8ef;
     --qbe-step-shadow: rgba(60, 60, 120, 0.08);
     --qbe-mini-shadow: rgba(0, 0, 0, 0.09);
     --qbe-ic-bg: #eeeaf8;
@@ -533,6 +533,26 @@
     --eco-svg-lav: #ece6fa;
     --eco-pencil-stroke: #c4510a;
     --eco-db-top: #8a63d9;
+
+    /* ---- Partners & Coverage Section Tokens ---- */
+    --partners-font-family:
+      "Hind Siliguri", "Inter", system-ui, sans-serif;
+    --partners-heading-font: "Inter", "Hind Siliguri", sans-serif;
+    --partners-bg: #f7f8fb;
+    --partners-text: #111318;
+    --partners-muted: #5d6270;
+    --partners-orange-dark: #ea6a0a;
+    --partners-purple: #5b3fb0;
+    --partners-purple-soft: #ece8f8;
+    --partners-orange-soft: #fdeede;
+    --partners-blue: #3b82c4;
+    --partners-blue-soft: #e4effa;
+    --partners-tag-bg: #f1f2f6;
+    --partners-tag-text: #333333;
+    --partners-focus-ring: #fdba74;
+    --partners-shadow:
+      0 1px 2px rgba(20, 24, 40, 0.04), 0 4px 14px rgba(20, 24, 40, 0.05);
+    --partners-btn-shadow: rgba(249, 115, 22, 0.28);
   }
 
   .dark {
@@ -1131,4 +1151,9 @@ div[data-ml-keyboard] {
 .eco-font-scope,
 .eco-font-scope * {
   font-family: var(--eco-font-family);
+}
+
+.partners-font-scope,
+.partners-font-scope * {
+  font-family: var(--partners-font-family);
 }

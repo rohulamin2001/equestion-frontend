@@ -14,6 +14,7 @@ import LandingFooter from "./components/LandingFooter";
 import LandingNavbar from "./components/LandingNavbar";
 import OMRSection from "./components/OMRSection";
 import OnlineExamSection from "./components/OnlineExamSection";
+import PartnersCoverageSection from "./components/PartnersCoverageSection";
 import PlatformSection from "./components/PlatformSection";
 import QuestionGeneratorSection from "./components/QuestionGeneratorSection";
 import QuickWorkflowSection from "./components/QuickWorkflowSection";
@@ -116,6 +117,7 @@ export default function Home() {
           <HeroSection onDemo={scrollToFeatures} onSubscribe={onSubscribe} />
           <QuickWorkflowSection />
           <AllInOneEcosystemSection onSubscribe={onSubscribe} />
+          <PartnersCoverageSection onDemo={scrollToFeatures} />
           <CurriculumCoverageSection />
           <PlatformSection onStart={onSubscribe} />
           <QuestionGeneratorSection onStart={onSubscribe} />

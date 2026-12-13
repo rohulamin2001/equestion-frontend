@@ -74,7 +74,7 @@ function MiniCheckbox({ checked = false, className = "" }) {
 
 export default function QuickWorkflowSection() {
   const stepCardClass =
-    "flex h-full flex-col rounded-[16px] border border-[var(--qbe-card-border)] bg-[var(--primary-foreground)] p-5 sm:p-6 [box-shadow:0_4px_16px_var(--qbe-step-shadow)]";
+    "flex h-full flex-col rounded-[16px] border border-[var(--landing-card-border)] bg-[var(--primary-foreground)] p-5 sm:p-6 [box-shadow:0_4px_16px_var(--qbe-step-shadow)]";
   const previewBoxClass =
     "relative mt-auto min-h-[172px] w-full overflow-hidden rounded-[10px] border p-3.5";
 
