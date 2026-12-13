@@ -1,9 +1,6 @@
 import { getCategoryDisplayName } from "@/constants/categories";
 import { Check, ChevronLeft, Eye, EyeOff, Loader2, Save } from "lucide-react";
-import {
-  getQuestionMarks,
-  toBnNumber,
-} from "../../utils/questionUtils";
+import { getQuestionMarks, toBnNumber } from "../../utils/questionUtils";
 
 /**
  * Sticky glassmorphic top header bar displaying exam metadata, live marks progress,
@@ -57,10 +54,10 @@ export default function QuestionSelectHeader({
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-[14px] sm:text-[15px] font-bold text-slate-800 tracking-tight truncate">
-                {activeSet?.examName} • {activeSet?.subjectName}
+              <h1 className="text-[14px] sm:text-[15px] font-semibold text-slate-800 tracking-tight truncate">
+                {activeSet?.examName}
               </h1>
-              <span className="px-2 py-0.5 rounded-full bg-[#900EB0]/10 text-[#720A7B] border border-[#900EB0]/20 text-[10px] font-bold shrink-0">
+              <span className="px-2 py-0.5 rounded-full bg-[#900EB0]/10 text-[#720A7B] border border-[#900EB0]/20 text-[10px] font-semibold shrink-0">
                 {categoryLabel}
               </span>
             </div>
