@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useUserContext } from "../../context/UserContext";
 import apiClient from "../../lib/apiClient";
 import AffiliateCallout from "./components/AffiliateCallout";
+import AllInOneEcosystemSection from "./components/AllInOneEcosystemSection";
 import CampaignPopupModal from "./components/CampaignPopupModal";
 import ComparisonSavingsSection from "./components/ComparisonSavingsSection";
 import CTASection from "./components/CTASection";
@@ -114,6 +115,7 @@ export default function Home() {
         <main className="overflow-x-hidden">
           <HeroSection onDemo={scrollToFeatures} onSubscribe={onSubscribe} />
           <QuickWorkflowSection />
+          <AllInOneEcosystemSection onSubscribe={onSubscribe} />
           <CurriculumCoverageSection />
           <PlatformSection onStart={onSubscribe} />
           <QuestionGeneratorSection onStart={onSubscribe} />

@@ -505,6 +505,34 @@
     --qbe-chevron-color: #666666;
     --qbe-stat-label: #777777;
     --qbe-scrollbar: #cfd1d8;
+
+    /* ---- All-in-One Ecosystem Section Tokens ---- */
+    --eco-font-family:
+      "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+    --eco-purple-dark: #3b1a78;
+    --eco-purple: #5b2db5;
+    --eco-purple-line: #cdbff0;
+    --eco-orange: #f26b0f;
+    --eco-orange-line: #f8c9a3;
+    --eco-text: #241d3a;
+    --eco-muted: #5b5670;
+    --eco-grid-line: rgba(120, 100, 200, 0.06);
+    --eco-bg-glow: #efe9fb;
+    --eco-bg-tint: #f8f6fd;
+    --eco-tag-border: #d9ccf3;
+    --eco-tag-shadow: rgba(91, 45, 181, 0.15);
+    --eco-dot-halo: #fde0c6;
+    --eco-subtitle: #2b2540;
+    --eco-card-shadow: rgba(70, 40, 140, 0.07);
+    --eco-icon-peach: #fdeedf;
+    --eco-icon-lav: #eee9fa;
+    --eco-chip-border: #e1dcee;
+    --eco-foot-border: #ebe7f4;
+    --eco-cta-shadow: rgba(242, 107, 15, 0.35);
+    --eco-trust: #6b6680;
+    --eco-svg-lav: #ece6fa;
+    --eco-pencil-stroke: #c4510a;
+    --eco-db-top: #8a63d9;
   }
 
   .dark {
@@ -1098,4 +1126,9 @@ div[data-ml-keyboard] {
 .qbe-font-scope,
 .qbe-font-scope * {
   font-family: var(--qbe-font-family);
+}
+
+.eco-font-scope,
+.eco-font-scope * {
+  font-family: var(--eco-font-family);
 }
