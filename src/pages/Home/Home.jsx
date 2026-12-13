@@ -18,6 +18,7 @@ import PartnersCoverageSection from "./components/PartnersCoverageSection";
 import PlatformSection from "./components/PlatformSection";
 import QuestionGeneratorSection from "./components/QuestionGeneratorSection";
 import QuickWorkflowSection from "./components/QuickWorkflowSection";
+import SmartFeaturesSection from "./components/SmartFeaturesSection";
 import TargetUsers from "./components/TargetUsers";
 import TemplateShowcaseSection from "./components/TemplateShowcaseSection";
 import TopAnnouncementBanner from "./components/TopAnnouncementBanner";
@@ -118,6 +119,7 @@ export default function Home() {
           <QuickWorkflowSection />
           <AllInOneEcosystemSection onSubscribe={onSubscribe} />
           <PartnersCoverageSection onDemo={scrollToFeatures} />
+          <SmartFeaturesSection onSubscribe={onSubscribe} />
           <CurriculumCoverageSection />
           <PlatformSection onStart={onSubscribe} />
           <QuestionGeneratorSection onStart={onSubscribe} />

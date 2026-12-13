@@ -553,6 +553,34 @@
     --partners-shadow:
       0 1px 2px rgba(20, 24, 40, 0.04), 0 4px 14px rgba(20, 24, 40, 0.05);
     --partners-btn-shadow: rgba(249, 115, 22, 0.28);
+
+    /* ---- Smart Question Bank Features Section Tokens ---- */
+    --sqb-font-family: "Hind Siliguri", sans-serif;
+    --sqb-text: #111827;
+    --sqb-muted: #4b5563;
+    --sqb-border: #d9dce3;
+    --sqb-bg-start: #fafafa;
+    --sqb-bg-end: #f3f4f7;
+    --sqb-badge-border: #d8b4e2;
+    --sqb-purple-soft: #ede4fb;
+    --sqb-badge-cream: #fdf0cf;
+    --sqb-badge-text: #3b1670;
+    --sqb-card-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    --sqb-sample-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    --sqb-btn-border: #cbd0d8;
+    --sqb-orange-soft: #ffead5;
+    --sqb-blue: #2f6fe4;
+    --sqb-blue-soft: #ddeafd;
+    --sqb-teal: #1598b0;
+    --sqb-teal-soft: #d5f2f7;
+    --sqb-coral: #ef4a3c;
+    --sqb-coral-soft: #fde2df;
+    --sqb-green: #1f9d55;
+    --sqb-green-soft: #daf5e3;
+    --sqb-violet: #6d28d9;
+    --sqb-amber-deep: #ea670c;
+    --sqb-red: #dc2626;
+    --sqb-red-soft: #fde2e2;
   }
 
   .dark {
@@ -1156,4 +1184,9 @@ div[data-ml-keyboard] {
 .partners-font-scope,
 .partners-font-scope * {
   font-family: var(--partners-font-family);
+}
+
+.sqb-font-scope,
+.sqb-font-scope * {
+  font-family: var(--sqb-font-family);
 }
