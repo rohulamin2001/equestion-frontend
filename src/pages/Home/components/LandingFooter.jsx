@@ -43,7 +43,7 @@ export default function LandingFooter() {
 
   return (
     <footer className="fmain-font-scope border-t border-[var(--fmain-footer-border)] bg-[var(--fmain-footer-bg)]">
-      <div className="mx-auto max-w-[1288px] px-4 py-7 sm:px-6 sm:py-9 lg:px-[100px] lg:pt-10 lg:pb-[26px]">
+      <div className="mx-auto max-w-[1288px] px-4 py-7 sm:px-6 sm:py-9  lg:pt-10 lg:pb-[26px]">
         <div className="grid grid-cols-2 gap-x-4 gap-y-[22px] sm:gap-x-6 sm:gap-y-7 lg:grid-cols-[1.45fr_repeat(4,1fr)] lg:gap-6">
           {/* Left brand column */}
           <div className="col-span-2 lg:col-span-1">
