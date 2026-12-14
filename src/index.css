@@ -385,7 +385,7 @@
 
     /* ---- Shared Landing Page Typography & Colors (deduplicated) ---- */
     --landing-font-family:
-      "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", "Inter", sans-serif;
+      "Hind Siliguri", "Anek Bangla", "Noto Sans Bengali", "Inter", sans-serif;
     --landing-bg-snow: #fdfdff;
     --landing-orange: #f97316;
     --landing-ink-black: #111111;
@@ -510,8 +510,7 @@
 
     /* ---- All-in-One Ecosystem Section Tokens ---- */
     --eco-font-family:
-      "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", system-ui,
-      sans-serif;
+      "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
     --eco-purple-dark: #3b1a78;
     --eco-purple: #5b2db5;
     --eco-purple-line: #cdbff0;
