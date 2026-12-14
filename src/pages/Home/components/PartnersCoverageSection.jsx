@@ -1,18 +1,5 @@
 import { useNavigate } from "react-router-dom";
 import bdMapImg from "../../../assets/landing/partners/bd-map.png";
-import googleLogo from "../../../assets/landing/partners/google.png";
-import muktoLogo from "../../../assets/landing/partners/mukto.png";
-import nagadLogo from "../../../assets/landing/partners/nagad.png";
-import ryzeLogo from "../../../assets/landing/partners/ryze.png";
-import waltonLogo from "../../../assets/landing/partners/walton.png";
-
-const PARTNER_LOGOS = [
-  { src: muktoLogo, alt: "Banglalink Mukto", width: 157 },
-  { src: nagadLogo, alt: "Nagad", width: 135 },
-  { src: googleLogo, alt: "Google for Education", width: 123 },
-  { src: waltonLogo, alt: "Walton", width: 162 },
-  { src: ryzeLogo, alt: "Ryze", width: 112 },
-];
 
 const COVERAGE_STATS = [
   {
@@ -116,39 +103,6 @@ export default function PartnersCoverageSection({ onDemo }) {
             পেমেন্ট সহযোগিতায় সারা দেশে বিস্তৃত শিক্ষাবান্ধব উদ্যোগ
           </p>
         </header>
-
-        {/* Partners Divider & Logo Grid */}
-        <div className="mt-11 mb-[22px] flex items-center gap-[18px] text-[14px] text-[var(--partners-muted)]">
-          <span
-            className="h-px flex-1 bg-[var(--landing-card-border)]"
-            aria-hidden="true"
-          />
-          <span>আমাদের গর্বিত পার্টনার ও টেকনোলজি সহযোগী</span>
-          <span
-            className="h-px flex-1 bg-[var(--landing-card-border)]"
-            aria-hidden="true"
-          />
-        </div>
-
-        <div
-          className="grid grid-cols-2 gap-[18px] min-[601px]:grid-cols-3 min-[901px]:grid-cols-5"
-          aria-label="পার্টনার"
-        >
-          {PARTNER_LOGOS.map((partner) => (
-            <div
-              key={partner.alt}
-              className="flex h-[130px] items-center justify-center rounded-[14px] border border-[var(--landing-card-border)] bg-[var(--primary-foreground)] [box-shadow:var(--partners-shadow)]"
-            >
-              <img
-                src={partner.src}
-                alt={partner.alt}
-                className="block h-auto max-w-[80%]"
-                style={{ width: `${partner.width}px` }}
-                loading="lazy"
-              />
-            </div>
-          ))}
-        </div>
 
         {/* Main 2-Column Grid */}
         <div className="mt-[52px] grid grid-cols-1 gap-10 min-[901px]:grid-cols-2 min-[901px]:gap-[56px]">
