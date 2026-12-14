@@ -169,7 +169,7 @@ export default function LandingFooter() {
               className="mx-[9px] inline-block h-[13px] w-px bg-[var(--fmain-sep)] align-middle"
               aria-hidden="true"
             />
-            <span>Trade License No: ২৩৭৪</span>
+            <span>ট্রেড লাইসেন্স: ২৩৭৪</span>
           </div>
         </div>
       </div>
