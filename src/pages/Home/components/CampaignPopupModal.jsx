@@ -101,7 +101,7 @@ export default function CampaignPopupModal({
   );
 
   return createPortal(
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 xs:p-4 sm:p-6 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="landing-font-scope fixed inset-0 z-[9999] flex items-center justify-center p-3 xs:p-4 sm:p-6 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
       {/* Backdrop click dismiss */}
       <div
         className="absolute inset-0 -z-10"

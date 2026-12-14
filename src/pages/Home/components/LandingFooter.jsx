@@ -31,7 +31,7 @@ const FOOTER_TEXT_COLUMNS = [
     items: [
       "সাহায্য কেন্দ্র / FAQ",
       "WhatsApp: ০১৯৮৬৮৭৬৬০০",
-      "ইমেইল: support@smartproshnobank.com",
+      "support@smartproshnobank.com",
       "ঠিকানা: ঢাকা, বাংলাদেশ",
     ],
   },
