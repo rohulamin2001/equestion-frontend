@@ -467,7 +467,10 @@ function ArrowIcon() {
 
 export default function AllInOneEcosystemSection({ onSubscribe }) {
   return (
-    <section className="eco-font-scope relative overflow-hidden text-[var(--eco-text)] [background:linear-gradient(var(--eco-grid-line)_1px,transparent_1px)_0_0/54px_54px,linear-gradient(90deg,var(--eco-grid-line)_1px,transparent_1px)_0_0/54px_54px,radial-gradient(ellipse_at_50%_100%,var(--eco-bg-glow)_0,transparent_60%),radial-gradient(ellipse_at_50%_0,var(--primary-foreground)_0,var(--eco-bg-tint)_70%)]">
+    <section
+      id="platform"
+      className="eco-font-scope relative overflow-hidden text-[var(--eco-text)] [background:linear-gradient(var(--eco-grid-line)_1px,transparent_1px)_0_0/54px_54px,linear-gradient(90deg,var(--eco-grid-line)_1px,transparent_1px)_0_0/54px_54px,radial-gradient(ellipse_at_50%_100%,var(--eco-bg-glow)_0,transparent_60%),radial-gradient(ellipse_at_50%_0,var(--primary-foreground)_0,var(--eco-bg-tint)_70%)]"
+    >
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
         {/* Top Tag Pill */}
         <div className="flex justify-center">

@@ -5,25 +5,15 @@ import apiClient from "../../lib/apiClient";
 import AffiliateCallout from "./components/AffiliateCallout";
 import AllInOneEcosystemSection from "./components/AllInOneEcosystemSection";
 import CampaignPopupModal from "./components/CampaignPopupModal";
-import ComparisonSavingsSection from "./components/ComparisonSavingsSection";
 import CTASection from "./components/CTASection";
-import CurriculumCoverageSection from "./components/CurriculumCoverageSection";
 import FAQSection from "./components/FAQSection";
 import HeroSection from "./components/HeroSection";
 import LandingFooter from "./components/LandingFooter";
 import LandingNavbar from "./components/LandingNavbar";
-import OMRSection from "./components/OMRSection";
-import OnlineExamSection from "./components/OnlineExamSection";
 import PartnersCoverageSection from "./components/PartnersCoverageSection";
-import PlatformSection from "./components/PlatformSection";
-import QuestionGeneratorSection from "./components/QuestionGeneratorSection";
 import QuickWorkflowSection from "./components/QuickWorkflowSection";
 import SmartFeaturesSection from "./components/SmartFeaturesSection";
-import TargetUsers from "./components/TargetUsers";
-import TemplateShowcaseSection from "./components/TemplateShowcaseSection";
 import TopAnnouncementBanner from "./components/TopAnnouncementBanner";
-import TrustSection from "./components/TrustSection";
-import WorkflowSection from "./components/WorkflowSection";
 
 export default function Home() {
   const { userProfile, openAuthDrawer } = useUserContext();
@@ -120,16 +110,6 @@ export default function Home() {
           <AllInOneEcosystemSection onSubscribe={onSubscribe} />
           <PartnersCoverageSection onDemo={scrollToFeatures} />
           <SmartFeaturesSection onSubscribe={onSubscribe} />
-          <CurriculumCoverageSection />
-          <PlatformSection onStart={onSubscribe} />
-          <QuestionGeneratorSection onStart={onSubscribe} />
-          <TemplateShowcaseSection onStart={onSubscribe} />
-          <ComparisonSavingsSection onStart={onSubscribe} />
-          <OMRSection />
-          <OnlineExamSection />
-          <WorkflowSection />
-          <TargetUsers />
-          <TrustSection />
           <FAQSection />
           <AffiliateCallout />
           <CTASection onDemo={scrollToFeatures} onSubscribe={onSubscribe} />
