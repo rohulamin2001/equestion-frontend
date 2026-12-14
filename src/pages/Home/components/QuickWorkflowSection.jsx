@@ -308,19 +308,6 @@ export default function QuickWorkflowSection() {
             </div>
           ))}
         </div>
-
-        {/* Bottom CTA Button (plain button, no link) + Note */}
-        <div className="mt-8 text-center">
-          <button
-            type="button"
-            className="inline-flex h-[44px] cursor-pointer items-center justify-center rounded-[9px] border-0 bg-[var(--qbe-orange-cta-bg)] px-7 text-[17px] font-semibold text-[var(--primary-foreground)] [box-shadow:0_6px_16px_var(--qbe-orange-cta-shadow)]"
-          >
-            ফ্রি ডেমো দেখুন ও শুরু করুন →
-          </button>
-          <p className="mt-2.5 text-[13px] leading-[20px] text-[var(--qbe-muted)]">
-            ১ মিনিটে ফ্রি অ্যাকাউন্ট তৈরি করুন • কোনো ক্রেডিট কার্ড লাগবে না
-          </p>
-        </div>
       </div>
     </section>
   );

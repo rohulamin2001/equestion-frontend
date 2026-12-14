@@ -465,7 +465,7 @@ function ArrowIcon() {
   );
 }
 
-export default function AllInOneEcosystemSection({ onSubscribe }) {
+export default function AllInOneEcosystemSection() {
   return (
     <section
       id="platform"
@@ -585,36 +585,6 @@ export default function AllInOneEcosystemSection({ onSubscribe }) {
               </article>
             );
           })}
-        </div>
-
-        {/* Bottom CTA & Trust Line */}
-        <div className="mt-8 flex flex-col items-center">
-          <button
-            type="button"
-            onClick={onSubscribe}
-            className="inline-flex h-[42px] cursor-pointer items-center justify-center gap-2 rounded-full border-0 bg-[var(--eco-orange)] px-7 text-[14.5px] font-bold text-[var(--primary-foreground)] [box-shadow:0_6px_16px_var(--eco-cta-shadow)]"
-          >
-            <span>স্মার্ট প্রশ্নব্যাংক ব্যবহার শুরু করুন</span>
-            <ArrowIcon />
-          </button>
-
-          <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11.5px] text-[var(--eco-trust)]">
-            <svg
-              className="h-[13px] w-[13px] flex-none stroke-[var(--eco-trust)]"
-              viewBox="0 0 24 24"
-              fill="none"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
-              <path d="M9 12l2 2 4-4" />
-            </svg>
-            <span>
-              ৫,০০০+ শিক্ষকের বিশ্বস্ত প্ল্যাটফর্ম • কোনো ক্রেডিট কার্ড লাগে না
-            </span>
-          </p>
         </div>
       </div>
     </section>

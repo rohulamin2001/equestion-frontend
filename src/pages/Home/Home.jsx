@@ -107,7 +107,7 @@ export default function Home() {
         <main className="overflow-x-hidden">
           <HeroSection onDemo={scrollToFeatures} onSubscribe={onSubscribe} />
           <QuickWorkflowSection />
-          <AllInOneEcosystemSection onSubscribe={onSubscribe} />
+          <AllInOneEcosystemSection />
           <PartnersCoverageSection onDemo={scrollToFeatures} />
           <SmartFeaturesSection onSubscribe={onSubscribe} />
           <FAQSection />
