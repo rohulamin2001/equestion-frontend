@@ -304,7 +304,7 @@ export default function QuestionFilterSidebar({
             }`}
           >
             <Filter className="size-4" />
-            <span>ফিল্টার ও কীওয়ার্ড</span>
+            <span>ফিল্টার</span>
             {activeFilterCount > 0 && (
               <span className="px-2 py-0.5 rounded-full bg-[#900EB0] text-white text-xs">
                 {toBnNumber(activeFilterCount)}
