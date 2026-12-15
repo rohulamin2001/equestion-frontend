@@ -662,26 +662,17 @@ export default function QuestionFilterSidebar({
                       <span className="text-sm font-bold text-slate-500 block">
                         MCQ প্রকারভেদ
                       </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {Object.entries(MCQ_TYPE_LABELS).map(([val, label]) => {
-                          const checked = selectedMcqTypes.includes(val);
-                          return (
-                            <button
-                              key={val}
-                              type="button"
-                              onClick={() =>
-                                toggleArrayItem(setSelectedMcqTypes, val)
-                              }
-                              className={`px-2.5 py-1 rounded-lg text-sm font-normal border cursor-pointer transition ${
-                                checked
-                                  ? "bg-[#900EB0] text-white border-[#900EB0]"
-                                  : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                              }`}
-                            >
-                              {label}
-                            </button>
-                          );
-                        })}
+                      <div className="space-y-1.5">
+                        {Object.entries(MCQ_TYPE_LABELS).map(([val, label]) => (
+                          <CheckboxFilterOption
+                            key={val}
+                            label={label}
+                            checked={selectedMcqTypes.includes(val)}
+                            onToggle={() =>
+                              toggleArrayItem(setSelectedMcqTypes, val)
+                            }
+                          />
+                        ))}
                       </div>
                     </div>
                   )}
