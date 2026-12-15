@@ -10,7 +10,11 @@ const MCQ_QUESTIONS = [
     stem: "২.\u00A0\u00A0উদ্দীপকের পরিলাম থুকে আগ বছে?",
     rows: [
       { top: 406, leftLabel: "ক. কোষপ্রাচীর", rightLabel: "খ. কোরোপ্লাস্ট" },
-      { top: 418, leftLabel: "গ. গ্রকয়টি শ্বাভিয়", rightLabel: "ঘ. কোষগহ্বর" },
+      {
+        top: 418,
+        leftLabel: "গ. গ্রকয়টি শ্বাভিয়",
+        rightLabel: "ঘ. কোষগহ্বর",
+      },
     ],
   },
   {
@@ -178,14 +182,16 @@ export default function HeroSection({ onDemo, onSubscribe }) {
                   মাত্র ৩ মিনিটে:
                 </span>
               </span>
-              <span className="block">বোর্ড-স্ট্যান্ডার্ড প্রশ্নপত্র তৈরির</span>
+              <span className="block">
+                বোর্ড-স্ট্যান্ডার্ড প্রশ্নপত্র তৈরির
+              </span>
               <span className="block">সহজ সমাধান</span>
             </h1>
 
             <p className="mt-[9px] max-w-[520px] text-[16px] leading-[25.5px] text-[var(--hero-text-muted)] min-[901px]:text-[17px]">
-              আর ঘণ্টার পর ঘণ্টা টাইপিং বা ফন্ট ভেঙে যাওয়ার ঝামেলা নয়।
-              অধ্যায় ও টপিক নির্বাচন করুন, আর মাত্র ৩ মিনিটে পেয়ে যান নিখুঁত
-              SolaimanLipi ও Kalpurush ফন্টের প্রিন্ট-রেডি প্রশ্নপত্র ও উত্তরপত্র।
+              ঘণ্টার পর ঘণ্টা টাইপিং ও ফরম্যাটিংয়ের ঝামেলা নয়। শুধু অধ্যায় ও
+              টপিক নির্বাচন করুন, মাত্র ৩ মিনিটে তৈরি করুন মানসম্মত,
+              প্রিন্ট-রেডি প্রশ্নপত্র ও উত্তরপত্র।
             </p>
 
             <div className="mt-[27px] flex flex-wrap gap-[14px]">
@@ -309,7 +315,8 @@ export default function HeroSection({ onDemo, onSubscribe }) {
                   className={qTextClass}
                   style={{ left: "779px", top: "276px" }}
                 >
-                  ১.&nbsp;&nbsp;উদ্দীপকের চিত্রটি লক্ষ করো এবং প্রশ্নের উত্তর দাও:
+                  ১.&nbsp;&nbsp;উদ্দীপকের চিত্রটি লক্ষ করো এবং প্রশ্নের উত্তর
+                  দাও:
                 </div>
 
                 {/* Plant cell diagram */}
