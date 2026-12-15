@@ -1,5 +1,7 @@
 import {
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Eye,
   EyeOff,
   KeyRound,
@@ -12,6 +14,7 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
+  Trash2,
 } from "lucide-react";
 import { useState } from "react";
 import Sms2FADisableModal from "../../../components/auth/Sms2FADisableModal";
@@ -71,15 +74,33 @@ export default function ProfileSecurityTab({ profile }) {
     setShowPasswordForm,
     sessionToRevoke,
     setSessionToRevoke,
+    revokingSession,
+    clearingOtherSessions,
+    isClearOthersModalOpen,
+    setIsClearOthersModalOpen,
+    showAllSessions,
+    setShowAllSessions,
+    otherSessionsCount,
     activeSessions,
     sessionsLoading,
     currentSessionId,
     handlePasswordSubmit,
     generateSecurePassword,
     confirmRevokeSession,
+    confirmClearOtherSessions,
     formatSessionDate,
     getSessionInfo,
   } = profile;
+
+  const INITIAL_VISIBLE_SESSIONS = 5;
+  const hasMoreSessions = activeSessions.length > INITIAL_VISIBLE_SESSIONS;
+  const visibleSessions = showAllSessions
+    ? activeSessions
+    : activeSessions.slice(0, INITIAL_VISIBLE_SESSIONS);
+  const remainingSessionsCount = Math.max(
+    0,
+    activeSessions.length - INITIAL_VISIBLE_SESSIONS,
+  );
 
   return (
     <div className="space-y-6">
@@ -367,20 +388,53 @@ export default function ProfileSecurityTab({ profile }) {
 
       {/* Custom Active Sessions / Devices Card */}
       <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 shadow-soft space-y-4">
-        <h3 className="text-xs sm:text-base font-bold text-slate-800 flex items-center gap-2 border-b border-slate-200/60 pb-3 font-bengali">
-          <div className="p-2 bg-purple-100/60 text-[var(--purple-700)] rounded-xl shrink-0 border border-purple-200/60">
-            <Laptop className="size-4 sm:size-5" />
-          </div>
-          সক্রিয় সেশন ও ডিভাইস ট্র্যাকিং
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-3">
+          <h3 className="text-xs sm:text-base font-bold text-slate-800 flex items-center gap-2 font-bengali">
+            <div className="p-2 bg-purple-100/60 text-[var(--purple-700)] rounded-xl shrink-0 border border-purple-200/60">
+              <Laptop className="size-4 sm:size-5" />
+            </div>
+            <span>সক্রিয় সেশন ও ডিভাইস ট্র্যাকিং</span>
+            {!sessionsLoading && activeSessions.length > 0 && (
+              <span className="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-purple-100/70 text-[var(--purple-700)] border border-purple-200/60 font-sans">
+                {activeSessions.length}
+              </span>
+            )}
+          </h3>
+
+          {!sessionsLoading && otherSessionsCount > 0 && currentSessionId && (
+            <button
+              type="button"
+              onClick={() => setIsClearOthersModalOpen(true)}
+              disabled={clearingOtherSessions || revokingSession}
+              className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100/80 px-3 py-1.5 rounded-xl border border-red-200/60 transition-all duration-200 shrink-0 cursor-pointer disabled:opacity-50 font-bengali"
+            >
+              {clearingOtherSessions ? (
+                <>
+                  <Loader2 className="size-3.5 animate-spin" />
+                  ক্লিয়ার হচ্ছে...
+                </>
+              ) : (
+                <>
+                  <Trash2 className="size-3.5" />
+                  বাকি সব ক্লিয়ার ({otherSessionsCount})
+                </>
+              )}
+            </button>
+          )}
+        </div>
 
         <div className="space-y-3 font-bengali">
           {sessionsLoading ? (
             <div className="flex justify-center py-6">
               <Loader2 className="size-6 text-[var(--purple-600)] animate-spin" />
             </div>
+          ) : activeSessions.length === 0 ? (
+            <div className="text-center py-6 text-xs sm:text-sm text-slate-500">
+              কোনো সক্রিয় সেশন পাওয়া যায়নি।
+            </div>
           ) : (
-            activeSessions.map((session) => {
+            <>
+              {visibleSessions.map((session) => {
               const isCurrent =
                 (session.sessionId && session.sessionId === currentSessionId) ||
                 (session.id && session.id === currentSessionId) ||
@@ -473,7 +527,30 @@ export default function ProfileSecurityTab({ profile }) {
                   </div>
                 </div>
               );
-            })
+            })}
+
+              {hasMoreSessions && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllSessions((prev) => !prev)}
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[var(--purple-700)] hover:text-[var(--purple-900)] bg-purple-50/70 hover:bg-purple-100/70 border border-purple-200/60 transition-all duration-200 cursor-pointer font-bengali"
+                  >
+                    {showAllSessions ? (
+                      <>
+                        <ChevronUp className="size-3.5" />
+                        কম দেখান
+                      </>
+                    ) : (
+                      <>
+                        <ChevronDown className="size-3.5" />
+                        আরও দেখুন (বাকি {remainingSessionsCount}টি)
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
 
@@ -500,6 +577,34 @@ export default function ProfileSecurityTab({ profile }) {
                 className="mt-0 flex-1 sm:flex-initial h-9 sm:h-10 text-xs sm:text-sm rounded-xl px-3 sm:px-4 font-bengali bg-red-600 hover:bg-red-700 text-white cursor-pointer whitespace-nowrap"
               >
                 লগ আউট করুন
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogPopup>
+        </AlertDialog>
+        <AlertDialog
+          open={isClearOthersModalOpen}
+          onOpenChange={setIsClearOthersModalOpen}
+        >
+          <AlertDialogPopup className="p-4 sm:p-6 max-w-[92vw] sm:max-w-md rounded-2xl">
+            <AlertDialogHeader className="space-y-1 sm:space-y-1.5 mb-3 sm:mb-4">
+              <AlertDialogTitle className="text-sm sm:text-lg font-bold text-slate-900 font-bengali">
+                অন্যান্য সব সেশন ক্লিয়ার করুন
+              </AlertDialogTitle>
+              <AlertDialogDescription className="text-xs sm:text-sm text-slate-500 font-bengali leading-relaxed">
+                আপনার বর্তমান সক্রিয় ডিভাইসটি রেখে বাকি সব (
+                {otherSessionsCount}টি) লগইন হিস্ট্রি ও ডিভাইস সেশন স্থায়ীভাবে
+                মুছে ফেলা হবে। ওই ডিভাইসগুলোতে পুনরায় লগইন করতে হবে।
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter className="flex-row justify-end gap-2 space-x-0 mt-4 sm:mt-6 pt-3 border-t border-slate-100/80">
+              <AlertDialogCancel className="mt-0 flex-1 sm:flex-initial h-9 sm:h-10 text-xs sm:text-sm rounded-xl px-3 sm:px-4 font-bengali">
+                বাতিল করুন
+              </AlertDialogCancel>
+              <AlertDialogAction
+                onClick={confirmClearOtherSessions}
+                className="mt-0 flex-1 sm:flex-initial h-9 sm:h-10 text-xs sm:text-sm rounded-xl px-3 sm:px-4 font-bengali bg-red-600 hover:bg-red-700 text-white cursor-pointer whitespace-nowrap"
+              >
+                হ্যাঁ, ক্লিয়ার করুন
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogPopup>

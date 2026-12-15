@@ -534,13 +534,12 @@ export default function QuestionFilterSidebar({
                     {availableChapters.map((chap) => {
                       const num = Number(chap.chapterNumber);
                       const checked = selectedChapters.includes(num);
-                      const isInSet = setChapterNumbers.includes(num);
                       return (
                         <button
                           key={num}
                           type="button"
                           onClick={() => toggleArrayItem(setSelectedChapters, num)}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 cursor-pointer transition ${
+                          className={`w-full text-left px-2.5 py-2 rounded-lg border text-sm font-normal flex items-center justify-between gap-2 cursor-pointer transition ${
                             checked
                               ? "bg-[#900EB0]/10 border-[#900EB0]/35 text-[#720A7B]"
                               : "bg-slate-50/70 border-slate-200/70 text-slate-700 hover:bg-slate-100"
@@ -549,16 +548,9 @@ export default function QuestionFilterSidebar({
                           <span className="truncate">
                             অধ্যায় {toBnNumber(num)}: {chap.chapterName}
                           </span>
-                          <div className="flex items-center gap-1 shrink-0">
-                            {isInSet && (
-                              <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-100 text-amber-800 font-bold">
-                                সেট
-                              </span>
-                            )}
-                            {checked && (
-                              <Check className="size-3.5 text-[#900EB0]" />
-                            )}
-                          </div>
+                          {checked && (
+                            <Check className="size-3.5 text-[#900EB0] shrink-0" />
+                          )}
                         </button>
                       );
                     })}

@@ -1,9 +1,17 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Laptop, Smartphone, Tablet } from "lucide-react";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useUserContext } from "../../../context/UserContext";
 import apiClient, { getAccessToken } from "../../../lib/apiClient";
+
+const isCurrentDeviceSession = (session, currentSessionId) =>
+  Boolean(
+    currentSessionId &&
+      ((session?.sessionId && session.sessionId === currentSessionId) ||
+        (session?.id && session.id === currentSessionId) ||
+        (session?._id && session._id === currentSessionId)),
+  );
 
 export function useProfile() {
   const queryClient = useQueryClient();
@@ -99,6 +107,10 @@ export function useProfile() {
 
   const [imageUploading, setImageUploading] = useState(false);
   const [sessionToRevoke, setSessionToRevoke] = useState(null);
+  const [revokingSession, setRevokingSession] = useState(false);
+  const [clearingOtherSessions, setClearingOtherSessions] = useState(false);
+  const [isClearOthersModalOpen, setIsClearOthersModalOpen] = useState(false);
+  const [showAllSessions, setShowAllSessions] = useState(false);
 
   const divisions = [
     "ঢাকা",
@@ -176,8 +188,34 @@ export function useProfile() {
     }
   }
 
-  const activeSessions = userProfile?.deviceSessions || [];
+  const rawSessions = userProfile?.deviceSessions;
   const sessionsLoading = !userProfile;
+
+  const activeSessions = useMemo(() => {
+    const list = [...(rawSessions || [])];
+    list.sort((a, b) => {
+      const aCurrent = isCurrentDeviceSession(a, currentSessionId) ? 1 : 0;
+      const bCurrent = isCurrentDeviceSession(b, currentSessionId) ? 1 : 0;
+      if (aCurrent !== bCurrent) return bCurrent - aCurrent;
+
+      const aTime = new Date(
+        a?.lastActiveAt || a?.createdAt || a?.latestActivity?.updatedAt || 0,
+      ).getTime();
+      const bTime = new Date(
+        b?.lastActiveAt || b?.createdAt || b?.latestActivity?.updatedAt || 0,
+      ).getTime();
+      return bTime - aTime;
+    });
+    return list;
+  }, [rawSessions, currentSessionId]);
+
+  const otherSessionsCount = useMemo(
+    () =>
+      activeSessions.filter(
+        (s) => !isCurrentDeviceSession(s, currentSessionId),
+      ).length,
+    [activeSessions, currentSessionId],
+  );
 
   // Custom Profile/Logo Image uploader
   const handleImageClick = () => {
@@ -421,14 +459,82 @@ export function useProfile() {
   };
 
   const confirmRevokeSession = async () => {
-    if (!sessionToRevoke) return;
+    if (!sessionToRevoke || revokingSession) return;
+    const targetSession = sessionToRevoke;
+    const targetSessionId =
+      targetSession.sessionId || targetSession.id || targetSession._id;
+    const targetIsCurrent = isCurrentDeviceSession(
+      targetSession,
+      currentSessionId,
+    );
+
     setSessionToRevoke(null);
+    if (!targetSessionId) {
+      toast.error("সেশন আইডি পাওয়া যায়নি।");
+      return;
+    }
+
+    setRevokingSession(true);
     try {
-      await logout();
-      toast.success("আপনি সফলভাবে লগ আউট হয়েছেন!");
+      const res = await apiClient.delete(
+        `/auth/sessions/${encodeURIComponent(targetSessionId)}`,
+      );
+
+      if (res.data?.revokedCurrentSession || targetIsCurrent) {
+        await logout();
+        toast.success("আপনি সফলভাবে লগ আউট হয়েছেন!");
+      } else {
+        if (Array.isArray(res.data?.deviceSessions)) {
+          queryClient.setQueryData(
+            ["userProfile", getAccessToken()],
+            (prev) =>
+              prev
+                ? { ...prev, deviceSessions: res.data.deviceSessions }
+                : prev,
+          );
+        }
+        await refreshProfile();
+        toast.success(
+          res.data?.message || "ডিভাইসটি সফলভাবে লগ আউট করা হয়েছে!",
+        );
+      }
     } catch (err) {
       console.error("Failed to revoke session:", err);
-      toast.error("লগ আউট করতে ব্যর্থ হয়েছে।");
+      toast.error(
+        err.response?.data?.message ||
+          err.response?.data?.error ||
+          "লগ আউট করতে ব্যর্থ হয়েছে।",
+      );
+    } finally {
+      setRevokingSession(false);
+    }
+  };
+
+  const confirmClearOtherSessions = async () => {
+    if (clearingOtherSessions) return;
+    setIsClearOthersModalOpen(false);
+    setClearingOtherSessions(true);
+    try {
+      const res = await apiClient.delete("/auth/sessions");
+      if (Array.isArray(res.data?.deviceSessions)) {
+        queryClient.setQueryData(["userProfile", getAccessToken()], (prev) =>
+          prev ? { ...prev, deviceSessions: res.data.deviceSessions } : prev,
+        );
+      }
+      setShowAllSessions(false);
+      await refreshProfile();
+      toast.success(
+        res.data?.message || "অন্যান্য সব সেশন সফলভাবে ক্লিয়ার করা হয়েছে!",
+      );
+    } catch (err) {
+      console.error("Failed to clear other sessions:", err);
+      toast.error(
+        err.response?.data?.message ||
+          err.response?.data?.error ||
+          "সেশনগুলো ক্লিয়ার করতে ব্যর্থ হয়েছে।",
+      );
+    } finally {
+      setClearingOtherSessions(false);
     }
   };
 
@@ -590,6 +696,13 @@ export function useProfile() {
     imageUploading,
     sessionToRevoke,
     setSessionToRevoke,
+    revokingSession,
+    clearingOtherSessions,
+    isClearOthersModalOpen,
+    setIsClearOthersModalOpen,
+    showAllSessions,
+    setShowAllSessions,
+    otherSessionsCount,
     divisions,
     studentRanges,
     institutionTypeLabels,
@@ -608,6 +721,7 @@ export function useProfile() {
     generateSecurePassword,
     handlePasswordSubmit,
     confirmRevokeSession,
+    confirmClearOtherSessions,
     formatSessionDate,
     getSessionInfo,
   };
