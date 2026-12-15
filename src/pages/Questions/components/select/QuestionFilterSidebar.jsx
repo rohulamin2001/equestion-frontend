@@ -79,11 +79,11 @@ function FilterAccordionSection({
         onClick={() => setOpen((v) => !v)}
         className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 hover:bg-purple-50/40 transition cursor-pointer select-none"
       >
-        <div className="flex items-center gap-2 text-sm font-bold text-slate-700">
+        <div className="flex items-center gap-2 text-sm font-medium text-slate-800">
           {Icon && <Icon className="size-4 text-[#900EB0] shrink-0" />}
           <span>{title}</span>
           {badgeCount > 0 && (
-            <span className="px-2 py-0.5 rounded-full bg-[#900EB0] text-white text-xs font-bold">
+            <span className="px-2 py-0.5 rounded-full bg-[#900EB0] text-white text-xs font-medium">
               {toBnNumber(badgeCount)}
             </span>
           )}
@@ -297,7 +297,7 @@ export default function QuestionFilterSidebar({
           <button
             type="button"
             onClick={() => onChangeTab("filters")}
-            className={`px-3 py-2 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+            className={`px-3 py-2 rounded-2xl text-sm font-medium flex items-center justify-center gap-1.5 transition cursor-pointer ${
               activeTab === "filters"
                 ? "bg-white text-[#720A7B] shadow-sm border border-purple-200/80"
                 : "text-slate-600 hover:text-slate-900"
@@ -315,7 +315,7 @@ export default function QuestionFilterSidebar({
           <button
             type="button"
             onClick={() => onChangeTab("inspector")}
-            className={`px-3 py-2 rounded-2xl text-sm font-bold flex items-center justify-center gap-1.5 transition cursor-pointer ${
+            className={`px-3 py-2 rounded-2xl text-sm font-medium flex items-center justify-center gap-1.5 transition cursor-pointer ${
               activeTab === "inspector"
                 ? "bg-white text-[#720A7B] shadow-sm border border-purple-200/80"
                 : "text-slate-600 hover:text-slate-900"
@@ -401,7 +401,7 @@ export default function QuestionFilterSidebar({
               {/* Unique Mode Card */}
               <div className="border border-purple-200/60 bg-purple-50/40 p-3 rounded-2xl space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                  <span className="text-sm font-medium text-slate-800 flex items-center gap-1.5">
                     <Sparkles className="size-4 text-[#900EB0]" />
                     ইউনিক মোড
                   </span>
@@ -595,7 +595,7 @@ export default function QuestionFilterSidebar({
 
                 {availableTopics.length > 0 && (
                   <div className="pt-2 border-t border-slate-100 space-y-2">
-                    <div className="text-sm font-bold text-slate-500 flex items-center justify-between gap-1">
+                    <div className="text-sm font-medium text-slate-600 flex items-center justify-between gap-1">
                       <span className="flex items-center gap-1">
                         <Hash className="size-3.5 text-[#900EB0]" />
                         টপিকসমূহ
@@ -636,7 +636,7 @@ export default function QuestionFilterSidebar({
                 >
                   {isCombinedSet && allowedSubjectCategories.length > 0 && (
                     <div className="space-y-1.5">
-                      <span className="text-sm font-bold text-slate-500 block">
+                      <span className="text-sm font-medium text-slate-600 block">
                         ক্যাটাগরি নির্বাচন
                       </span>
                       <div className="space-y-1.5">
@@ -659,7 +659,7 @@ export default function QuestionFilterSidebar({
 
                   {showMcqSubFilters && (
                     <div className="space-y-1.5">
-                      <span className="text-sm font-bold text-slate-500 block">
+                      <span className="text-sm font-medium text-slate-600 block">
                         MCQ প্রকারভেদ
                       </span>
                       <div className="space-y-1.5">
@@ -750,7 +750,7 @@ export default function QuestionFilterSidebar({
                 defaultOpen={false}
               >
                 <div className="space-y-2">
-                  <span className="text-sm font-bold text-slate-500 block">
+                  <span className="text-sm font-medium text-slate-600 block">
                     কাঠিন্যের স্তর
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -765,7 +765,7 @@ export default function QuestionFilterSidebar({
                           }
                           className={`py-1.5 px-2 rounded-xl text-sm font-normal border cursor-pointer transition ${
                             checked
-                              ? `${cfg.className} ring-2 ring-[#900EB0]/30`
+                              ? cfg.className
                               : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
                           }`}
                         >
@@ -778,7 +778,7 @@ export default function QuestionFilterSidebar({
 
                 {mergedLevels.length > 0 && (
                   <div className="space-y-1.5 pt-2 border-t border-slate-100">
-                    <span className="text-sm font-bold text-slate-500 block">
+                    <span className="text-sm font-medium text-slate-600 block">
                       লেভেল (মেটাডাটা / কগনিটিভ)
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -815,7 +815,7 @@ export default function QuestionFilterSidebar({
               >
                 {(metadataOptions?.boards || []).length > 0 && (
                   <div className="space-y-1.5">
-                    <span className="text-sm font-bold text-slate-500 block">
+                    <span className="text-sm font-medium text-slate-600 block">
                       শিক্ষা বোর্ড
                     </span>
                     <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
@@ -844,7 +844,7 @@ export default function QuestionFilterSidebar({
 
                 {(metadataOptions?.years || []).length > 0 && (
                   <div className="space-y-1.5 pt-2 border-t border-slate-100">
-                    <span className="text-sm font-bold text-slate-500 block">
+                    <span className="text-sm font-medium text-slate-600 block">
                       পরীক্ষার সাল
                     </span>
                     <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
@@ -923,7 +923,7 @@ export default function QuestionFilterSidebar({
               {/* Inspected Question Full Authoring Metadata */}
               <div className="border border-purple-200/70 bg-white rounded-2xl p-4 space-y-3.5 shadow-sm">
                 <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-                  <span className="text-sm font-semibold text-slate-800 flex items-center gap-1.5">
+                  <span className="text-sm font-medium text-slate-800 flex items-center gap-1.5">
                     <Tag className="size-4 text-[#900EB0]" aria-hidden="true" />
                     প্রশ্নের পূর্ণ মেটাডাটা
                   </span>
@@ -1139,7 +1139,7 @@ export default function QuestionFilterSidebar({
               <div className="border border-slate-200/80 rounded-2xl bg-white p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
                   <div>
-                    <h4 className="text-sm font-bold text-slate-800">
+                    <h4 className="text-sm font-medium text-slate-800">
                       নির্বাচিত প্রশ্নের ক্রম (
                       {toBnNumber(selectedQuestions.length)} টি)
                     </h4>
