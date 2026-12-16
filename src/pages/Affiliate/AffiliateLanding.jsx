@@ -27,7 +27,7 @@ export default function AffiliateLanding() {
   } = useAffiliateLanding();
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white font-sans">
+    <div className="landing-font-scope min-h-screen bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white font-sans">
       {/* Top Navbar */}
       <nav
         className={`sticky top-0 z-50 transition-all duration-300 border-b ${

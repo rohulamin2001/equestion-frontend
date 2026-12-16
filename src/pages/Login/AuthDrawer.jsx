@@ -119,7 +119,7 @@ export default function AuthDrawer() {
         {isAuthDrawerOpen && (
           <div
             key="authDrawerWrapper"
-            className="fixed inset-0 z-[9999] flex items-end sm:items-stretch sm:justify-end font-sans overflow-hidden"
+            className="landing-font-scope fixed inset-0 z-[9999] flex items-end sm:items-stretch sm:justify-end font-sans overflow-hidden"
           >
             {/* Backdrop */}
             <motion.div

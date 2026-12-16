@@ -239,7 +239,7 @@ export default function Books() {
     : null;
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground font-bengali flex flex-col">
+    <div className="landing-font-scope relative min-h-screen bg-background text-foreground font-bengali flex flex-col">
       {/* Subtle atmospheric glow & grid matching Home */}
       <div
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -682,7 +682,7 @@ export default function Books() {
                 role="dialog"
                 aria-modal="true"
                 aria-label={previewBook.title}
-                className="fixed inset-0 z-[9999] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
+                className="landing-font-scope fixed inset-0 z-[9999] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4"
               >
                 <motion.div
                   key="nctb-pdf-modal-content"

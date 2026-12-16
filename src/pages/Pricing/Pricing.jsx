@@ -94,7 +94,7 @@ export default function Pricing() {
   };
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground font-bengali flex flex-col">
+    <div className="landing-font-scope relative min-h-screen bg-background text-foreground font-bengali flex flex-col">
       <LandingNavbar onLogin={() => openAuthDrawer("login")} />
 
       <main className="flex-1">

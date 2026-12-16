@@ -178,7 +178,7 @@ export default function Terms() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans">
+    <div className="landing-font-scope min-h-screen bg-background text-foreground font-sans">
       <LandingNavbar onLogin={() => openAuthDrawer("login")} />
 
       <main className="overflow-x-hidden">

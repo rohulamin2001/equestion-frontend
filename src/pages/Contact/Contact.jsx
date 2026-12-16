@@ -133,7 +133,7 @@ export default function Contact() {
     "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-[#900EB0] transition";
 
   return (
-    <div className="relative min-h-screen bg-background text-foreground font-bengali">
+    <div className="landing-font-scope relative min-h-screen bg-background text-foreground font-bengali">
       {/* Subtle atmospheric glows matching Home */}
       <div
         className="pointer-events-none absolute inset-0 overflow-hidden"
