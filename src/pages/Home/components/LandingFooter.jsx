@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const FOOTER_TEXT_COLUMNS = [
   {
     title: "প্রতিষ্ঠান",
@@ -29,7 +31,7 @@ const FOOTER_TEXT_COLUMNS = [
 
 export default function LandingFooter() {
   const socialBadgeClass =
-    "inline-flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[var(--fmain-social-border)] bg-[var(--primary-foreground)] [box-shadow:var(--fmain-social-shadow)]";
+    "inline-flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[var(--fmain-social-border)] bg-[var(--primary-foreground)] [box-shadow:var(--fmain-social-shadow)] transition-transform hover:scale-105";
 
   return (
     <footer className="fmain-font-scope border-t border-[var(--fmain-footer-border)] bg-[var(--fmain-footer-bg)]">
@@ -61,7 +63,13 @@ export default function LandingFooter() {
             </div>
 
             <div className="mt-[14px] flex items-center gap-2">
-              <span className={socialBadgeClass} aria-label="Facebook">
+              <a
+                href="http://facebook.com/smartproshnobank"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={socialBadgeClass}
+                aria-label="Facebook"
+              >
                 <svg
                   className="h-[15px] w-[15px]"
                   viewBox="0 0 24 24"
@@ -78,9 +86,15 @@ export default function LandingFooter() {
                     d="M13.3 19v-6.2h2.1l.4-2.4h-2.5V9c0-.7.3-1.2 1.3-1.2h1.3V5.7c-.2 0-1-.1-1.9-.1-1.9 0-3.1 1.1-3.1 3.2v1.6H8.8v2.4h2.1V19z"
                   />
                 </svg>
-              </span>
+              </a>
 
-              <span className={socialBadgeClass} aria-label="YouTube">
+              <a
+                href="https://youtube.com/@smartproshnobank"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={socialBadgeClass}
+                aria-label="YouTube"
+              >
                 <svg
                   className="h-[15px] w-[15px]"
                   viewBox="0 0 24 24"
@@ -99,9 +113,15 @@ export default function LandingFooter() {
                     d="M10 9l5 3-5 3z"
                   />
                 </svg>
-              </span>
+              </a>
 
-              <span className={socialBadgeClass} aria-label="WhatsApp">
+              <a
+                href="https://wa.me/8801986876600"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={socialBadgeClass}
+                aria-label="WhatsApp"
+              >
                 <svg
                   className="h-[15px] w-[15px]"
                   viewBox="0 0 32 32"
@@ -118,7 +138,7 @@ export default function LandingFooter() {
                     d="M12.4 11c.3-.6.8-.5 1.1.2l.8 1.7c.1.3 0 .6-.3 1l-.6.7c.9 1.7 2.1 2.8 3.8 3.5l.8-.9c.3-.3.6-.3.9-.2l1.7.9c.5.2.6.6.2 1-.7 1.2-1.9 1.6-3.1 1.2-3.3-1-5.5-3.3-6.4-6.2-.2-1 .1-2 .7-2.9z"
                   />
                 </svg>
-              </span>
+              </a>
             </div>
           </div>
 
@@ -154,12 +174,22 @@ export default function LandingFooter() {
           </div>
 
           <div className="flex flex-wrap items-center justify-start gap-y-1.5 sm:justify-end">
-            <span>শর্তাবলী</span>
+            <Link
+              to="/termsandcondition"
+              className="transition-colors hover:text-[var(--fmain-purple-heading)] hover:underline underline-offset-2"
+            >
+              শর্তাবলী
+            </Link>
             <span
               className="mx-[9px] inline-block h-[13px] w-px bg-[var(--fmain-sep)] align-middle"
               aria-hidden="true"
             />
-            <span>গোপনীয়তা নীতি</span>
+            <Link
+              to="/privacypolicy"
+              className="transition-colors hover:text-[var(--fmain-purple-heading)] hover:underline underline-offset-2"
+            >
+              গোপনীয়তা নীতি
+            </Link>
             <span
               className="mx-[9px] inline-block h-[13px] w-px bg-[var(--fmain-sep)] align-middle"
               aria-hidden="true"

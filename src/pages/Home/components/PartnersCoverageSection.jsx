@@ -92,13 +92,13 @@ export default function PartnersCoverageSection({ onDemo }) {
           </span>
 
           <h2 className="mx-auto mt-7 mb-[14px] max-w-[880px] text-[clamp(26px,4.2vw,44px)] font-bold leading-[1.3]">
-            দেশের শীর্ষ ৫,০০০+ শিক্ষাপ্রতিষ্ঠান ও জাতীয় পার্টনারদের আস্থায়
-            স্মার্ট প্রশ্নব্যাংক
+            দেশের শীর্ষ ৫,০০০+ শিক্ষা প্রতিষ্ঠান ও শিক্ষকদের আস্থায় স্মার্ট
+            প্রশ্নব্যাংক
           </h2>
 
           <p className="text-[clamp(14px,1.6vw,18px)] text-[var(--partners-text)]">
-            সারা দেশে বিস্তৃত কার্যক্রম, প্রযুক্তিনির্ভর উদ্ভাবন ও শিক্ষকদের
-            আস্থায়।
+            সারা দেশে বিস্তৃত কার্যক্রম, প্রযুক্তি নির্ভর উদ্ভাবন, শিক্ষা
+            প্রতিষ্ঠান ও শিক্ষকদের আস্থায়।
           </p>
         </header>
 
@@ -170,7 +170,7 @@ export default function PartnersCoverageSection({ onDemo }) {
           {/* Right Column: How the Partnership Empowers Teachers */}
           <div>
             <h3 className="mb-[14px] text-[22px] font-semibold [font-family:var(--partners-heading-font)]">
-              How the Partnership Empowers Teachers
+              How the Empowers Teachers
             </h3>
 
             <div className="flex flex-col gap-4">
