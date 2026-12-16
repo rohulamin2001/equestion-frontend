@@ -1,11 +1,8 @@
-import { LayoutDashboard, LogIn, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useUserContext } from "../../../context/UserContext";
-import { NAV_LINKS } from "../data/landingContent";
 
 export default function LandingNavbar({ onLogin }) {
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -13,6 +10,7 @@ export default function LandingNavbar({ onLogin }) {
   const isDashboardUser = Boolean(
     userProfile && userProfile.role !== "Affiliate",
   );
+
   const handleAuthAction = () => {
     if (isDashboardUser) {
       navigate("/dashboard");
@@ -28,15 +26,7 @@ export default function LandingNavbar({ onLogin }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
   const go = (href) => {
-    setOpen(false);
     if (href.startsWith("/")) {
       navigate(href);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -49,6 +39,8 @@ export default function LandingNavbar({ onLogin }) {
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+
+  const isPricingActive = pathname === "/pricing";
 
   return (
     <header
@@ -88,114 +80,29 @@ export default function LandingNavbar({ onLogin }) {
           </div>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-1">
-          {NAV_LINKS.map((link) => {
-            const isActiveRoute =
-              link.href.startsWith("/") && pathname === link.href;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  go(link.href);
-                }}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold transition font-bengali ${
-                  isActiveRoute
-                    ? "text-purple-800 bg-purple-50"
-                    : "text-muted-foreground hover:text-purple-800 hover:bg-purple-50"
-                }`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
-        </nav>
+        <nav className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a
+            href="/pricing"
+            onClick={(e) => {
+              e.preventDefault();
+              go("/pricing");
+            }}
+            className={`inline-flex items-center justify-center rounded-xl px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-bold text-[var(--primary-foreground)] bg-[var(--landing-orange)] shadow-sm transition-all hover:brightness-105 active:scale-[0.98] font-bengali ${
+              isPricingActive ? "ring-2 ring-[var(--landing-orange)]/40 ring-offset-1" : ""
+            }`}
+          >
+            প্রাইসিং
+          </a>
 
-        <div className="hidden lg:flex items-center gap-3">
           <button
             type="button"
             onClick={handleAuthAction}
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl px-5 py-2 text-sm font-bold text-white shadow-soft transition-all hover:opacity-95 active:scale-[0.98] cursor-pointer font-bengali bg-[var(--purple-600)] hover:bg-[var(--purple-700)]"
+            className="inline-flex items-center justify-center rounded-xl px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-bold text-[var(--primary-foreground)] bg-[var(--purple-600)] hover:bg-[var(--purple-700)] shadow-soft transition-all active:scale-[0.98] cursor-pointer font-bengali"
           >
-            {isDashboardUser ? (
-              <>
-                <LayoutDashboard className="size-4" />
-                <span>ড্যাশবোর্ড</span>
-              </>
-            ) : (
-              <>
-                <LogIn className="size-4" />
-                <span>লগইন</span>
-              </>
-            )}
+            {isDashboardUser ? "ড্যাশবোর্ড" : "লগইন করুন"}
           </button>
-        </div>
-
-        <button
-          type="button"
-          className="lg:hidden inline-flex size-11 items-center justify-center rounded-xl landing-glass-chip text-foreground cursor-pointer"
-          aria-expanded={open}
-          aria-label={open ? "মেনু বন্ধ" : "মেনু খুলুন"}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
+        </nav>
       </div>
-
-      {open && (
-        <div
-          className="lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-2xl px-4 py-4 space-y-1 max-h-[calc(100dvh-3.5rem)] overflow-y-auto shadow-xl"
-          style={{
-            backdropFilter: "blur(24px) saturate(180%)",
-            WebkitBackdropFilter: "blur(24px) saturate(180%)",
-          }}
-        >
-          {NAV_LINKS.map((link) => {
-            const isActiveRoute =
-              link.href.startsWith("/") && pathname === link.href;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  go(link.href);
-                }}
-                className={`block rounded-xl px-3 py-3 text-sm font-bold font-bengali ${
-                  isActiveRoute
-                    ? "bg-purple-50 text-purple-800"
-                    : "text-foreground hover:bg-purple-50"
-                }`}
-              >
-                {link.label}
-              </a>
-            );
-          })}
-          <div className="pt-3 flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setOpen(false);
-                handleAuthAction();
-              }}
-              className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-xl text-sm font-bold text-white font-bengali cursor-pointer bg-[var(--purple-600)] hover:bg-[var(--purple-700)]"
-            >
-              {isDashboardUser ? (
-                <>
-                  <LayoutDashboard className="size-4" />
-                  <span>ড্যাশবোর্ড</span>
-                </>
-              ) : (
-                <>
-                  <LogIn className="size-4" />
-                  <span>লগইন</span>
-                </>
-              )}
-            </button>
-          </div>
-        </div>
-      )}
     </header>
   );
 }

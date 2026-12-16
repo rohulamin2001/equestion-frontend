@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
+import { BookOpen } from "lucide-react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { useUserContext } from "../../context/UserContext";
 import { useAcademicConfig } from "../../hooks/useAcademicConfig";
@@ -119,6 +120,33 @@ export default function Pricing() {
           onCheckoutCustomSubjects={handlePurchaseAction}
           isPurchasing={false}
         />
+
+        <div className="bg-[var(--prc-bg)] border-t border-[var(--landing-card-border)] px-4 sm:px-6 py-6">
+          <div className="mx-auto max-w-[1220px] flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-[var(--landing-border-soft)] bg-[var(--primary-foreground)] px-5 py-4 shadow-xs">
+            <div className="flex items-center gap-3 text-center sm:text-left">
+              <span className="hidden sm:grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--subj-badge-bg)] text-[var(--prc-purple)]">
+                <BookOpen className="size-5" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-sm sm:text-base font-bold text-[var(--prc-purple)]">
+                  এনসিটিবির সকল পাঠ্যবই অনলাইনে পড়ুন ও ডাউনলোড করুন
+                </p>
+                <p className="text-xs sm:text-sm text-[var(--prc-muted)]">
+                  প্যাকেজ নেওয়ার আগে শ্রেণি ও বিভাগ অনুযায়ী সম্পূর্ণ এনসিটিবি বইয়ের তালিকা দেখে নিন।
+                </p>
+              </div>
+            </div>
+
+            <Link
+              to="/books"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[var(--prc-purple)] px-5 py-2.5 text-sm font-bold text-[var(--primary-foreground)] transition hover:brightness-110"
+            >
+              <BookOpen className="size-4" aria-hidden="true" />
+              <span>এনসিটিবির সকল বই →</span>
+            </Link>
+          </div>
+        </div>
       </main>
 
       <LandingFooter />
