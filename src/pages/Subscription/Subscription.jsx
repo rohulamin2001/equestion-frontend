@@ -4,8 +4,8 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useQuery } from "@tanstack/react-query";
 import {
-  BookOpen,
   Calendar,
   Check,
   ChevronRight,
@@ -13,25 +13,21 @@ import {
   CreditCard,
   Crown,
   Gift,
-  Grid,
   Loader2,
-  Lock,
-  Package,
   PackageOpen,
   ShieldCheck,
-  Tag,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { GENERATOR_CLASSES } from "../../constants/classes";
 import { translateSubscriptionKey } from "../../constants/subscriptions";
 import { useUserContext } from "../../context/UserContext";
-import apiClient from "../../lib/apiClient";
 import { useAcademicConfig } from "../../hooks/useAcademicConfig";
-import PricingCardGrid from "./components/PricingCardGrid";
+import apiClient from "../../lib/apiClient";
+import { doesSubscriptionUnlockSubject } from "../../utils/subscriptionAccess";
+import PricingExperience from "./components/PricingExperience";
 import {
+  calculateCustomSubjectPricing,
   getAvailableVersions,
-  getCategoryIcon,
   PACKAGE_CATEGORIES,
 } from "./constants/pricingConstants";
 import { useSubscription } from "./hook/useSubscription";
@@ -59,12 +55,8 @@ export default function Subscription() {
       sub.isActive && !sub.isSuspended && new Date(sub.endDate) >= new Date(),
   );
 
-  const [activeTab, setActiveTab] = useState("packages"); // 'packages' or 'subjects'
-  const [allSubjects, setAllSubjects] = useState([]);
-  const [subjectsLoading, setSubjectsLoading] = useState(false);
-  const [selectedClass, setSelectedClass] = useState("Class 7");
+  const [selectedClass, setSelectedClass] = useState("Class 6");
   const [selectedSubjects, setSelectedSubjects] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("tutor");
   const [selectedVersion, setSelectedVersion] = useState("Bangla");
 
   const effectiveVersion = availableVersions.some(
@@ -72,6 +64,14 @@ export default function Subscription() {
   )
     ? selectedVersion
     : (availableVersions[0]?.id ?? "Bangla");
+
+  const packagesById = useMemo(() => {
+    const map = new Map();
+    for (const p of packagesList) {
+      if (p?.id) map.set(p.id, p);
+    }
+    return map;
+  }, [packagesList]);
 
   const [checkoutPkg, setCheckoutPkg] = useState(null);
   const [couponCode, setCouponCode] = useState("");
@@ -105,8 +105,6 @@ export default function Subscription() {
     }
     return "গ্লোবাল (সব প্যাকেজ)";
   };
-
-  const classes = GENERATOR_CLASSES;
 
   const packageCategories = PACKAGE_CATEGORIES;
 
@@ -192,22 +190,30 @@ export default function Subscription() {
   };
 
   const handleConfirmPurchase = async () => {
-    const payload = checkoutPkg.isSubjectPack
+    const payload = checkoutPkg.isSubjectPackList
       ? {
           purchaseType: "Subject",
-          subjectIds: checkoutPkg.subjectIds,
+          packageIds: checkoutPkg.packageIds,
           version: checkoutPkg.version,
           couponCode: appliedCoupon ? appliedCoupon.code : undefined,
           idempotencyKey: crypto.randomUUID(),
         }
-      : {
-          purchaseType: "Package",
-          packageId: checkoutPkg.id,
-          classNames: checkoutPkg.classes,
-          version: checkoutPkg.version,
-          couponCode: appliedCoupon ? appliedCoupon.code : undefined,
-          idempotencyKey: crypto.randomUUID(),
-        };
+      : checkoutPkg.isSubjectPack
+        ? {
+            purchaseType: "Subject",
+            subjectIds: checkoutPkg.subjectIds,
+            version: checkoutPkg.version,
+            couponCode: appliedCoupon ? appliedCoupon.code : undefined,
+            idempotencyKey: crypto.randomUUID(),
+          }
+        : {
+            purchaseType: "Package",
+            packageId: checkoutPkg.id,
+            classNames: checkoutPkg.classes,
+            version: checkoutPkg.version,
+            couponCode: appliedCoupon ? appliedCoupon.code : undefined,
+            idempotencyKey: crypto.randomUUID(),
+          };
 
     try {
       const res = await checkoutMutation.mutateAsync(payload);
@@ -238,198 +244,94 @@ export default function Subscription() {
   };
 
   const handleSubjectCheckout = () => {
-    const firstSubId = selectedSubjects[0];
-    const firstSub = allSubjects.find((s) => s._id === firstSubId);
-    const subVersion = firstSub ? firstSub.version : "Bangla";
+    if (selectedSubjects.length === 0) return;
+    const pricing = calculateCustomSubjectPricing(selectedSubjects.length);
 
     setCheckoutPkg({
       id: "subject-custom-pack",
-      title: `বিষয় প্যাক (${selectedSubjects.length} টি বিষয়)`,
-      price: selectedSubjects.length * 100,
-      originalPrice: selectedSubjects.length * 100,
-      classes: [selectedClass],
-      subjectIds: selectedSubjects,
-      version: subVersion,
+      title: `কাস্টম বিষয় প্যাক (${selectedSubjects.length} টি বিষয় • ৳${pricing.unitPrice}/বিষয়)`,
+      price: pricing.totalPrice,
+      originalPrice: pricing.totalPrice,
+      classes: [...new Set(selectedSubjects.map((s) => s.className))],
+      subjectIds: selectedSubjects.map((s) => s._id),
+      version: effectiveVersion,
       isSubjectPack: true,
     });
   };
 
-  // Fetch subjects of selected class
-  const fetchClassSubjects = async (className) => {
-    try {
-      setSubjectsLoading(true);
-      const res = await apiClient.get(`/subjects?className=${className}`);
-      setAllSubjects(res.data.subjects || []);
-      setSelectedSubjects([]);
-    } catch (err) {
-      console.error("Error fetching class subjects:", err);
-      toast.error("বিষয় তালিকা লোড করতে ব্যর্থ হয়েছে");
-    } finally {
-      setSubjectsLoading(false);
-    }
+  const handleCheckoutSubjectPacks = (selectedPacks) => {
+    if (!selectedPacks || selectedPacks.length === 0) return;
+    const totalPrice = selectedPacks.reduce(
+      (sum, p) => sum + Number(p.price || 0),
+      0,
+    );
+    const totalOriginal = selectedPacks.reduce(
+      (sum, p) => sum + Number(p.originalPrice ?? p.price ?? 0),
+      0,
+    );
+
+    setCheckoutPkg({
+      id:
+        selectedPacks.length === 1
+          ? selectedPacks[0].id
+          : selectedPacks.map((p) => p.id).join(","),
+      packageIds: selectedPacks.map((p) => p.id),
+      title: selectedPacks.map((p) => p.title).join(" + "),
+      price: totalPrice,
+      originalPrice: totalOriginal,
+      version: effectiveVersion,
+      isSubjectPackList: true,
+    });
   };
 
-  useEffect(() => {
-    if (activeTab === "subjects" && selectedClass) {
-      Promise.resolve().then(() => {
-        fetchClassSubjects(selectedClass);
-      });
-    }
-  }, [activeTab, selectedClass]);
+  const {
+    data: allSubjects = [],
+    isLoading: subjectsLoading,
+    isError: subjectsError,
+  } = useQuery({
+    queryKey: ["subscriptionSubjects", selectedClass, effectiveVersion],
+    queryFn: async () => {
+      const params = { version: effectiveVersion };
+      if (selectedClass && selectedClass !== "all") {
+        params.className = selectedClass;
+      }
+      const res = await apiClient.get("/subjects", { params });
+      return res.data?.subjects || [];
+    },
+    staleTime: 5 * 60 * 1000,
+  });
 
-  const handleToggleSubject = (subId) => {
+  const handleChangeVersion = (verId) => {
+    setSelectedVersion(verId);
+    setSelectedSubjects([]);
+  };
+
+  const handleToggleSubject = (subObj) => {
     setSelectedSubjects((prev) =>
-      prev.includes(subId)
-        ? prev.filter((id) => id !== subId)
-        : [...prev, subId],
+      prev.some((s) => s._id === subObj._id)
+        ? prev.filter((s) => s._id !== subObj._id)
+        : [...prev, subObj],
     );
   };
 
-  // Helper check to verify if a subject is active in subscription list
-  const isSubjectSubscribed = (subId, className) => {
-    const now = new Date();
-    const subject = allSubjects.find((s) => s._id === subId);
-    const subjectName = subject ? subject.subjectName : "";
-    const subjectVersion = subject ? subject.version : "Bangla";
+  const handleRemoveSelectedSubject = (subId) => {
+    setSelectedSubjects((prev) => prev.filter((s) => s._id !== subId));
+  };
 
-    return userSubs.some((sub) => {
-      if (!sub.isActive || sub.isSuspended || new Date(sub.endDate) < now)
-        return false;
-
-      const subVersion = sub.version || "Bangla";
-
-      // 1. Teacher package check
-      if (sub.packageId && sub.packageId.startsWith("teacher-")) {
-        if (subVersion !== subjectVersion) return false;
-        const pkgKey = sub.packageId.replace("-madrasah", "");
-        const classesList = [
-          "Class 6",
-          "Class 7",
-          "Class 8",
-          "Class 9-10",
-          "Class 9",
-          "Class 10",
-        ];
-        if (classesList.includes(className)) {
-          if (
-            pkgKey === "teacher-bangla-6-10" &&
-            /বাংলা|Bangla/i.test(subjectName)
-          )
-            return true;
-          if (pkgKey === "teacher-math-6-10" && /গণিত|Math/i.test(subjectName))
-            return true;
-          if (
-            pkgKey === "teacher-science-6-10" &&
-            /বিজ্ঞান|Science/i.test(subjectName)
-          )
-            return true;
-          if (
-            pkgKey === "teacher-english-6-10" &&
-            /English|ইংরেজি/i.test(subjectName)
-          )
-            return true;
-          if (pkgKey === "teacher-ict-6-10" && /আইসিটি|ICT/i.test(subjectName))
-            return true;
-          if (
-            pkgKey === "teacher-bgs-6-10" &&
-            /বাংলাদেশ ও বিশ্বপরিচয়|BGS|Bangladesh/i.test(subjectName)
-          )
-            return true;
-          if (
-            pkgKey === "teacher-islam-6-10" &&
-            /ইসলাম শিক্ষা|Islam/i.test(subjectName)
-          )
-            return true;
-          if (
-            pkgKey === "teacher-agriculture-6-10" &&
-            /কৃষি শিক্ষা|Agri/i.test(subjectName)
-          )
-            return true;
-        }
-      }
-
-      // 2. Package ID check (all-classes, 6-to-10, 9-10, etc.)
-      if (sub.packageId) {
-        const pkgId = String(sub.packageId).toLowerCase();
-        const matchesVersion =
-          !sub.version ||
-          sub.version === subjectVersion ||
-          (sub.version === "Madrasah"
-            ? subjectVersion === "Madrasah"
-            : subjectVersion !== "Madrasah");
-
-        if (matchesVersion) {
-          if (pkgId.includes("all-classes") || pkgId.includes("all-in-one"))
-            return true;
-          if (
-            (pkgId.includes("6-to-10") || pkgId.includes("6-10")) &&
-            [
-              "Class 6",
-              "Class 7",
-              "Class 8",
-              "Class 9-10",
-              "Class 9",
-              "Class 10",
-            ].includes(className)
-          )
-            return true;
-          if (
-            (pkgId.includes("3-to-5") || pkgId.includes("3-5")) &&
-            ["Class 3", "Class 4", "Class 5"].includes(className)
-          )
-            return true;
-          if (
-            (pkgId.includes("9-10") ||
-              pkgId.includes("9-to-10") ||
-              pkgId.includes("class-9") ||
-              pkgId.includes("class-10")) &&
-            ["Class 9-10", "Class 9", "Class 10"].includes(className)
-          )
-            return true;
-          if (
-            (pkgId.includes("hsc") ||
-              pkgId.includes("11-12") ||
-              pkgId.includes("college")) &&
-            ["HSC", "Class 11", "Class 12"].includes(className)
-          )
-            return true;
-        }
-      }
-
-      // 3. PurchaseType Package or Class
-      if (sub.purchaseType === "Package" || sub.purchaseType === "Class") {
-        const subClasses = new Set(sub.classNames || []);
-        if (subClasses.has("Class 9") || subClasses.has("Class 10"))
-          subClasses.add("Class 9-10");
-        if (subClasses.has("Class 9-10")) {
-          subClasses.add("Class 9");
-          subClasses.add("Class 10");
-        }
-        if (subClasses.has("HSC")) {
-          subClasses.add("Class 11");
-          subClasses.add("Class 12");
-        }
-
-        const classMatches = subClasses.has(className);
-        const versionMatches =
-          !sub.version ||
-          sub.version === subjectVersion ||
-          (sub.version === "Madrasah"
-            ? subjectVersion === "Madrasah"
-            : subjectVersion !== "Madrasah");
-
-        return classMatches && versionMatches;
-      }
-
-      // 4. Subject purchase
-      if (sub.purchaseType === "Subject") {
-        return sub.subjectIds?.some(
-          (s) => (s?._id || s || "").toString() === subId.toString(),
-        );
-      }
-
-      return false;
-    });
+  const isSubjectSubscribed = (subObj) => {
+    if (!subObj) return false;
+    return userSubs.some((sub) =>
+      doesSubscriptionUnlockSubject(
+        sub,
+        {
+          subjectId: subObj._id,
+          subjectName: subObj.subjectName,
+          subjectClassName: subObj.className,
+          subjectVersion: subObj.version || "Bangla",
+        },
+        packagesById,
+      ),
+    );
   };
 
   return (
@@ -589,234 +491,30 @@ export default function Subscription() {
         </div>
       )}
 
-      {/* Main Navigation Tabs */}
-      <div className="flex justify-center my-4">
-        <div className="bg-glass p-1.5 rounded-2xl border shadow-sm flex gap-2 w-full max-w-md">
-          <button
-            type="button"
-            onClick={() => setActiveTab("packages")}
-            className={`flex-1 relative py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-              activeTab === "packages"
-                ? "bg-gradient-to-r from-purple-600 to-purple-800 text-white shadow-md shadow-purple-200"
-                : "text-slate-600 hover:bg-slate-100"
-            }`}
-          >
-            <Package className="size-4" />
-            <span>প্যাকেজসমূহ</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("subjects")}
-            className={`flex-1 relative py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
-              activeTab === "subjects"
-                ? "bg-gradient-to-r from-purple-600 to-purple-800 text-white shadow-md shadow-purple-200"
-                : "text-slate-600 hover:bg-slate-100"
-            }`}
-          >
-            <Grid className="size-4" />
-            <span>বিষয় বাছাই করুন</span>
-          </button>
-        </div>
+      {/* Redesigned 3-Tab Pricing & Subject Experience */}
+      <div className="rounded-2xl border border-slate-200/70 overflow-hidden shadow-sm">
+        <PricingExperience
+          packages={packagesList}
+          loadingPackages={packagesLoading}
+          availableVersions={availableVersions}
+          effectiveVersion={effectiveVersion}
+          onChangeVersion={handleChangeVersion}
+          activeSubs={activeSubs}
+          allSubjects={allSubjects}
+          subjectsLoading={subjectsLoading}
+          subjectsError={subjectsError}
+          selectedSubjectClass={selectedClass}
+          onChangeSubjectClass={setSelectedClass}
+          selectedSubjects={selectedSubjects}
+          onToggleSubject={handleToggleSubject}
+          onRemoveSelectedSubject={handleRemoveSelectedSubject}
+          isSubjectSubscribed={isSubjectSubscribed}
+          onSelectPackage={setCheckoutPkg}
+          onCheckoutSubjectPacks={handleCheckoutSubjectPacks}
+          onCheckoutCustomSubjects={handleSubjectCheckout}
+          isPurchasing={loading}
+        />
       </div>
-
-      {/* Tab 1: Packages List */}
-      {activeTab === "packages" && (
-        <div className="space-y-6">
-          {/* Sub-tabs / Categories Selector */}
-          <div className="flex flex-wrap items-center justify-center gap-2 border-b pb-6">
-            {packageCategories.map((cat) => {
-              const Icon = getCategoryIcon(cat.id);
-              const isActive = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
-                    isActive
-                      ? "bg-gradient-to-r from-purple-600 to-purple-800 text-white shadow-md shadow-purple-200"
-                      : "text-slate-600 bg-white/60 border border-slate-200 hover:bg-white hover:border-purple-200"
-                  }`}
-                >
-                  <Icon className="size-4" />
-                  <span>{cat.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Version Switcher Tabs */}
-          {availableVersions.length > 0 && (
-            <div className="flex justify-center mb-2">
-              <div className="flex gap-1.5 bg-slate-100/80 p-1.5 border border-slate-200/60 rounded-xl">
-                {availableVersions.map((ver) => {
-                  const isActive = effectiveVersion === ver.id;
-                  return (
-                    <button
-                      key={ver.id}
-                      type="button"
-                      onClick={() => setSelectedVersion(ver.id)}
-                      className={`px-5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                        isActive
-                          ? "bg-primary text-white shadow-sm"
-                          : "text-slate-600 hover:text-slate-900"
-                      }`}
-                    >
-                      <span>{ver.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Filtered Packages Grid */}
-          <PricingCardGrid
-            packages={packagesList}
-            loading={packagesLoading}
-            selectedCategory={selectedCategory}
-            selectedVersion={effectiveVersion}
-            activeSubs={activeSubs}
-            categoryIcon={getCategoryIcon(selectedCategory)}
-            isPurchasing={loading}
-            onSelectPackage={setCheckoutPkg}
-          />
-        </div>
-      )}
-
-      {/* Tab 2: Subject-wise Selector Grid */}
-      {activeTab === "subjects" && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Class selection pane */}
-          <div className="bg-glass p-4 rounded-2xl border shadow-sm space-y-2 h-fit">
-            <h3 className="text-sm font-semibold text-slate-800 pb-2.5 border-b flex items-center gap-2">
-              <Tag className="size-4 text-primary" />
-              <span>শ্রেণি নির্বাচন করুন</span>
-            </h3>
-            {classes.map((cls) => (
-              <button
-                key={cls.value}
-                onClick={() => setSelectedClass(cls.value)}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between cursor-pointer ${
-                  selectedClass === cls.value
-                    ? "bg-purple-50 text-purple-700 border border-purple-200/60 shadow-sm"
-                    : "text-slate-600 hover:bg-slate-50"
-                }`}
-              >
-                <span>{cls.label}</span>
-                <ChevronRight
-                  className={`size-4 ${selectedClass === cls.value ? "text-primary" : "text-slate-300"}`}
-                />
-              </button>
-            ))}
-          </div>
-
-          {/* Subjects selection grid */}
-          <div className="md:col-span-2 space-y-4">
-            <div className="bg-glass p-6 rounded-2xl border shadow-sm space-y-4">
-              <div className="flex items-center justify-between border-b pb-3">
-                <h3 className="text-sm font-semibold text-slate-800 flex items-center gap-2">
-                  <BookOpen className="size-4 text-primary" />
-                  <span>
-                    {classes.find((c) => c.value === selectedClass)?.label} -
-                    বিষয় তালিকা
-                  </span>
-                </h3>
-                <p className="text-[11px] text-slate-400 font-medium">
-                  প্রতিটি বিষয়ের মূল্য: ১০০/- টাকা (১ বছর)
-                </p>
-              </div>
-
-              {subjectsLoading ? (
-                <div className="flex justify-center py-12">
-                  <Loader2 className="size-7 animate-spin text-primary" />
-                </div>
-              ) : allSubjects.length === 0 ? (
-                <p className="text-xs text-slate-400 py-6 text-center italic">
-                  কোনো বিষয় পাওয়া যায়নি।
-                </p>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {allSubjects.map((sub) => {
-                    const isSubscribed = isSubjectSubscribed(
-                      sub._id,
-                      selectedClass,
-                    );
-                    const isChecked = selectedSubjects.includes(sub._id);
-                    return (
-                      <div
-                        key={sub._id}
-                        onClick={() =>
-                          !isSubscribed && handleToggleSubject(sub._id)
-                        }
-                        className={`p-3.5 border rounded-xl flex items-center justify-between transition cursor-pointer select-none ${
-                          isSubscribed
-                            ? "border-slate-100 bg-slate-50/50 cursor-default"
-                            : isChecked
-                              ? "border-purple-300 bg-purple-50/60 text-purple-800 shadow-sm"
-                              : "border-slate-200 bg-white/70 hover:border-purple-200"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          {isSubscribed ? (
-                            <div className="size-4 rounded bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                              <Check className="size-3" />
-                            </div>
-                          ) : (
-                            <input
-                              type="checkbox"
-                              checked={isChecked}
-                              readOnly
-                              className="size-4 rounded text-primary border-slate-300 focus:ring-purple-100 accent-purple-600"
-                            />
-                          )}
-                          <div>
-                            <p className="text-xs font-semibold text-slate-800">
-                              {sub.subjectName}
-                            </p>
-                            <p className="text-[10px] text-slate-400 mt-0.5 uppercase tracking-wider font-medium">
-                              {sub.version} Version •{" "}
-                              {sub.subjectCode || "কোড নেই"}
-                            </p>
-                          </div>
-                        </div>
-                        {isSubscribed && (
-                          <span className="text-[10px] font-semibold text-slate-400 flex items-center gap-1">
-                            <Lock className="size-3.5" />
-                            ক্রয়কৃত
-                          </span>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Checkout banner for selected subjects */}
-            {selectedSubjects.length > 0 && (
-              <div className="bg-gradient-to-r from-purple-600 to-purple-800 text-white p-5 rounded-2xl shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div>
-                  <h4 className="text-xs font-semibold opacity-90">
-                    নির্বাচনকৃত বিষয়: {selectedSubjects.length} টি
-                  </h4>
-                  <p className="text-xl font-bold mt-0.5">
-                    মোট মূল্য: {selectedSubjects.length * 100} টাকা
-                  </p>
-                </div>
-                <button
-                  onClick={handleSubjectCheckout}
-                  disabled={loading}
-                  className="bg-white text-purple-800 hover:bg-purple-50 transition px-6 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-md cursor-pointer"
-                >
-                  <span>পেমেন্ট করুন ও সচল করুন</span>
-                  <ChevronRight className="size-4" />
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
 
       {/* Checkout & Coupon Modal */}
       <Dialog

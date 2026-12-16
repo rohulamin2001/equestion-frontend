@@ -1,6 +1,9 @@
 import { CLASSES_MAP } from "./classes";
 
 export const PACKAGE_CATEGORIES_MAP = [
+  { id: "academic", label: "একাডেমিক প্যাকেজ" },
+  { id: "class", label: "শ্রেণিভিত্তিক প্যাকেজ" },
+  { id: "subject-pack", label: "বিষয়ভিত্তিক প্যাকেজ" },
   { id: "tutor", label: "ব্যক্তিগত শিক্ষক সংস্করণ" },
   { id: "bundle", label: "শ্রেণিভিত্তিক বান্ডেল সংস্করণ" },
   { id: "coaching", label: "কোচিং সেন্টার সংস্করণ" },
@@ -21,7 +24,29 @@ export const SUBSCRIPTION_TRANSLATION_MAP = {
   "Class 12": "এইচএসসি",
   "Class 9-10": "নবম/দশম শ্রেণি",
   HSC: "এইচএসসি",
-  // Packages
+  // New Academic, Class & Subject-Pack Packages
+  "academic-ankur": "অঙ্কুর (৩য় – ৫ম শ্রেণি)",
+  "academic-uttaran": "উত্তরণ (৬ষ্ঠ – ৮ম শ্রেণি)",
+  "academic-anneshon": "অন্বেষণ (৬ষ্ঠ – ১০ম শ্রেণি)",
+  "academic-pragati": "প্রগতি (৩য় – ১০ম শ্রেণি)",
+  "academic-utkarsha": "উৎকর্ষ (১১শ – ১২শ শ্রেণি)",
+  "academic-diganta": "দিগন্ত (৬ষ্ঠ – ১২শ শ্রেণি)",
+  "academic-swadhin": "স্বাধীন (৩য় – ১২শ শ্রেণি)",
+  "class-3-probhati": "প্রভাতি (৩য় শ্রেণি)",
+  "class-4-duronto": "দুরন্ত (৪র্থ শ্রেণি)",
+  "class-5-ogrogami": "অগ্রগামী (৫ম শ্রেণি)",
+  "class-6-sopan": "সোপান (৬ষ্ঠ শ্রেণি)",
+  "class-7-prottoy": "প্রত্যয় (৭ম শ্রেণি)",
+  "class-8-deepti": "দীপ্তি (৮ম শ্রেণি)",
+  "class-9-10-shikhoor": "শিখর (SSC)",
+  "class-11-12-unmesh": "উন্মেষ (HSC)",
+  "subject-pack-math": "সাধারণ গণিত (General Mathematics)",
+  "subject-pack-physics-science": "পদার্থবিজ্ঞান ও বিজ্ঞান (Physics & Science)",
+  "subject-pack-chemistry": "রসায়ন (Chemistry)",
+  "subject-pack-english": "ইংরেজি (English 1st & 2nd Paper)",
+  "subject-pack-bangla": "বাংলা (সাহিত্য ও ব্যাকরণ)",
+  "subject-pack-accounting": "হিসাববিজ্ঞান ও ফিন্যান্স",
+  // Legacy Packages
   "class-3-to-5": "৩য় - ৫ম শ্রেণি বান্ডেল প্যাকেজ",
   "class-6-to-10": "৬ষ্ঠ - ১০ম শ্রেণি বান্ডেল প্যাকেজ",
   "all-classes": "সকল শ্রেণি বান্ডেল প্যাকেজ",

@@ -586,6 +586,66 @@
     --sqb-amber-deep: #ea670c;
     --sqb-red: #dc2626;
     --sqb-red-soft: #fde2e2;
+
+    /* ---- Redesigned Pricing, Class & Subject Packages Tokens ---- */
+    --prc-purple: #47108f;
+    --prc-orange: #ff6200;
+    --prc-yellow: #ffbe1a;
+    --prc-lavender: #c9aedd;
+    --prc-text: #141414;
+    --prc-muted: #55556a;
+    --prc-bg: #fbfbfe;
+    --prc-glow-left: #fff0dc;
+    --prc-glow-right: #fff3e4;
+    --prc-grid-line: #e9e9f0;
+    --prc-badge-bg: #fff6f1;
+    --prc-badge-grad-start: #6a1fd0;
+    --prc-badge-grad-end: #ff8a00;
+    --prc-subtitle: #2b2b3d;
+    --prc-tab-text: #23233a;
+    --prc-price-small: #6b6b80;
+    --prc-btn-hover: #f3edfc;
+    --prc-card-shadow: rgba(40, 20, 80, 0.08);
+
+    --cls-purple: #43108a;
+    --cls-yellow: #ffba14;
+    --cls-muted: #465070;
+    --cls-border: #d9dae5;
+    --cls-ink: #14141c;
+    --cls-bg-start: #fffaf0;
+    --cls-bg-end: #f7f3fd;
+    --cls-grid-line: #e6e6ef;
+    --cls-circle-bg: #ffead8;
+    --cls-badge-start: #fbf3fd;
+    --cls-badge-end: #fff6ee;
+    --cls-badge-border-start: #7a10e0;
+    --cls-filter-bg: #f9f9fd;
+    --cls-shape-lav: #d3b5f0;
+    --cls-card-title: #260858;
+    --cls-hot-bg: #f5effd;
+    --cls-hot-shadow: rgba(67, 16, 138, 0.15);
+
+    --subj-purple: #4b148c;
+    --subj-yellow: #ffa60d;
+    --subj-muted: #4d5670;
+    --subj-border: #dcdde8;
+    --subj-green: #149447;
+    --subj-bg-start: #fff5ea;
+    --subj-bg-mid: #fdfcfb;
+    --subj-bg-end: #f8f4fd;
+    --subj-shape-violet: #8a4dff;
+    --subj-badge-bg: #f4edfd;
+    --subj-badge-border: #c6a8ee;
+    --subj-divider-soft: #ececf3;
+    --subj-checked-bg: #f4ecfd;
+    --subj-icon-bg: #efeff6;
+    --subj-icon-checked: #e5d9fa;
+    --subj-icon-ink: #3d4670;
+    --subj-dash: #c9cbd8;
+    --subj-remove-border: #9aa0b8;
+    --subj-discount-border: #ffc99c;
+    --subj-discount-bg: #fff3e8;
+    --subj-discount-ink: #e04e00;
   }
 
   .dark {

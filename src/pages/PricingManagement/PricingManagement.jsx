@@ -89,7 +89,7 @@ export default function PricingManagement() {
   const isSuperAdmin = loggedInUserRole === "Super Admin";
 
   const [activeTab, setActiveTab] = useState("packages"); // 'packages', 'discounts' or 'subscribers'
-  const [selectedCategory, setSelectedCategory] = useState("tutor");
+  const [selectedCategory, setSelectedCategory] = useState("academic");
   const [selectedPkgVersion, setSelectedPkgVersion] = useState("Bangla");
 
   const effectivePkgVersion = availableVersions.some(
@@ -98,6 +98,8 @@ export default function PricingManagement() {
     ? selectedPkgVersion
     : (availableVersions[0]?.id ?? "Bangla");
   const [editingPkg, setEditingPkg] = useState(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editSubtitle, setEditSubtitle] = useState("");
   const [editPrice, setEditPrice] = useState("");
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [editingDiscount, setEditingDiscount] = useState(null);
@@ -174,25 +176,26 @@ export default function PricingManagement() {
   };
 
   const packageCategories = [
-    { id: "tutor", label: "১। শিক্ষক/টিউটর প্যাকেজ" },
-    { id: "bundle", label: "২। একাডেমিক বান্ডেল প্যাকেজ" },
-    { id: "coaching", label: "৩। কোচিং/প্রতিষ্ঠান প্যাকেজ" },
-    { id: "school", label: "৪। শ্রেণি ভিত্তিক প্যাকেজ" },
-    { id: "teacher-subject", label: "৫। বিষয়ভিত্তিক শিক্ষক প্যাকেজ" },
+    { id: "academic", label: "১। একাডেমিক প্যাকেজ" },
+    { id: "class", label: "২। শ্রেণিভিত্তিক প্যাকেজ" },
+    { id: "subject-pack", label: "৩। বিষয়ভিত্তিক প্যাকেজ" },
   ];
 
   const getCategoryIcon = (catId) => {
     switch (catId) {
-      case "tutor":
-        return GraduationCap;
+      case "academic":
       case "bundle":
         return Layers;
-      case "coaching":
-        return Building2;
+      case "class":
       case "school":
         return School;
+      case "subject-pack":
       case "teacher-subject":
         return BookOpen;
+      case "tutor":
+        return GraduationCap;
+      case "coaching":
+        return Building2;
       default:
         return Package;
     }
@@ -211,23 +214,31 @@ export default function PricingManagement() {
     return found ? found.title : pkgId;
   };
 
-  // Update Package Price
+  // Update Package Title, Subtitle & Price
   const handleUpdatePrice = async () => {
-    if (!editPrice || isNaN(editPrice) || parseFloat(editPrice) < 0) {
+    if (!editTitle.trim()) {
+      toast.error("দয়া করে প্যাকেজের নাম লিখুন");
+      return;
+    }
+    if (editPrice === "" || isNaN(editPrice) || parseFloat(editPrice) < 0) {
       toast.error("দয়া করে সঠিক মূল্য নির্ধারণ করুন");
       return;
     }
     try {
       await updatePackage.mutateAsync({
         id: editingPkg.id,
+        title: editTitle.trim(),
+        subtitle: editSubtitle.trim(),
         basePrice: parseFloat(editPrice),
       });
-      toast.success("প্যাকেজের মূল্য সফলভাবে আপডেট করা হয়েছে!");
+      toast.success("প্যাকেজের তথ্য ও মূল্য সফলভাবে আপডেট করা হয়েছে!");
       setEditingPkg(null);
+      setEditTitle("");
+      setEditSubtitle("");
       setEditPrice("");
     } catch (err) {
-      console.error("Error updating price:", err);
-      toast.error(err.response?.data?.error || "মূল্য আপডেট করতে ব্যর্থ হয়েছে");
+      console.error("Error updating package:", err);
+      toast.error(err.response?.data?.error || "তথ্য আপডেট করতে ব্যর্থ হয়েছে");
     }
   };
 
@@ -461,7 +472,9 @@ export default function PricingManagement() {
                   {packagesList
                     .filter(
                       (pkg) =>
-                        pkg.category === selectedCategory &&
+                        (pkg.category === selectedCategory ||
+                          (selectedCategory === "subject-pack" &&
+                            pkg.category === "teacher-subject")) &&
                         (pkg.version || "Bangla") === effectivePkgVersion,
                     )
                     .map((pkg) => (
@@ -502,6 +515,11 @@ export default function PricingManagement() {
                               </button>
                             </div>
                           </div>
+                          {pkg.subtitle && (
+                            <p className="text-xs text-slate-500 mt-1">
+                              {pkg.subtitle}
+                            </p>
+                          )}
                           <div className="flex items-center gap-1.5 mt-2 flex-wrap">
                             <p className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">
                               {pkg.id}
@@ -513,6 +531,11 @@ export default function PricingManagement() {
                                   ? "মাদ্রাসা"
                                   : "বাংলা ভার্সন"}
                             </span>
+                            {pkg.isPopular && (
+                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-orange-50 border border-orange-200 text-orange-700">
+                                ★ জনপ্রিয়
+                              </span>
+                            )}
                           </div>
 
                           <div className="my-4 p-3 bg-purple-50/40 border border-purple-100 rounded-xl flex items-baseline justify-between">
@@ -528,12 +551,14 @@ export default function PricingManagement() {
                         <button
                           onClick={() => {
                             setEditingPkg(pkg);
+                            setEditTitle(pkg.title || "");
+                            setEditSubtitle(pkg.subtitle || "");
                             setEditPrice(pkg.originalPrice);
                           }}
                           className="w-full mt-2 py-2.5 bg-white hover:bg-purple-50 text-slate-700 hover:text-primary transition rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 border border-slate-200 cursor-pointer shadow-sm"
                         >
                           <Edit2 className="size-3.5 text-primary" />
-                          <span>মূল্য পরিবর্তন করুন</span>
+                          <span>নাম ও মূল্য পরিবর্তন করুন</span>
                         </button>
                       </div>
                     ))}
@@ -1080,12 +1105,14 @@ export default function PricingManagement() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Edit Price Modal */}
+      {/* Edit Package Modal (Title, Subtitle, Price) */}
       <Dialog
         open={!!editingPkg}
         onOpenChange={(open) => {
           if (!open && !loading) {
             setEditingPkg(null);
+            setEditTitle("");
+            setEditSubtitle("");
             setEditPrice("");
           }
         }}
@@ -1110,13 +1137,39 @@ export default function PricingManagement() {
           </div>
 
           <div className="p-6 space-y-4">
-            <div className="space-y-2">
-              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+                প্যাকেজের নাম
+              </label>
+              <input
+                type="text"
+                placeholder="যেমন: অঙ্কুর"
+                value={editTitle}
+                onChange={(e) => setEditTitle(e.target.value)}
+                className="w-full px-4 h-11 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus-visible:ring-purple-100 focus-visible:border-primary transition-all text-slate-700 shadow-sm"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+                উপ-শিরোনাম / শ্রেণি বিবরণ
+              </label>
+              <input
+                type="text"
+                placeholder="যেমন: ৩য় – ৫ম শ্রেণি (প্রাইমারি প্যাকেজ)"
+                value={editSubtitle}
+                onChange={(e) => setEditSubtitle(e.target.value)}
+                className="w-full px-4 h-11 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus-visible:ring-purple-100 focus-visible:border-primary transition-all text-slate-700 shadow-sm"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
                 নতুন বেস প্রাইস (৳)
               </label>
               <input
                 type="number"
-                placeholder="যেমন: ৭০০"
+                placeholder="যেমন: ১৪৯৯"
                 value={editPrice}
                 onChange={(e) => setEditPrice(e.target.value)}
                 className="w-full px-4 h-11 bg-white border border-slate-200 rounded-xl text-xs font-semibold focus-visible:ring-purple-100 focus-visible:border-primary transition-all text-slate-700 shadow-sm"
@@ -1128,6 +1181,8 @@ export default function PricingManagement() {
                 type="button"
                 onClick={() => {
                   setEditingPkg(null);
+                  setEditTitle("");
+                  setEditSubtitle("");
                   setEditPrice("");
                 }}
                 className="flex-1 py-2.5 bg-slate-50 hover:bg-slate-100 transition rounded-xl text-xs font-semibold text-slate-600 cursor-pointer"

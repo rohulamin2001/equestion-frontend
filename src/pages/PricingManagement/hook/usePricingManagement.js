@@ -30,10 +30,12 @@ export const usePricingManagement = () => {
     },
   });
 
-  // Update Package (Price or Status)
+  // Update Package (Title, Subtitle, Price, or Status)
   const updatePackageMutation = useMutation({
-    mutationFn: async ({ id, basePrice, isActive }) => {
+    mutationFn: async ({ id, title, subtitle, basePrice, isActive }) => {
       const payload = {};
+      if (title !== undefined) payload.title = title;
+      if (subtitle !== undefined) payload.subtitle = subtitle;
       if (basePrice !== undefined) payload.basePrice = basePrice;
       if (isActive !== undefined) payload.isActive = isActive;
       const res = await apiClient.put(
@@ -44,6 +46,7 @@ export const usePricingManagement = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["packages"] });
+      queryClient.invalidateQueries({ queryKey: ["publicPackages"] });
     },
   });
 

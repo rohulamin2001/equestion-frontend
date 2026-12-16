@@ -1,6 +1,7 @@
 import { useUserContext } from "@/context/UserContext";
 import { useAcademicConfig } from "@/hooks/useAcademicConfig";
 import apiClient from "@/lib/apiClient";
+import { collectClassesFromSubscription } from "@/utils/subscriptionAccess";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -115,39 +116,11 @@ export function useCreatedQuestions() {
         const end = new Date(sub.endDate);
         if (end < new Date()) return;
 
-        if (sub.packageId && sub.packageId.startsWith("teacher-")) {
-          [
-            "Class 1",
-            "Class 2",
-            "Class 3",
-            "Class 4",
-            "Class 5",
-            "Class 6",
-            "Class 7",
-            "Class 8",
-            "Class 9-10",
-            "Class 9",
-            "Class 10",
-            "Class 11-12",
-            "HSC",
-          ].forEach((c) => {
-            if (versionClassNames.has(c)) clsSet.add(c);
-          });
-        } else if (
-          sub.purchaseType === "Package" ||
-          sub.purchaseType === "Class"
-        ) {
-          sub.classNames?.forEach((c) => {
-            if (versionClassNames.has(c)) clsSet.add(c);
-          });
-        } else if (sub.purchaseType === "Subject") {
-          sub.subjectIds?.forEach((s) => {
-            const clsName = s?.className;
-            if (clsName && versionClassNames.has(clsName)) {
-              clsSet.add(clsName);
-            }
-          });
-        }
+        const subCls = new Set();
+        collectClassesFromSubscription(sub, subCls);
+        subCls.forEach((c) => {
+          if (versionClassNames.has(c)) clsSet.add(c);
+        });
       });
     }
 
