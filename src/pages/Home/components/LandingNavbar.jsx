@@ -85,7 +85,7 @@ export default function LandingNavbar({ onLogin }) {
               e.preventDefault();
               go("/pricing");
             }}
-            className="inline-flex items-center justify-center rounded-xl px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-[var(--primary-foreground)] bg-[var(--landing-orange)] shadow-sm transition-all hover:brightness-105 active:scale-[0.98] font-bengali"
+            className="inline-flex items-center justify-center rounded-[7px] px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-[var(--primary-foreground)] bg-[var(--landing-orange)] shadow-sm transition-all hover:brightness-105 active:scale-[0.98] font-bengali"
           >
             প্রাইসিং
           </a>
@@ -93,7 +93,7 @@ export default function LandingNavbar({ onLogin }) {
           <button
             type="button"
             onClick={handleAuthAction}
-            className="inline-flex items-center justify-center rounded-xl px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-[var(--primary-foreground)] bg-[var(--purple-600)] hover:bg-[var(--purple-700)] shadow-soft transition-all active:scale-[0.98] cursor-pointer font-bengali"
+            className="inline-flex items-center justify-center rounded-[7px] px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-[var(--primary-foreground)] bg-[var(--purple-600)] hover:bg-[var(--purple-700)] shadow-soft transition-all active:scale-[0.98] cursor-pointer font-bengali"
           >
             {isDashboardUser ? "ড্যাশবোর্ড" : "লগইন করুন"}
           </button>
