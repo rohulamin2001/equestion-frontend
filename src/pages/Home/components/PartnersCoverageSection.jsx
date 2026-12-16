@@ -216,7 +216,7 @@ export default function PartnersCoverageSection({ onDemo }) {
             <button
               type="button"
               onClick={handlePackagesClick}
-              className="inline-flex cursor-pointer items-center gap-2.5 rounded-[8px] border-0 bg-[var(--landing-orange)] px-8 py-[14px] text-[18px] font-semibold text-[var(--primary-foreground)] [box-shadow:0_6px_16px_var(--partners-btn-shadow)] transition-all duration-200 hover:-translate-y-px hover:bg-[var(--partners-orange-dark)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[var(--partners-focus-ring)]"
+              className="inline-flex cursor-pointer items-center gap-2.5 rounded-[8px] border-0 bg-[var(--landing-orange)] px-8 py-[14px] text-[18px] font-semibold text-[var(--primary-foreground)] [box-shadow:0_6px_16px_var(--hero-orange-shadow)] transition-all duration-200 hover:-translate-y-px hover:brightness-95 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-[var(--partners-focus-ring)]"
             >
               <span>প্যাকেজ দেখুন ও আজই শুরু করুন</span>
               <span aria-hidden="true">→</span>

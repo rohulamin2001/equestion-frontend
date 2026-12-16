@@ -23,7 +23,7 @@ function DecorativeCornerShapes({ idx }) {
         />
         <i
           aria-hidden="true"
-          className="pointer-events-none hidden lg:block absolute -right-12 -top-10 -z-10 h-48 w-52 rounded-[36px] bg-[var(--prc-orange)]"
+          className="pointer-events-none hidden lg:block absolute -right-12 -top-10 -z-10 h-48 w-52 rounded-[36px] bg-[var(--landing-orange)]"
           style={{
             clipPath: "polygon(62% 46%, 100% 98%, 62% 100%, 24% 98%)",
           }}
@@ -44,7 +44,7 @@ function DecorativeCornerShapes({ idx }) {
         />
         <i
           aria-hidden="true"
-          className="pointer-events-none hidden lg:block absolute -left-9 -bottom-9 -z-10 h-44 w-48 rounded-[30px] bg-[var(--prc-orange)]"
+          className="pointer-events-none hidden lg:block absolute -left-9 -bottom-9 -z-10 h-44 w-48 rounded-[30px] bg-[var(--landing-orange)]"
           style={{
             clipPath: "polygon(10% 0%, 54% 4%, 10% 48%, 0% 4%)",
           }}
@@ -116,7 +116,7 @@ export default function AcademicPackagesTab({
               <DecorativeCornerShapes idx={idx} />
 
               {isPopular && (
-                <span className="absolute left-1/2 -top-3.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--prc-orange)] px-4 py-1 text-xs font-bold text-[var(--primary-foreground)] shadow-sm">
+                <span className="absolute left-1/2 -top-3.5 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--landing-orange)] px-4 py-1 text-xs font-bold text-[var(--primary-foreground)] shadow-sm">
                   ★ সবচেয়ে জনপ্রিয়
                 </span>
               )}
@@ -177,7 +177,7 @@ export default function AcademicPackagesTab({
                   isSubscribed
                     ? "border border-emerald-300 bg-emerald-50 text-emerald-700"
                     : isPopular
-                      ? "bg-[var(--prc-orange)] text-[var(--primary-foreground)] hover:brightness-105 shadow-sm"
+                      ? "bg-[var(--landing-orange)] text-[var(--primary-foreground)] hover:brightness-105 shadow-sm"
                       : "border-[1.5px] border-[var(--prc-purple)] bg-transparent text-[var(--prc-purple)] hover:bg-[var(--prc-btn-hover)]"
                 }`}
               >

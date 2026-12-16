@@ -1,7 +1,7 @@
 const CHIP_ICONS = {
   clock: (
     <svg
-      className="h-3 w-3 flex-none stroke-[var(--eco-orange)]"
+      className="h-3 w-3 flex-none stroke-[var(--landing-orange)]"
       viewBox="0 0 24 24"
       fill="none"
       strokeWidth="2.2"
@@ -14,7 +14,7 @@ const CHIP_ICONS = {
   ),
   plus: (
     <svg
-      className="h-3 w-3 flex-none stroke-[var(--eco-orange)]"
+      className="h-3 w-3 flex-none stroke-[var(--landing-orange)]"
       viewBox="0 0 24 24"
       fill="none"
       strokeWidth="2.6"
@@ -26,7 +26,7 @@ const CHIP_ICONS = {
   ),
   rank: (
     <svg
-      className="h-3 w-3 flex-none stroke-[var(--eco-orange)]"
+      className="h-3 w-3 flex-none stroke-[var(--landing-orange)]"
       viewBox="0 0 24 24"
       fill="none"
       strokeWidth="2.8"
@@ -38,7 +38,7 @@ const CHIP_ICONS = {
   ),
   loop: (
     <svg
-      className="h-3 w-3 flex-none stroke-[var(--eco-orange)]"
+      className="h-3 w-3 flex-none stroke-[var(--landing-orange)]"
       viewBox="0 0 24 24"
       fill="none"
       strokeWidth="2.2"
@@ -51,7 +51,7 @@ const CHIP_ICONS = {
   ),
   help: (
     <svg
-      className="h-3 w-3 flex-none stroke-[var(--eco-orange)]"
+      className="h-3 w-3 flex-none stroke-[var(--landing-orange)]"
       viewBox="0 0 24 24"
       fill="none"
       strokeWidth="2.4"
@@ -64,7 +64,7 @@ const CHIP_ICONS = {
   ),
   print: (
     <svg
-      className="h-3 w-3 flex-none stroke-[var(--eco-orange)]"
+      className="h-3 w-3 flex-none stroke-[var(--landing-orange)]"
       viewBox="0 0 24 24"
       fill="none"
       strokeWidth="2.2"
@@ -98,7 +98,7 @@ const CARD_ICONS = {
       />
       <path
         d="M20 20l2 2 4-4M20 34l2 2 4-4"
-        className="stroke-[var(--eco-orange)]"
+        className="stroke-[var(--landing-orange)]"
         strokeWidth="2.6"
       />
       <path
@@ -216,33 +216,33 @@ const CARD_ICONS = {
         cx="40"
         cy="42"
         r="5.5"
-        className="fill-[var(--eco-orange)]"
+        className="fill-[var(--landing-orange)]"
       />
       <path
         d="M29 58a11 11 0 0 1 22 0z"
-        className="fill-[var(--eco-orange)]"
+        className="fill-[var(--landing-orange)]"
       />
       <circle
         cx="22"
         cy="22"
         r="14"
-        className="fill-[var(--primary-foreground)] stroke-[var(--eco-orange)]"
+        className="fill-[var(--primary-foreground)] stroke-[var(--landing-orange)]"
         strokeWidth="3"
       />
       <path
         d="M22 13v9l6 4"
-        className="stroke-[var(--eco-orange)]"
+        className="stroke-[var(--landing-orange)]"
         strokeWidth="3"
       />
       <circle
         cx="56"
         cy="22"
         r="2.5"
-        className="fill-[var(--eco-orange)]"
+        className="fill-[var(--landing-orange)]"
       />
       <path
         d="M50 14a11 11 0 0 1 0 16M62 14a11 11 0 0 0 0 16M46 9a17 17 0 0 1 0 26M66 9a17 17 0 0 0 0 26"
-        className="stroke-[var(--eco-orange)]"
+        className="stroke-[var(--landing-orange)]"
         strokeWidth="2.6"
       />
     </svg>
@@ -263,7 +263,7 @@ const CARD_ICONS = {
       />
       <path
         d="M22 20l2 2 4-4M22 32l2 2 4-4"
-        className="stroke-[var(--eco-orange)]"
+        className="stroke-[var(--landing-orange)]"
         strokeWidth="2.6"
       />
       <path
@@ -278,7 +278,7 @@ const CARD_ICONS = {
       />
       <path
         d="M63 26l8 8-22 24-11 3 3-11z"
-        className="fill-[var(--eco-orange)] stroke-[var(--eco-pencil-stroke)]"
+        className="fill-[var(--landing-orange)] stroke-[var(--eco-pencil-stroke)]"
         strokeWidth="2.5"
       />
       <path
@@ -303,12 +303,12 @@ const CARD_ICONS = {
         width="52"
         height="52"
         rx="6"
-        className="fill-[var(--primary-foreground)] stroke-[var(--eco-orange)]"
+        className="fill-[var(--primary-foreground)] stroke-[var(--landing-orange)]"
         strokeWidth="3"
       />
       <path
         d="M10 28h52"
-        className="stroke-[var(--eco-orange)]"
+        className="stroke-[var(--landing-orange)]"
         strokeWidth="3"
       />
       <path
@@ -369,7 +369,7 @@ const CARD_ICONS = {
         cx="58"
         cy="56"
         r="15"
-        className="fill-[var(--eco-orange)] stroke-[var(--primary-foreground)]"
+        className="fill-[var(--landing-orange)] stroke-[var(--primary-foreground)]"
         strokeWidth="3"
       />
       <path
@@ -476,7 +476,7 @@ export default function AllInOneEcosystemSection() {
         <div className="flex justify-center">
           <span className="inline-flex h-[31px] items-center justify-center gap-2 rounded-full border [border-width:1.5px] border-[var(--eco-tag-border)] bg-[var(--primary-foreground)] px-4 text-[14px] font-semibold text-[var(--eco-purple-dark)] [box-shadow:0_2px_10px_var(--eco-tag-shadow)]">
             <i
-              className="h-2.5 w-2.5 rounded-full bg-[var(--eco-orange)] [box-shadow:0_0_0_3px_var(--eco-dot-halo)]"
+              className="h-2.5 w-2.5 rounded-full bg-[var(--landing-orange)] [box-shadow:0_0_0_3px_var(--eco-dot-halo)]"
               aria-hidden="true"
             />
             <span>অল-ইন-ওয়ান ইকোসিস্টেম</span>
@@ -499,7 +499,7 @@ export default function AllInOneEcosystemSection() {
             >
               <path
                 d="M2 9C50 3 130 3 198 7"
-                className="stroke-[var(--eco-orange)]"
+                className="stroke-[var(--landing-orange)]"
                 strokeWidth="2.8"
                 strokeLinecap="round"
               />
@@ -531,7 +531,7 @@ export default function AllInOneEcosystemSection() {
                 <span
                   className={`absolute -top-2.5 left-2 flex h-[21px] items-center rounded-[7px] px-3 text-[12.5px] font-semibold text-[var(--primary-foreground)] ${
                     isOrange
-                      ? "bg-[var(--eco-orange)]"
+                      ? "bg-[var(--landing-orange)]"
                       : "bg-[var(--eco-purple)]"
                   }`}
                 >
@@ -576,7 +576,7 @@ export default function AllInOneEcosystemSection() {
                 <div className="mx-4 flex h-[41px] items-center border-t border-[var(--eco-foot-border)]">
                   <button
                     type="button"
-                    className="inline-flex cursor-pointer items-center gap-[5px] border-0 bg-transparent p-0 text-[14px] font-bold text-[var(--eco-orange)]"
+                    className="inline-flex cursor-pointer items-center gap-[5px] border-0 bg-transparent p-0 text-[14px] font-bold text-[var(--landing-orange)]"
                   >
                     <span>এক্সপ্লোর করুন</span>
                     <ArrowIcon />

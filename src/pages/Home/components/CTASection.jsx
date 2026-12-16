@@ -73,7 +73,7 @@ export default function CTASection({ onSubscribe }) {
             <span className="text-[var(--fmain-purple-deep)]">
               প্রশ্ন টাইপিংয়ের পুরোনো
             </span>{" "}
-            <span className="text-[var(--fmain-orange)]">
+            <span className="text-[var(--landing-orange)]">
               ঝামেলাকে বিদায় জানান
             </span>
           </h2>
@@ -109,7 +109,7 @@ export default function CTASection({ onSubscribe }) {
           <div className="mt-[25px] flex w-full flex-wrap items-center justify-center gap-[17px] sm:w-auto">
             <button
               type="button"
-              className="inline-flex h-[43px] w-full cursor-pointer items-center justify-center gap-[7px] rounded-[7px] border-0 bg-[var(--fmain-cta-orange)] px-6 text-[14.5px] font-semibold text-[var(--primary-foreground)] [box-shadow:0_5px_11px_var(--fmain-cta-orange-shadow)] sm:w-auto sm:text-[16px]"
+              className="inline-flex h-[43px] w-full cursor-pointer items-center justify-center gap-[7px] rounded-[7px] border-0 bg-[var(--landing-orange)] px-6 text-[14.5px] font-semibold text-[var(--primary-foreground)] [box-shadow:0_5px_11px_var(--hero-orange-shadow)] transition hover:brightness-95 sm:w-auto sm:text-[16px]"
               onClick={onSubscribe}
             >
               <span>বোর্ড-স্ট্যান্ডার্ড প্রশ্ন তৈরি শুরু করুন</span>

@@ -99,7 +99,7 @@ export default function PricingExperience({
       )}
 
       {/* Header */}
-      <header className="mx-auto max-w-4xl px-4 pb-7">
+      <header className="mx-auto max-w-4xl px-2.5 sm:px-4 pb-7">
         <div
           className="inline-block rounded-full border-2 border-transparent px-5 py-1.5 text-[14px] sm:text-[15px] font-bold text-[var(--prc-purple)]"
           style={{
@@ -148,7 +148,7 @@ export default function PricingExperience({
           <nav
             role="tablist"
             aria-label="প্যাকেজ ধরন"
-            className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[var(--landing-border-soft)] bg-[var(--primary-foreground)] p-1.5 shadow-xs"
+            className="inline-flex flex-nowrap items-center justify-center gap-0.5 sm:gap-1 max-w-full rounded-full border border-[var(--landing-border-soft)] bg-[var(--primary-foreground)] p-1 sm:p-1.5 shadow-xs"
           >
             {MAIN_PRICING_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -159,10 +159,10 @@ export default function PricingExperience({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-full px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] transition cursor-pointer ${
+                  className={`inline-flex items-center justify-center whitespace-nowrap rounded-full px-2 py-1.5 text-[9.5px] min-[360px]:text-[10.5px] min-[400px]:px-2.5 min-[400px]:text-[11.5px] sm:px-5 sm:py-2 sm:text-[14px] font-medium leading-none transition cursor-pointer ${
                     isActive
-                      ? "bg-[var(--prc-orange)] font-bold text-[var(--primary-foreground)] shadow-xs"
-                      : "bg-transparent font-medium text-[var(--prc-tab-text)] hover:text-[var(--prc-purple)]"
+                      ? "bg-[var(--landing-orange)] text-[var(--primary-foreground)] shadow-xs"
+                      : "bg-transparent text-[var(--prc-tab-text)] hover:text-[var(--prc-purple)]"
                   }`}
                 >
                   {tab.label}

@@ -32,7 +32,7 @@ function DecorativeSideShapes({ side }) {
           className="pointer-events-none hidden xl:block absolute -left-7 -bottom-2 -z-10 h-[150px] w-[180px] rounded-[22px]"
           style={{
             background:
-              "linear-gradient(135deg, var(--prc-orange) 38%, var(--subj-yellow) 38%)",
+              "linear-gradient(135deg, var(--landing-orange) 38%, var(--subj-yellow) 38%)",
           }}
         />
       </>
@@ -50,7 +50,7 @@ function DecorativeSideShapes({ side }) {
       />
       <i
         aria-hidden="true"
-        className="pointer-events-none hidden xl:block absolute -right-8 top-10 -z-10 h-[100px] w-[90px] rounded-[22px] bg-[var(--prc-orange)]"
+        className="pointer-events-none hidden xl:block absolute -right-8 top-10 -z-10 h-[100px] w-[90px] rounded-[22px] bg-[var(--landing-orange)]"
       />
     </>
   );
@@ -138,11 +138,11 @@ export default function SubjectPackagesTab({
           <DecorativeSideShapes side="left" />
 
           {/* Sub-Tabs Bar */}
-          <div className="relative z-10 inline-flex flex-wrap gap-1 rounded-full bg-[var(--primary-foreground)] p-1 shadow-[0_3px_12px_rgba(0,0,0,0.12)] border border-[var(--subj-border)]">
+          <div className="relative z-10 inline-flex flex-nowrap items-center max-w-full gap-1 rounded-full bg-[var(--primary-foreground)] p-1 shadow-[0_3px_12px_rgba(0,0,0,0.12)] border border-[var(--subj-border)]">
             <button
               type="button"
               onClick={() => setSubTab("subject-packs")}
-              className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition cursor-pointer ${
+              className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] min-[380px]:text-[12px] sm:px-3.5 sm:text-[13px] font-medium transition cursor-pointer ${
                 subTab === "subject-packs"
                   ? "bg-[var(--subj-purple)] text-[var(--primary-foreground)]"
                   : "text-[var(--subj-muted)] hover:text-[var(--subj-purple)]"
@@ -153,7 +153,7 @@ export default function SubjectPackagesTab({
             <button
               type="button"
               onClick={() => setSubTab("subject-select")}
-              className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition cursor-pointer ${
+              className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] min-[380px]:text-[12px] sm:px-3.5 sm:text-[13px] font-medium transition cursor-pointer ${
                 subTab === "subject-select"
                   ? "bg-[var(--subj-purple)] text-[var(--primary-foreground)]"
                   : "text-[var(--subj-muted)] hover:text-[var(--subj-purple)]"
@@ -218,7 +218,7 @@ export default function SubjectPackagesTab({
                           checked={isChecked}
                           disabled={isSubscribed}
                           onChange={() => !isSubscribed && togglePack(pkg.id)}
-                          className="size-4 accent-[var(--prc-orange)] cursor-pointer disabled:cursor-default"
+                          className="size-4 accent-[var(--landing-orange)] cursor-pointer disabled:cursor-default"
                         />
 
                         <span
@@ -392,7 +392,7 @@ export default function SubjectPackagesTab({
                             type="checkbox"
                             checked={isChecked}
                             onChange={() => onToggleSubject(sub)}
-                            className="size-4 accent-[var(--prc-orange)] cursor-pointer"
+                            className="size-4 accent-[var(--landing-orange)] cursor-pointer"
                           />
                         )}
 
@@ -476,7 +476,7 @@ export default function SubjectPackagesTab({
                     টি)
                   </h2>
                   {selectedPacks.length > 0 && (
-                    <span className="whitespace-nowrap rounded-full bg-[var(--prc-orange)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--primary-foreground)]">
+                    <span className="whitespace-nowrap rounded-full bg-[var(--landing-orange)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--primary-foreground)]">
                       নির্বাচিত
                     </span>
                   )}
@@ -525,7 +525,7 @@ export default function SubjectPackagesTab({
                   <b className="text-[16px] text-[var(--cls-ink)]">
                     সর্বমোট বাৎসরিক মূল্য:
                   </b>
-                  <strong className="mt-0.5 block text-[28px] font-bold leading-tight text-[var(--prc-orange)]">
+                  <strong className="mt-0.5 block text-[28px] font-bold leading-tight text-[var(--landing-orange)]">
                     ৳ {formatBdt(packsTotal)}{" "}
                     <span className="text-[15px] font-semibold">/বছর</span>
                   </strong>
@@ -556,7 +556,7 @@ export default function SubjectPackagesTab({
                   type="button"
                   disabled={selectedPacks.length === 0 || isPurchasing}
                   onClick={() => onCheckoutSubjectPacks(selectedPacks)}
-                  className="block w-full rounded-[9px] bg-[var(--prc-orange)] py-2.5 text-center text-[15.5px] font-bold text-[var(--primary-foreground)] transition hover:brightness-105 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="block w-full rounded-[9px] bg-[var(--landing-orange)] py-2.5 text-center text-[15.5px] font-bold text-[var(--primary-foreground)] transition hover:brightness-105 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   পেমেন্ট ও সাবস্ক্রিপশন শুরু করুন →
                 </button>
@@ -569,7 +569,7 @@ export default function SubjectPackagesTab({
                     টি)
                   </h2>
                   {selectedSubjects.length > 0 && (
-                    <span className="whitespace-nowrap rounded-full bg-[var(--prc-orange)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--primary-foreground)]">
+                    <span className="whitespace-nowrap rounded-full bg-[var(--landing-orange)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--primary-foreground)]">
                       ৳{formatBdt(customPricing.unitPrice)} / বিষয়
                     </span>
                   )}
@@ -613,7 +613,7 @@ export default function SubjectPackagesTab({
                   <span>৳ {formatBdt(customPricing.unitPrice)} /বছর</span>
                 </div>
 
-                <div className="my-3 rounded-[8px] border border-l-4 border-[var(--subj-discount-border)] border-l-[var(--prc-orange)] bg-[var(--subj-discount-bg)] px-3 py-2 text-[12px] font-semibold text-[var(--subj-discount-ink)]">
+                <div className="my-3 rounded-[8px] border border-l-4 border-[var(--subj-discount-border)] border-l-[var(--landing-orange)] bg-[var(--subj-discount-bg)] px-3 py-2 text-[12px] font-semibold text-[var(--subj-discount-ink)]">
                   {nextTierHint}
                 </div>
 
@@ -621,7 +621,7 @@ export default function SubjectPackagesTab({
                   <b className="text-[16px] text-[var(--cls-ink)]">
                     সর্বমোট বাৎসরিক মূল্য:
                   </b>
-                  <strong className="mt-0.5 block text-[28px] font-bold leading-tight text-[var(--prc-orange)]">
+                  <strong className="mt-0.5 block text-[28px] font-bold leading-tight text-[var(--landing-orange)]">
                     ৳ {formatBdt(customPricing.totalPrice)}{" "}
                     <span className="text-[15px] font-semibold">/বছর</span>
                   </strong>
@@ -658,7 +658,7 @@ export default function SubjectPackagesTab({
                   type="button"
                   disabled={selectedSubjects.length === 0 || isPurchasing}
                   onClick={onCheckoutCustomSubjects}
-                  className="block w-full rounded-[9px] bg-[var(--prc-orange)] py-2.5 text-center text-[15.5px] font-bold text-[var(--primary-foreground)] transition hover:brightness-105 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="block w-full rounded-[9px] bg-[var(--landing-orange)] py-2.5 text-center text-[15.5px] font-bold text-[var(--primary-foreground)] transition hover:brightness-105 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   সাবস্ক্রিপশন শুরু করুন →
                 </button>

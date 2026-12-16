@@ -47,7 +47,7 @@ export default function LandingFooter() {
               />
               <div>
                 <div className="text-[28px] font-bold leading-[1.2] tracking-[-0.5px]">
-                  <span className="text-[var(--fmain-orange)]">স্মার্ট</span>{" "}
+                  <span className="text-[var(--landing-orange)]">স্মার্ট</span>{" "}
                   <span className="text-[var(--fmain-purple-deep)]">
                     প্রশ্নব্যাংক
                   </span>

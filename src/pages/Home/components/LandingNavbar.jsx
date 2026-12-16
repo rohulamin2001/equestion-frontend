@@ -40,8 +40,6 @@ export default function LandingNavbar({ onLogin }) {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const isPricingActive = pathname === "/pricing";
-
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-all duration-300 ${
@@ -75,7 +73,7 @@ export default function LandingNavbar({ onLogin }) {
           </div>
           <div className="grid flex-1 text-left text-base sm:text-lg md:text-[20px] leading-tight">
             <span className="truncate font-extrabold text-[#270950] font-sans pt-1">
-              <span className="text-[#ED6B18]">স্মার্ট</span> প্রশ্নব্যাংক
+              <span className="text-[var(--landing-orange)]">স্মার্ট</span> প্রশ্নব্যাংক
             </span>
           </div>
         </a>
@@ -87,9 +85,7 @@ export default function LandingNavbar({ onLogin }) {
               e.preventDefault();
               go("/pricing");
             }}
-            className={`inline-flex items-center justify-center rounded-xl px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-bold text-[var(--primary-foreground)] bg-[var(--landing-orange)] shadow-sm transition-all hover:brightness-105 active:scale-[0.98] font-bengali ${
-              isPricingActive ? "ring-2 ring-[var(--landing-orange)]/40 ring-offset-1" : ""
-            }`}
+            className="inline-flex items-center justify-center rounded-xl px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-[var(--primary-foreground)] bg-[var(--landing-orange)] shadow-sm transition-all hover:brightness-105 active:scale-[0.98] font-bengali"
           >
             প্রাইসিং
           </a>
@@ -97,7 +93,7 @@ export default function LandingNavbar({ onLogin }) {
           <button
             type="button"
             onClick={handleAuthAction}
-            className="inline-flex items-center justify-center rounded-xl px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-bold text-[var(--primary-foreground)] bg-[var(--purple-600)] hover:bg-[var(--purple-700)] shadow-soft transition-all active:scale-[0.98] cursor-pointer font-bengali"
+            className="inline-flex items-center justify-center rounded-xl px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-[var(--primary-foreground)] bg-[var(--purple-600)] hover:bg-[var(--purple-700)] shadow-soft transition-all active:scale-[0.98] cursor-pointer font-bengali"
           >
             {isDashboardUser ? "ড্যাশবোর্ড" : "লগইন করুন"}
           </button>

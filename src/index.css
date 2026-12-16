@@ -387,7 +387,7 @@
     --landing-font-family:
       "Hind Siliguri", "Anek Bangla", "Noto Sans Bengali", "Inter", sans-serif;
     --landing-bg-snow: #fdfdff;
-    --landing-orange: #f97316;
+    --landing-orange: #ed6b18;
     --landing-ink-black: #111111;
     --landing-ink-navy: #1f1f2e;
     --landing-gray-dim: #555555;
@@ -408,7 +408,7 @@
     --hero-diamond-purple: #c4b5fd;
     --hero-diamond-yellow: #fde68a;
     --hero-heading: #3b0f78;
-    --hero-orange-shadow: rgba(249, 115, 22, 0.3);
+    --hero-orange-shadow: rgba(237, 107, 24, 0.28);
     --hero-text-muted: #3d3a52;
     --hero-btn-secondary-border: #d6d7e2;
     --hero-ink-dark: #222222;
@@ -451,13 +451,10 @@
     --fmain-badge-bg: #f3f1f8;
     --fmain-badge-border: #d9d6e3;
     --fmain-purple-heading: #3b1a66;
-    --fmain-orange: #f47a20;
     --fmain-subtitle: #2b2b38;
     --fmain-pill-bg: #f8f8fb;
     --fmain-pill-border: #d9d9e2;
     --fmain-pill-text: #33333f;
-    --fmain-cta-orange: #fb7a1a;
-    --fmain-cta-orange-shadow: rgba(251, 122, 26, 0.28);
     --fmain-wa-btn-border: #d8d8df;
     --fmain-wa-btn-text: #1f1f2b;
     --fmain-wa-btn-shadow: rgba(0, 0, 0, 0.04);
@@ -489,8 +486,6 @@
     --qbe-orange-preview-border: #fbd9b6;
     --qbe-orange-tag-bg: #fde3c6;
     --qbe-orange-tag-text: #9a4a10;
-    --qbe-orange-cta-bg: #fb6b0d;
-    --qbe-orange-cta-shadow: rgba(249, 115, 22, 0.25);
     --qbe-purple: #4a1d96;
     --qbe-purple-soft: #f3effb;
     --qbe-purple-line: #ddd3f3;
@@ -514,7 +509,6 @@
     --eco-purple-dark: #3b1a78;
     --eco-purple: #5b2db5;
     --eco-purple-line: #cdbff0;
-    --eco-orange: #f26b0f;
     --eco-orange-line: #f8c9a3;
     --eco-text: #241d3a;
     --eco-muted: #5b5670;
@@ -530,7 +524,6 @@
     --eco-icon-lav: #eee9fa;
     --eco-chip-border: #e1dcee;
     --eco-foot-border: #ebe7f4;
-    --eco-cta-shadow: rgba(242, 107, 15, 0.35);
     --eco-trust: #6b6680;
     --eco-svg-lav: #ece6fa;
     --eco-pencil-stroke: #c4510a;
@@ -545,7 +538,6 @@
     --partners-bg: #f7f8fb;
     --partners-text: #111318;
     --partners-muted: #5d6270;
-    --partners-orange-dark: #ea6a0a;
     --partners-purple: #5b3fb0;
     --partners-purple-soft: #ece8f8;
     --partners-orange-soft: #fdeede;
@@ -556,7 +548,6 @@
     --partners-focus-ring: #fdba74;
     --partners-shadow:
       0 1px 2px rgba(20, 24, 40, 0.04), 0 4px 14px rgba(20, 24, 40, 0.05);
-    --partners-btn-shadow: rgba(249, 115, 22, 0.28);
 
     /* ---- Smart Question Bank Features Section Tokens ---- */
     --sqb-font-family:
@@ -589,7 +580,6 @@
 
     /* ---- Redesigned Pricing, Class & Subject Packages Tokens ---- */
     --prc-purple: #47108f;
-    --prc-orange: #ff6200;
     --prc-yellow: #ffbe1a;
     --prc-lavender: #c9aedd;
     --prc-text: #141414;

@@ -20,11 +20,11 @@ export default function ClassPackagesTab({
   return (
     <div className="relative z-0 mx-auto max-w-[1260px] px-4 sm:px-6 pb-8">
       {/* Level Filter Bar */}
-      <div className="mx-auto mb-8 flex max-w-[980px] flex-wrap items-center justify-between gap-2.5 rounded-[12px] border border-[var(--cls-border)] bg-[var(--cls-filter-bg)] px-4 py-3 text-left shadow-xs">
-        <b className="text-[13.5px] font-bold text-[var(--cls-ink)]">
+      <div className="mx-auto mb-6 sm:mb-8 flex max-w-[980px] flex-col items-stretch sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-2 sm:gap-2.5 rounded-[12px] border border-[var(--cls-border)] bg-[var(--cls-filter-bg)] px-3 py-2.5 sm:px-4 sm:py-3 text-left shadow-xs">
+        <span className="text-[12.5px] sm:text-[13.5px] font-semibold text-[var(--cls-ink)] shrink-0">
           স্তর নির্বাচন করুন:
-        </b>
-        <div className="flex flex-wrap items-center gap-2">
+        </span>
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {CLASS_LEVEL_FILTERS.map((lvl) => {
             const isActive = selectedLevel === lvl.id;
             const label =
@@ -36,9 +36,9 @@ export default function ClassPackagesTab({
                 key={lvl.id}
                 type="button"
                 onClick={() => setSelectedLevel(lvl.id)}
-                className={`h-[34px] rounded-full border px-3.5 text-[13px] font-medium transition cursor-pointer ${
+                className={`inline-flex items-center justify-center whitespace-nowrap min-h-[30px] sm:h-[34px] rounded-full border px-2.5 py-1 sm:px-3.5 sm:py-0 text-[11.5px] sm:text-[13px] font-medium leading-none transition cursor-pointer ${
                   isActive
-                    ? "border-[var(--cls-purple)] bg-[var(--cls-purple)] font-bold text-[var(--primary-foreground)]"
+                    ? "border-[var(--cls-purple)] bg-[var(--cls-purple)] text-[var(--primary-foreground)] shadow-xs"
                     : "border-[var(--cls-border)] bg-[var(--primary-foreground)] text-[var(--cls-ink)] hover:border-[var(--cls-purple)]"
                 }`}
               >
@@ -61,7 +61,7 @@ export default function ClassPackagesTab({
         />
         <i
           aria-hidden="true"
-          className="pointer-events-none hidden xl:block absolute -right-12 top-12 -z-10 h-[68px] w-[80px] rounded-[22px] bg-[var(--prc-orange)]"
+          className="pointer-events-none hidden xl:block absolute -right-12 top-12 -z-10 h-[68px] w-[80px] rounded-[22px] bg-[var(--landing-orange)]"
         />
         <i
           aria-hidden="true"
@@ -76,7 +76,7 @@ export default function ClassPackagesTab({
           className="pointer-events-none hidden xl:block absolute -left-7 -bottom-3 -z-10 h-[120px] w-[130px] rounded-[22px]"
           style={{
             background:
-              "linear-gradient(160deg, var(--prc-orange) 40%, var(--cls-yellow) 40%)",
+              "linear-gradient(160deg, var(--landing-orange) 40%, var(--cls-yellow) 40%)",
           }}
         />
 
@@ -118,7 +118,7 @@ export default function ClassPackagesTab({
                   }`}
                 >
                   {isPopular && (
-                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--prc-orange)] px-3 py-0.5 text-[11px] font-bold text-[var(--primary-foreground)]">
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--landing-orange)] px-3 py-0.5 text-[11px] font-bold text-[var(--primary-foreground)]">
                       ★ সবচেয়ে জনপ্রিয়
                     </span>
                   )}
@@ -178,7 +178,7 @@ export default function ClassPackagesTab({
                       isSubscribed
                         ? "border border-emerald-300 bg-emerald-50 text-emerald-700"
                         : isPopular
-                          ? "bg-[var(--prc-orange)] text-[var(--primary-foreground)] hover:brightness-105"
+                          ? "bg-[var(--landing-orange)] text-[var(--primary-foreground)] hover:brightness-105"
                           : "border-[1.5px] border-[var(--cls-purple)] bg-[var(--primary-foreground)] text-[var(--cls-purple)] hover:bg-[var(--cls-hot-bg)]"
                     }`}
                   >
