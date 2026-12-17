@@ -73,7 +73,8 @@ export default function LandingNavbar({ onLogin }) {
           </div>
           <div className="grid flex-1 text-left text-base sm:text-lg md:text-[20px] leading-tight">
             <span className="truncate font-extrabold text-[#270950] font-sans pt-1">
-              <span className="text-[var(--landing-orange)]">স্মার্ট</span> প্রশ্নব্যাংক
+              <span className="text-[var(--landing-orange)]">স্মার্ট</span>{" "}
+              প্রশ্নব্যাংক
             </span>
           </div>
         </a>
@@ -93,9 +94,9 @@ export default function LandingNavbar({ onLogin }) {
           <button
             type="button"
             onClick={handleAuthAction}
-            className="inline-flex items-center justify-center rounded-[7px] px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-[var(--primary-foreground)] bg-[var(--purple-600)] hover:bg-[var(--purple-700)] shadow-soft transition-all active:scale-[0.98] cursor-pointer font-bengali"
+            className="inline-flex items-center justify-center rounded-[7px] px-3.5 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-[var(--primary-foreground)] bg-[var(--hero-heading)] hover:bg-[var(--hero-purple-deep)] shadow-soft transition-all active:scale-[0.98] cursor-pointer font-bengali"
           >
-            {isDashboardUser ? "ড্যাশবোর্ড" : "লগইন করুন"}
+            {isDashboardUser ? "ড্যাশবোর্ড" : "লগইন"}
           </button>
         </nav>
       </div>
