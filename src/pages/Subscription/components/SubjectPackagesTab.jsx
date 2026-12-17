@@ -1,4 +1,4 @@
-import { Loader2, Lock, Search } from "lucide-react";
+import { Loader2, Lock, Search, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CLASSES_MAP } from "../../../constants/classes";
 import {
@@ -505,9 +505,9 @@ export default function SubjectPackagesTab({
                           type="button"
                           onClick={() => togglePack(pkg.id)}
                           aria-label="বাদ দিন"
-                          className="inline-flex size-4 shrink-0 items-center justify-center rounded-[3px] border border-[var(--subj-remove-border)] text-[11px] leading-none text-[var(--subj-muted)] hover:border-rose-400 hover:text-rose-600 cursor-pointer"
+                          className="inline-flex size-6 shrink-0 items-center justify-center rounded-[5px] text-[var(--sqb-red)] hover:bg-[var(--sqb-red-soft)] transition cursor-pointer"
                         >
-                          ×
+                          <Trash2 className="size-3.5" aria-hidden="true" />
                         </button>
                       </li>
                     ))}
@@ -599,9 +599,9 @@ export default function SubjectPackagesTab({
                           type="button"
                           onClick={() => onRemoveSelectedSubject(sub._id)}
                           aria-label="বাদ দিন"
-                          className="inline-flex size-4 shrink-0 items-center justify-center rounded-[3px] border border-[var(--subj-remove-border)] text-[11px] leading-none text-[var(--subj-muted)] hover:border-rose-400 hover:text-rose-600 cursor-pointer"
+                          className="inline-flex size-6 shrink-0 items-center justify-center rounded-[5px] text-[var(--sqb-red)] hover:bg-[var(--sqb-red-soft)] transition cursor-pointer"
                         >
-                          ×
+                          <Trash2 className="size-3.5" aria-hidden="true" />
                         </button>
                       </li>
                     ))}
