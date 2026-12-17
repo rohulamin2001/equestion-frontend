@@ -205,7 +205,7 @@ export default function SubjectPackagesTab({
                     return (
                       <label
                         key={`${pkg.id}-${pkg.version}`}
-                        className={`grid grid-cols-[18px_39px_minmax(0,1fr)_auto] sm:grid-cols-[18px_39px_minmax(0,1fr)_auto_110px] items-center gap-3 rounded-[10px] border px-3.5 py-2.5 transition select-none ${
+                        className={`grid grid-cols-[18px_39px_minmax(0,1fr)_auto] items-center gap-3 rounded-[10px] border px-3.5 py-2.5 transition select-none ${
                           isSubscribed
                             ? "border-emerald-200 bg-emerald-50/40 cursor-default"
                             : isChecked
@@ -232,28 +232,27 @@ export default function SubjectPackagesTab({
                         </span>
 
                         <div className="min-w-0">
-                          <h3 className="truncate text-[14px] font-bold text-[var(--cls-ink)]">
+                          <h3 className="text-[14px] font-bold leading-snug text-[var(--cls-ink)]">
                             {pkg.title}
                           </h3>
                           {pkg.subtitle && (
-                            <small className="block truncate text-[11.5px] text-[var(--subj-muted)]">
+                            <small className="mt-0.5 block text-[11.5px] leading-snug text-[var(--subj-muted)]">
                               {pkg.subtitle}
                             </small>
                           )}
+                          {pkg.features?.length > 0 && (
+                            <div className="mt-1.5 hidden sm:flex flex-wrap gap-1.5">
+                              {pkg.features.slice(0, 3).map((tag, tIdx) => (
+                                <span
+                                  key={tIdx}
+                                  className="rounded-[5px] border border-[var(--subj-border)] bg-[var(--primary-foreground)] px-2 py-0.5 text-[10.5px] text-[var(--cls-ink)]"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                          )}
                         </div>
-
-                        {pkg.features?.length > 0 && (
-                          <div className="hidden sm:flex flex-wrap gap-1.5">
-                            {pkg.features.slice(0, 3).map((tag, tIdx) => (
-                              <span
-                                key={tIdx}
-                                className="whitespace-nowrap rounded-[5px] border border-[var(--subj-border)] bg-[var(--primary-foreground)] px-2 py-0.5 text-[10.5px] text-[var(--cls-ink)]"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        )}
 
                         <div className="text-right whitespace-nowrap">
                           <div className="text-[15px] font-bold text-[var(--cls-ink)]">
@@ -375,7 +374,7 @@ export default function SubjectPackagesTab({
                     return (
                       <label
                         key={sub._id}
-                        className={`grid grid-cols-[18px_39px_minmax(0,1fr)_auto] sm:grid-cols-[18px_39px_minmax(0,1fr)_auto_105px] items-center gap-3 rounded-[9px] border px-3 py-2 transition select-none ${
+                        className={`grid grid-cols-[18px_39px_minmax(0,1fr)_auto] md:grid-cols-[18px_39px_minmax(190px,1fr)_auto_105px] items-center gap-3 rounded-[9px] border px-3 py-2 transition select-none ${
                           isSubscribed
                             ? "border-emerald-200 bg-emerald-50/40 cursor-default"
                             : isChecked
@@ -419,7 +418,7 @@ export default function SubjectPackagesTab({
                           </small>
                         </div>
 
-                        <div className="hidden sm:flex flex-wrap gap-1.5">
+                        <div className="hidden md:flex flex-wrap gap-1.5">
                           <span className="whitespace-nowrap rounded-[5px] border border-[var(--subj-border)] bg-[var(--primary-foreground)] px-1.5 py-0.5 text-[10.5px]">
                             অধ্যায়ভিত্তিক প্রশ্ন
                           </span>
