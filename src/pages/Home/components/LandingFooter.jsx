@@ -36,7 +36,7 @@ const FOOTER_TEXT_COLUMNS = [
 
 export default function LandingFooter() {
   const socialBadgeClass =
-    "inline-flex h-[30px] w-[30px] items-center justify-center rounded-full border border-[var(--fmain-social-border)] bg-[var(--primary-foreground)] [box-shadow:var(--fmain-social-shadow)] transition-transform hover:scale-105";
+    "inline-flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[var(--fmain-social-border)] bg-[var(--primary-foreground)] [box-shadow:var(--fmain-social-shadow)] transition-transform hover:scale-105";
 
   return (
     <footer className="fmain-font-scope border-t border-[var(--fmain-footer-border)] bg-[var(--fmain-footer-bg)]">
@@ -67,7 +67,7 @@ export default function LandingFooter() {
               স্মার্ট প্রস্তুতি, নিশ্চিত সফলতা
             </div>
 
-            <div className="mt-[14px] flex items-center gap-2">
+            <div className="mt-[14px] flex items-center gap-2.5">
               <a
                 href="http://facebook.com/smartproshnobank"
                 target="_blank"
@@ -76,7 +76,7 @@ export default function LandingFooter() {
                 aria-label="Facebook"
               >
                 <svg
-                  className="h-[15px] w-[15px]"
+                  className="h-[21px] w-[21px]"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
@@ -101,7 +101,7 @@ export default function LandingFooter() {
                 aria-label="YouTube"
               >
                 <svg
-                  className="h-[15px] w-[15px]"
+                  className="h-[21px] w-[21px]"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
@@ -128,7 +128,7 @@ export default function LandingFooter() {
                 aria-label="WhatsApp"
               >
                 <svg
-                  className="h-[15px] w-[15px]"
+                  className="h-[21px] w-[21px]"
                   viewBox="0 0 32 32"
                   aria-hidden="true"
                 >
