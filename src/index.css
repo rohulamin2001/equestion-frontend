@@ -385,7 +385,7 @@
 
     /* ---- Shared Landing Page Typography & Colors (deduplicated) ---- */
     --landing-font-family:
-      "Hind Siliguri", "Anek Bangla", "Noto Sans Bengali", "Inter", sans-serif;
+      "Anek Bangla", "Hind Siliguri", "Noto Sans Bengali", "Inter", sans-serif;
     --landing-bg-snow: #fdfdff;
     --landing-orange: #ed6b18;
     --landing-ink-black: #111111;
