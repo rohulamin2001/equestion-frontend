@@ -7,7 +7,12 @@ const FOOTER_TEXT_COLUMNS = [
   },
   {
     title: "গুরুত্বপূর্ণ লিংক",
-    items: ["প্রাইজিং প্যাকেজ", "NCTB পাঠ্যবই", "যোগাযোগ", "ব্যবহার নীতিমালা"],
+    items: [
+      { label: "প্রাইজিং প্যাকেজ", to: "/pricing" },
+      { label: "NCTB পাঠ্যবই", to: "/books" },
+      { label: "যোগাযোগ", to: "/contact" },
+      "ব্যবহার নীতিমালা",
+    ],
   },
   {
     title: "প্যাকেজ ও প্রাইসিং",
@@ -149,14 +154,30 @@ export default function LandingFooter() {
                 {col.title}
               </h3>
               <ul className="m-0 flex list-none flex-col gap-[9px] p-0">
-                {col.items.map((item) => (
-                  <li
-                    key={item}
-                    className="text-[13.5px] leading-[1.35] text-[var(--fmain-footer-link)]"
-                  >
-                    {item}
-                  </li>
-                ))}
+                {col.items.map((item) => {
+                  const label = typeof item === "string" ? item : item.label;
+                  const to = typeof item === "string" ? null : item.to;
+                  return (
+                    <li
+                      key={label}
+                      className="text-[13.5px] leading-[1.35] text-[var(--fmain-footer-link)]"
+                    >
+                      {to ? (
+                        <Link
+                          to={to}
+                          onClick={() =>
+                            window.scrollTo({ top: 0, behavior: "smooth" })
+                          }
+                          className="transition-colors hover:text-[var(--fmain-purple-heading)] hover:underline underline-offset-2"
+                        >
+                          {label}
+                        </Link>
+                      ) : (
+                        label
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
