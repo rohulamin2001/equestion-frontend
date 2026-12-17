@@ -186,10 +186,10 @@ export default function SmartFeaturesSection({ onSubscribe }) {
             onClick={onSubscribe}
             className="cursor-pointer rounded-[9px] border-0 bg-[var(--landing-orange)] px-5 py-[9px] text-[17px] font-bold text-[var(--primary-foreground)] [box-shadow:0_6px_14px_var(--hero-orange-shadow)]"
           >
-            ফ্রিতে এখনই একটি প্রশ্ন তৈরি করুন &nbsp;→
+            প্রশ্ন তৈরি করতে রেজিস্টার করুন
           </button>
           <p className="mt-[5px] text-[13px] text-[var(--sqb-muted)]">
-            কোনো ক্রেডিট কার্ড ছাড়াই ৫ মিনিটে প্রথম প্রশ্নপত্র তৈরি করুন
+            কোন ঝামেলা ছাড়াই ৩ মিনিটে প্রশ্নপত্র তৈরি করুন
           </p>
         </div>
       </div>
