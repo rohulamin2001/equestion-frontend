@@ -7,9 +7,7 @@ import {
   Globe,
   GraduationCap,
   Landmark,
-  Layers,
   Search,
-  Sparkles,
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -26,38 +24,25 @@ const VERSION_TABS = [
     title: "বাংলা ভার্সন",
     subtitle: "১ম – দ্বাদশ শ্রেণি (সাধারণ শিক্ষা)",
     icon: BookOpen,
-    accentGradient: "from-purple-600 to-fuchsia-600",
-    activeCard:
-      "border-purple-500 bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-700 text-white shadow-lg shadow-purple-900/20",
-    pillBg: "bg-purple-50 text-purple-700 border-purple-200",
-    spineColor: "bg-gradient-to-b from-purple-500 to-fuchsia-600",
-    iconBox: "bg-purple-50 text-purple-700 border-purple-200/70",
   },
   {
     id: "English",
     title: "ইংরেজি ভার্সন",
     subtitle: "Class 1 – 12 (English Version)",
     icon: Globe,
-    accentGradient: "from-indigo-600 to-sky-600",
-    activeCard:
-      "border-indigo-500 bg-gradient-to-br from-indigo-600 via-blue-700 to-sky-700 text-white shadow-lg shadow-indigo-900/20",
-    pillBg: "bg-indigo-50 text-indigo-700 border-indigo-200",
-    spineColor: "bg-gradient-to-b from-indigo-500 to-sky-500",
-    iconBox: "bg-indigo-50 text-indigo-700 border-indigo-200/70",
   },
   {
     id: "Madrasah",
     title: "মাদ্রাসা",
     subtitle: "ইবতেদায়ি (১ম–৫ম) ও দাখিল (৬ষ্ঠ–১০ম)",
     icon: Landmark,
-    accentGradient: "from-emerald-600 to-teal-600",
-    activeCard:
-      "border-emerald-500 bg-gradient-to-br from-emerald-600 via-teal-700 to-cyan-700 text-white shadow-lg shadow-emerald-900/20",
-    pillBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    spineColor: "bg-gradient-to-b from-emerald-500 to-teal-600",
-    iconBox: "bg-emerald-50 text-emerald-700 border-emerald-200/70",
   },
 ];
+
+const BOOKS_BG_STYLE = {
+  background:
+    "radial-gradient(ellipse 30% 45% at 0 0, var(--prc-glow-left), transparent), radial-gradient(ellipse 30% 40% at 100% 0, var(--prc-glow-right), transparent), linear-gradient(90deg, var(--prc-bg) 40%, transparent), repeating-linear-gradient(0deg, transparent 0 78px, var(--prc-grid-line) 0 80px), repeating-linear-gradient(90deg, transparent 0 78px, var(--prc-grid-line) 0 80px), var(--prc-bg)",
+};
 
 function getDrivePreviewUrl(url) {
   if (!url) return null;
@@ -115,13 +100,11 @@ export default function Books() {
     return counts;
   }, []);
 
-  // Books belonging to the active version
   const versionBooks = useMemo(
     () => NCTB_BOOKS.filter((b) => b.version === activeVersion),
     [activeVersion],
   );
 
-  // Ordered unique levels inside active version
   const availableLevels = useMemo(() => {
     const map = new Map();
     for (const b of versionBooks) {
@@ -148,7 +131,6 @@ export default function Books() {
     ? selectedLevel
     : "all";
 
-  // Ordered unique classes inside active version (filtered by active level)
   const availableClasses = useMemo(() => {
     const map = new Map();
     for (const b of versionBooks) {
@@ -183,7 +165,6 @@ export default function Books() {
       .length;
   }, [versionBooks, effectiveSelectedLevel]);
 
-  // Filtered books
   const filteredBooks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return versionBooks.filter((b) => {
@@ -214,7 +195,6 @@ export default function Books() {
     searchQuery,
   ]);
 
-  // Group filtered books by className (preserving academic order)
   const groupedSections = useMemo(() => {
     const groups = new Map();
     for (const book of filteredBooks) {
@@ -239,433 +219,438 @@ export default function Books() {
     : null;
 
   return (
-    <div className="landing-font-scope relative min-h-screen bg-background text-foreground font-bengali flex flex-col">
-      {/* Subtle atmospheric glow & grid matching Home */}
-      <div
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-        aria-hidden
-      >
-        <div
-          className="absolute -top-32 left-1/2 size-[min(90vw,640px)] -translate-x-1/2 rounded-full blur-3xl opacity-75"
-          style={{ background: "var(--landing-glow)" }}
-        />
-        <div
-          className="absolute top-[35%] -right-24 size-[min(65vw,440px)] rounded-full blur-3xl opacity-55"
-          style={{ background: "var(--landing-glow-soft)" }}
-        />
-        <div
-          className="absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "linear-gradient(var(--landing-grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--landing-grid-color) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-            maskImage:
-              "radial-gradient(ellipse at top, black 25%, transparent 78%)",
-          }}
-        />
-      </div>
+    <div
+      className="landing-font-scope relative min-h-screen text-[var(--cls-ink)] font-bengali flex flex-col"
+      style={BOOKS_BG_STYLE}
+    >
+      <LandingNavbar onLogin={() => openAuthDrawer("login")} />
 
-      <div className="relative z-10 flex-1 flex flex-col">
-        <LandingNavbar onLogin={() => openAuthDrawer("login")} />
-
-        <main className="flex-1 mx-auto w-full max-w-7xl px-4 sm:px-6 pt-8 sm:pt-12 pb-16 space-y-8">
-          {/* Hero Header */}
-          <section className="text-center max-w-3xl mx-auto space-y-3.5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-200/80 text-purple-700 text-xs font-bold shadow-xs">
-              <Sparkles className="size-3.5 text-purple-600" />
-              <span>
-                জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB) • ২০২৬ শিক্ষাবর্ষ
-              </span>
-            </div>
-
-            <h1 className="text-2xl xs:text-3xl sm:text-4xl font-black text-slate-900 tracking-tight leading-snug">
-              ১ম থেকে দ্বাদশ শ্রেণির{" "}
-              <span className="bg-gradient-to-r from-purple-700 via-fuchsia-600 to-indigo-600 bg-clip-text text-transparent">
-                পাঠ্যপুস্তক লাইব্রেরি
-              </span>
-            </h1>
-
-            <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed">
-              বাংলা ভার্সন, ইংরেজি ভার্সন এবং মাদ্রাসা (ইবতেদায়ি ও দাখিল)
-              শিক্ষাক্রমের{" "}
-              <strong className="text-slate-800">
-                {NCTB_BOOKS.length.toLocaleString("bn-BD")}টি
-              </strong>{" "}
-              অফিশিয়াল পাঠ্যবই সরাসরি অনলাইনে পড়ুন অথবা PDF ডাউনলোড করুন।
-            </p>
-
-            <div className="pt-1">
-              <a
-                href={NCTB_MASTER_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 hover:text-purple-900 underline underline-offset-4 transition"
-              >
-                <span>এনসিটিবি মূল পোর্টাল ভিজিট করুন</span>
-                <ExternalLink className="size-3.5" />
-              </a>
-            </div>
-          </section>
-
-          {/* 3-Version Switcher Cards */}
-          <section
-            aria-label="ভার্সন নির্বাচন"
-            className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4"
+      <main className="flex-1 mx-auto w-full max-w-[1220px] px-4 sm:px-6 pt-8 sm:pt-11 pb-16 space-y-7">
+        {/* Hero Header */}
+        <header className="text-center max-w-3xl mx-auto space-y-3.5">
+          <div
+            className="inline-block rounded-full border-2 border-transparent px-4 sm:px-5 py-1.5 text-xs sm:text-[14.5px] font-bold text-[var(--prc-purple)]"
+            style={{
+              background:
+                "linear-gradient(var(--prc-badge-bg), var(--prc-badge-bg)) padding-box, linear-gradient(90deg, var(--prc-badge-grad-start), var(--prc-badge-grad-end)) border-box",
+            }}
           >
-            {VERSION_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeVersion === tab.id;
-              const count = versionCounts[tab.id] || 0;
+            ✨ জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB) • ২০২৬ শিক্ষাবর্ষ
+          </div>
 
-              return (
+          <h1 className="text-2xl xs:text-3xl sm:text-[36px] font-extrabold text-[var(--hero-heading)] tracking-tight leading-snug">
+            ১ম থেকে দ্বাদশ শ্রেণির{" "}
+            <span className="text-[var(--landing-orange)]">
+              পাঠ্যপুস্তক লাইব্রেরি
+            </span>
+          </h1>
+
+          <p className="text-xs sm:text-sm md:text-[16px] text-[var(--prc-subtitle)] leading-relaxed">
+            বাংলা ভার্সন, ইংরেজি ভার্সন এবং মাদ্রাসা (ইবতেদায়ি ও দাখিল)
+            শিক্ষাক্রমের{" "}
+            <strong className="text-[var(--prc-purple)] font-bold">
+              {NCTB_BOOKS.length.toLocaleString("bn-BD")}টি
+            </strong>{" "}
+            অফিশিয়াল পাঠ্যবই সরাসরি অনলাইনে পড়ুন অথবা PDF ডাউনলোড করুন।
+          </p>
+
+          <div className="pt-0.5">
+            <a
+              href={NCTB_MASTER_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--landing-border-soft)] bg-[var(--primary-foreground)] px-3.5 py-1.5 text-xs font-semibold text-[var(--prc-purple)] hover:border-[var(--landing-orange)] hover:text-[var(--landing-orange)] shadow-xs transition"
+            >
+              <span>এনসিটিবি মূল পোর্টাল ভিজিট করুন</span>
+              <ExternalLink className="size-3.5" />
+            </a>
+          </div>
+        </header>
+
+        {/* 3-Version Switcher Cards */}
+        <section
+          aria-label="ভার্সন নির্বাচন"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4"
+        >
+          {VERSION_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeVersion === tab.id;
+            const count = versionCounts[tab.id] || 0;
+
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setActiveVersion(tab.id);
+                  setSelectedLevel("all");
+                  setSelectedClass("all");
+                }}
+                className={`group relative overflow-hidden rounded-[16px] border p-4 sm:p-5 text-left transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? "border-[var(--hero-heading)] bg-[var(--hero-heading)] text-[var(--primary-foreground)] shadow-[0_10px_24px_var(--prc-card-shadow)]"
+                    : "border-[var(--cls-border)] bg-[var(--primary-foreground)] text-[var(--cls-ink)] shadow-[0_4px_14px_var(--prc-card-shadow)] hover:border-[var(--prc-lavender)]"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 right-0 top-0 h-[3px] transition-opacity ${
+                    isActive
+                      ? "bg-[var(--landing-orange)] opacity-100"
+                      : "bg-[var(--prc-purple)] opacity-0 group-hover:opacity-100"
+                  }`}
+                />
+
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`inline-flex size-9 shrink-0 items-center justify-center rounded-[10px] border transition ${
+                          isActive
+                            ? "bg-[var(--landing-orange)] border-[var(--landing-orange)] text-[var(--primary-foreground)]"
+                            : "bg-[var(--subj-badge-bg)] border-[var(--prc-lavender)]/40 text-[var(--prc-purple)]"
+                        }`}
+                      >
+                        <Icon className="size-4" />
+                      </span>
+                      <h2
+                        className={`text-base sm:text-[17.5px] font-bold tracking-tight ${
+                          isActive
+                            ? "text-[var(--primary-foreground)]"
+                            : "text-[var(--prc-purple)]"
+                        }`}
+                      >
+                        {tab.title}
+                      </h2>
+                    </div>
+                    <p
+                      className={`text-xs leading-relaxed pl-[46px] ${
+                        isActive
+                          ? "text-[var(--primary-foreground)]/80"
+                          : "text-[var(--prc-muted)]"
+                      }`}
+                    >
+                      {tab.subtitle}
+                    </p>
+                  </div>
+
+                  <span
+                    className={`shrink-0 px-2.5 py-1 rounded-full text-[11.5px] font-semibold ${
+                      isActive
+                        ? "bg-[var(--primary-foreground)]/15 text-[var(--primary-foreground)] border border-[var(--primary-foreground)]/20"
+                        : "bg-[var(--qbe-orange-soft)] text-[var(--qbe-orange-text)]"
+                    }`}
+                  >
+                    {count.toLocaleString("bn-BD")}টি বই
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </section>
+
+        {/* Search & Filter Panel */}
+        <section className="rounded-[16px] border border-[var(--cls-border)] bg-[var(--primary-foreground)] p-4 sm:p-5 shadow-[0_4px_14px_var(--prc-card-shadow)] space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div className="relative flex-1">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[var(--prc-muted)]" />
+              <input
+                type="text"
+                placeholder={`${activeTabMeta.title}-এর বই খুঁজুন (যেমন: বাংলা, গণিত, Physics, কুরআন)...`}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full h-11 pl-10 pr-10 rounded-[10px] border border-[var(--cls-border)] bg-[var(--cls-filter-bg)] focus:bg-[var(--primary-foreground)] text-xs sm:text-sm text-[var(--cls-ink)] focus:outline-none focus:border-[var(--prc-purple)] transition"
+              />
+              {searchQuery && (
                 <button
-                  key={tab.id}
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[var(--prc-muted)] hover:text-[var(--prc-purple)] cursor-pointer"
+                  aria-label="সার্চ মুছুন"
+                >
+                  <X className="size-4" />
+                </button>
+              )}
+            </div>
+
+            <div className="inline-flex items-center gap-2 self-start md:self-auto rounded-full border border-[var(--subj-discount-border)] bg-[var(--subj-discount-bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--qbe-orange-text)] shrink-0">
+              <BookOpenCheck className="size-4 text-[var(--landing-orange)]" />
+              <span>
+                প্রদর্শিত হচ্ছে:{" "}
+                <strong className="font-bold text-[var(--hero-heading)]">
+                  {filteredBooks.length.toLocaleString("bn-BD")}টি
+                </strong>{" "}
+                বই
+              </span>
+            </div>
+          </div>
+
+          {/* Level & Class Filter Chips */}
+          <div className="space-y-3 pt-3 border-t border-[var(--subj-divider-soft)]">
+            {availableLevels.length > 1 && (
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="text-[12px] font-semibold text-[var(--prc-muted)] mr-1">
+                  স্তর:
+                </span>
+                <button
                   type="button"
                   onClick={() => {
-                    setActiveVersion(tab.id);
                     setSelectedLevel("all");
                     setSelectedClass("all");
                   }}
-                  className={`group relative overflow-hidden rounded-2xl border p-4 sm:p-5 text-left transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? tab.activeCard
-                      : "bg-white/85 backdrop-blur-md border-slate-200/80 hover:border-purple-300 hover:shadow-md text-slate-800"
+                  className={`inline-flex items-center gap-1.5 min-h-[30px] px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+                    effectiveSelectedLevel === "all"
+                      ? "bg-[var(--landing-orange)] text-[var(--primary-foreground)] border-[var(--landing-orange)] shadow-xs"
+                      : "bg-[var(--primary-foreground)] text-[var(--cls-ink)] border-[var(--cls-border)] hover:border-[var(--landing-orange)] hover:text-[var(--landing-orange)]"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`inline-flex size-9 items-center justify-center rounded-xl border transition ${
-                            isActive
-                              ? "bg-white/15 border-white/25 text-white"
-                              : tab.iconBox
-                          }`}
-                        >
-                          <Icon className="size-4" />
-                        </span>
-                        <h2 className="text-base sm:text-lg font-extrabold tracking-tight">
-                          {tab.title}
-                        </h2>
-                      </div>
-                      <p
-                        className={`text-xs leading-relaxed pl-11 ${
-                          isActive ? "text-white/85" : "text-slate-500"
-                        }`}
-                      >
-                        {tab.subtitle}
-                      </p>
-                    </div>
-
-                    <span
-                      className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-extrabold ${
-                        isActive
-                          ? "bg-white/20 text-white"
-                          : "bg-slate-100 text-slate-700"
-                      }`}
-                    >
-                      {count.toLocaleString("bn-BD")}টি বই
-                    </span>
-                  </div>
+                  <span>সকল স্তর</span>
                 </button>
-              );
-            })}
-          </section>
-
-          {/* Search & Class Filter Bar */}
-          <section className="rounded-2xl border border-slate-200/80 bg-white/85 backdrop-blur-xl p-4 sm:p-5 shadow-sm space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div className="relative flex-1">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
-                <input
-                  type="text"
-                  placeholder={`${activeTabMeta.title}-এর বই খুঁজুন (যেমন: বাংলা, গণিত, Physics, কুরআন)...`}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full h-11 pl-10 pr-10 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 transition"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
-                    aria-label="সার্চ মুছুন"
-                  >
-                    <X className="size-4" />
-                  </button>
-                )}
-              </div>
-
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-600 shrink-0 px-1">
-                <BookOpenCheck className="size-4 text-purple-600" />
-                <span>
-                  প্রদর্শিত হচ্ছে:{" "}
-                  <strong className="text-slate-900">
-                    {filteredBooks.length.toLocaleString("bn-BD")}টি
-                  </strong>{" "}
-                  বই
-                </span>
-              </div>
-            </div>
-
-            {/* Level & Class Filter Chips (Responsive, Zero Scrollbar) */}
-            <div className="space-y-2.5 pt-1 border-t border-slate-100">
-              {availableLevels.length > 1 && (
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                  <span className="text-[11px] font-bold text-slate-400 mr-1">
-                    স্তর:
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedLevel("all");
-                      setSelectedClass("all");
-                    }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border transition cursor-pointer ${
-                      effectiveSelectedLevel === "all"
-                        ? "bg-slate-800 text-white border-slate-800 shadow-sm"
-                        : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
-                    }`}
-                  >
-                    <span>সকল স্তর</span>
-                  </button>
-                  {availableLevels.map((lvl) => {
-                    const isLevelActive = effectiveSelectedLevel === lvl.level;
-                    return (
-                      <button
-                        key={lvl.level}
-                        type="button"
-                        onClick={() => {
-                          setSelectedLevel(lvl.level);
-                          setSelectedClass("all");
-                        }}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold border transition cursor-pointer ${
-                          isLevelActive
-                            ? "bg-indigo-600 text-white border-indigo-600 shadow-sm"
-                            : "bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-700"
-                        }`}
-                      >
-                        <span>{lvl.level}</span>
-                        <span
-                          className={`px-1.5 py-0.5 rounded-md text-[10px] leading-none ${
-                            isLevelActive
-                              ? "bg-white/20 text-white"
-                              : "bg-slate-100 text-slate-500"
-                          }`}
-                        >
-                          {lvl.count.toLocaleString("bn-BD")}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span className="text-[11px] font-bold text-slate-400 mr-1">
-                  শ্রেণি:
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setSelectedClass("all")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                    effectiveSelectedClass === "all"
-                      ? "bg-slate-900 text-white border-slate-900 shadow-sm"
-                      : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
-                  }`}
-                >
-                  <span>সকল শ্রেণি</span>
-                  <span
-                    className={`px-1.5 py-0.5 rounded-md text-[10px] leading-none ${
-                      effectiveSelectedClass === "all"
-                        ? "bg-white/20 text-white"
-                        : "bg-slate-200/80 text-slate-600"
-                    }`}
-                  >
-                    {levelBookCount.toLocaleString("bn-BD")}
-                  </span>
-                </button>
-
-                {availableClasses.map((cls) => {
-                  const isSelected = effectiveSelectedClass === cls.className;
+                {availableLevels.map((lvl) => {
+                  const isLevelActive = effectiveSelectedLevel === lvl.level;
                   return (
                     <button
-                      key={cls.className}
+                      key={lvl.level}
                       type="button"
-                      onClick={() => setSelectedClass(cls.className)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                        isSelected
-                          ? "bg-purple-700 text-white border-purple-700 shadow-sm"
-                          : "bg-white text-slate-700 border-slate-200 hover:border-purple-300 hover:bg-purple-50/60 hover:text-purple-700"
+                      onClick={() => {
+                        setSelectedLevel(lvl.level);
+                        setSelectedClass("all");
+                      }}
+                      className={`inline-flex items-center gap-1.5 min-h-[30px] px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+                        isLevelActive
+                          ? "bg-[var(--landing-orange)] text-[var(--primary-foreground)] border-[var(--landing-orange)] shadow-xs"
+                          : "bg-[var(--primary-foreground)] text-[var(--cls-ink)] border-[var(--cls-border)] hover:border-[var(--landing-orange)] hover:text-[var(--landing-orange)]"
                       }`}
                     >
-                      <span>{formatCompactClassLabel(cls.className)}</span>
+                      <span>{lvl.level}</span>
                       <span
-                        className={`px-1.5 py-0.5 rounded-md text-[10px] leading-none ${
-                          isSelected
-                            ? "bg-white/20 text-white"
-                            : "bg-slate-100 text-slate-500"
+                        className={`px-1.5 py-0.5 rounded-full text-[10px] leading-none ${
+                          isLevelActive
+                            ? "bg-[var(--primary-foreground)]/20 text-[var(--primary-foreground)]"
+                            : "bg-[var(--subj-icon-bg)] text-[var(--prc-muted)]"
                         }`}
                       >
-                        {cls.count.toLocaleString("bn-BD")}
+                        {lvl.count.toLocaleString("bn-BD")}
                       </span>
                     </button>
                   );
                 })}
               </div>
-            </div>
-          </section>
+            )}
 
-          {/* Books Display grouped by Class */}
-          {groupedSections.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-12 text-center space-y-3">
-              <BookOpen className="size-10 text-slate-300 mx-auto" />
-              <p className="text-base font-bold text-slate-700">
-                কোনো পাঠ্যবই পাওয়া যায়নি
-              </p>
-              <p className="text-xs text-slate-500">
-                অন্য কোনো কীওয়ার্ড দিয়ে সার্চ করুন অথবা ফিল্টার পরিবর্তন করুন।
-              </p>
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery("");
-                    setSelectedClass("all");
-                  }}
-                  className="px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 transition cursor-pointer"
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="text-[12px] font-semibold text-[var(--prc-muted)] mr-1">
+                শ্রেণি:
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedClass("all")}
+                className={`inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+                  effectiveSelectedClass === "all"
+                    ? "bg-[var(--hero-heading)] text-[var(--primary-foreground)] border-[var(--hero-heading)] shadow-xs"
+                    : "bg-[var(--primary-foreground)] text-[var(--cls-ink)] border-[var(--cls-border)] hover:border-[var(--prc-purple)]"
+                }`}
+              >
+                <span>সকল শ্রেণি</span>
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] leading-none ${
+                    effectiveSelectedClass === "all"
+                      ? "bg-[var(--primary-foreground)]/20 text-[var(--primary-foreground)]"
+                      : "bg-[var(--subj-badge-bg)] text-[var(--prc-purple)]"
+                  }`}
                 >
-                  ফিল্টার রিসেট করুন
-                </button>
-              )}
-            </div>
-          ) : (
-            <div className="space-y-8">
-              {groupedSections.map((section) => (
-                <section key={section.className} className="space-y-3.5">
-                  {/* Class Section Header */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200/80">
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex size-8 items-center justify-center rounded-xl bg-white border border-slate-200 shadow-xs text-purple-700">
-                        <GraduationCap className="size-4" />
-                      </span>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="text-base sm:text-lg font-extrabold text-slate-800">
-                          {section.className}
-                        </h3>
-                        <span
-                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${activeTabMeta.pillBg}`}
-                        >
-                          {section.level}
-                        </span>
-                        <span className="text-xs font-semibold text-slate-400">
-                          • {section.books.length.toLocaleString("bn-BD")}টি বই
-                        </span>
-                      </div>
-                    </div>
+                  {levelBookCount.toLocaleString("bn-BD")}
+                </span>
+              </button>
 
-                    <a
-                      href={section.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-slate-500 hover:text-purple-700 transition"
+              {availableClasses.map((cls) => {
+                const isSelected = effectiveSelectedClass === cls.className;
+                return (
+                  <button
+                    key={cls.className}
+                    type="button"
+                    onClick={() => setSelectedClass(cls.className)}
+                    className={`inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+                      isSelected
+                        ? "bg-[var(--hero-heading)] text-[var(--primary-foreground)] border-[var(--hero-heading)] shadow-xs"
+                        : "bg-[var(--primary-foreground)] text-[var(--cls-ink)] border-[var(--cls-border)] hover:border-[var(--prc-purple)] hover:bg-[var(--cls-hot-bg)] hover:text-[var(--prc-purple)]"
+                    }`}
+                  >
+                    <span>{formatCompactClassLabel(cls.className)}</span>
+                    <span
+                      className={`px-1.5 py-0.5 rounded-full text-[10px] leading-none ${
+                        isSelected
+                          ? "bg-[var(--primary-foreground)]/20 text-[var(--primary-foreground)]"
+                          : "bg-[var(--subj-icon-bg)] text-[var(--prc-muted)]"
+                      }`}
                     >
-                      <span>অফিশিয়াল NCTB পাতা</span>
-                      <ExternalLink className="size-3" />
-                    </a>
+                      {cls.count.toLocaleString("bn-BD")}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Books Display grouped by Class */}
+        {groupedSections.length === 0 ? (
+          <div className="rounded-[18px] border border-dashed border-[var(--cls-border)] bg-[var(--primary-foreground)] p-12 text-center space-y-3 shadow-[0_4px_14px_var(--prc-card-shadow)]">
+            <BookOpen className="size-10 text-[var(--prc-lavender)] mx-auto" />
+            <p className="text-base font-bold text-[var(--prc-purple)]">
+              কোনো পাঠ্যবই পাওয়া যায়নি
+            </p>
+            <p className="text-xs text-[var(--prc-muted)]">
+              অন্য কোনো কীওয়ার্ড দিয়ে সার্চ করুন অথবা ফিল্টার পরিবর্তন করুন।
+            </p>
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setSelectedClass("all");
+                }}
+                className="px-4 py-2 rounded-[8px] bg-[var(--landing-orange)] text-[var(--primary-foreground)] text-xs font-medium hover:brightness-95 transition cursor-pointer"
+              >
+                ফিল্টার রিসেট করুন
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className="space-y-9">
+            {groupedSections.map((section) => (
+              <section key={section.className} className="space-y-4">
+                {/* Class Section Header */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--landing-border-soft)]">
+                  <div className="flex items-center gap-2.5">
+                    <span className="inline-flex size-9 items-center justify-center rounded-[10px] bg-[var(--subj-badge-bg)] border border-[var(--prc-lavender)]/40 text-[var(--hero-heading)]">
+                      <GraduationCap className="size-4.5" />
+                    </span>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-base sm:text-[18px] font-bold text-[var(--hero-heading)]">
+                        {section.className}
+                      </h3>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--qbe-orange-soft)] text-[var(--qbe-orange-text)]">
+                        {section.level}
+                      </span>
+                      <span className="text-xs font-medium text-[var(--prc-muted)]">
+                        • {section.books.length.toLocaleString("bn-BD")}টি বই
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Book Cards Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
-                    {section.books.map((book, idx) => {
-                      const hasDrivePreview = Boolean(
-                        getDrivePreviewUrl(book.link1),
-                      );
-                      const downloadUrl = getDriveDownloadUrl(book.link1);
+                  <a
+                    href={section.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--cls-border)] bg-[var(--primary-foreground)] px-3 py-1 text-[11.5px] font-medium text-[var(--prc-purple)] hover:border-[var(--landing-orange)] hover:text-[var(--landing-orange)] transition"
+                  >
+                    <span>অফিশিয়াল NCTB পাতা</span>
+                    <ExternalLink className="size-3" />
+                  </a>
+                </div>
 
-                      return (
-                        <article
-                          key={book.id}
-                          className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 hover:bg-white hover:border-purple-300/80 hover:shadow-lg hover:shadow-purple-900/5 transition-all duration-200 flex flex-col justify-between p-4 pl-5"
-                        >
-                          {/* Vertical book-spine accent */}
-                          <div
-                            className={`absolute left-0 top-0 bottom-0 w-1.5 ${activeTabMeta.spineColor} opacity-80 group-hover:opacity-100 transition`}
-                            aria-hidden
-                          />
+                {/* Book Cards Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {section.books.map((book, idx) => {
+                    const hasDrivePreview = Boolean(
+                      getDrivePreviewUrl(book.link1),
+                    );
+                    const downloadUrl = getDriveDownloadUrl(book.link1);
 
-                          <div className="space-y-2.5">
-                            <div className="flex items-start justify-between gap-2">
-                              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400">
-                                <Layers className="size-3" />
-                                বই #{(idx + 1).toLocaleString("bn-BD")}
-                              </span>
-                              <span
-                                className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${activeTabMeta.pillBg}`}
-                              >
-                                {activeTabMeta.title}
-                              </span>
-                            </div>
+                    return (
+                      <article
+                        key={book.id}
+                        className="group relative overflow-hidden rounded-[16px] border border-[var(--landing-border-soft)] bg-[var(--primary-foreground)] shadow-[0_4px_14px_var(--prc-card-shadow)] hover:border-[var(--prc-lavender)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_var(--prc-card-shadow)] transition-all duration-200 flex flex-col justify-between"
+                      >
+                        {/* Top Dual-Tone Brand Accent */}
+                        <span
+                          aria-hidden="true"
+                          className="h-[3px] w-full block"
+                          style={{
+                            background:
+                              "linear-gradient(90deg, var(--hero-heading) 0%, var(--prc-purple) 60%, var(--landing-orange) 100%)",
+                          }}
+                        />
 
-                            <h4 className="text-sm sm:text-[15px] font-extrabold text-slate-800 group-hover:text-purple-900 transition leading-snug line-clamp-2 min-h-[2.4rem]">
-                              {book.title}
-                            </h4>
+                        <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--subj-badge-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--prc-purple)]">
+                              বই #{(idx + 1).toLocaleString("bn-BD")}
+                            </span>
+                            <span className="rounded-full bg-[var(--qbe-orange-soft)] px-2.5 py-0.5 text-[10.5px] font-semibold text-[var(--qbe-orange-text)]">
+                              {activeTabMeta.title}
+                            </span>
                           </div>
 
-                          <div className="pt-4 mt-2 border-t border-slate-100 flex flex-wrap items-center gap-2">
-                            {hasDrivePreview && (
-                              <button
-                                type="button"
-                                onClick={() => setPreviewBook(book)}
-                                className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition shadow-xs cursor-pointer"
-                              >
-                                <Eye className="size-3.5" />
-                                <span>অনলাইনে পড়ুন</span>
-                              </button>
-                            )}
+                          <div className="flex items-start gap-3">
+                            <span className="grid size-10 shrink-0 place-items-center rounded-[10px] border border-[var(--prc-lavender)]/40 bg-[var(--qbe-purple-sel-bg)] text-[var(--hero-heading)] group-hover:bg-[var(--hero-heading)] group-hover:text-[var(--primary-foreground)] group-hover:border-[var(--hero-heading)] transition-colors">
+                              <BookOpen className="size-4.5" />
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[var(--cls-ink)] group-hover:text-[var(--prc-purple)] transition-colors leading-snug line-clamp-2">
+                                {book.title}
+                              </h4>
+                              <p className="mt-1 text-[11.5px] text-[var(--prc-muted)]">
+                                {section.className} • {section.level}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
 
+                        <div className="px-4 py-3 border-t border-[var(--subj-divider-soft)] bg-[var(--cls-filter-bg)] flex flex-wrap items-center gap-2">
+                          {hasDrivePreview && (
+                            <button
+                              type="button"
+                              onClick={() => setPreviewBook(book)}
+                              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[8px] bg-[var(--hero-heading)] hover:bg-[var(--hero-purple-deep)] text-[var(--primary-foreground)] text-xs font-medium transition shadow-xs cursor-pointer"
+                            >
+                              <Eye className="size-3.5" />
+                              <span>অনলাইনে পড়ুন</span>
+                            </button>
+                          )}
+
+                          <a
+                            href={downloadUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[8px] text-xs font-medium border transition ${
+                              hasDrivePreview
+                                ? "bg-[var(--subj-discount-bg)] hover:bg-[var(--landing-orange)] text-[var(--qbe-orange-text)] hover:text-[var(--primary-foreground)] border-[var(--subj-discount-border)] hover:border-[var(--landing-orange)]"
+                                : "flex-1 bg-[var(--landing-orange)] hover:brightness-95 text-[var(--primary-foreground)] border-[var(--landing-orange)]"
+                            }`}
+                            title="ডাউনলোড লিংক-১ (Google Drive)"
+                          >
+                            <Download className="size-3.5" />
+                            <span>
+                              {hasDrivePreview ? "লিংক-১" : "ডাউনলোড"}
+                            </span>
+                          </a>
+
+                          {book.link2 && (
                             <a
-                              href={downloadUrl}
+                              href={book.link2}
                               target="_blank"
                               rel="noreferrer"
-                              className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition ${
-                                hasDrivePreview
-                                  ? "bg-slate-50 hover:bg-purple-50 text-slate-700 hover:text-purple-700 border-slate-200 hover:border-purple-200"
-                                  : "flex-1 bg-purple-600 hover:bg-purple-700 text-white border-purple-600"
-                              }`}
-                              title="ডাউনলোড লিংক-১ (Google Drive)"
+                              className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-[8px] bg-[var(--primary-foreground)] hover:bg-[var(--cls-hot-bg)] text-[var(--prc-muted)] hover:text-[var(--prc-purple)] border border-[var(--cls-border)] hover:border-[var(--prc-lavender)] text-xs font-medium transition"
+                              title="বিকল্প ডাউনলোড লিংক-২ (eGovCloud)"
                             >
-                              <Download className="size-3.5" />
-                              <span>
-                                {hasDrivePreview ? "লিংক-১" : "ডাউনলোড"}
-                              </span>
+                              <ExternalLink className="size-3" />
+                              <span>লিংক-২</span>
                             </a>
+                          )}
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
+      </main>
 
-                            {book.link2 && (
-                              <a
-                                href={book.link2}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-bold transition"
-                                title="বিকল্প ডাউনলোড লিংক-২ (eGovCloud)"
-                              >
-                                <ExternalLink className="size-3" />
-                                <span>লিংক-২</span>
-                              </a>
-                            )}
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </section>
-              ))}
-            </div>
-          )}
-        </main>
-
-        <LandingFooter />
-      </div>
+      <LandingFooter />
 
       {/* Embedded Large PDF Reader Modal */}
       {typeof document !== "undefined" &&
@@ -692,19 +677,19 @@ export default function Books() {
                   transition={{ duration: 0.2, ease: "easeOut" }}
                   onClick={(e) => e.stopPropagation()}
                   style={{ height: "94dvh" }}
-                  className="w-full max-w-[1440px] flex flex-col rounded-2xl bg-white shadow-2xl border border-slate-200/80 overflow-hidden"
+                  className="w-full max-w-[1440px] flex flex-col rounded-[16px] bg-[var(--primary-foreground)] shadow-2xl border border-[var(--landing-border-soft)] overflow-hidden"
                 >
                   {/* Compact Top Header Bar */}
-                  <div className="px-4 sm:px-5 py-2.5 sm:py-3 border-b border-slate-200 bg-white flex items-center justify-between gap-3 shrink-0">
+                  <div className="px-4 sm:px-5 py-2.5 sm:py-3 border-b border-[var(--landing-border-soft)] bg-[var(--primary-foreground)] flex items-center justify-between gap-3 shrink-0">
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="hidden sm:inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-700 border border-purple-200/70">
+                      <span className="hidden sm:inline-flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-[var(--subj-badge-bg)] text-[var(--hero-heading)] border border-[var(--prc-lavender)]/40">
                         <BookOpen className="size-4" />
                       </span>
                       <div className="min-w-0">
-                        <h2 className="text-sm sm:text-base font-extrabold text-slate-900 truncate font-bengali">
+                        <h2 className="text-sm sm:text-base font-bold text-[var(--hero-heading)] truncate font-bengali">
                           {previewBook.title}
                         </h2>
-                        <p className="text-xs text-slate-500 truncate font-bengali">
+                        <p className="text-xs text-[var(--prc-muted)] truncate font-bengali">
                           {previewBook.className} • {activeTabMeta.title}
                         </p>
                       </div>
@@ -715,7 +700,7 @@ export default function Books() {
                         href={getDriveDownloadUrl(previewBook.link1)}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition shadow-sm font-bengali"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[var(--landing-orange)] hover:brightness-95 text-[var(--primary-foreground)] text-xs font-medium transition shadow-xs font-bengali"
                       >
                         <Download className="size-3.5" />
                         <span className="hidden sm:inline">PDF ডাউনলোড</span>
@@ -726,7 +711,7 @@ export default function Books() {
                           href={previewBook.link2}
                           target="_blank"
                           rel="noreferrer"
-                          className="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition font-bengali"
+                          className="hidden md:inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] border border-[var(--cls-border)] hover:border-[var(--prc-purple)] hover:bg-[var(--cls-hot-bg)] text-[var(--cls-ink)] hover:text-[var(--prc-purple)] text-xs font-medium transition font-bengali"
                         >
                           <ExternalLink className="size-3.5" />
                           <span>বিকল্প লিংক</span>
@@ -737,7 +722,7 @@ export default function Books() {
                         target="_blank"
                         rel="noreferrer"
                         title="নতুন ট্যাবে খুলুন"
-                        className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold transition font-bengali"
+                        className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-[8px] border border-[var(--cls-border)] hover:border-[var(--prc-purple)] hover:bg-[var(--cls-hot-bg)] text-[var(--cls-ink)] hover:text-[var(--prc-purple)] text-xs font-medium transition font-bengali"
                       >
                         <ExternalLink className="size-3.5" />
                         <span>নতুন ট্যাবে</span>
@@ -746,7 +731,7 @@ export default function Books() {
                         type="button"
                         onClick={() => setPreviewBook(null)}
                         aria-label="বন্ধ করুন"
-                        className="inline-flex size-8 sm:size-9 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-200 hover:text-rose-600 text-slate-600 transition cursor-pointer"
+                        className="inline-flex size-8 sm:size-9 items-center justify-center rounded-[8px] border border-[var(--cls-border)] bg-[var(--cls-filter-bg)] hover:bg-[var(--subj-discount-bg)] hover:border-[var(--landing-orange)] hover:text-[var(--landing-orange)] text-[var(--prc-muted)] transition cursor-pointer"
                       >
                         <X className="size-4" />
                       </button>
@@ -754,7 +739,7 @@ export default function Books() {
                   </div>
 
                   {/* Full-Height PDF Iframe Viewer */}
-                  <div className="flex-1 min-h-0 bg-slate-900/5 relative">
+                  <div className="flex-1 min-h-0 bg-[var(--prc-bg)] relative">
                     {previewEmbedUrl ? (
                       <iframe
                         src={previewEmbedUrl}
@@ -763,7 +748,7 @@ export default function Books() {
                         allow="autoplay"
                       />
                     ) : (
-                      <div className="flex items-center justify-center h-full text-sm text-slate-500 font-bengali p-4 text-center">
+                      <div className="flex items-center justify-center h-full text-sm text-[var(--prc-muted)] font-bengali p-4 text-center">
                         প্রিভিউ লোড করা যায়নি, উপরের PDF ডাউনলোড বাটনে ক্লিক করে
                         পড়ুন।
                       </div>
