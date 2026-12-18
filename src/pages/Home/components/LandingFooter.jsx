@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
 const FOOTER_TEXT_COLUMNS = [
@@ -40,6 +41,21 @@ const FOOTER_TEXT_COLUMNS = [
 ];
 
 export default function LandingFooter() {
+  useEffect(() => {
+    const existing = document.querySelector('script[data-dmca-helper="true"]');
+    if (existing) existing.remove();
+
+    const script = document.createElement("script");
+    script.src = "https://images.dmca.com/Badges/DMCABadgeHelper.min.js";
+    script.async = true;
+    script.dataset.dmcaHelper = "true";
+    document.body.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, []);
+
   const socialBadgeClass =
     "inline-flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[var(--fmain-social-border)] bg-[var(--primary-foreground)] [box-shadow:var(--fmain-social-shadow)] transition-transform hover:scale-105";
 
@@ -148,6 +164,22 @@ export default function LandingFooter() {
                     d="M12.4 11c.3-.6.8-.5 1.1.2l.8 1.7c.1.3 0 .6-.3 1l-.6.7c.9 1.7 2.1 2.8 3.8 3.5l.8-.9c.3-.3.6-.3.9-.2l1.7.9c.5.2.6.6.2 1-.7 1.2-1.9 1.6-3.1 1.2-3.3-1-5.5-3.3-6.4-6.2-.2-1 .1-2 .7-2.9z"
                   />
                 </svg>
+              </a>
+            </div>
+
+            <div className="mt-3.5">
+              <a
+                href="//www.dmca.com/Protection/Status.aspx?ID=37a612a5-c6cc-461b-a6f3-ae4c8c1fad19"
+                title="DMCA.com Protection Status"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="dmca-badge inline-block transition-opacity hover:opacity-90"
+              >
+                <img
+                  src="https://images.dmca.com/Badges/dmca-badge-w200-5x1-06.png?ID=37a612a5-c6cc-461b-a6f3-ae4c8c1fad19"
+                  alt="DMCA.com Protection Status"
+                  className="block h-auto max-w-full"
+                />
               </a>
             </div>
           </div>
