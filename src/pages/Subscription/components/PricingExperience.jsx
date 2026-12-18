@@ -61,8 +61,12 @@ export default function PricingExperience({
   onCheckoutSubjectPacks,
   onCheckoutCustomSubjects,
   isPurchasing = false,
+  activeTab: controlledActiveTab,
+  onChangeTab,
 }) {
-  const [activeTab, setActiveTab] = useState("academic"); // 'academic' | 'class' | 'subject'
+  const [internalActiveTab, setInternalActiveTab] = useState("academic"); // 'academic' | 'class' | 'subject'
+  const activeTab = controlledActiveTab || internalActiveTab;
+  const setActiveTab = onChangeTab || setInternalActiveTab;
 
   const headerCopy = TAB_HEADER_COPY[activeTab] || TAB_HEADER_COPY.academic;
 

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen } from "lucide-react";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { useUserContext } from "../../context/UserContext";
 import { useAcademicConfig } from "../../hooks/useAcademicConfig";
@@ -9,12 +9,32 @@ import apiClient from "../../lib/apiClient";
 import LandingFooter from "../Home/components/LandingFooter";
 import LandingNavbar from "../Home/components/LandingNavbar";
 import PricingExperience from "../Subscription/components/PricingExperience";
-import { getAvailableVersions } from "../Subscription/constants/pricingConstants";
+import {
+  getAvailableVersions,
+  MAIN_PRICING_TABS,
+} from "../Subscription/constants/pricingConstants";
 
 export default function Pricing() {
   const { userProfile, openAuthDrawer } = useUserContext();
   const { config } = useAcademicConfig();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const tabParam = searchParams.get("tab");
+  const activeTab = MAIN_PRICING_TABS.some((t) => t.id === tabParam)
+    ? tabParam
+    : "academic";
+
+  const handleTabChange = (nextTab) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.set("tab", nextTab);
+        return next;
+      },
+      { replace: true },
+    );
+  };
 
   const [selectedVersion, setSelectedVersion] = useState("Bangla");
   const [selectedSubjectClass, setSelectedSubjectClass] = useState("Class 6");
@@ -100,6 +120,8 @@ export default function Pricing() {
 
       <main className="flex-1">
         <PricingExperience
+          activeTab={activeTab}
+          onChangeTab={handleTabChange}
           packages={packages}
           loadingPackages={loadingPackages}
           availableVersions={availableVersions}

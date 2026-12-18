@@ -26,6 +26,7 @@ import Institution from "./pages/Institution/Institution";
 import CreatedQuestions from "./pages/CreatedQuestions/CreatedQuestions";
 import Terms from "./pages/Legal/Terms";
 import PrivacyPolicy from "./pages/Legal/PrivacyPolicy";
+import UsagePolicy from "./pages/Legal/UsagePolicy";
 import AuthDrawer from "./pages/Login/AuthDrawer";
 import Login from "./pages/Login/Login";
 import MetadataSetup from "./pages/MetadataSetup/MetadataSetup";
@@ -35,6 +36,7 @@ import OMREvaluatorPage from "./pages/OMREvaluation/OMREvaluatorPage";
 import OMRGeneratorPage from "./pages/OMREvaluation/OMRGeneratorPage";
 import OMRTokenPage from "./pages/OMREvaluation/OMRTokenPage";
 import Overview from "./pages/Overview/Overview";
+import PaymentMethods from "./pages/Payment/PaymentMethods";
 import PaymentStatus from "./pages/Payment/PaymentStatus";
 import Pricing from "./pages/Pricing/Pricing";
 import PricingManagement from "./pages/PricingManagement/PricingManagement";
@@ -72,6 +74,8 @@ export default function App() {
         <Route path="/media-press" element={<MediaPress />} />
         <Route path="/career" element={<Career />} />
         <Route path="/partnership" element={<Partnership />} />
+        <Route path="/usage-policy" element={<UsagePolicy />} />
+        <Route path="/payment-methods" element={<PaymentMethods />} />
         <Route path="/board-notes/:shareToken" element={<SmartboardPublicNote />} />
         <Route path="/termsandcondition" element={<Terms />} />
         <Route path="/terms" element={<Navigate to="/termsandcondition" replace />} />

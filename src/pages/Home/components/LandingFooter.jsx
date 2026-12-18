@@ -16,16 +16,16 @@ const FOOTER_TEXT_COLUMNS = [
       { label: "প্রাইজিং প্যাকেজ", to: "/pricing" },
       { label: "NCTB পাঠ্যবই", to: "/books" },
       { label: "যোগাযোগ", to: "/contact" },
-      "ব্যবহার নীতিমালা",
+      { label: "ব্যবহার নীতিমালা", to: "/usage-policy" },
     ],
   },
   {
     title: "প্যাকেজ ও প্রাইসিং",
     items: [
-      "স্কুল ও কলেজ প্যাকেজ",
-      "কোচিং সেন্টার প্যাকেজ",
-      "ব্যক্তিগত শিক্ষক প্যাকেজ",
-      "পেমেন্ট পদ্ধতি",
+      { label: "একাডেমিক প্যাকেজ", to: "/pricing?tab=academic" },
+      { label: "শ্রেণিভিত্তিক প্যাকেজ", to: "/pricing?tab=class" },
+      { label: "বিষয়ভিত্তিক প্যাকেজ", to: "/pricing?tab=subject" },
+      { label: "পেমেন্ট পদ্ধতি", to: "/payment-methods" },
     ],
   },
   {
