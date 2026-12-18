@@ -97,7 +97,7 @@ export default function LandingFooter() {
                 aria-label="Facebook"
               >
                 <svg
-                  className="h-[21px] w-[21px]"
+                  className="h-[32px] w-[32px]"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
@@ -122,7 +122,7 @@ export default function LandingFooter() {
                 aria-label="YouTube"
               >
                 <svg
-                  className="h-[21px] w-[21px]"
+                  className="h-[32px] w-[32px]"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
@@ -149,7 +149,7 @@ export default function LandingFooter() {
                 aria-label="WhatsApp"
               >
                 <svg
-                  className="h-[21px] w-[21px]"
+                  className="h-[32px] w-[32px]"
                   viewBox="0 0 32 32"
                   aria-hidden="true"
                 >
