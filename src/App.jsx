@@ -11,6 +11,10 @@ import AdminAffiliates from "./pages/Affiliate/AdminAffiliates";
 import AddQuestion from "./pages/AddQuestion/AddQuestion";
 import BoardQuestionBank from "./pages/BoardQuestionBank/BoardQuestionBank";
 import Books from "./pages/Books/Books";
+import About from "./pages/Company/About";
+import Career from "./pages/Company/Career";
+import MediaPress from "./pages/Company/MediaPress";
+import Partnership from "./pages/Company/Partnership";
 import CampaignSettings from "./pages/Campaign/CampaignSettings";
 import Contact from "./pages/Contact/Contact";
 import DashboardLayout from "./pages/DashboardLayout/DashboardLayout";
@@ -64,6 +68,10 @@ export default function App() {
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/books" element={<Books />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/media-press" element={<MediaPress />} />
+        <Route path="/career" element={<Career />} />
+        <Route path="/partnership" element={<Partnership />} />
         <Route path="/board-notes/:shareToken" element={<SmartboardPublicNote />} />
         <Route path="/termsandcondition" element={<Terms />} />
         <Route path="/terms" element={<Navigate to="/termsandcondition" replace />} />

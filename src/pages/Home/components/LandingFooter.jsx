@@ -3,7 +3,12 @@ import { Link } from "react-router-dom";
 const FOOTER_TEXT_COLUMNS = [
   {
     title: "প্রতিষ্ঠান",
-    items: ["আমাদের সম্পর্কে", "মিডিয়া ও প্রেস", "ক্যারিয়ার", "পার্টনারশিপ"],
+    items: [
+      { label: "আমাদের সম্পর্কে", to: "/about" },
+      { label: "মিডিয়া ও প্রেস", to: "/media-press" },
+      { label: "ক্যারিয়ার", to: "/career" },
+      { label: "পার্টনারশিপ", to: "/partnership" },
+    ],
   },
   {
     title: "গুরুত্বপূর্ণ লিংক",
