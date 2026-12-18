@@ -171,7 +171,8 @@ function Sidebar({
           data-mobile="true"
           className={cn(
             "text-sidebar-foreground w-[var(--sidebar-width)] p-0 [&>button]:hidden !bg-white shadow-2xl border-r border-black/[0.05]",
-            className?.replace('bg-glass-sidebar', '')
+            className?.replace('bg-glass-sidebar', ''),
+            "fixed z-[60]"
           )}
           style={
             {

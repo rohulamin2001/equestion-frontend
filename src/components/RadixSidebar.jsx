@@ -476,7 +476,7 @@ export const RadixSidebar = ({ className = "" }) => {
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent
-                className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-xl border border-slate-200/50 bg-glass-elevated backdrop-blur-xl shadow-2xl p-1.5 z-50"
+                className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-xl border border-slate-200/50 bg-glass-elevated backdrop-blur-xl shadow-2xl p-1.5 z-[80]"
                 side={isMobile ? "bottom" : "right"}
                 align="end"
                 sideOffset={4}
