@@ -434,11 +434,11 @@ export default function AuthDrawer() {
                     OTP পেতে সমস্যা হলে কল করুন
                   </span>
                   <a
-                    href="tel:+8801822482522"
+                    href="tel:09658737034"
                     className="text-xs font-bold font-sans transition-colors hover:text-white"
                     style={{ color: "#c084fc" }}
                   >
-                    +8801822482522
+                    09658737034
                   </a>
                 </div>
               </div>
