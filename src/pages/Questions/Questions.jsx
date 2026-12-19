@@ -219,7 +219,7 @@ export default function Questions() {
                     <button
                       type="button"
                       onClick={() => handleOpenSelectPage(set._id)}
-                      className="mt-1 px-7 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full text-xs font-normal transition-all shadow-sm hover:shadow cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                      className="mt-1 px-7 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full text-sm sm:text-[15px] font-normal transition-all shadow-sm hover:shadow cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
                     >
                       প্রশ্ন যুক্ত করুন
                     </button>

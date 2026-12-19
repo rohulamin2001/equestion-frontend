@@ -65,20 +65,20 @@ export default function QuestionSelectHeader({
         </div>
 
         {/* Right: Single-Row Sleek Action Buttons */}
-        <div className="flex items-center gap-1.5 flex-wrap shrink-0 pl-10 xl:pl-0">
+        <div className="flex items-center gap-2 flex-wrap shrink-0 pl-0 sm:pl-10 xl:pl-0">
           <button
             type="button"
             onClick={onToggleGlobalAnswers}
-            className={`h-8 px-2.5 border rounded-xl text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap ${
+            className={`h-9 sm:h-[38px] px-3 sm:px-3.5 border rounded-xl text-xs sm:text-[13.5px] font-normal flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shadow-xs ${
               globalShowAnswers
                 ? "bg-[#900EB0]/10 border-[#900EB0]/30 text-[#720A7B]"
-                : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                : "bg-white border-slate-200/90 text-slate-700 hover:bg-slate-50 hover:border-purple-200 hover:text-[#720A7B]"
             }`}
           >
             {globalShowAnswers ? (
-              <EyeOff className="size-3.5" />
+              <EyeOff className="size-4 shrink-0" />
             ) : (
-              <Eye className="size-3.5" />
+              <Eye className="size-4 shrink-0" />
             )}
             <span>{globalShowAnswers ? "উত্তর লুকান" : "সব উত্তর"}</span>
           </button>
@@ -87,22 +87,22 @@ export default function QuestionSelectHeader({
             type="button"
             disabled={!hasVisibleQuestions}
             onClick={onToggleSelectAll}
-            className={`h-8 px-2.5 border rounded-xl text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer select-none whitespace-nowrap disabled:opacity-45 ${
+            className={`h-9 sm:h-[38px] px-3 sm:px-3.5 border rounded-xl text-xs sm:text-[13.5px] font-normal flex items-center gap-1.5 transition cursor-pointer select-none whitespace-nowrap shadow-xs disabled:opacity-45 disabled:cursor-not-allowed ${
               allShownSelected
                 ? "bg-purple-50 border-purple-300 text-[#720A7B]"
-                : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                : "bg-white border-slate-200/90 text-slate-700 hover:bg-slate-50 hover:border-purple-200 hover:text-[#720A7B]"
             }`}
           >
-            <Check className="size-3.5" />
+            <Check className="size-4 shrink-0" />
             <span>{allShownSelected ? "সব বাতিল" : "সব বাছুন"}</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenPreview}
-            className="h-8 px-3 bg-purple-50 hover:bg-purple-100 text-[#720A7B] border border-purple-200/80 rounded-xl text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap"
+            className="h-9 sm:h-[38px] px-3 sm:px-3.5 bg-purple-50 hover:bg-purple-100/90 text-[#720A7B] border border-purple-200/90 rounded-xl text-xs sm:text-[13.5px] font-normal flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap shadow-xs"
           >
-            <Eye className="size-3.5" />
+            <Eye className="size-4 shrink-0" />
             <span>প্রিভিউ ({toBnNumber(selectedQuestions.length)})</span>
           </button>
 
@@ -110,12 +110,12 @@ export default function QuestionSelectHeader({
             type="button"
             onClick={onSave}
             disabled={saving}
-            className="h-8 px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[11px] font-bold shadow-sm shadow-emerald-600/20 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50"
+            className="h-9 sm:h-[38px] px-3.5 sm:px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs sm:text-[13.5px] font-normal shadow-sm shadow-emerald-600/15 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {saving ? (
-              <Loader2 className="size-3.5 animate-spin" />
+              <Loader2 className="size-4 shrink-0 animate-spin" />
             ) : (
-              <Save className="size-3.5" />
+              <Save className="size-4 shrink-0" />
             )}
             <span>সেভ করুন</span>
           </button>
