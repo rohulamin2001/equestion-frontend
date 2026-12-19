@@ -290,7 +290,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
             কোনো দৈনিক সাবমিশন তথ্য পাওয়া যায়নি।
           </p>
         ) : (
-          <div className="overflow-x-auto pb-1">
+          <div className="overflow-x-auto px-1 py-1">
             <div
               className={`grid items-end h-40 pt-3 gap-1.5 sm:gap-2 ${
                 rangeDays <= 7
@@ -331,10 +331,10 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
                       setCreatorView("day");
                     }}
                     title={`${day.label}${day.isToday ? " (আজ)" : ""}: মোট ${toBanglaDigits(total)} টি • অনুমোদিত ${toBanglaDigits(approved)} • পেন্ডিং ${toBanglaDigits(pending)} • বাতিল ${toBanglaDigits(rejected)}`}
-                    className={`flex flex-col items-center justify-end gap-1 h-full rounded-xl px-0.5 py-1 transition cursor-pointer ${
+                    className={`flex flex-col items-center justify-end gap-1 h-full rounded-xl px-1 py-1.5 border transition cursor-pointer ${
                       isSelected
-                        ? "bg-purple-50/90 ring-1 ring-[#900EB0]/35"
-                        : "hover:bg-white/80"
+                        ? "bg-purple-50/90 border-[#900EB0]/40"
+                        : "border-transparent hover:bg-white/80"
                     }`}
                   >
                     <span
