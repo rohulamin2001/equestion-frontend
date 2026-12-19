@@ -167,6 +167,12 @@ export default function ContentAndPipelineCard({
                   </span>
                   <span className="block text-[10px] text-emerald-700">
                     {toBanglaDigits(creator.approved)} অনুমোদিত
+                    {Number(creator.pending) > 0 && (
+                      <span className="text-amber-700">
+                        {" "}
+                        • {toBanglaDigits(creator.pending)} পেন্ডিং
+                      </span>
+                    )}
                   </span>
                 </div>
               </div>

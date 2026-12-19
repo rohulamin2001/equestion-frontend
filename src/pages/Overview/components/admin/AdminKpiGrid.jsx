@@ -39,7 +39,7 @@ export default function AdminKpiGrid({ kpis }) {
       label: "অনুমোদিত প্রশ্নব্যাংক",
       value: toBanglaDigits(kpis?.approvedQuestions ?? 0),
       unit: "টি",
-      subtext: `${toBanglaDigits(kpis?.pendingQuestions ?? 0)} টি পেন্ডিং • ৭ দিনে +${toBanglaDigits(kpis?.addedQuestionsLast7Days ?? 0)} টি যোগ`,
+      subtext: `আজ +${toBanglaDigits(kpis?.todayQuestions ?? 0)} টি (${toBanglaDigits(kpis?.todayPendingQuestions ?? 0)} পেন্ডিং) • মোট ${toBanglaDigits(kpis?.pendingQuestions ?? 0)} পেন্ডিং`,
       to: "/dashboard/question-approval",
       icon: Database,
       borderTop: "border-t-[#900EB0]",

@@ -5,6 +5,7 @@ import AdminHeroBanner from "./AdminHeroBanner";
 import AdminKpiGrid from "./AdminKpiGrid";
 import AdminQuickActions from "./AdminQuickActions";
 import ContentAndPipelineCard from "./ContentAndPipelineCard";
+import DailyQuestionSubmissionsCard from "./DailyQuestionSubmissionsCard";
 import PlatformOperationsRow from "./PlatformOperationsRow";
 import RevenueAndGrowthCard from "./RevenueAndGrowthCard";
 
@@ -55,6 +56,8 @@ export default function AdminDashboard() {
       <AdminQuickActions isSuperAdmin={isSuperAdmin} />
 
       <AdminKpiGrid kpis={dashboard.kpis} />
+
+      <DailyQuestionSubmissionsCard data={dashboard.dailySubmissions} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <RevenueAndGrowthCard
