@@ -2402,15 +2402,15 @@ export default function MyQuestions() {
             className="fixed bottom-3 sm:bottom-6 left-0 right-0 mx-auto z-50 bg-white/95 backdrop-blur-xl border border-[#900EB0]/25 shadow-[0_10px_35px_-5px_rgba(144,14,176,0.25)] rounded-2xl p-2.5 sm:px-5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 w-[calc(100%-1.5rem)] sm:w-fit sm:max-w-lg"
           >
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-              <div className="size-7 sm:size-8 rounded-xl bg-[#900EB0]/10 text-[#900EB0] flex items-center justify-center font-bold shrink-0">
+              <div className="size-7 sm:size-8 rounded-xl bg-[#900EB0]/10 text-[#900EB0] flex items-center justify-center font-normal shrink-0">
                 <CheckSquare className="size-3.5 sm:size-4" />
               </div>
               <div className="min-w-0">
-                <span className="text-xs sm:text-sm font-bold text-slate-800 block truncate">
+                <span className="text-xs sm:text-sm font-normal text-slate-800 block truncate">
                   {selectedQuestionIds.length.toLocaleString("bn-BD")} টি প্রশ্ন
                   নির্বাচিত
                 </span>
-                <span className="text-[10px] sm:text-xs text-slate-400 font-medium hidden sm:block truncate">
+                <span className="text-[10px] sm:text-xs text-slate-400 font-normal hidden sm:block truncate">
                   বাল্ক অ্যাকশন সক্রিয় রয়েছে
                 </span>
               </div>
@@ -2421,7 +2421,7 @@ export default function MyQuestions() {
                 type="button"
                 variant="ghost"
                 onClick={clearSelection}
-                className="h-7 sm:h-8 px-2 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-semibold text-slate-500 hover:text-slate-700 hover:bg-slate-100/80 transition-all cursor-pointer"
+                className="h-7 sm:h-8 px-2 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-normal text-slate-500 hover:text-slate-700 hover:bg-slate-100/80 transition-all cursor-pointer"
               >
                 <X className="size-3 sm:size-3.5 mr-0.5 sm:mr-1" />
                 বাতিল
@@ -2430,7 +2430,7 @@ export default function MyQuestions() {
               <Button
                 type="button"
                 onClick={() => setBulkDeleteConfirmOpen(true)}
-                className="h-7 sm:h-8 px-2.5 sm:px-3.5 rounded-xl text-[11px] sm:text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20 transition-all cursor-pointer flex items-center gap-1 sm:gap-1.5 shrink-0"
+                className="h-7 sm:h-8 px-2.5 sm:px-3.5 rounded-xl text-[11px] sm:text-xs font-normal bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20 transition-all cursor-pointer flex items-center gap-1 sm:gap-1.5 shrink-0"
               >
                 <Trash2 className="size-3 sm:size-3.5" />
                 <span>মুছে ফেলুন</span>
