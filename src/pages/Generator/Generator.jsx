@@ -178,10 +178,10 @@ export default function Generator({ mode = "manual" }) {
           <form onSubmit={handleGenerate} className="space-y-3 sm:space-y-3.5">
             {/* ─ Step 1 divider ─ */}
             <div className="flex items-center gap-2 pb-0.5">
-              <span className="w-5 h-5 min-w-[20px] min-h-[20px] rounded-full bg-purple-600 text-white text-[10px] sm:text-xs font-semibold flex items-center justify-center shrink-0 aspect-square leading-none">
+              <span className="w-6 h-6 min-w-[24px] min-h-[24px] rounded-full bg-purple-600 text-white text-xs sm:text-[13px] font-normal flex items-center justify-center shrink-0 aspect-square leading-none">
                 ১
               </span>
-              <span className="text-xs sm:text-sm font-semibold text-slate-700">
+              <span className="text-sm sm:text-base font-normal text-slate-700">
                 তথ্য ও শ্রেণি
               </span>
               <div className="flex-1 h-px bg-slate-100" />
@@ -253,7 +253,7 @@ export default function Generator({ mode = "manual" }) {
             {/* ─ Step 2 divider ─ */}
             <div className="flex items-center gap-2 pb-0.5 pt-1">
               <span
-                className={`w-5 h-5 min-w-[20px] min-h-[20px] rounded-full text-[10px] sm:text-xs font-semibold flex items-center justify-center shrink-0 aspect-square leading-none transition-all ${
+                className={`w-6 h-6 min-w-[24px] min-h-[24px] rounded-full text-xs sm:text-[13px] font-normal flex items-center justify-center shrink-0 aspect-square leading-none transition-all ${
                   activeStep >= 1
                     ? "bg-purple-600 text-white"
                     : "bg-slate-200 text-slate-400"
@@ -261,7 +261,7 @@ export default function Generator({ mode = "manual" }) {
               >
                 ২
               </span>
-              <span className="text-xs sm:text-sm font-semibold text-slate-700">
+              <span className="text-sm sm:text-base font-normal text-slate-700">
                 বিষয় ও অধ্যায়
               </span>
               <div className="flex-1 h-px bg-slate-100" />
@@ -349,7 +349,7 @@ export default function Generator({ mode = "manual" }) {
             {/* ─ Step 3 divider ─ */}
             <div className="flex items-center gap-2 pb-0.5 pt-1">
               <span
-                className={`w-5 h-5 min-w-[20px] min-h-[20px] rounded-full text-[10px] sm:text-xs font-semibold flex items-center justify-center shrink-0 aspect-square leading-none transition-all ${
+                className={`w-6 h-6 min-w-[24px] min-h-[24px] rounded-full text-xs sm:text-[13px] font-normal flex items-center justify-center shrink-0 aspect-square leading-none transition-all ${
                   activeStep >= 2
                     ? "bg-purple-600 text-white"
                     : "bg-slate-200 text-slate-400"
@@ -357,7 +357,7 @@ export default function Generator({ mode = "manual" }) {
               >
                 ৩
               </span>
-              <span className="text-xs sm:text-sm font-semibold text-slate-700">
+              <span className="text-sm sm:text-base font-normal text-slate-700">
                 টাইপ ও নম্বর
               </span>
               <div className="flex-1 h-px bg-slate-100" />
