@@ -377,7 +377,7 @@ export default function QuestionBank() {
               placeholder="প্রশ্ন, উদ্দীপক বা কীওয়ার্ড খুঁজুন..."
               value={qm.filterSearch}
               onChange={(e) => qm.setFilterSearch(e.target.value)}
-              className="pl-8 sm:pl-10 h-9 sm:h-11 text-xs sm:text-sm bg-white/[0.45] border-black/[0.08] focus-visible:ring-[#4F46E5]/15 focus-visible:border-[#4F46E5] rounded-xl font-semibold text-slate-700 backdrop-blur-sm"
+              className="pl-8 sm:pl-10 h-9 sm:h-11 text-xs sm:text-sm bg-white/[0.45] border-black/[0.08] focus-visible:ring-[#4F46E5]/15 focus-visible:border-[#4F46E5] rounded-xl font-normal text-slate-700 backdrop-blur-sm"
             />
             {qm.filterSearch && (
               <button
@@ -398,7 +398,7 @@ export default function QuestionBank() {
                   ? "নতুন থেকে পুরাতন (সর্বশেষ প্রশ্ন আগে)"
                   : "পুরাতন থেকে নতুন (প্রথম প্রশ্ন আগে)"
               }
-              className="border-black/[0.08] text-slate-700 hover:bg-[#900EB0]/5 hover:border-[#900EB0]/20 bg-white/[0.45] rounded-xl h-8 sm:h-11 px-2.5 sm:px-4 text-[11px] sm:text-sm flex items-center gap-1 sm:gap-1.5 font-semibold cursor-pointer backdrop-blur-sm transition-all shadow-sm shrink-0 whitespace-nowrap"
+              className="border-black/[0.08] text-slate-700 hover:bg-[#900EB0]/5 hover:border-[#900EB0]/20 bg-white/[0.45] rounded-xl h-8 sm:h-11 px-2.5 sm:px-4 text-[11px] sm:text-sm flex items-center gap-1 sm:gap-1.5 font-normal cursor-pointer backdrop-blur-sm transition-all shadow-sm shrink-0 whitespace-nowrap"
             >
               {qm.sortOrder === "desc" ? (
                 <>
@@ -415,7 +415,7 @@ export default function QuestionBank() {
             <Button
               variant="outline"
               onClick={() => setShowFilters(!showFilters)}
-              className={`border-black/[0.08] text-slate-700 hover:bg-[#900EB0]/5 hover:border-[#900EB0]/20 bg-white/[0.45] rounded-xl h-8 sm:h-11 px-2 sm:px-4 text-[11px] sm:text-sm flex items-center gap-1 sm:gap-1.5 font-semibold cursor-pointer backdrop-blur-sm transition-all shadow-sm shrink-0 whitespace-nowrap ${
+              className={`border-black/[0.08] text-slate-700 hover:bg-[#900EB0]/5 hover:border-[#900EB0]/20 bg-white/[0.45] rounded-xl h-8 sm:h-11 px-2 sm:px-4 text-[11px] sm:text-sm flex items-center gap-1 sm:gap-1.5 font-normal cursor-pointer backdrop-blur-sm transition-all shadow-sm shrink-0 whitespace-nowrap ${
                 showFilters
                   ? "bg-[#900EB0]/10 border-[#900EB0]/30 text-[#900EB0]"
                   : ""
@@ -430,7 +430,7 @@ export default function QuestionBank() {
             <Button
               variant="outline"
               onClick={() => setShowAnswers(!showAnswers)}
-              className={`border-black/[0.08] text-slate-700 hover:bg-[#900EB0]/5 hover:border-[#900EB0]/20 bg-white/[0.45] rounded-xl h-8 sm:h-11 px-2 sm:px-4 text-[11px] sm:text-sm flex items-center gap-1 sm:gap-1.5 font-semibold cursor-pointer backdrop-blur-sm transition-all shadow-sm shrink-0 whitespace-nowrap ${
+              className={`border-black/[0.08] text-slate-700 hover:bg-[#900EB0]/5 hover:border-[#900EB0]/20 bg-white/[0.45] rounded-xl h-8 sm:h-11 px-2 sm:px-4 text-[11px] sm:text-sm flex items-center gap-1 sm:gap-1.5 font-normal cursor-pointer backdrop-blur-sm transition-all shadow-sm shrink-0 whitespace-nowrap ${
                 showAnswers
                   ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-600"
                   : ""
@@ -451,7 +451,7 @@ export default function QuestionBank() {
               <Button
                 variant="ghost"
                 onClick={handleResetFilters}
-                className="text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl h-8 sm:h-11 px-2 sm:px-3.5 text-[11px] sm:text-sm font-semibold transition shrink-0 whitespace-nowrap flex items-center gap-1"
+                className="text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl h-8 sm:h-11 px-2 sm:px-3.5 text-[11px] sm:text-sm font-normal transition shrink-0 whitespace-nowrap flex items-center gap-1"
               >
                 <RotateCcw className="size-3" />
                 রিসেট
@@ -461,7 +461,7 @@ export default function QuestionBank() {
             {/* Page Size Selector */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button className="h-8 sm:h-11 px-2 sm:px-4 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-[11px] sm:text-xs font-semibold text-slate-700 flex justify-between items-center gap-1.5 shadow-sm backdrop-blur-sm cursor-pointer select-none shrink-0 whitespace-nowrap">
+                <button className="h-8 sm:h-11 px-2 sm:px-4 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-[11px] sm:text-xs font-normal text-slate-700 flex justify-between items-center gap-1.5 shadow-sm backdrop-blur-sm cursor-pointer select-none shrink-0 whitespace-nowrap">
                   <span>{pageSize}টি</span>
                   <ChevronDown className="size-3 sm:size-3.5 text-slate-400" />
                 </button>
@@ -471,7 +471,7 @@ export default function QuestionBank() {
                   <DropdownMenuItem
                     key={size}
                     onSelect={() => setPageSize(size)}
-                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 ${
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 ${
                       pageSize === size
                         ? "bg-[#900EB0]/8 text-[#900EB0]"
                         : "text-slate-700"
@@ -501,12 +501,12 @@ export default function QuestionBank() {
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-3 pb-1">
                 {/* Institution Type */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-sans">
+                  <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     ধরণ
                   </label>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
+                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
                         <span>
                           {TYPE_LABELS[qm.filterType] ||
                             qm.filterType ||
@@ -518,7 +518,7 @@ export default function QuestionBank() {
                     <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
                       <DropdownMenuItem
                         onSelect={() => handleFilterTypeChange("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                           !qm.filterType
                             ? "bg-[#900EB0]/8 text-[#900EB0]"
                             : "text-slate-700"
@@ -535,7 +535,7 @@ export default function QuestionBank() {
                           <DropdownMenuItem
                             key={type}
                             onSelect={() => handleFilterTypeChange(type)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                               isSelected
                                 ? "bg-[#900EB0]/8 text-[#900EB0]"
                                 : "text-slate-700"
@@ -554,12 +554,12 @@ export default function QuestionBank() {
 
                 {/* Academic Level */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-sans">
+                  <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     স্তর
                   </label>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
+                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
                         <span>
                           {LEVEL_LABELS[qm.filterLevel] ||
                             qm.filterLevel ||
@@ -571,7 +571,7 @@ export default function QuestionBank() {
                     <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
                       <DropdownMenuItem
                         onSelect={() => handleFilterLevelChange("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                           !qm.filterLevel
                             ? "bg-[#900EB0]/8 text-[#900EB0]"
                             : "text-slate-700"
@@ -588,7 +588,7 @@ export default function QuestionBank() {
                           <DropdownMenuItem
                             key={lvl}
                             onSelect={() => handleFilterLevelChange(lvl)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                               isSelected
                                 ? "bg-[#900EB0]/8 text-[#900EB0]"
                                 : "text-slate-700"
@@ -607,12 +607,12 @@ export default function QuestionBank() {
 
                 {/* Class */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-sans">
+                  <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     শ্রেণী
                   </label>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
+                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
                         <span>
                           {CLASSES_MAP.find((c) => c.value === qm.filterClass)
                             ?.label ||
@@ -629,7 +629,7 @@ export default function QuestionBank() {
                           qm.setFilterSubjectId("");
                           qm.setFilterChapter("");
                         }}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                           !qm.filterClass
                             ? "bg-[#900EB0]/8 text-[#900EB0]"
                             : "text-slate-700"
@@ -650,7 +650,7 @@ export default function QuestionBank() {
                               qm.setFilterSubjectId("");
                               qm.setFilterChapter("");
                             }}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                               isSelected
                                 ? "bg-[#900EB0]/8 text-[#900EB0]"
                                 : "text-slate-700"
@@ -669,14 +669,14 @@ export default function QuestionBank() {
 
                 {/* Subject */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-sans">
+                  <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     বিষয়
                   </label>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
                         disabled={qm.filterClass && filterSubjects.length === 0}
-                        className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none disabled:bg-slate-100/50 disabled:text-slate-400 disabled:cursor-not-allowed"
+                        className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none disabled:bg-slate-100/50 disabled:text-slate-400 disabled:cursor-not-allowed"
                       >
                         <span>
                           {filterSubjects.find(
@@ -692,7 +692,7 @@ export default function QuestionBank() {
                           qm.setFilterSubjectId("");
                           qm.setFilterChapter("");
                         }}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                           !qm.filterSubjectId
                             ? "bg-[#900EB0]/8 text-[#900EB0]"
                             : "text-slate-700"
@@ -712,7 +712,7 @@ export default function QuestionBank() {
                               qm.setFilterSubjectId(s._id);
                               qm.setFilterChapter("");
                             }}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                               isSelected
                                 ? "bg-[#900EB0]/8 text-[#900EB0]"
                                 : "text-slate-700"
@@ -731,14 +731,14 @@ export default function QuestionBank() {
 
                 {/* Chapter */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-sans">
+                  <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     অধ্যায়
                   </label>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
                         disabled={!qm.filterSubjectId}
-                        className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none disabled:bg-slate-100/50 disabled:text-slate-400 disabled:cursor-not-allowed"
+                        className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none disabled:bg-slate-100/50 disabled:text-slate-400 disabled:cursor-not-allowed"
                       >
                         <span>
                           {(() => {
@@ -758,7 +758,7 @@ export default function QuestionBank() {
                     <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
                       <DropdownMenuItem
                         onSelect={() => qm.setFilterChapter("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                           !qm.filterChapter
                             ? "bg-[#900EB0]/8 text-[#900EB0]"
                             : "text-slate-700"
@@ -778,7 +778,7 @@ export default function QuestionBank() {
                             onSelect={() =>
                               qm.setFilterChapter(ch.chapterNumber)
                             }
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                               isSelected
                                 ? "bg-[#900EB0]/8 text-[#900EB0]"
                                 : "text-slate-700"
@@ -799,14 +799,14 @@ export default function QuestionBank() {
 
                 {/* Category */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-sans">
+                  <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     প্রশ্ন ধরণ
                   </label>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button
                         disabled={qm.filterClass && filterSubjects.length === 0}
-                        className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none disabled:bg-slate-100/50 disabled:text-slate-400 disabled:cursor-not-allowed"
+                        className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none disabled:bg-slate-100/50 disabled:text-slate-400 disabled:cursor-not-allowed"
                       >
                         <span>
                           {(() => {
@@ -824,7 +824,7 @@ export default function QuestionBank() {
                     <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
                       <DropdownMenuItem
                         onSelect={() => qm.setFilterCategory("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                           !qm.filterCategory
                             ? "bg-[#900EB0]/8 text-[#900EB0]"
                             : "text-slate-700"
@@ -843,7 +843,7 @@ export default function QuestionBank() {
                             <DropdownMenuItem
                               key={cat.value}
                               onSelect={() => qm.setFilterCategory(cat.value)}
-                              className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                              className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                                 isSelected
                                   ? "bg-[#900EB0]/8 text-[#900EB0]"
                                   : "text-slate-700"
@@ -863,12 +863,12 @@ export default function QuestionBank() {
 
                 {/* Difficulty */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-sans">
+                  <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     কাঠিন্য
                   </label>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
+                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
                         <span>
                           {qm.filterDifficulty
                             ? DIFFICULTY_MAP[qm.filterDifficulty]?.label ||
@@ -881,7 +881,7 @@ export default function QuestionBank() {
                     <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
                       <DropdownMenuItem
                         onSelect={() => qm.setFilterDifficulty("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                           !qm.filterDifficulty
                             ? "bg-[#900EB0]/8 text-[#900EB0]"
                             : "text-slate-700"
@@ -898,7 +898,7 @@ export default function QuestionBank() {
                           <DropdownMenuItem
                             key={k}
                             onSelect={() => qm.setFilterDifficulty(k)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                               isSelected
                                 ? "bg-[#900EB0]/8 text-[#900EB0]"
                                 : "text-slate-700"
@@ -917,12 +917,12 @@ export default function QuestionBank() {
 
                 {/* Version */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider font-sans">
+                  <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     ভার্সন
                   </label>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
+                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
                         <span>
                           {qm.filterVersion === "Bangla"
                             ? "বাংলা"
@@ -936,7 +936,7 @@ export default function QuestionBank() {
                     <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
                       <DropdownMenuItem
                         onSelect={() => qm.setFilterVersion("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                           !qm.filterVersion
                             ? "bg-[#900EB0]/8 text-[#900EB0]"
                             : "text-slate-700"
@@ -956,7 +956,7 @@ export default function QuestionBank() {
                           <DropdownMenuItem
                             key={v.value}
                             onSelect={() => qm.setFilterVersion(v.value)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
+                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
                               isSelected
                                 ? "bg-[#900EB0]/8 text-[#900EB0]"
                                 : "text-slate-700"
