@@ -2,6 +2,7 @@ import { AlertTriangle, RotateCcw } from "lucide-react";
 import { useCreatorDashboard } from "../../hook/useCreatorDashboard";
 import DashboardSkeleton from "../subscriber/DashboardSkeleton";
 import CreatorBottomRow from "./CreatorBottomRow";
+import CreatorDailySubmissionsCard from "./CreatorDailySubmissionsCard";
 import CreatorDistributionCard from "./CreatorDistributionCard";
 import CreatorHeroBanner from "./CreatorHeroBanner";
 import CreatorKpiGrid from "./CreatorKpiGrid";
@@ -53,6 +54,8 @@ export default function CreatorDashboard() {
       <CreatorQuickActions />
 
       <CreatorKpiGrid kpis={dashboard.kpis} />
+
+      <CreatorDailySubmissionsCard data={dashboard.dailySubmissions} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <CreatorProductivityCard
