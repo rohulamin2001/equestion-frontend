@@ -983,17 +983,6 @@ export default function QuestionApproval() {
                         উদ্দীপকভিত্তিক প্রশ্নগুচ্ছ ({item.questions.length}টি
                         প্রশ্ন)
                       </span>
-                      {classObj && (
-                        <span className="bg-[#900EB0]/10 text-[#900EB0] border border-[#900EB0]/20 px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px]">
-                          {classObj.label}
-                        </span>
-                      )}
-                      <span className="bg-[#900EB0]/10 text-[#900EB0] border border-[#900EB0]/20 px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px]">
-                        {qMeta.subjectId?.subjectName || "বিষয়"}
-                      </span>
-                      <span className="bg-amber-50 text-amber-700 border border-amber-100 px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px]">
-                        অধ্যায় {qMeta.chapterNumber}
-                      </span>
                       {/* Question UID Badge */}
                       {qMeta?.questionUid && (
                         <button

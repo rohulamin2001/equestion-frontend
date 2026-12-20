@@ -1245,15 +1245,10 @@ export default function MyQuestions() {
                             return `${rangeStr}: উদ্দীপকভিত্তিক প্রশ্নগুচ্ছ (${item.questions.length}টি প্রশ্ন)`;
                           })()}
                         </span>
-                        <span className="bg-[#900EB0]/8 text-[#900EB0] border border-[#900EB0]/15 px-2 py-0.5 rounded">
-                          {classLabel}
-                        </span>
-                        <span className="bg-violet-50 text-violet-700 border border-violet-100 px-2 py-0.5 rounded">
-                          {qMeta.subjectId?.subjectName || "বিষয়"}
-                        </span>
-                        <span className="bg-amber-50 text-amber-700 border border-amber-100 px-2 py-0.5 rounded">
-                          অধ্যায় {qMeta.chapterNumber}
-                        </span>
+                        <QuestionMetadataTooltip
+                          question={qMeta}
+                          classLabel={classLabel}
+                        />
                       </div>
 
                       <div className="flex items-center gap-2">

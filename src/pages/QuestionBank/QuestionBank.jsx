@@ -1097,15 +1097,6 @@ export default function QuestionBank() {
                           উদ্দীপকভিত্তিক প্রশ্নগুচ্ছ ({item.questions.length}টি
                           প্রশ্ন)
                         </span>
-                        <span className="bg-[#900EB0]/8 text-[#4F46E5] border border-[#900EB0]/20 px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px]">
-                          {classLabel}
-                        </span>
-                        <span className="bg-violet-50 text-violet-700 border border-violet-100 px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px]">
-                          {qMeta.subjectId?.subjectName || "বিষয়"}
-                        </span>
-                        <span className="bg-amber-50 text-amber-700 border border-amber-100 px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px]">
-                          অধ্যায় {qMeta.chapterNumber}
-                        </span>
                         {/* Question UID Badge */}
                         {qMeta?.questionUid && (
                           <button
