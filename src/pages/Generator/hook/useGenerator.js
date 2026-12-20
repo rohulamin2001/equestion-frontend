@@ -22,7 +22,7 @@ export const useGenerator = (mode = "manual") => {
   const [tempSelectedSubjects, setTempSelectedSubjects] = useState([]);
   const [selectedChapters, setSelectedChapters] = useState([]);
   const [questionType, setQuestionType] = useState("MCQ");
-  const [totalMarks, setTotalMarks] = useState("100");
+  const [totalMarks, setTotalMarks] = useState("");
   const [selectedAutoCategories, setSelectedAutoCategories] = useState([]);
   const [categoryMarks, setCategoryMarks] = useState({});
 
@@ -110,7 +110,7 @@ export const useGenerator = (mode = "manual") => {
     setSelectedClass(nextClass);
     setSelectedSubjects([]);
     setSelectedChapters([]);
-    setTotalMarks("100");
+    setTotalMarks("");
     setSelectedAutoCategories([]);
     setCategoryMarks({});
   };
@@ -126,7 +126,6 @@ export const useGenerator = (mode = "manual") => {
 
     if (nextSubjects && nextSubjects.length > 0) {
       const defaultMarks = String(nextSubjects[0].subjectId?.totalMarks || "100");
-      setTotalMarks(defaultMarks);
 
       const catSet = new Set();
       nextSubjects.forEach((sub) => {
@@ -155,7 +154,7 @@ export const useGenerator = (mode = "manual") => {
         });
       }
     } else {
-      setTotalMarks("100");
+      setTotalMarks("");
       setSelectedAutoCategories([]);
       setCategoryMarks({});
     }
@@ -237,7 +236,7 @@ export const useGenerator = (mode = "manual") => {
           subjectId: subId,
           chapters: subjectChapters,
           category: questionType,
-          totalMarks: parseInt(totalMarks, 10) || 100,
+          totalMarks: parseInt(totalMarks, 10),
         });
       });
 
@@ -489,13 +488,23 @@ export const useGenerator = (mode = "manual") => {
         return;
       }
 
+      const parsedTotalMarks = parseInt(totalMarks, 10);
+      if (
+        !String(totalMarks).trim() ||
+        Number.isNaN(parsedTotalMarks) ||
+        parsedTotalMarks <= 0
+      ) {
+        toast.error("দয়া করে সঠিক নম্বর প্রবেশ করান!");
+        return;
+      }
+
       generateMutation.mutate({
         examName,
         selectedClass,
         selectedSubjects,
         selectedChapters,
         questionType,
-        totalMarks,
+        totalMarks: parsedTotalMarks,
       });
     },
   };

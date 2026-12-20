@@ -25,8 +25,6 @@ import { StepIndicators } from "./components/StepIndicators";
 import { SubjectSelectModal } from "./components/SubjectSelectModal";
 import { useGenerator } from "./hook/useGenerator";
 
-const MARK_PRESETS = [25, 50, 75, 100];
-
 export default function Generator({ mode = "manual" }) {
   const navigate = useNavigate();
   const isAuto = mode === "auto";
@@ -443,66 +441,42 @@ export default function Generator({ mode = "manual" }) {
                       })}
                     </div>
 
-                    {/* Quick Split / Mark Presets */}
-                    <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap pt-0.5">
-                      <span className="text-[11px] sm:text-xs font-medium text-slate-400">
-                        দ্রুত:
-                      </span>
-                      {activeCategories.includes("Creative") &&
-                        activeCategories.includes("MCQ") && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                applyAutoSplitPreset({ Creative: 70, MCQ: 30 })
-                              }
-                              className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg text-xs font-medium transition cursor-pointer border bg-white text-slate-600 border-slate-200 hover:border-purple-300 hover:text-purple-700"
-                            >
-                              ১০০ (৭০ CQ + ৩০ MCQ)
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                applyAutoSplitPreset({ Creative: 50, MCQ: 25 })
-                              }
-                              className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg text-xs font-medium transition cursor-pointer border bg-white text-slate-600 border-slate-200 hover:border-purple-300 hover:text-purple-700"
-                            >
-                              ৭৫ (৫০ CQ + ২৫ MCQ)
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                applyAutoSplitPreset({ Creative: 20, MCQ: 10 })
-                              }
-                              className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg text-xs font-medium transition cursor-pointer border bg-white text-slate-600 border-slate-200 hover:border-purple-300 hover:text-purple-700"
-                            >
-                              ৩০ (২০ CQ + ১০ MCQ)
-                            </button>
-                          </>
-                        )}
-                      {selectedAutoCategories.length === 1 &&
-                        MARK_PRESETS.map((preset) => {
-                          const activeCat = selectedAutoCategories[0];
-                          const isPresetActive =
-                            String(categoryMarks[activeCat]) === String(preset);
-                          return (
-                            <button
-                              key={preset}
-                              type="button"
-                              onClick={() =>
-                                setAutoCategoryMarks(activeCat, String(preset))
-                              }
-                              className={`px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg text-xs font-medium transition cursor-pointer border ${
-                                isPresetActive
-                                  ? "bg-purple-600 text-white border-purple-600 shadow-2xs"
-                                  : "bg-white text-slate-600 border-slate-200 hover:border-purple-300 hover:text-purple-700"
-                              }`}
-                            >
-                              {preset}
-                            </button>
-                          );
-                        })}
-                    </div>
+                    {/* Quick Split Presets */}
+                    {activeCategories.includes("Creative") &&
+                      activeCategories.includes("MCQ") && (
+                        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap pt-0.5">
+                          <span className="text-[11px] sm:text-xs font-medium text-slate-400">
+                            দ্রুত:
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              applyAutoSplitPreset({ Creative: 70, MCQ: 30 })
+                            }
+                            className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg text-xs font-medium transition cursor-pointer border bg-white text-slate-600 border-slate-200 hover:border-purple-300 hover:text-purple-700"
+                          >
+                            ১০০ (৭০ CQ + ৩০ MCQ)
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              applyAutoSplitPreset({ Creative: 50, MCQ: 25 })
+                            }
+                            className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg text-xs font-medium transition cursor-pointer border bg-white text-slate-600 border-slate-200 hover:border-purple-300 hover:text-purple-700"
+                          >
+                            ৭৫ (৫০ CQ + ২৫ MCQ)
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              applyAutoSplitPreset({ Creative: 20, MCQ: 10 })
+                            }
+                            className="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg text-xs font-medium transition cursor-pointer border bg-white text-slate-600 border-slate-200 hover:border-purple-300 hover:text-purple-700"
+                          >
+                            ৩০ (২০ CQ + ১০ MCQ)
+                          </button>
+                        </div>
+                      )}
                   </>
                 )}
               </div>
@@ -591,34 +565,15 @@ export default function Generator({ mode = "manual" }) {
                     <Award className="size-4 text-purple-500/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="number"
+                      min="1"
+                      required
                       aria-label="মোট নম্বর"
                       value={totalMarks}
                       onChange={(e) => setTotalMarks(e.target.value)}
-                      placeholder="মোট নম্বর লিখুন"
+                      placeholder="নম্বর প্রবেশ করান"
                       className="w-full h-10 sm:h-11 pl-10 pr-3.5 sm:pr-4 rounded-xl border border-slate-200 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 text-xs sm:text-sm font-semibold text-slate-800 bg-white/80 shadow-2xs transition placeholder:text-slate-400 placeholder:font-normal"
                     />
                   </div>
-                </div>
-
-                {/* Quick Mark Presets */}
-                <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                  <span className="text-[11px] sm:text-xs font-medium text-slate-400">
-                    দ্রুত:
-                  </span>
-                  {MARK_PRESETS.map((preset) => (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => setTotalMarks(String(preset))}
-                      className={`px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-lg text-xs font-medium transition cursor-pointer border ${
-                        String(totalMarks) === String(preset)
-                          ? "bg-purple-600 text-white border-purple-600 shadow-2xs"
-                          : "bg-white text-slate-600 border-slate-200 hover:border-purple-300 hover:text-purple-700"
-                      }`}
-                    >
-                      {preset}
-                    </button>
-                  ))}
                 </div>
               </>
             )}
