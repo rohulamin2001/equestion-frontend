@@ -93,9 +93,9 @@ export default function SubscriberManagement() {
   const handleImpersonate = async (subscriber) => {
     const res = await impersonate.mutateAsync(subscriber._id);
     if (res?.accessToken) {
-      await startImpersonation(res.accessToken);
+      await startImpersonation(res.accessToken, "/dashboard/subscribers");
       setActiveSubscriberId(null);
-      navigate("/dashboard");
+      navigate("/dashboard", { replace: true });
     }
   };
 

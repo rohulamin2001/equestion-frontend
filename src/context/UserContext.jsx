@@ -6,6 +6,17 @@ import apiClient, {
   setImpersonating,
 } from "../lib/apiClient";
 
+const ALLOWED_IMPERSONATION_RETURN_PATHS = [
+  "/dashboard/subscribers",
+  "/dashboard/staff",
+];
+const DEFAULT_IMPERSONATION_RETURN_PATH = "/dashboard/subscribers";
+
+const resolveReturnPath = (path) =>
+  ALLOWED_IMPERSONATION_RETURN_PATHS.includes(path)
+    ? path
+    : DEFAULT_IMPERSONATION_RETURN_PATH;
+
 const UserContext = createContext(null);
 
 export const UserProvider = ({ children }) => {
@@ -15,6 +26,9 @@ export const UserProvider = ({ children }) => {
   const [drawerDefaultTab, setDrawerDefaultTab] = useState("login"); // 'login' or 'register'
   const [savedAdminToken, setSavedAdminToken] = useState(null);
   const [isImpersonation, setIsImpersonation] = useState(false);
+  const [impersonationReturnTo, setImpersonationReturnTo] = useState(
+    DEFAULT_IMPERSONATION_RETURN_PATH,
+  );
 
   // Attempt token restore from httpOnly refresh cookie on app init
   useEffect(() => {
@@ -110,19 +124,43 @@ export const UserProvider = ({ children }) => {
     return establishSession(accessToken, fallbackUser);
   };
 
-  const startImpersonation = async (impersonationToken) => {
+  const startImpersonation = async (
+    impersonationToken,
+    returnTo = DEFAULT_IMPERSONATION_RETURN_PATH,
+  ) => {
     if (!impersonationToken) return;
-    setSavedAdminToken(getAccessToken());
+    const previousToken = getAccessToken();
+    setSavedAdminToken(previousToken);
+    setImpersonationReturnTo(resolveReturnPath(returnTo));
     setImpersonating(true);
     setIsImpersonation(true);
     setAccessToken(impersonationToken);
     queryClient.clear();
-    await refetch();
+    try {
+      await queryClient.fetchQuery({
+        queryKey: ["userProfile", impersonationToken],
+        queryFn: async () => {
+          const response = await apiClient.get("/auth/me");
+          return response.data.user;
+        },
+        staleTime: 5 * 60 * 1000,
+      });
+    } catch (err) {
+      setImpersonating(false);
+      setIsImpersonation(false);
+      setImpersonationReturnTo(DEFAULT_IMPERSONATION_RETURN_PATH);
+      setSavedAdminToken(null);
+      setAccessToken(previousToken);
+      queryClient.clear();
+      throw err;
+    }
   };
 
   const exitImpersonation = async () => {
+    const returnPath = resolveReturnPath(impersonationReturnTo);
     setImpersonating(false);
     setIsImpersonation(false);
+    setImpersonationReturnTo(DEFAULT_IMPERSONATION_RETURN_PATH);
     let restoredToken = savedAdminToken;
     if (!restoredToken) {
       try {
@@ -135,7 +173,17 @@ export const UserProvider = ({ children }) => {
     setSavedAdminToken(null);
     setAccessToken(restoredToken);
     queryClient.clear();
-    await refetch();
+    if (restoredToken) {
+      await queryClient.fetchQuery({
+        queryKey: ["userProfile", restoredToken],
+        queryFn: async () => {
+          const response = await apiClient.get("/auth/me");
+          return response.data.user;
+        },
+        staleTime: 5 * 60 * 1000,
+      });
+    }
+    return returnPath;
   };
 
   const logout = async () => {
@@ -172,6 +220,7 @@ export const UserProvider = ({ children }) => {
         complete2FALogin,
         logout,
         isImpersonation,
+        impersonationReturnTo,
         startImpersonation,
         exitImpersonation,
       }}

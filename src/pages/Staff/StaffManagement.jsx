@@ -51,6 +51,8 @@ import {
   UserCheck,
   UserPlus,
 } from "lucide-react";
+import { useUserContext } from "@/context/UserContext";
+import { useNavigate } from "react-router-dom";
 import RoleChangeConfirmDialog from "./components/RoleChangeConfirmDialog";
 import RolePermissionsModal from "./components/RolePermissionsModal";
 import { ROLE_CONFIGS } from "./constants/rolePermissions";
@@ -75,6 +77,9 @@ const BENGALI_ROLES = {
 };
 
 export default function StaffManagement() {
+  const { startImpersonation } = useUserContext();
+  const navigate = useNavigate();
+
   const {
     userProfile,
     isModalOpen,
@@ -124,7 +129,22 @@ export default function StaffManagement() {
     setRoleFilter,
     reset2FAPending,
     handleConfirmReset2FA,
+    impersonateStaffMutation,
+    impersonatePending,
+    impersonatingUserId,
   } = useStaffManagement();
+
+  const handlePreviewAccount = async (member) => {
+    try {
+      const res = await impersonateStaffMutation.mutateAsync(member._id);
+      if (res?.accessToken) {
+        await startImpersonation(res.accessToken, "/dashboard/staff");
+        navigate("/dashboard", { replace: true });
+      }
+    } catch {
+      // Error toast is handled by impersonateStaffMutation.onError
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -263,6 +283,11 @@ export default function StaffManagement() {
                   // Restrict updating roles to Super Admin only, and cannot modify oneself
                   const canModifyRole =
                     userProfile?.role === "Super Admin" && !isSelf;
+                  // Only Super Admin can preview non-Super-Admin accounts (never self or another Super Admin)
+                  const canPreview =
+                    userProfile?.role === "Super Admin" &&
+                    !isSelf &&
+                    member.role !== "Super Admin";
 
                   return (
                     <tr
@@ -428,6 +453,26 @@ export default function StaffManagement() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-2">
+                          {/* Read-Only Account Preview Button (Super Admin only, excludes self & other Super Admins) */}
+                          {canPreview && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="text-purple-700 hover:text-purple-800 hover:bg-purple-50 border-purple-200/80 px-2.5 py-1.5 rounded-lg text-xs font-normal font-bengali flex items-center gap-1.5 cursor-pointer shadow-none"
+                              title="এই অ্যাকাউন্টটি Read-Only মোডে প্রিভিউ করুন"
+                              disabled={impersonatePending}
+                              onClick={() => handlePreviewAccount(member)}
+                            >
+                              {impersonatePending &&
+                              impersonatingUserId === member._id ? (
+                                <Loader2 className="size-3.5 animate-spin" />
+                              ) : (
+                                <Eye className="size-3.5" />
+                              )}
+                              <span>প্রিভিউ</span>
+                            </Button>
+                          )}
+
                           {/* 2FA Admin Reset Button */}
                           {member.twoFactorEnabled && (
                             <Button

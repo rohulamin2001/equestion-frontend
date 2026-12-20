@@ -228,6 +228,21 @@ export function useStaffManagement() {
     }
   };
 
+  // Safe Read-Only account preview (Super Admin only)
+  const impersonateStaffMutation = useMutation({
+    mutationFn: async (userId) => {
+      const response = await apiClient.post(`/users/staff/${userId}/impersonate`);
+      return response.data;
+    },
+    onError: (err) => {
+      toast.error(
+        err.response?.data?.error ||
+          err.message ||
+          "অ্যাকাউন্ট প্রিভিউ সেশন চালু করা যায়নি",
+      );
+    },
+  });
+
   return {
     userProfile,
     // Modal states
@@ -273,6 +288,8 @@ export function useStaffManagement() {
     deleteStaffVariables: deleteStaffMutation.variables,
     reset2FAPending: reset2FAMutation.isPending,
     updateRolePending: updateRoleMutation.isPending,
+    impersonatePending: impersonateStaffMutation.isPending,
+    impersonatingUserId: impersonateStaffMutation.variables,
     // Handlers
     handleAddStaff,
     handleRoleChange,
@@ -283,5 +300,6 @@ export function useStaffManagement() {
     handleDeleteStaff,
     handleConfirmReset2FA,
     deleteStaffMutation,
+    impersonateStaffMutation,
   };
 }
