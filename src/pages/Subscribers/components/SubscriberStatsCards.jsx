@@ -78,7 +78,7 @@ export default function SubscriberStatsCards({
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-[11px] font-bold text-slate-500 font-bengali truncate">
+                <p className="text-xs sm:text-sm font-bold text-slate-500 font-bengali truncate">
                   {card.label}
                 </p>
                 <p className="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1 tracking-tight">

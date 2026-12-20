@@ -67,7 +67,7 @@ export default function SubscriberFiltersBar({
               placeholder="নাম, মোবাইল নম্বর, ইমেইল, প্রতিষ্ঠানের নাম বা EIIN দিয়ে খুঁজুন..."
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all bg-slate-50/40 focus:bg-white"
+              className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 text-sm sm:text-[15px] placeholder:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all bg-slate-50/40 focus:bg-white"
             />
             {searchInput && (
               <button
@@ -116,7 +116,7 @@ export default function SubscriberFiltersBar({
               key={tab.id}
               type="button"
               onClick={() => setStatusFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold font-bengali transition cursor-pointer whitespace-nowrap ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-normal font-bengali transition cursor-pointer whitespace-nowrap ${
                 statusFilter === tab.id
                   ? "bg-primary text-white shadow-xs"
                   : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
@@ -132,7 +132,7 @@ export default function SubscriberFiltersBar({
           <select
             value={userTypeFilter}
             onChange={(e) => setUserTypeFilter(e.target.value)}
-            className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-primary"
+            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
           >
             <option value="all">সব ধরন (শিক্ষক/প্রতিষ্ঠান)</option>
             <option value="Teacher">শিক্ষক (Teacher)</option>
@@ -143,7 +143,7 @@ export default function SubscriberFiltersBar({
           <select
             value={versionFilter}
             onChange={(e) => setVersionFilter(e.target.value)}
-            className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-primary"
+            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
           >
             <option value="all">সব ভার্সন</option>
             <option value="Bangla">বাংলা ভার্সন</option>
@@ -154,7 +154,7 @@ export default function SubscriberFiltersBar({
           <select
             value={packageFilter}
             onChange={(e) => setPackageFilter(e.target.value)}
-            className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-primary"
+            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
           >
             <option value="all">সব প্যাকেজ</option>
             {packages.map((pkg) => (
@@ -169,7 +169,7 @@ export default function SubscriberFiltersBar({
             value={dateFrom}
             onChange={(e) => setDateFrom(e.target.value)}
             title="যোগদানের তারিখ (হতে)"
-            className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-primary"
+            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
           />
 
           <input
@@ -177,13 +177,13 @@ export default function SubscriberFiltersBar({
             value={dateTo}
             onChange={(e) => setDateTo(e.target.value)}
             title="যোগদানের তারিখ (পর্যন্ত)"
-            className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-primary"
+            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
           />
 
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:border-primary"
+            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
           >
             <option value="newest">সর্বশেষ যোগদান</option>
             <option value="oldest">সবার আগে যোগদান</option>

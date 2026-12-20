@@ -271,7 +271,7 @@ export default function SubscriberTable({
                       <td className="px-4 py-3.5 align-top">
                         <div className="space-y-1.5">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold border font-bengali ${statusInfo.badgeClass}`}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs sm:text-[13px] font-normal border font-bengali ${statusInfo.badgeClass}`}
                           >
                             <span
                               className={`size-1.5 rounded-full ${statusInfo.dotClass}`}
