@@ -1091,8 +1091,8 @@ export default function QuestionBank() {
                   >
                     {/* Header Row */}
                     <div className="flex flex-wrap justify-between items-center gap-1.5 sm:gap-2 border-b border-black/[0.06] pb-2.5 sm:pb-3">
-                      <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-[10px] sm:text-[11px] font-sans font-bold text-slate-500">
-                        <span className="bg-gradient-to-r from-[#4F46E5] to-[#8B5CF6] text-white px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg shadow-sm flex items-center gap-1 sm:gap-1.5 font-sans text-[11px] sm:text-xs">
+                      <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-[10px] sm:text-[11px] font-sans font-normal text-slate-500">
+                        <span className="bg-[#4F46E5]/10 text-[#4F46E5] border border-[#4F46E5]/20 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg flex items-center gap-1 sm:gap-1.5 font-sans text-[11px] sm:text-xs font-normal">
                           <BookOpen className="size-3 sm:size-3.5" />
                           উদ্দীপকভিত্তিক প্রশ্নগুচ্ছ ({item.questions.length}টি
                           প্রশ্ন)
@@ -1646,8 +1646,8 @@ export default function QuestionBank() {
                                       <div className="flex-1 min-w-0">
                                         <RichTextRender
                                           content={
-                                            q.creativeData.subQuestions.cognitiveA
-                                              .answer
+                                            q.creativeData.subQuestions
+                                              .cognitiveA.answer
                                           }
                                           inline={true}
                                         />
@@ -1682,8 +1682,8 @@ export default function QuestionBank() {
                                       <div className="flex-1 min-w-0">
                                         <RichTextRender
                                           content={
-                                            q.creativeData.subQuestions.cognitiveB
-                                              .answer
+                                            q.creativeData.subQuestions
+                                              .cognitiveB.answer
                                           }
                                           inline={true}
                                         />
@@ -1718,8 +1718,8 @@ export default function QuestionBank() {
                                       <div className="flex-1 min-w-0">
                                         <RichTextRender
                                           content={
-                                            q.creativeData.subQuestions.cognitiveC
-                                              .answer
+                                            q.creativeData.subQuestions
+                                              .cognitiveC.answer
                                           }
                                           inline={true}
                                         />
@@ -1754,8 +1754,8 @@ export default function QuestionBank() {
                                       <div className="flex-1 min-w-0">
                                         <RichTextRender
                                           content={
-                                            q.creativeData.subQuestions.cognitiveD
-                                              .answer
+                                            q.creativeData.subQuestions
+                                              .cognitiveD.answer
                                           }
                                           inline={true}
                                         />
@@ -2394,7 +2394,8 @@ export default function QuestionBank() {
                                 <div className="flex-1 min-w-0">
                                   <RichTextRender
                                     content={
-                                      selectedPreviewQuestion.mcqData.explanation
+                                      selectedPreviewQuestion.mcqData
+                                        .explanation
                                     }
                                     inline
                                   />

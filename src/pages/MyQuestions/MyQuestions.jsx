@@ -1199,7 +1199,7 @@ export default function MyQuestions() {
                   >
                     {/* Header Row */}
                     <div className="flex flex-wrap justify-between items-center gap-2 border-b border-black/[0.06] pb-3">
-                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-sans font-bold text-slate-500">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-sans font-normal text-slate-500">
                         {canSelectGroup && (
                           <button
                             type="button"
@@ -1226,7 +1226,7 @@ export default function MyQuestions() {
                             ) : null}
                           </button>
                         )}
-                        <span className="bg-gradient-to-r from-[#900EB0] to-[#B010CA] text-white px-2.5 py-1 rounded-lg shadow-sm flex items-center gap-1.5 font-sans text-xs">
+                        <span className="bg-purple-50 text-[#720A7B] border border-purple-200/80 px-2.5 py-1 rounded-lg flex items-center gap-1.5 font-sans text-xs font-normal">
                           <BookOpenText className="size-3.5" />
                           {(() => {
                             const firstSerial =

@@ -15,12 +15,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
-import {
-  CATEGORIES_MAP,
-  getCategoryDisplayName,
-} from "@/constants/categories";
+import { CATEGORIES_MAP, getCategoryDisplayName } from "@/constants/categories";
 import { CLASSES_MAP } from "@/constants/classes";
 import { groupPassageQuestions } from "@/lib/questionUtils";
+import QuestionFolderExplorer from "@/pages/MyQuestions/components/QuestionFolderExplorer";
 import QuestionMetadataTooltip from "@/pages/MyQuestions/components/QuestionMetadataTooltip";
 import { getStructuredGeneralData } from "@/utils/generalQuestionUtils";
 import {
@@ -49,7 +47,6 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import * as React from "react";
 import { toast } from "sonner";
-import QuestionFolderExplorer from "@/pages/MyQuestions/components/QuestionFolderExplorer";
 import { useQuestionApproval } from "./hook/useQuestionApproval";
 
 const TYPE_LABELS = {
@@ -980,8 +977,8 @@ export default function QuestionApproval() {
                 >
                   {/* Header Row */}
                   <div className="flex flex-wrap justify-between items-center gap-1.5 sm:gap-2 border-b border-black/[0.06] pb-2.5 sm:pb-3">
-                    <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-[10px] sm:text-[11px] font-sans font-bold text-slate-500">
-                      <span className="bg-gradient-to-r from-[#900EB0] to-[#B010CA] text-white px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg shadow-sm flex items-center gap-1 sm:gap-1.5 font-sans text-[11px] sm:text-xs">
+                    <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-[10px] sm:text-[11px] font-sans font-normal text-slate-500">
+                      <span className="bg-purple-50 text-[#720A7B] border border-purple-200/80 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg flex items-center gap-1 sm:gap-1.5 font-sans text-[11px] sm:text-xs font-normal">
                         <BookOpen className="size-3 sm:size-3.5" />
                         উদ্দীপকভিত্তিক প্রশ্নগুচ্ছ ({item.questions.length}টি
                         প্রশ্ন)
@@ -1818,12 +1815,27 @@ export default function QuestionApproval() {
 
                                 {/* 3. Answer as plain text without background */}
                                 {isAnswerVisible &&
-                                  q.generalData.suggestedAnswer && (() => {
+                                  q.generalData.suggestedAnswer &&
+                                  (() => {
                                     const isBlockFormatted =
-                                      ["LetterWriting", "Amplification", "Essay", "ReportWriting", "Paragraph", "BroadQuestion", "DescriptiveQuestion", "Translation", "Poem", "PoemTheme", "ProseTheme"].includes(
-                                        q.category,
-                                      ) ||
-                                      (q.generalData.suggestedAnswer.match(/<p[\s>]/gi) || []).length > 1;
+                                      [
+                                        "LetterWriting",
+                                        "Amplification",
+                                        "Essay",
+                                        "ReportWriting",
+                                        "Paragraph",
+                                        "BroadQuestion",
+                                        "DescriptiveQuestion",
+                                        "Translation",
+                                        "Poem",
+                                        "PoemTheme",
+                                        "ProseTheme",
+                                      ].includes(q.category) ||
+                                      (
+                                        q.generalData.suggestedAnswer.match(
+                                          /<p[\s>]/gi,
+                                        ) || []
+                                      ).length > 1;
 
                                     return (
                                       <div
@@ -1833,29 +1845,31 @@ export default function QuestionApproval() {
                                             : "text-[14px] font-serif text-slate-700 leading-relaxed pt-1 space-y-1"
                                         }
                                       >
-                                        {isBlockFormatted ? (
-                                          ["Summary", "Substance"].includes(q.category) && (
-                                            <span className="font-bold text-slate-800 block text-xs uppercase tracking-wider">
-                                              {q.category === "Summary"
-                                                ? "সারাংশ:"
-                                                : "সারমর্ম:"}
-                                            </span>
-                                          )
-                                        ) : (
-                                          !/^\s*(?:<[^>]+>)*\s*(?:উত্তর|সারাংশ|সারমর্ম|মূলভাব|বঙ্গানুবাদ)\s*(?::|ঃ)/i.test(
-                                            q.generalData.suggestedAnswer,
-                                          ) && (
-                                            <span className="font-bold text-slate-800 mr-1.5">
-                                              {q.category === "Summary"
-                                                ? "সারাংশ: "
-                                                : q.category === "Substance"
-                                                  ? "সারমর্ম: "
-                                                  : "উত্তর: "}
-                                            </span>
-                                          )
-                                        )}
+                                        {isBlockFormatted
+                                          ? ["Summary", "Substance"].includes(
+                                              q.category,
+                                            ) && (
+                                              <span className="font-bold text-slate-800 block text-xs uppercase tracking-wider">
+                                                {q.category === "Summary"
+                                                  ? "সারাংশ:"
+                                                  : "সারমর্ম:"}
+                                              </span>
+                                            )
+                                          : !/^\s*(?:<[^>]+>)*\s*(?:উত্তর|সারাংশ|সারমর্ম|মূলভাব|বঙ্গানুবাদ)\s*(?::|ঃ)/i.test(
+                                              q.generalData.suggestedAnswer,
+                                            ) && (
+                                              <span className="font-bold text-slate-800 mr-1.5">
+                                                {q.category === "Summary"
+                                                  ? "সারাংশ: "
+                                                  : q.category === "Substance"
+                                                    ? "সারমর্ম: "
+                                                    : "উত্তর: "}
+                                              </span>
+                                            )}
                                         <RichTextRender
-                                          content={q.generalData.suggestedAnswer}
+                                          content={
+                                            q.generalData.suggestedAnswer
+                                          }
                                           className={
                                             isBlockFormatted
                                               ? "block"
@@ -2840,10 +2854,19 @@ export default function QuestionApproval() {
                                         .suggestedAnswer
                                     }
                                     inline={
-                                      !["LetterWriting", "Amplification", "Essay", "ReportWriting"].includes(
+                                      ![
+                                        "LetterWriting",
+                                        "Amplification",
+                                        "Essay",
+                                        "ReportWriting",
+                                      ].includes(
                                         selectedPreviewQuestion.category,
                                       ) &&
-                                      (selectedPreviewQuestion.generalData.suggestedAnswer.match(/<p[\s>]/gi) || []).length <= 1
+                                      (
+                                        selectedPreviewQuestion.generalData.suggestedAnswer.match(
+                                          /<p[\s>]/gi,
+                                        ) || []
+                                      ).length <= 1
                                     }
                                     className="block"
                                   />

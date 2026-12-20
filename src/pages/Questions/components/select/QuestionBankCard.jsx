@@ -160,8 +160,8 @@ export default function QuestionBankCard({
       >
         {/* Passage Group Header */}
         <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-black/[0.06]">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-sans font-bold">
-            <span className="bg-gradient-to-r from-[#900EB0] to-[#B010CA] text-white px-2.5 py-1 rounded-lg shadow-xs flex items-center gap-1.5 text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] font-sans font-normal">
+            <span className="bg-purple-50 text-[#720A7B] border border-purple-200/80 px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-xs font-normal">
               <BookOpenText className="size-3.5" />
               উদ্দীপকভিত্তিক প্রশ্নগুচ্ছ ({toBnNumber(groupQuestions.length)} টি)
             </span>
