@@ -16,7 +16,7 @@ export default function ContentManagerDashboard() {
     useContentManagerDashboard();
 
   if (isLoading) {
-    return <DashboardSkeleton />;
+    return <DashboardSkeleton variant="content-manager" />;
   }
 
   if (isError || !dashboard) {

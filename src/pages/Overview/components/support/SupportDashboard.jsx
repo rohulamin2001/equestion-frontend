@@ -16,7 +16,7 @@ export default function SupportDashboard() {
     useSupportDashboard();
 
   if (isLoading) {
-    return <DashboardSkeleton />;
+    return <DashboardSkeleton variant="support" />;
   }
 
   if (isError || !dashboard) {

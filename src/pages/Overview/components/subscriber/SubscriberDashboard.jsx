@@ -17,7 +17,7 @@ export default function SubscriberDashboard() {
     useSubscriberDashboard();
 
   if (isLoading) {
-    return <DashboardSkeleton />;
+    return <DashboardSkeleton variant="subscriber" />;
   }
 
   if (isError || !dashboard) {

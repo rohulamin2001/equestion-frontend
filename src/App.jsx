@@ -1,63 +1,82 @@
+import { Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "sonner";
-import RoleRouteGuard from "./components/RoleRouteGuard";
 import AffiliateCouponListener from "./components/AffiliateCouponListener";
-import AcademicSetup from "./pages/AcademicSetup/AcademicSetup";
-import AffiliateLanding from "./pages/Affiliate/AffiliateLanding";
-import AffiliateRegister from "./pages/Affiliate/AffiliateRegister";
-import AffiliateLogin from "./pages/Affiliate/AffiliateLogin";
-import AffiliateDashboard from "./pages/Affiliate/AffiliateDashboard";
-import AdminAffiliates from "./pages/Affiliate/AdminAffiliates";
-import AddQuestion from "./pages/AddQuestion/AddQuestion";
-import BoardQuestionBank from "./pages/BoardQuestionBank/BoardQuestionBank";
-import Books from "./pages/Books/Books";
-import About from "./pages/Company/About";
-import Career from "./pages/Company/Career";
-import MediaPress from "./pages/Company/MediaPress";
-import Partnership from "./pages/Company/Partnership";
-import CampaignSettings from "./pages/Campaign/CampaignSettings";
-import Contact from "./pages/Contact/Contact";
+import RoleRouteGuard from "./components/RoleRouteGuard";
+import { Skeleton } from "./components/ui/skeleton";
 import DashboardLayout from "./pages/DashboardLayout/DashboardLayout";
-import Exams from "./pages/Exams/Exams";
-import Generator from "./pages/Generator/Generator";
 import Home from "./pages/Home/Home";
-import Institution from "./pages/Institution/Institution";
-//login file
-import CreatedQuestions from "./pages/CreatedQuestions/CreatedQuestions";
-import Terms from "./pages/Legal/Terms";
-import PrivacyPolicy from "./pages/Legal/PrivacyPolicy";
-import UsagePolicy from "./pages/Legal/UsagePolicy";
 import AuthDrawer from "./pages/Login/AuthDrawer";
-import Login from "./pages/Login/Login";
-import MetadataSetup from "./pages/MetadataSetup/MetadataSetup";
-import MyQuestions from "./pages/MyQuestions/MyQuestions";
-import NotFound from "./pages/NotFound/NotFound";
-import OMREvaluatorPage from "./pages/OMREvaluation/OMREvaluatorPage";
-import OMRGeneratorPage from "./pages/OMREvaluation/OMRGeneratorPage";
-import OMRTokenPage from "./pages/OMREvaluation/OMRTokenPage";
 import Overview from "./pages/Overview/Overview";
-import PaymentMethods from "./pages/Payment/PaymentMethods";
-import PaymentStatus from "./pages/Payment/PaymentStatus";
-import Pricing from "./pages/Pricing/Pricing";
-import PricingManagement from "./pages/PricingManagement/PricingManagement";
-import Profile from "./pages/Profile/Profile";
-import PdfProtect from "./pages/PdfProtect/PdfProtect";
-import QuestionApproval from "./pages/QuestionApproval/QuestionApproval";
-import QuestionBank from "./pages/QuestionBank/QuestionBank";
-import QuestionPreview from "./pages/Questions/QuestionPreview";
-import Questions from "./pages/Questions/Questions";
-import QuestionSelect from "./pages/Questions/QuestionSelect";
-import Signup from "./pages/Signup/Signup";
-import Smartboard from "./pages/Smartboard/Smartboard";
-import SmartboardPublicNote from "./pages/Smartboard/SmartboardPublicNote";
-import StaffManagement from "./pages/Staff/StaffManagement";
-import SubjectSetup from "./pages/SubjectSetup/SubjectSetup";
-import SubscriberManagement from "./pages/Subscribers/SubscriberManagement";
-import Subscription from "./pages/Subscription/Subscription";
-import AdminSupportCenter from "./pages/Support/AdminSupportCenter";
-import LiveChat from "./pages/Support/LiveChat";
-import SupportDesk from "./pages/Support/SupportDesk";
-import SyllabusManagement from "./pages/Syllabus/SyllabusManagement";
+import { lazyWithRetry } from "./utils/lazyWithRetry";
+
+const AcademicSetup = lazyWithRetry(() => import("./pages/AcademicSetup/AcademicSetup"), "academic-setup");
+const AffiliateLanding = lazyWithRetry(() => import("./pages/Affiliate/AffiliateLanding"), "affiliate-landing");
+const AffiliateRegister = lazyWithRetry(() => import("./pages/Affiliate/AffiliateRegister"), "affiliate-register");
+const AffiliateLogin = lazyWithRetry(() => import("./pages/Affiliate/AffiliateLogin"), "affiliate-login");
+const AffiliateDashboard = lazyWithRetry(() => import("./pages/Affiliate/AffiliateDashboard"), "affiliate-dashboard");
+const AdminAffiliates = lazyWithRetry(() => import("./pages/Affiliate/AdminAffiliates"), "admin-affiliates");
+const AddQuestion = lazyWithRetry(() => import("./pages/AddQuestion/AddQuestion"), "add-question");
+const BoardQuestionBank = lazyWithRetry(() => import("./pages/BoardQuestionBank/BoardQuestionBank"), "board-question-bank");
+const Books = lazyWithRetry(() => import("./pages/Books/Books"), "books");
+const About = lazyWithRetry(() => import("./pages/Company/About"), "company-about");
+const Career = lazyWithRetry(() => import("./pages/Company/Career"), "company-career");
+const MediaPress = lazyWithRetry(() => import("./pages/Company/MediaPress"), "company-media-press");
+const Partnership = lazyWithRetry(() => import("./pages/Company/Partnership"), "company-partnership");
+const CampaignSettings = lazyWithRetry(() => import("./pages/Campaign/CampaignSettings"), "campaign-settings");
+const Contact = lazyWithRetry(() => import("./pages/Contact/Contact"), "contact");
+const CreatedQuestions = lazyWithRetry(() => import("./pages/CreatedQuestions/CreatedQuestions"), "created-questions");
+const Exams = lazyWithRetry(() => import("./pages/Exams/Exams"), "exams");
+const Generator = lazyWithRetry(() => import("./pages/Generator/Generator"), "generator");
+const Institution = lazyWithRetry(() => import("./pages/Institution/Institution"), "institution");
+const Terms = lazyWithRetry(() => import("./pages/Legal/Terms"), "legal-terms");
+const PrivacyPolicy = lazyWithRetry(() => import("./pages/Legal/PrivacyPolicy"), "legal-privacy");
+const UsagePolicy = lazyWithRetry(() => import("./pages/Legal/UsagePolicy"), "legal-usage");
+const Login = lazyWithRetry(() => import("./pages/Login/Login"), "login");
+const MetadataSetup = lazyWithRetry(() => import("./pages/MetadataSetup/MetadataSetup"), "metadata-setup");
+const MyQuestions = lazyWithRetry(() => import("./pages/MyQuestions/MyQuestions"), "my-questions");
+const NotFound = lazyWithRetry(() => import("./pages/NotFound/NotFound"), "not-found");
+const OMREvaluatorPage = lazyWithRetry(() => import("./pages/OMREvaluation/OMREvaluatorPage"), "omr-evaluator");
+const OMRGeneratorPage = lazyWithRetry(() => import("./pages/OMREvaluation/OMRGeneratorPage"), "omr-generator");
+const OMRTokenPage = lazyWithRetry(() => import("./pages/OMREvaluation/OMRTokenPage"), "omr-token");
+const PaymentMethods = lazyWithRetry(() => import("./pages/Payment/PaymentMethods"), "payment-methods");
+const PaymentStatus = lazyWithRetry(() => import("./pages/Payment/PaymentStatus"), "payment-status");
+const Pricing = lazyWithRetry(() => import("./pages/Pricing/Pricing"), "pricing");
+const PricingManagement = lazyWithRetry(() => import("./pages/PricingManagement/PricingManagement"), "pricing-management");
+const Profile = lazyWithRetry(() => import("./pages/Profile/Profile"), "profile");
+const PdfProtect = lazyWithRetry(() => import("./pages/PdfProtect/PdfProtect"), "pdf-protect");
+const QuestionApproval = lazyWithRetry(() => import("./pages/QuestionApproval/QuestionApproval"), "question-approval");
+const QuestionBank = lazyWithRetry(() => import("./pages/QuestionBank/QuestionBank"), "question-bank");
+const QuestionPreview = lazyWithRetry(() => import("./pages/Questions/QuestionPreview"), "question-preview");
+const Questions = lazyWithRetry(() => import("./pages/Questions/Questions"), "questions");
+const QuestionSelect = lazyWithRetry(() => import("./pages/Questions/QuestionSelect"), "question-select");
+const Signup = lazyWithRetry(() => import("./pages/Signup/Signup"), "signup");
+const Smartboard = lazyWithRetry(() => import("./pages/Smartboard/Smartboard"), "smartboard");
+const SmartboardPublicNote = lazyWithRetry(() => import("./pages/Smartboard/SmartboardPublicNote"), "smartboard-public-note");
+const StaffManagement = lazyWithRetry(() => import("./pages/Staff/StaffManagement"), "staff-management");
+const SubjectSetup = lazyWithRetry(() => import("./pages/SubjectSetup/SubjectSetup"), "subject-setup");
+const SubscriberManagement = lazyWithRetry(() => import("./pages/Subscribers/SubscriberManagement"), "subscriber-management");
+const Subscription = lazyWithRetry(() => import("./pages/Subscription/Subscription"), "subscription");
+const AdminSupportCenter = lazyWithRetry(() => import("./pages/Support/AdminSupportCenter"), "admin-support-center");
+const LiveChat = lazyWithRetry(() => import("./pages/Support/LiveChat"), "live-chat");
+const SupportDesk = lazyWithRetry(() => import("./pages/Support/SupportDesk"), "support-desk");
+const SyllabusManagement = lazyWithRetry(() => import("./pages/Syllabus/SyllabusManagement"), "syllabus-management");
+
+function PublicRouteFallback() {
+  return (
+    <div className="min-h-screen bg-[#F6F4F9] p-6 sm:p-10">
+      <div className="max-w-6xl mx-auto space-y-6">
+        <Skeleton className="h-12 w-full rounded-2xl" />
+        <Skeleton className="h-64 w-full rounded-3xl" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <Skeleton className="h-44 rounded-2xl" />
+          <Skeleton className="h-44 rounded-2xl" />
+          <Skeleton className="h-44 rounded-2xl" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function App() {
   return (
@@ -65,7 +84,8 @@ export default function App() {
       <Toaster richColors position="top-center" />
       <AffiliateCouponListener />
       <AuthDrawer />
-      <Routes>
+      <Suspense fallback={<PublicRouteFallback />}>
+        <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/books" element={<Books />} />
@@ -437,6 +457,7 @@ export default function App() {
 
         <Route path="*" element={<NotFound />} />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

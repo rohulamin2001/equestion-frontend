@@ -17,7 +17,7 @@ export default function AdminDashboard() {
     useAdminDashboard();
 
   if (isLoading) {
-    return <DashboardSkeleton />;
+    return <DashboardSkeleton variant="admin" />;
   }
 
   if (isError || !dashboard) {

@@ -3,9 +3,12 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/animate-ui/components/radix/sidebar";
+import { Suspense } from "react";
 import ImpersonationBanner from "@/components/ImpersonationBanner";
 import OnboardingModal from "@/components/OnboardingModal";
 import { RadixSidebar } from "@/components/RadixSidebar";
+import DashboardShellSkeleton from "@/components/skeletons/DashboardShellSkeleton";
+import DashboardSkeleton from "@/pages/Overview/components/subscriber/DashboardSkeleton";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -65,11 +68,7 @@ export default function DashboardLayout() {
   const location = useLocation();
 
   if (profileLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-55">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-650"></div>
-      </div>
-    );
+    return <DashboardShellSkeleton />;
   }
 
   // Redirect to home if not authenticated
@@ -148,7 +147,9 @@ export default function DashboardLayout() {
                     : "flex-1 overflow-y-auto p-6 lg:p-8 w-full relative z-10 print:overflow-visible print:p-0"
               }
             >
-              <Outlet />
+              <Suspense fallback={<DashboardSkeleton />}>
+                <Outlet />
+              </Suspense>
             </main>
           </SidebarInset>
         </div>

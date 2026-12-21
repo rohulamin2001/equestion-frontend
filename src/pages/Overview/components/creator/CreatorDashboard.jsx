@@ -17,7 +17,7 @@ export default function CreatorDashboard() {
     useCreatorDashboard();
 
   if (isLoading) {
-    return <DashboardSkeleton />;
+    return <DashboardSkeleton variant="creator" />;
   }
 
   if (isError || !dashboard) {

@@ -35,8 +35,12 @@ export const UserProvider = ({ children }) => {
     const restoreSession = async () => {
       try {
         const response = await apiClient.post("/auth/refresh");
-        if (response.data?.accessToken) {
-          setAccessToken(response.data.accessToken);
+        const token = response.data?.accessToken;
+        if (token) {
+          setAccessToken(token);
+          if (response.data?.user) {
+            queryClient.setQueryData(["userProfile", token], response.data.user);
+          }
         }
       } catch {
         // No active session or cookie expired
@@ -46,7 +50,7 @@ export const UserProvider = ({ children }) => {
       }
     };
     restoreSession();
-  }, []);
+  }, [queryClient]);
 
   // Fetch current user profile when access token exists
   const {

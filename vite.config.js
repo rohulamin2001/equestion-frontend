@@ -17,6 +17,33 @@ export default defineConfig({
     },
     dedupe: ["react", "react-dom"],
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (
+            id.includes("/react/") ||
+            id.includes("/react-dom/") ||
+            id.includes("/react-router-dom/") ||
+            id.includes("/scheduler/")
+          ) {
+            return "react-vendor";
+          }
+          if (id.includes("@tanstack/react-query")) {
+            return "tanstack-vendor";
+          }
+          if (id.includes("radix-ui") || id.includes("@radix-ui")) {
+            return "radix-vendor";
+          }
+          if (id.includes("lucide-react")) {
+            return "icons-vendor";
+          }
+          return undefined;
+        },
+      },
+    },
+  },
   server: {
     fs: {
       allow: [
