@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { isEnglishSubject } from "@/constants/categories";
+import { getSubjectCategoryMode } from "@/constants/categories";
 import { Code, Edit, Trash2 } from "lucide-react";
 import { memo } from "react";
 import { CATEGORY_BY_VALUE, getGroupLabel } from "../hook/useSubjectSetup";
@@ -14,8 +14,10 @@ function SubjectCardComponent({
   onEdit,
   onDelete,
 }) {
-  const isEnglishRow =
-    isEnglishSubject(subject.subjectName) || subject.version === "English";
+  const { useEnglishLabels: isEnglishRow } = getSubjectCategoryMode(
+    subject.subjectName,
+    subject.version,
+  );
 
   return (
     <div className="bg-white border border-slate-200/80 p-5 rounded-2xl shadow-sm space-y-4 hover:shadow-md hover:border-purple-200/80 transition-shadow duration-150 relative group flex flex-col justify-between">

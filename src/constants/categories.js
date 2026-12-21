@@ -291,6 +291,59 @@ export const CATEGORIES_MAP = [
 
 export const CATEGORY_VALUES = CATEGORIES_MAP.map((c) => c.value);
 
+export const ENGLISH_ONLY_CATEGORY_VALUES = new Set([
+  "SeenPassage",
+  "UnseenPassage",
+  "Rearrange",
+  "SubstitutionTable",
+  "RightFormOfVerbs",
+  "ChangingSentences",
+  "CompletingStory",
+  "Dialogue",
+  "WhQuestions",
+  "Narration",
+  "TagQuestions",
+  "SuffixPrefix",
+  "Connectors",
+  "InformationTransfer",
+  "NumbersInWords",
+  "SingularPlural",
+  "Preposition",
+  "Articles",
+  "PartsOfSpeech",
+  "Vocabulary",
+  "PoemQuestions",
+  "StoryQuestions",
+]);
+
+export const BANGLA_ONLY_CATEGORY_VALUES = new Set([
+  "ConjunctLetters",
+  "SadhuCholit",
+  "Substance",
+  "Amplification",
+]);
+
+/**
+ * Determines whether a subject uses English-language specialized categories
+ * and whether category labels should render in English (guarding Bangla subjects
+ * even if tagged under the English version).
+ */
+export function getSubjectCategoryMode(subjectName = "", version = "Bangla") {
+  const nameStr = String(subjectName || "");
+  const isBanglaCourse = /বাংলা|bangla|bengali/i.test(nameStr);
+  const isEnglishCourse = isEnglishSubject(nameStr);
+  const useEnglishLabels =
+    isEnglishCourse || (version === "English" && !isBanglaCourse);
+  const hideBanglaOnly =
+    isEnglishCourse || (version === "English" && !isBanglaCourse);
+
+  return {
+    isEnglishCourse,
+    useEnglishLabels,
+    hideBanglaOnly,
+  };
+}
+
 export const CATEGORY_LABELS = {
   ...Object.fromEntries(CATEGORIES_MAP.map((c) => [c.value, c.label])),
   Application: "পত্র রচনা", // legacy fallback alias

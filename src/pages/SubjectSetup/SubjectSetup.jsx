@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { isEnglishSubject } from "@/constants/categories";
+import { getSubjectCategoryMode } from "@/constants/categories";
 import { isGroupEnabledClass } from "@/constants/classes";
 import {
   Award,
@@ -134,11 +134,11 @@ export default function SubjectSetup() {
 
   const activeColor = TYPE_COLORS[selectedType] || TYPE_COLORS.School;
   const showVersionBadge = !config?.versions || config.versions.length > 1;
-  const isEnglishNew =
-    isEnglishSubject(subjectName) || subjectVersion === "English";
-  const isEnglishEdit =
-    isEnglishSubject(editingSubject?.subjectName) ||
-    editingSubject?.version === "English";
+  const newCategoryMode = getSubjectCategoryMode(subjectName, subjectVersion);
+  const editCategoryMode = getSubjectCategoryMode(
+    editingSubject?.subjectName,
+    editingSubject?.version,
+  );
 
   return (
     <div className="space-y-6 pb-12 w-full font-sans">
@@ -468,7 +468,9 @@ export default function SubjectSetup() {
               </label>
               <CategoryPickerGrid
                 selectedCategories={subjectCategories}
-                isEnglish={isEnglishNew}
+                isEnglish={newCategoryMode.useEnglishLabels}
+                isEnglishCourse={newCategoryMode.isEnglishCourse}
+                hideBanglaOnly={newCategoryMode.hideBanglaOnly}
                 disabled={addSubjectMutation.isPending}
                 onToggle={handleToggleCreateCategory}
               />
@@ -833,7 +835,9 @@ export default function SubjectSetup() {
                   </label>
                   <CategoryPickerGrid
                     selectedCategories={editingSubject.categories || []}
-                    isEnglish={isEnglishEdit}
+                    isEnglish={editCategoryMode.useEnglishLabels}
+                    isEnglishCourse={editCategoryMode.isEnglishCourse}
+                    hideBanglaOnly={editCategoryMode.hideBanglaOnly}
                     disabled={updateSubjectMutation.isPending}
                     onToggle={handleToggleEditCategory}
                     compact
