@@ -23,17 +23,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import {
-  RippleButton,
-  RippleButtonRipples,
-} from "@/components/ui/ripple-button";
-import {
   AlertCircle,
   Book,
   BookOpen,
@@ -52,9 +41,9 @@ import {
   Tag,
   Trash2,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import AcademicHierarchyGraph from "./components/AcademicHierarchyGraph";
+import SyllabusChapterRow from "./components/SyllabusChapterRow";
 import { useSyllabusManagement } from "./hook/useSyllabusManagement";
 
 const TYPE_LABELS = {
@@ -139,13 +128,6 @@ export default function SyllabusManagement() {
   // Expanded subject tracking
   const [expandedSubjectId, setExpandedSubjectId] = useState(null);
 
-  // Modal dropdown states
-  const [isFormTypeDropdownOpen, setIsFormTypeDropdownOpen] = useState(false);
-  const [isFormLevelDropdownOpen, setIsFormLevelDropdownOpen] = useState(false);
-  const [isFormClassDropdownOpen, setIsFormClassDropdownOpen] = useState(false);
-  const [isFormSubjectDropdownOpen, setIsFormSubjectDropdownOpen] =
-    useState(false);
-
   const toggleSubject = (id) => {
     setExpandedSubjectId((prev) => (prev === id ? null : id));
   };
@@ -208,7 +190,49 @@ export default function SyllabusManagement() {
     }
   };
 
-  const activeTypes = Array.from(new Set(allowedClasses.map((c) => c.type)));
+  const activeTypes = useMemo(
+    () => Array.from(new Set(allowedClasses.map((c) => c.type))),
+    [allowedClasses],
+  );
+
+  const formActiveLevels = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          allowedClasses
+            .filter((c) => c.type === formType)
+            .map((c) => c.level),
+        ),
+      ),
+    [allowedClasses, formType],
+  );
+
+  const formActiveClasses = useMemo(
+    () =>
+      allowedClasses.filter(
+        (c) => c.type === formType && c.level === formLevel,
+      ),
+    [allowedClasses, formType, formLevel],
+  );
+
+  const handleSubjectSelectChange = (e) => {
+    const selectedId = e.target.value;
+    if (!selectedId) {
+      setFormSubject("");
+      setFormSubjectId("");
+      setFormSubjectCode("");
+      return;
+    }
+    const sub = formSubjects.find((item) => item._id === selectedId);
+    if (!sub) return;
+    setFormSubject(sub.subjectName);
+    setFormSubjectId(sub._id);
+    setFormSubjectCode(sub.subjectCode);
+    setFormGroup(sub.group || "General");
+    if (sub.years && sub.years.length > 0) {
+      setFormYears(sub.years);
+    }
+  };
 
   const currentClassLabel =
     allowedClasses.find(
@@ -232,14 +256,14 @@ export default function SyllabusManagement() {
             থেকে প্রস্তুত করুন।
           </p>
         </div>
-        <RippleButton
+        <Button
+          type="button"
           onClick={handleOpenAddModal}
-          className="flex items-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-purple-800 hover:from-purple-700 hover:to-purple-900 text-white transition font-semibold shadow-md shadow-purple-200 cursor-pointer"
+          className="flex items-center gap-2 px-5 py-3.5 h-auto rounded-xl bg-gradient-to-r from-purple-600 to-purple-800 hover:from-purple-700 hover:to-purple-900 text-white transition-colors font-semibold shadow-sm cursor-pointer"
         >
           <FolderPlus className="size-[18px]" />
           <span>নতুন সিলেবাস যোগ করুন</span>
-          <RippleButtonRipples color="rgba(255, 255, 255, 0.3)" />
-        </RippleButton>
+        </Button>
       </div>
 
       {/* Classes Filter Bar (Academic Hierarchy Graph) */}
@@ -377,69 +401,61 @@ export default function SyllabusManagement() {
                   </div>
 
                   {/* Chapters List (Accordion Content) */}
-                  <AnimatePresence initial={false}>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0 }}
-                        animate={{ height: "auto" }}
-                        exit={{ height: 0 }}
-                        transition={{ duration: 0.2, ease: "easeInOut" }}
-                        className="border-t border-black/[0.04] bg-black/[0.01]"
-                      >
-                        <div className="p-6 space-y-4">
-                          {subject.chapters && subject.chapters.length > 0 ? (
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                              {subject.chapters
-                                .sort(
-                                  (a, b) => a.chapterNumber - b.chapterNumber,
-                                )
-                                .map((chap) => (
-                                  <div
-                                    key={chap._id || chap.chapterNumber}
-                                    className="bg-white/45 p-5 rounded-xl border border-slate-200/50 shadow-sm transition-all hover:bg-white/70 space-y-3"
-                                  >
-                                    <div className="flex items-start gap-3">
-                                      <span className="inline-flex items-center justify-center size-7 rounded-lg bg-primary/10 text-primary font-semibold text-xs shrink-0 mt-0.5">
-                                        {chap.chapterNumber}
-                                      </span>
-                                      <h4 className="font-semibold text-slate-800 text-[15px] pt-0.5">
-                                        {chap.chapterName}
-                                      </h4>
-                                    </div>
-
-                                    <div className="pl-10 space-y-1.5">
-                                      <span className="text-[12px] text-slate-400 uppercase tracking-wider block font-semibold">
-                                        টপিকসমূহ:
-                                      </span>
-                                      {chap.topics && chap.topics.length > 0 ? (
-                                        <div className="flex flex-wrap gap-1.5">
-                                          {chap.topics.map((topic, ti) => (
-                                            <span
-                                              key={ti}
-                                              className="inline-block bg-purple-50/60 border border-purple-100 text-purple-700 text-[11px] px-2.5 py-1 rounded-md font-semibold"
-                                            >
-                                              #{topic}
-                                            </span>
-                                          ))}
-                                        </div>
-                                      ) : (
-                                        <p className="text-xs text-slate-400 italic">
-                                          কোনো টপিক সেট করা হয়নি
-                                        </p>
-                                      )}
-                                    </div>
+                  {isExpanded && (
+                    <div className="border-t border-slate-100 bg-slate-50/40">
+                      <div className="p-6 space-y-4">
+                        {subject.chapters && subject.chapters.length > 0 ? (
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {[...subject.chapters]
+                              .sort(
+                                (a, b) => a.chapterNumber - b.chapterNumber,
+                              )
+                              .map((chap) => (
+                                <div
+                                  key={chap._id || chap.chapterNumber}
+                                  className="bg-white p-5 rounded-xl border border-slate-200/70 shadow-xs space-y-3"
+                                >
+                                  <div className="flex items-start gap-3">
+                                    <span className="inline-flex items-center justify-center size-7 rounded-lg bg-primary/10 text-primary font-semibold text-xs shrink-0 mt-0.5">
+                                      {chap.chapterNumber}
+                                    </span>
+                                    <h4 className="font-semibold text-slate-800 text-[15px] pt-0.5">
+                                      {chap.chapterName}
+                                    </h4>
                                   </div>
-                                ))}
-                            </div>
-                          ) : (
-                            <p className="text-slate-400 text-sm text-center italic py-4">
-                              কোনো অধ্যায় পাওয়া যায়নি।
-                            </p>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+
+                                  <div className="pl-10 space-y-1.5">
+                                    <span className="text-[12px] text-slate-500 block font-normal">
+                                      টপিকসমূহ:
+                                    </span>
+                                    {chap.topics && chap.topics.length > 0 ? (
+                                      <div className="flex flex-wrap gap-1.5">
+                                        {chap.topics.map((topic, ti) => (
+                                          <span
+                                            key={`${topic}-${ti}`}
+                                            className="inline-block bg-purple-50/70 border border-purple-100 text-purple-700 text-[11px] px-2.5 py-1 rounded-md font-normal"
+                                          >
+                                            #{topic}
+                                          </span>
+                                        ))}
+                                      </div>
+                                    ) : (
+                                      <p className="text-xs text-slate-400 italic">
+                                        কোনো টপিক সেট করা হয়নি
+                                      </p>
+                                    )}
+                                  </div>
+                                </div>
+                              ))}
+                          </div>
+                        ) : (
+                          <p className="text-slate-400 text-sm text-center italic py-4">
+                            কোনো অধ্যায় পাওয়া যায়নি।
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -459,14 +475,10 @@ export default function SyllabusManagement() {
         <DialogContent
           from="top"
           showCloseButton={!formLoading}
-          onPointerDownOutside={(e) => {
-            // Prevent accidental dialog closing when clicking on portaled dropdowns or outside the form
-            e.preventDefault();
-          }}
           onEscapeKeyDown={(e) => {
             if (formLoading) e.preventDefault();
           }}
-          className="max-w-2xl p-0 border border-slate-200/50 overflow-hidden bg-glass-elevated backdrop-blur-xl shadow-2xl rounded-2xl relative font-sans"
+          className="max-w-2xl p-0 border border-slate-200 overflow-hidden bg-white shadow-2xl rounded-2xl relative font-sans"
         >
           <form
             onSubmit={handleSubmit}
@@ -491,386 +503,196 @@ export default function SyllabusManagement() {
               </div>
             </DialogHeader>
 
-            <div className="px-6 py-5 space-y-5 overflow-y-auto flex-1 min-h-0 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
-              {/* Form cascading selectors for Type, Level, and Class */}
-              {(() => {
-                const formActiveTypes = Array.from(
-                  new Set(allowedClasses.map((c) => c.type)),
-                );
-                const formActiveLevels = Array.from(
-                  new Set(
-                    allowedClasses
-                      .filter((c) => c.type === formType)
-                      .map((c) => c.level),
-                  ),
-                );
-                const formActiveClasses = allowedClasses.filter(
-                  (c) => c.type === formType && c.level === formLevel,
-                );
-
-                return (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    {/* Type Selection */}
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                        <School className="size-3.5 text-primary" />
-                        <span>প্রতিষ্ঠান এর ধরণ (Type)</span>
-                      </label>
-                      <DropdownMenu
-                        modal={false}
-                        open={isFormTypeDropdownOpen}
-                        onOpenChange={(open) => {
-                          if (!formLoading && !editingSyllabus) {
-                            setIsFormTypeDropdownOpen(open);
-                          }
-                        }}
-                      >
-                        <DropdownMenuTrigger asChild>
-                          <button
-                            type="button"
-                            disabled={formLoading || !!editingSyllabus}
-                            className="w-full px-4 border border-slate-200 rounded-xl text-sm bg-white hover:bg-slate-50/50 hover:border-purple-300 focus:outline-none focus:ring-4 focus:ring-purple-50 focus:border-primary transition-all duration-200 font-semibold text-slate-700 flex justify-between items-center h-11 shadow-sm disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-100 disabled:pointer-events-none cursor-pointer"
-                          >
-                            <span className="flex items-center gap-2">
-                              <Book className="size-4 text-primary" />
-                              {TYPE_LABELS[formType] || formType}
-                            </span>
-                            <ChevronDown
-                              className={`size-4 text-slate-400 transition-transform duration-300 ${isFormTypeDropdownOpen ? "rotate-180" : ""}`}
-                            />
-                          </button>
-                        </DropdownMenuTrigger>
-
-                        <DropdownMenuContent
-                          align="start"
-                          onWheel={(e) => {
-                            e.stopPropagation();
-                            if (
-                              e.currentTarget.scrollHeight >
-                              e.currentTarget.clientHeight
-                            ) {
-                              e.currentTarget.scrollTop += e.deltaY;
-                            }
-                          }}
-                          className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-[200px] bg-white border border-slate-200 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[10060] max-h-[260px] overflow-y-auto overscroll-contain scrollbar-thin scrollbar-thumb-purple-200 hover:scrollbar-thumb-purple-300"
-                        >
-                          {formActiveTypes.map((type) => {
-                            const isSelected = formType === type;
-                            return (
-                              <DropdownMenuItem
-                                key={type}
-                                onSelect={() => handleFormTypeChange(type)}
-                                className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-primary hover:bg-slate-50/80 group ${
-                                  isSelected
-                                    ? "bg-purple-50 text-primary"
-                                    : "text-slate-700"
-                                }`}
-                              >
-                                <span>{TYPE_LABELS[type] || type}</span>
-                                {isSelected && (
-                                  <span className="size-1.5 rounded-full bg-primary" />
-                                )}
-                              </DropdownMenuItem>
-                            );
-                          })}
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-
-                    {/* Level Selection */}
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                        <GraduationCap className="size-3.5 text-primary" />
-                        <span>শিক্ষার স্তর (Level)</span>
-                      </label>
-                      <DropdownMenu
-                        modal={false}
-                        open={isFormLevelDropdownOpen}
-                        onOpenChange={(open) => {
-                          if (!formLoading && !editingSyllabus) {
-                            setIsFormLevelDropdownOpen(open);
-                          }
-                        }}
-                      >
-                        <DropdownMenuTrigger asChild>
-                          <button
-                            type="button"
-                            disabled={formLoading || !!editingSyllabus}
-                            className="w-full px-4 border border-slate-200 rounded-xl text-sm bg-white hover:bg-slate-50/50 hover:border-purple-300 focus:outline-none focus:ring-4 focus:ring-purple-50 focus:border-primary transition-all duration-200 font-semibold text-slate-700 flex justify-between items-center h-11 shadow-sm disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-100 disabled:pointer-events-none cursor-pointer"
-                          >
-                            <span className="flex items-center gap-2">
-                              <Book className="size-4 text-primary" />
-                              {LEVEL_LABELS[formLevel] || formLevel}
-                            </span>
-                            <ChevronDown
-                              className={`size-4 text-slate-400 transition-transform duration-300 ${isFormLevelDropdownOpen ? "rotate-180" : ""}`}
-                            />
-                          </button>
-                        </DropdownMenuTrigger>
-
-                        <DropdownMenuContent
-                          align="start"
-                          onWheel={(e) => {
-                            e.stopPropagation();
-                            if (
-                              e.currentTarget.scrollHeight >
-                              e.currentTarget.clientHeight
-                            ) {
-                              e.currentTarget.scrollTop += e.deltaY;
-                            }
-                          }}
-                          className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-[200px] bg-white border border-slate-200 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[10060] max-h-[260px] overflow-y-auto overscroll-contain scrollbar-thin scrollbar-thumb-purple-200 hover:scrollbar-thumb-purple-300"
-                        >
-                          {formActiveLevels.map((level) => {
-                            const isSelected = formLevel === level;
-                            return (
-                              <DropdownMenuItem
-                                key={level}
-                                onSelect={() => handleFormLevelChange(level)}
-                                className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-primary hover:bg-slate-50/80 group ${
-                                  isSelected
-                                    ? "bg-purple-50 text-primary"
-                                    : "text-slate-700"
-                                }`}
-                              >
-                                <span>{LEVEL_LABELS[level] || level}</span>
-                                {isSelected && (
-                                  <span className="size-1.5 rounded-full bg-primary" />
-                                )}
-                              </DropdownMenuItem>
-                            );
-                          })}
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-
-                    {/* Class Selection */}
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                        <Tag className="size-3.5 text-primary" />
-                        <span>শ্রেণী নির্বাচন (Class)</span>
-                      </label>
-                      <DropdownMenu
-                        modal={false}
-                        open={isFormClassDropdownOpen}
-                        onOpenChange={(open) => {
-                          if (!formLoading && !editingSyllabus) {
-                            setIsFormClassDropdownOpen(open);
-                          }
-                        }}
-                      >
-                        <DropdownMenuTrigger asChild>
-                          <button
-                            type="button"
-                            disabled={formLoading || !!editingSyllabus}
-                            className="w-full px-4 border border-slate-200 rounded-xl text-sm bg-white hover:bg-slate-50/50 hover:border-purple-300 focus:outline-none focus:ring-4 focus:ring-purple-50 focus:border-primary transition-all duration-200 font-semibold text-slate-700 flex justify-between items-center h-11 shadow-sm disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-100 disabled:pointer-events-none cursor-pointer"
-                          >
-                            <span className="flex items-center gap-2">
-                              <Book className="size-4 text-primary" />
-                              {formActiveClasses.find(
-                                (c) => c.value === formClass,
-                              )?.label || formClass}
-                            </span>
-                            <ChevronDown
-                              className={`size-4 text-slate-400 transition-transform duration-300 ${isFormClassDropdownOpen ? "rotate-180" : ""}`}
-                            />
-                          </button>
-                        </DropdownMenuTrigger>
-
-                        <DropdownMenuContent
-                          align="start"
-                          onWheel={(e) => {
-                            e.stopPropagation();
-                            if (
-                              e.currentTarget.scrollHeight >
-                              e.currentTarget.clientHeight
-                            ) {
-                              e.currentTarget.scrollTop += e.deltaY;
-                            }
-                          }}
-                          className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-[200px] bg-white border border-slate-200 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[10060] max-h-[260px] overflow-y-auto overscroll-contain scrollbar-thin scrollbar-thumb-purple-200 hover:scrollbar-thumb-purple-300"
-                        >
-                          {formActiveClasses.map((cls) => {
-                            const isSelected = formClass === cls.value;
-                            return (
-                              <DropdownMenuItem
-                                key={cls.value}
-                                onSelect={() => setFormClass(cls.value)}
-                                className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-primary hover:bg-slate-50/80 group ${
-                                  isSelected
-                                    ? "bg-purple-50 text-primary"
-                                    : "text-slate-700"
-                                }`}
-                              >
-                                <span>{cls.label}</span>
-                                {isSelected && (
-                                  <span className="size-1.5 rounded-full bg-primary" />
-                                )}
-                              </DropdownMenuItem>
-                            );
-                          })}
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-
-                    {/* Version Selection */}
-                    <div className="space-y-2">
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                        <Globe className="size-3.5 text-primary" />
-                        <span>
-                          ভার্সন (Version){" "}
-                          <span className="text-primary">*</span>
-                        </span>
-                      </label>
-                      <div className="flex flex-wrap gap-2">
-                        {[
-                          { value: "Bangla", label: "বাংলা" },
-                          { value: "English", label: "ইংরেজি" },
-                          { value: "Madrasah", label: "মাদ্রাসা" },
-                        ]
-                          .filter((ver) => {
-                            if (
-                              config?.versions &&
-                              !config.versions.includes(ver.value)
-                            ) {
-                              return false;
-                            }
-                            if (formType === "Madrasah") {
-                              return ver.value === "Madrasah";
-                            } else {
-                              return ver.value !== "Madrasah";
-                            }
-                          })
-                          .map((ver) => {
-                            const isSelected = formVersion === ver.value;
-                            return (
-                              <label
-                                key={ver.value}
-                                className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-semibold select-none transition-all duration-200 h-11 ${
-                                  editingSyllabus
-                                    ? "pointer-events-none"
-                                    : "cursor-pointer"
-                                } ${
-                                  isSelected
-                                    ? "bg-primary border-primary text-white shadow-md shadow-purple-200"
-                                    : "bg-white border-slate-200 text-slate-600 hover:border-purple-300 hover:text-primary"
-                                } ${
-                                  editingSyllabus && !isSelected
-                                    ? "opacity-50"
-                                    : ""
-                                }`}
-                              >
-                                <input
-                                  type="radio"
-                                  name="formVersion"
-                                  checked={isSelected}
-                                  onChange={() => setFormVersion(ver.value)}
-                                  disabled={formLoading || !!editingSyllabus}
-                                  className="sr-only"
-                                />
-                                {ver.label}
-                              </label>
-                            );
-                          })}
-                      </div>
-                    </div>
-
-                    {/* Subject Selection Dropdown */}
-                    <div className="space-y-2 sm:col-span-2">
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-                        <BookOpen className="size-3.5 text-primary" />
-                        <span>বিষয় নির্বাচন (Subject)</span>
-                      </label>
-                      <DropdownMenu
-                        modal={false}
-                        open={isFormSubjectDropdownOpen}
-                        onOpenChange={(open) => {
-                          if (!formLoading && !editingSyllabus) {
-                            setIsFormSubjectDropdownOpen(open);
-                          }
-                        }}
-                      >
-                        <DropdownMenuTrigger asChild>
-                          <button
-                            type="button"
-                            disabled={
-                              formLoading ||
-                              !!editingSyllabus ||
-                              subjectsLoading
-                            }
-                            className="w-full px-4 border border-slate-200 rounded-xl text-sm bg-white hover:bg-slate-50/50 hover:border-purple-300 focus:outline-none focus:ring-4 focus:ring-purple-50 focus:border-primary transition-all duration-200 font-semibold text-slate-700 flex justify-between items-center h-11 shadow-sm disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-100 disabled:pointer-events-none cursor-pointer text-left"
-                          >
-                            <span className="flex items-center gap-2">
-                              <BookOpen className="size-4 text-primary" />
-                              {subjectsLoading ? (
-                                <span className="flex items-center gap-1.5">
-                                  <Loader2 className="size-3 animate-spin text-primary" />{" "}
-                                  লোড হচ্ছে...
-                                </span>
-                              ) : formSubject ? (
-                                formSubject
-                              ) : (
-                                "বিষয় নির্বাচন করুন"
-                              )}
-                            </span>
-                            <ChevronDown
-                              className={`size-4 text-slate-400 transition-transform duration-300 ${isFormSubjectDropdownOpen ? "rotate-180" : ""}`}
-                            />
-                          </button>
-                        </DropdownMenuTrigger>
-
-                        <DropdownMenuContent
-                          align="start"
-                          onWheel={(e) => {
-                            e.stopPropagation();
-                            if (
-                              e.currentTarget.scrollHeight >
-                              e.currentTarget.clientHeight
-                            ) {
-                              e.currentTarget.scrollTop += e.deltaY;
-                            }
-                          }}
-                          className="w-[var(--radix-dropdown-menu-trigger-width)] min-w-[220px] bg-white border border-slate-200 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[10060] max-h-[260px] overflow-y-auto overscroll-contain scrollbar-thin scrollbar-thumb-purple-200 hover:scrollbar-thumb-purple-300"
-                        >
-                          {formSubjects.length === 0 ? (
-                            <p className="text-xs text-slate-400 italic text-center py-2.5">
-                              কোনো বিষয় পাওয়া যায়নি। প্রথমে সাবজেক্ট সেটআপ করুন।
-                            </p>
-                          ) : (
-                            formSubjects.map((sub) => {
-                              const isSelected = formSubjectId === sub._id;
-                              return (
-                                <DropdownMenuItem
-                                  key={sub._id}
-                                  onSelect={() => {
-                                    setFormSubject(sub.subjectName);
-                                    setFormSubjectId(sub._id);
-                                    setFormSubjectCode(sub.subjectCode);
-                                    setFormGroup(sub.group || "General");
-                                    if (sub.years && sub.years.length > 0) {
-                                      setFormYears(sub.years);
-                                    }
-                                  }}
-                                  className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-primary hover:bg-slate-50/80 group ${
-                                    isSelected
-                                      ? "bg-purple-50 text-primary"
-                                      : "text-slate-700"
-                                  }`}
-                                >
-                                  <span>{sub.subjectName}</span>
-                                  {isSelected && (
-                                    <span className="size-1.5 rounded-full bg-primary" />
-                                  )}
-                                </DropdownMenuItem>
-                              );
-                            })
-                          )}
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
+            <div className="px-6 py-5 space-y-5 overflow-y-auto overscroll-contain flex-1 min-h-0">
+              {/* Native select cascading controls for smooth mobile UX */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                {/* Type Selection */}
+                <div className="space-y-2">
+                  <label
+                    htmlFor="syllabus-form-type"
+                    className="text-xs font-medium text-slate-600 flex items-center gap-1.5"
+                  >
+                    <School className="size-3.5 text-primary" />
+                    <span>প্রতিষ্ঠান এর ধরণ (Type)</span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="syllabus-form-type"
+                      value={formType}
+                      onChange={(e) => handleFormTypeChange(e.target.value)}
+                      disabled={formLoading || !!editingSyllabus}
+                      className="w-full h-11 pl-3.5 pr-9 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-primary font-normal text-slate-700 disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-100 disabled:cursor-not-allowed appearance-none cursor-pointer"
+                    >
+                      {activeTypes.map((type) => (
+                        <option key={type} value={type}>
+                          {TYPE_LABELS[type] || type}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="size-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
                   </div>
-                );
-              })()}
+                </div>
+
+                {/* Level Selection */}
+                <div className="space-y-2">
+                  <label
+                    htmlFor="syllabus-form-level"
+                    className="text-xs font-medium text-slate-600 flex items-center gap-1.5"
+                  >
+                    <GraduationCap className="size-3.5 text-primary" />
+                    <span>শিক্ষার স্তর (Level)</span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="syllabus-form-level"
+                      value={formLevel}
+                      onChange={(e) => handleFormLevelChange(e.target.value)}
+                      disabled={formLoading || !!editingSyllabus}
+                      className="w-full h-11 pl-3.5 pr-9 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-primary font-normal text-slate-700 disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-100 disabled:cursor-not-allowed appearance-none cursor-pointer"
+                    >
+                      {formActiveLevels.map((level) => (
+                        <option key={level} value={level}>
+                          {LEVEL_LABELS[level] || level}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="size-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+                  </div>
+                </div>
+
+                {/* Class Selection */}
+                <div className="space-y-2">
+                  <label
+                    htmlFor="syllabus-form-class"
+                    className="text-xs font-medium text-slate-600 flex items-center gap-1.5"
+                  >
+                    <Tag className="size-3.5 text-primary" />
+                    <span>শ্রেণী নির্বাচন (Class)</span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="syllabus-form-class"
+                      value={formClass}
+                      onChange={(e) => setFormClass(e.target.value)}
+                      disabled={formLoading || !!editingSyllabus}
+                      className="w-full h-11 pl-3.5 pr-9 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-primary font-normal text-slate-700 disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-100 disabled:cursor-not-allowed appearance-none cursor-pointer"
+                    >
+                      {formActiveClasses.map((cls) => (
+                        <option key={cls.value} value={cls.value}>
+                          {cls.label}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="size-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+                  </div>
+                </div>
+
+                {/* Version Selection */}
+                <div className="space-y-2">
+                  <label className="text-xs font-medium text-slate-600 flex items-center gap-1.5">
+                    <Globe className="size-3.5 text-primary" />
+                    <span>
+                      ভার্সন (Version) <span className="text-primary">*</span>
+                    </span>
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { value: "Bangla", label: "বাংলা" },
+                      { value: "English", label: "ইংরেজি" },
+                      { value: "Madrasah", label: "মাদ্রাসা" },
+                    ]
+                      .filter((ver) => {
+                        if (
+                          config?.versions &&
+                          !config.versions.includes(ver.value)
+                        ) {
+                          return false;
+                        }
+                        if (formType === "Madrasah") {
+                          return ver.value === "Madrasah";
+                        }
+                        return ver.value !== "Madrasah";
+                      })
+                      .map((ver) => {
+                        const isSelected = formVersion === ver.value;
+                        return (
+                          <label
+                            key={ver.value}
+                            className={`flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border text-xs font-normal select-none h-11 ${
+                              editingSyllabus
+                                ? "pointer-events-none"
+                                : "cursor-pointer"
+                            } ${
+                              isSelected
+                                ? "bg-primary border-primary text-white shadow-xs"
+                                : "bg-white border-slate-200 text-slate-600 hover:border-purple-300 hover:text-primary"
+                            } ${
+                              editingSyllabus && !isSelected ? "opacity-50" : ""
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="formVersion"
+                              checked={isSelected}
+                              onChange={() => setFormVersion(ver.value)}
+                              disabled={formLoading || !!editingSyllabus}
+                              className="sr-only"
+                            />
+                            {ver.label}
+                          </label>
+                        );
+                      })}
+                  </div>
+                </div>
+
+                {/* Subject Selection (Native Select for zero mobile scroll lag) */}
+                <div className="space-y-2 sm:col-span-2">
+                  <label
+                    htmlFor="syllabus-form-subject"
+                    className="text-xs font-medium text-slate-600 flex items-center gap-1.5"
+                  >
+                    <BookOpen className="size-3.5 text-primary" />
+                    <span>বিষয় নির্বাচন (Subject)</span>
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="syllabus-form-subject"
+                      value={formSubjectId || ""}
+                      onChange={handleSubjectSelectChange}
+                      disabled={
+                        formLoading || !!editingSyllabus || subjectsLoading
+                      }
+                      className="w-full h-11 pl-3.5 pr-9 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-primary font-normal text-slate-700 disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-100 disabled:cursor-not-allowed appearance-none cursor-pointer"
+                    >
+                      {subjectsLoading ? (
+                        <option value="">লোড হচ্ছে...</option>
+                      ) : editingSyllabus ? (
+                        <option value={formSubjectId || ""}>
+                          {formSubject}
+                        </option>
+                      ) : formSubjects.length === 0 ? (
+                        <option value="">
+                          কোনো বিষয় পাওয়া যায়নি। প্রথমে সাবজেক্ট সেটআপ করুন।
+                        </option>
+                      ) : (
+                        <>
+                          <option value="">বিষয় নির্বাচন করুন</option>
+                          {formSubjects.map((sub) => (
+                            <option key={sub._id} value={sub._id}>
+                              {sub.subjectName}
+                            </option>
+                          ))}
+                        </>
+                      )}
+                    </select>
+                    {subjectsLoading ? (
+                      <Loader2 className="size-4 text-primary animate-spin pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+                    ) : (
+                      <ChevronDown className="size-4 text-slate-400 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+                    )}
+                  </div>
+                </div>
+              </div>
 
               {/* Selected Subject info preview */}
               {formSubject && (
@@ -919,134 +741,30 @@ export default function SyllabusManagement() {
                     <ListOrdered className="size-5 text-primary" />
                     <span>অধ্যায় ও টপিকসমূহ</span>
                   </h4>
-                  <RippleButton
+                  <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     onClick={handleAddChapterField}
                     disabled={formLoading}
-                    className="flex items-center gap-2 text-primary hover:bg-purple-50 active:scale-95 rounded-xl border border-purple-200 hover:border-purple-400 transition-all py-2 px-3.5 text-xs font-semibold shadow-sm cursor-pointer"
+                    className="flex items-center gap-2 text-primary hover:bg-purple-50 rounded-xl border border-purple-200 hover:border-purple-400 py-2 px-3.5 text-xs font-normal cursor-pointer"
                   >
                     <Plus className="size-4" />
                     <span>অধ্যায় যোগ করুন</span>
-                    <RippleButtonRipples color="rgba(144, 14, 176, 0.12)" />
-                  </RippleButton>
+                  </Button>
                 </div>
 
-                <div className="space-y-5 max-h-[38vh] overflow-y-auto pr-1">
+                {/* Single scroll container (no nested max-h overflow-y-auto trap) */}
+                <div className="space-y-4">
                   {formChapters.map((chap, index) => (
-                    <div
-                      key={index}
-                      className="p-5 rounded-2xl border border-slate-200 border-l-4 border-l-primary bg-slate-50/50 hover:bg-white hover:border-purple-200 hover:shadow-md transition-all duration-300 space-y-4 relative group shadow-sm"
-                    >
-                      {/* Chapter Header Bar */}
-                      <div className="flex justify-between items-center border-b border-slate-200/60 pb-2.5">
-                        <div className="flex items-center gap-2">
-                          <span className="inline-flex items-center justify-center rounded-full px-1.5 pt-0.5 size-6 bg-purple-100 text-purple-700 font-semibold text-xs">
-                            {chap.chapterNumber}
-                          </span>
-                          <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider">
-                            অধ্যায় বিবরণ
-                          </span>
-                        </div>
-
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => handleRemoveChapterField(index)}
-                          disabled={formLoading}
-                          className="h-8 w-8 text-slate-400 hover:text-red-600 hover:bg-red-50 hover:border-red-200 rounded-xl transition-all duration-200 border border-slate-200 shadow-sm flex items-center justify-center"
-                          title="অধ্যায়টি মুছুন"
-                        >
-                          <Trash2 className="size-4" />
-                        </Button>
-                      </div>
-
-                      <div className="grid grid-cols-12 gap-4">
-                        <div className="col-span-3 sm:col-span-2.5">
-                          <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block mb-1.5">
-                            অধ্যায় নং
-                          </label>
-                          <Input
-                            required
-                            type="number"
-                            value={chap.chapterNumber}
-                            onChange={(e) =>
-                              handleChapterFieldChange(
-                                index,
-                                "chapterNumber",
-                                e.target.value,
-                              )
-                            }
-                            disabled={formLoading}
-                            className="text-center rounded-xl border border-slate-200 h-10 focus-visible:ring-purple-100 focus-visible:border-primary font-semibold text-slate-700 bg-white hover:border-slate-300 shadow-sm focus:bg-white"
-                          />
-                        </div>
-                        <div className="col-span-9 sm:col-span-9.5">
-                          <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block mb-1.5">
-                            অধ্যায়ের নাম (Chapter Name)
-                          </label>
-                          <Input
-                            required
-                            placeholder="যেমন: বাস্তব সংখ্যা বা প্রথম অধ্যায়"
-                            value={chap.chapterName}
-                            onChange={(e) =>
-                              handleChapterFieldChange(
-                                index,
-                                "chapterName",
-                                e.target.value,
-                              )
-                            }
-                            disabled={formLoading}
-                            className="rounded-xl border border-slate-200 h-10 px-4 focus-visible:ring-purple-100 focus-visible:border-primary font-semibold text-slate-700 bg-white hover:border-slate-300 shadow-sm focus:bg-white"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
-                          টপিকসমূহ (Topics - সেমিকোলন ; দিয়ে আলাদা করুন)
-                        </label>
-                        <textarea
-                          rows={2}
-                          placeholder="যেমন: সংখ্যার তুলনা; ক্রমবাচক সংখ্যা; ভগ্নাংশ"
-                          value={chap.topicsString}
-                          onChange={(e) =>
-                            handleChapterFieldChange(
-                              index,
-                              "topicsString",
-                              e.target.value,
-                            )
-                          }
-                          disabled={formLoading}
-                          className="w-full border border-slate-200 rounded-xl text-sm p-3 focus:outline-none focus:ring-4 focus:ring-purple-50 focus:border-primary font-semibold text-slate-700 placeholder-slate-400 hover:border-slate-300 transition-all resize-none bg-white shadow-sm"
-                        />
-
-                        {/* Real-time Tags Preview */}
-                        {chap.topicsString && (
-                          <div className="space-y-1.5 pt-2 border-t border-slate-200/40 mt-1">
-                            <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
-                              টপিক ট্যাগ প্রিভিউ:
-                            </span>
-                            <div className="flex flex-wrap gap-1.5">
-                              {chap.topicsString.split(";").map((t, ti) => {
-                                const trimmed = t.trim();
-                                if (!trimmed) return null;
-                                return (
-                                  <span
-                                    key={ti}
-                                    className="inline-flex items-center gap-1 bg-purple-50 text-purple-700 font-semibold text-xs px-2.5 py-1 rounded-lg border border-purple-100 transition-all duration-200 cursor-default shadow-sm"
-                                  >
-                                    #{trimmed}
-                                  </span>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
+                    <SyllabusChapterRow
+                      key={chap._localKey || index}
+                      chapter={chap}
+                      index={index}
+                      disabled={formLoading}
+                      onFieldChange={handleChapterFieldChange}
+                      onRemove={handleRemoveChapterField}
+                    />
                   ))}
                 </div>
               </div>
@@ -1085,7 +803,7 @@ export default function SyllabusManagement() {
         <AlertDialogPopup>
           <AlertDialogHeader>
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 mb-3">
-              <Trash2 className="h-6 w-6 text-red-600 animate-bounce" />
+              <Trash2 className="h-6 w-6 text-red-600" />
             </div>
             <AlertDialogTitle className="text-center font-semibold text-slate-900 text-base">
               আপনি কি নিশ্চিত?

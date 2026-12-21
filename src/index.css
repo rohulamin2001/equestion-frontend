@@ -749,29 +749,19 @@
 
 @layer utilities {
   .bg-glass {
-    background: var(--glass-bg) !important;
-    backdrop-filter: blur(var(--glass-blur)) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%) !important;
+    background: #ffffff !important;
     border: 1px solid var(--glass-border) !important;
     box-shadow: var(--glass-shadow) !important;
   }
 
   .bg-glass-elevated {
-    background: var(--glass-bg-elevated) !important;
-    backdrop-filter: blur(var(--glass-blur-elevated)) saturate(190%) !important;
-    -webkit-backdrop-filter: blur(var(--glass-blur-elevated)) saturate(190%) !important;
+    background: #ffffff !important;
     border: 1px solid var(--glass-border-elevated) !important;
     box-shadow: var(--glass-shadow-elevated) !important;
   }
 
   .bg-glass-sidebar {
-    background: color-mix(
-      in srgb,
-      var(--primary-foreground) 32%,
-      transparent
-    ) !important;
-    backdrop-filter: blur(40px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(40px) saturate(160%) !important;
+    background: #f8fafc !important;
     border-right: 1px solid var(--glass-border) !important;
   }
 

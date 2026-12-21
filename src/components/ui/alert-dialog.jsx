@@ -40,12 +40,12 @@ const AlertDialogPortal = ({ children, ...props }) => {
 const AlertDialogOverlay = React.forwardRef(({ className, ...props }, ref) => (
   <AlertDialogPrimitive.Overlay asChild ref={ref}>
     <motion.div
-      initial={{ opacity: 0, filter: 'blur(4px)' }}
-      animate={{ opacity: 1, filter: 'blur(0px)' }}
-      exit={{ opacity: 0, filter: 'blur(4px)' }}
-      transition={{ duration: 0.12, ease: 'easeInOut' }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.12, ease: "easeOut" }}
       className={cn(
-        "fixed inset-0 z-50 bg-black/40 backdrop-blur-sm",
+        "fixed inset-0 z-50 bg-black/45",
         className,
       )}
       {...props}
@@ -60,31 +60,31 @@ const AlertDialogPopup = React.forwardRef(
       className,
       children,
       from = "top",
-      transition = { type: "spring", stiffness: 300, damping: 28 },
+      transition = { duration: 0.15, ease: "easeOut" },
       ...props
     },
     ref,
   ) => {
     const animationVariants = {
       top: {
-        initial: { opacity: 0, y: -24, scale: 0.95, filter: 'blur(4px)' },
-        animate: { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' },
-        exit: { opacity: 0, y: -24, scale: 0.95, filter: 'blur(4px)' },
+        initial: { opacity: 0, y: -12, scale: 0.98 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        exit: { opacity: 0, y: -12, scale: 0.98 },
       },
       bottom: {
-        initial: { opacity: 0, y: 24, scale: 0.95, filter: 'blur(4px)' },
-        animate: { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' },
-        exit: { opacity: 0, y: 24, scale: 0.95, filter: 'blur(4px)' },
+        initial: { opacity: 0, y: 12, scale: 0.98 },
+        animate: { opacity: 1, y: 0, scale: 1 },
+        exit: { opacity: 0, y: 12, scale: 0.98 },
       },
       left: {
-        initial: { opacity: 0, x: -24, scale: 0.95, filter: 'blur(4px)' },
-        animate: { opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' },
-        exit: { opacity: 0, x: -24, scale: 0.95, filter: 'blur(4px)' },
+        initial: { opacity: 0, x: -12, scale: 0.98 },
+        animate: { opacity: 1, x: 0, scale: 1 },
+        exit: { opacity: 0, x: -12, scale: 0.98 },
       },
       right: {
-        initial: { opacity: 0, x: 24, scale: 0.95, filter: 'blur(4px)' },
-        animate: { opacity: 1, x: 0, scale: 1, filter: 'blur(0px)' },
-        exit: { opacity: 0, x: 24, scale: 0.95, filter: 'blur(4px)' },
+        initial: { opacity: 0, x: 12, scale: 0.98 },
+        animate: { opacity: 1, x: 0, scale: 1 },
+        exit: { opacity: 0, x: 12, scale: 0.98 },
       },
     };
 
@@ -105,7 +105,7 @@ const AlertDialogPopup = React.forwardRef(
               exit={directionVariants.exit}
               transition={transition}
               className={cn(
-                "relative w-full max-w-md rounded-2xl border border-slate-200/50 bg-glass-elevated backdrop-blur-xl p-6 shadow-2xl focus:outline-none overflow-visible",
+                "relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl focus:outline-none overflow-visible",
                 className,
               )}
               {...props}

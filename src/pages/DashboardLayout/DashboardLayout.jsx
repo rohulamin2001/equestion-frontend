@@ -99,21 +99,11 @@ export default function DashboardLayout() {
           {userProfile && role === "Subscriber" && !userProfile.isOnboarded && (
             <OnboardingModal />
           )}
-          {/* Ambient Glowing Background Orbs */}
-          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden print:hidden">
-            {/* Top-Left Orb: Royal Purple */}
-            <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-[#4F46E5]/[0.06] blur-[120px]" />
-            {/* Top-Right Orb: Violet */}
-            <div className="absolute top-[-5%] right-[-5%] w-[500px] h-[500px] rounded-full bg-[#8B5CF6]/[0.04] blur-[100px]" />
-            {/* Bottom-Center Orb: Accent Orange */}
-            <div className="absolute bottom-[-10%] left-[30%] w-[400px] h-[400px] rounded-full bg-[#F97316]/[0.02] blur-[80px]" />
-          </div>
-
           <RadixSidebar className="relative z-10 print:hidden" />
           <SidebarInset className="flex-1 flex flex-col min-w-0 bg-transparent relative z-10 print:block print:overflow-visible">
             <ImpersonationBanner />
-            {/* Top Header - Saturated Light Glass Layer */}
-            <header className="flex h-16 shrink-0 items-center justify-between border-b border-black/[0.05] bg-white/[0.40] backdrop-blur-[20px] saturate-[180%] px-6 sticky top-0 z-50 transition-[width,height] ease-linear print:hidden">
+            {/* Top Header */}
+            <header className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200/70 bg-white px-6 sticky top-0 z-50 transition-[width,height] ease-linear print:hidden">
               <div className="flex items-center gap-2">
                 <SidebarTrigger className="lg:hidden -ml-1 text-slate-500 hover:text-slate-800" />
                 <Separator

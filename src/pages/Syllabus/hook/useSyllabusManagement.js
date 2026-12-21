@@ -3,8 +3,18 @@ import { useUserContext } from "@/context/UserContext";
 import { useAcademicConfig } from "@/hooks/useAcademicConfig";
 import apiClient from "@/lib/apiClient";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { toast } from "sonner";
+
+let chapterKeySeq = 1;
+const createChapterKey = () => `ch-${chapterKeySeq++}`;
+
+const createEmptyChapter = (chapterNumber = 1) => ({
+  _localKey: createChapterKey(),
+  chapterNumber,
+  chapterName: "",
+  topicsString: "",
+});
 
 export function useSyllabusManagement() {
   const { role: userRole } = useUserContext();
@@ -118,8 +128,8 @@ export function useSyllabusManagement() {
     }
   };
 
-  const [formChapters, setFormChapters] = useState([
-    { chapterNumber: 1, chapterName: "", topicsString: "" },
+  const [formChapters, setFormChapters] = useState(() => [
+    createEmptyChapter(1),
   ]);
 
   const setFormType = (val) => {
@@ -288,7 +298,7 @@ export function useSyllabusManagement() {
     } else {
       setUserFormVersion(null);
     }
-    setFormChapters([{ chapterNumber: 1, chapterName: "", topicsString: "" }]);
+    setFormChapters([createEmptyChapter(1)]);
     setEditingSyllabus(null);
   };
 
@@ -316,53 +326,42 @@ export function useSyllabusManagement() {
     setUserFormVersion(syllabus.version || "Bangla");
 
     // Map chapters to include topicsString (semicolon-separated list so commas inside topics stay intact)
-    const mappedChapters = syllabus.chapters.map((c) => ({
+    const mappedChapters = (syllabus.chapters || []).map((c) => ({
+      _localKey: c._id ? String(c._id) : createChapterKey(),
       chapterNumber: c.chapterNumber,
       chapterName: c.chapterName,
       topicsString: c.topics ? c.topics.join("; ") : "",
     }));
     setFormChapters(
-      mappedChapters.length > 0
-        ? mappedChapters
-        : [{ chapterNumber: 1, chapterName: "", topicsString: "" }],
+      mappedChapters.length > 0 ? mappedChapters : [createEmptyChapter(1)],
     );
     setIsModalOpen(true);
   };
 
-  // Dynamic form handlers for chapters
-  const handleAddChapterField = () => {
-    const nextNum = formChapters.length + 1;
-    setFormChapters([
-      ...formChapters,
-      { chapterNumber: nextNum, chapterName: "", topicsString: "" },
-    ]);
-  };
+  // Dynamic form handlers for chapters (stable references for React.memo rows)
+  const handleAddChapterField = useCallback(() => {
+    setFormChapters((prev) => [...prev, createEmptyChapter(prev.length + 1)]);
+  }, []);
 
-  const handleRemoveChapterField = (index) => {
-    if (formChapters.length === 1) {
-      setFormChapters([
-        { chapterNumber: 1, chapterName: "", topicsString: "" },
-      ]);
-      return;
-    }
-    const updated = formChapters
-      .filter((_, i) => i !== index)
-      .map((c, i) => ({
-        ...c,
-        chapterNumber: i + 1, // Re-index chapter numbers
-      }));
-    setFormChapters(updated);
-  };
-
-  const handleChapterFieldChange = (index, field, value) => {
-    const updated = formChapters.map((c, i) => {
-      if (i === index) {
-        return { ...c, [field]: value };
+  const handleRemoveChapterField = useCallback((index) => {
+    setFormChapters((prev) => {
+      if (prev.length === 1) {
+        return [createEmptyChapter(1)];
       }
-      return c;
+      return prev
+        .filter((_, i) => i !== index)
+        .map((c, i) => ({
+          ...c,
+          chapterNumber: i + 1, // Re-index chapter numbers
+        }));
     });
-    setFormChapters(updated);
-  };
+  }, []);
+
+  const handleChapterFieldChange = useCallback((index, field, value) => {
+    setFormChapters((prev) =>
+      prev.map((c, i) => (i === index ? { ...c, [field]: value } : c)),
+    );
+  }, []);
 
   // Handle submit form (Add or Edit)
   const handleSubmit = async (e) => {
