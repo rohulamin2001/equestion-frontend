@@ -8,6 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -528,62 +529,23 @@ export default function AdminAffiliates() {
             </div>
 
             <div className="flex items-center gap-2 w-full sm:w-auto">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    className="inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 transition-all shadow-sm cursor-pointer min-w-[170px] group"
-                  >
-                    <span className="flex items-center gap-2">
-                      <span
-                        className={`size-2 rounded-full ${
-                          STATUS_FILTER_OPTIONS.find(
-                            (o) => o.value === statusFilter,
-                          )?.dot || "bg-slate-400"
-                        }`}
-                      />
-                      <span>
-                        {STATUS_FILTER_OPTIONS.find(
-                          (o) => o.value === statusFilter,
-                        )?.label || "সকল স্ট্যাটাস"}
-                      </span>
-                    </span>
-                    <ChevronDown className="size-4 text-slate-400 transition-transform duration-200 group-hover:text-slate-600" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="end"
-                  className="w-[190px] bg-white border border-slate-100 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100]"
-                >
-                  {STATUS_FILTER_OPTIONS.map((opt) => {
-                    const isSelected = statusFilter === opt.value;
-                    return (
-                      <DropdownMenuItem
-                        key={opt.value}
-                        onSelect={() => {
-                          setStatusFilter(opt.value);
-                          fetchAffiliates(opt.value);
-                        }}
-                        className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center justify-between cursor-pointer focus:bg-primary/5 focus:text-primary hover:bg-slate-50/80 ${
-                          isSelected
-                            ? "bg-primary/5 text-primary font-bold"
-                            : "text-slate-700"
-                        }`}
-                      >
-                        <span className="flex items-center gap-2">
-                          <span
-                            className={`size-1.5 rounded-full ${opt.dot}`}
-                          />
-                          {opt.label}
-                        </span>
-                        {isSelected && (
-                          <span className="size-1.5 rounded-full bg-primary" />
-                        )}
-                      </DropdownMenuItem>
-                    );
-                  })}
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <NativeSelect
+                aria-label="অ্যাফিলিয়েট স্ট্যাটাস ফিল্টার"
+                value={statusFilter}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setStatusFilter(next);
+                  fetchAffiliates(next);
+                }}
+                wrapperClassName="w-auto min-w-[170px]"
+                className="text-xs sm:text-sm"
+              >
+                {STATUS_FILTER_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </NativeSelect>
 
               <button
                 type="button"

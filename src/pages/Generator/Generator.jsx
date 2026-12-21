@@ -12,12 +12,7 @@ import {
   PencilLine,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../../components/ui/dropdown-menu";
+import { NativeSelect } from "../../components/ui/native-select";
 import { CATEGORIES_MAP, CATEGORY_LABELS } from "../../constants/categories";
 import { ChapterSelectModal } from "./components/ChapterSelectModal";
 import { GeneratorHeader } from "./components/GeneratorHeader";
@@ -199,53 +194,23 @@ export default function Generator({ mode = "manual" }) {
               />
             </div>
 
-            {/* Class Select Dropdown */}
+            {/* Class Select */}
             <div>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    aria-label="শ্রেণি সিলেক্ট করুন"
-                    className="w-full h-10 sm:h-11 px-3.5 sm:px-4 rounded-xl border border-slate-200 text-left text-xs sm:text-sm flex items-center justify-between hover:border-purple-300 focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 transition bg-white/80 cursor-pointer select-none font-normal text-slate-800 shadow-2xs"
-                  >
-                    <span className="flex items-center gap-2.5 min-w-0">
-                      <GraduationCap className="size-4 text-purple-500/80 shrink-0" />
-                      <span
-                        className={
-                          classes.find((cls) => cls.value === selectedClass)
-                            ? "text-slate-800 truncate"
-                            : "text-slate-400 truncate"
-                        }
-                      >
-                        {classes.find((cls) => cls.value === selectedClass)
-                          ?.label || "শ্রেণি সিলেক্ট করুন"}
-                      </span>
-                    </span>
-                    <ChevronDown className="size-4 text-slate-400 shrink-0" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="bg-glass-elevated backdrop-blur-xl border border-slate-200/50 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-60 overflow-y-auto font-sans">
-                  {classes.map((cls) => {
-                    const isSelected = selectedClass === cls.value;
-                    return (
-                      <DropdownMenuItem
-                        key={cls.value}
-                        onSelect={() => setSelectedClass(cls.value)}
-                        className={`w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-purple-700 ${
-                          isSelected
-                            ? "bg-purple-50 text-purple-700"
-                            : "text-slate-700"
-                        }`}
-                      >
-                        <span>{cls.label}</span>
-                        {isSelected && (
-                          <CheckCircle2 className="size-3.5 text-purple-600" />
-                        )}
-                      </DropdownMenuItem>
-                    );
-                  })}
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <NativeSelect
+                aria-label="শ্রেণি সিলেক্ট করুন"
+                leadingIcon={GraduationCap}
+                iconClassName="text-purple-500/80"
+                value={selectedClass || ""}
+                onChange={(e) => setSelectedClass(e.target.value)}
+                className="h-10 sm:h-11 pr-9 text-xs sm:text-sm"
+              >
+                <option value="">শ্রেণি সিলেক্ট করুন</option>
+                {classes.map((cls) => (
+                  <option key={cls.value} value={cls.value}>
+                    {cls.label}
+                  </option>
+                ))}
+              </NativeSelect>
             </div>
 
             {/* ─ Step 2 divider ─ */}
@@ -484,80 +449,38 @@ export default function Generator({ mode = "manual" }) {
               <>
                 {/* Type Select & Total Marks (Manual Mode) */}
                 <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                  {/* Type Dropdown */}
+                  {/* Type Select */}
                   <div>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger
-                        asChild
-                        disabled={activeCategories.length === 0}
-                      >
-                        <button
-                          disabled={activeCategories.length === 0}
-                          type="button"
-                          aria-label="প্রশ্নের টাইপ"
-                          className="w-full h-10 sm:h-11 px-3.5 sm:px-4 border border-slate-200 bg-white/80 hover:border-purple-300 disabled:bg-slate-50 disabled:border-slate-100 disabled:text-slate-300 disabled:cursor-not-allowed focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 transition-all rounded-xl text-xs sm:text-sm font-normal text-slate-800 flex justify-between items-center shadow-2xs cursor-pointer select-none"
-                        >
-                          <span className="flex items-center gap-2 min-w-0">
-                            <FileCheck2
-                              className={`size-4 shrink-0 ${
-                                activeCategories.length === 0
-                                  ? "text-slate-300"
-                                  : "text-purple-500/80"
-                              }`}
-                            />
-                            <span
-                              className={`truncate ${
-                                activeCategories.length === 0 || !questionType
-                                  ? "text-slate-400"
-                                  : "text-slate-800"
-                              }`}
-                            >
-                              {getSelectedTypeLabel()}
-                            </span>
-                          </span>
-                          <ChevronDown className="size-4 text-slate-400 pointer-events-none shrink-0 ml-1" />
-                        </button>
-                      </DropdownMenuTrigger>
-                      {activeCategories.length > 0 && (
-                        <DropdownMenuContent className="bg-glass-elevated backdrop-blur-xl border border-slate-200/50 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] font-sans max-h-52 overflow-y-auto">
-                          {activeCategories.map((catValue) => {
-                            const catObj = CATEGORIES_MAP.find(
-                              (c) => c.value === catValue,
-                            );
-                            const isSelected = questionType === catValue;
-                            return (
-                              <DropdownMenuItem
-                                key={catValue}
-                                onSelect={() => setQuestionType(catValue)}
-                                className={`w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-purple-700 ${
-                                  isSelected
-                                    ? "bg-purple-50 text-purple-700"
-                                    : "text-slate-700"
-                                }`}
-                              >
-                                <span>{catObj ? catObj.label : catValue}</span>
-                                {isSelected && (
-                                  <CheckCircle2 className="size-3.5 text-purple-600" />
-                                )}
-                              </DropdownMenuItem>
-                            );
-                          })}
-                          <DropdownMenuItem
-                            onSelect={() => setQuestionType("Combined")}
-                            className={`w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-purple-700 ${
-                              questionType === "Combined"
-                                ? "bg-purple-50 text-purple-700"
-                                : "text-slate-700"
-                            }`}
-                          >
-                            <span>{getCombinedLabel()}</span>
-                            {questionType === "Combined" && (
-                              <CheckCircle2 className="size-3.5 text-purple-600" />
-                            )}
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
+                    <NativeSelect
+                      aria-label="প্রশ্নের টাইপ"
+                      leadingIcon={FileCheck2}
+                      iconClassName={
+                        activeCategories.length === 0
+                          ? "text-slate-300"
+                          : "text-purple-500/80"
+                      }
+                      disabled={activeCategories.length === 0}
+                      value={questionType || ""}
+                      onChange={(e) => setQuestionType(e.target.value)}
+                      className="h-10 sm:h-11 pr-9 text-xs sm:text-sm"
+                    >
+                      {activeCategories.length === 0 && (
+                        <option value="">{getSelectedTypeLabel()}</option>
                       )}
-                    </DropdownMenu>
+                      {activeCategories.map((catValue) => {
+                        const catObj = CATEGORIES_MAP.find(
+                          (c) => c.value === catValue,
+                        );
+                        return (
+                          <option key={catValue} value={catValue}>
+                            {catObj ? catObj.label : catValue}
+                          </option>
+                        );
+                      })}
+                      {activeCategories.length > 0 && (
+                        <option value="Combined">{getCombinedLabel()}</option>
+                      )}
+                    </NativeSelect>
                   </div>
 
                   {/* Total Marks */}

@@ -1,16 +1,10 @@
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   AlertTriangle,
   Check,
   CheckCircle,
   CheckCircle2,
-  ChevronDown,
   Download,
   Edit3,
   Eye,
@@ -386,58 +380,28 @@ export default function OMRScannerDashboard({
           <label className="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">
             সক্রিয় টোকেন:
           </label>
-          <div className="relative flex-1 max-w-md">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  className="w-full h-10 px-3.5 border border-black/[0.08] dark:border-white/10 bg-white dark:bg-slate-800 hover:border-[#900EB0]/40 focus:outline-none focus:ring-2 focus:ring-[#900EB0]/20 transition-all rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 flex justify-between items-center shadow-xs backdrop-blur-sm cursor-pointer select-none"
-                >
-                  <span className="truncate">
-                    {activeToken
-                      ? `${activeToken.tokenId} - ${activeToken.examTitle} (${activeToken.totalQuestions} প্রশ্ন)`
-                      : "কোনো টোকেন তৈরি নেই"}
-                  </span>
-                  <ChevronDown className="w-4 h-4 text-slate-400 shrink-0 ml-2" />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="start"
-                className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-black/[0.08] dark:border-slate-800 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] min-w-[280px] max-h-60 overflow-y-auto"
-              >
-                {tokens.length === 0 ? (
-                  <div className="p-3 text-xs text-muted-foreground text-center">
-                    কোনো টোকেন তৈরি নেই
-                  </div>
-                ) : (
-                  tokens.map((t) => {
-                    const isSelected = activeTokenId === t.tokenId;
-                    return (
-                      <DropdownMenuItem
-                        key={t._id}
-                        onSelect={() => {
-                          setInternalTokenId(t.tokenId);
-                          if (onTokenChange) onTokenChange(t.tokenId);
-                        }}
-                        className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/10 focus:text-[#900EB0] hover:bg-purple-50/60 dark:hover:bg-slate-800 group ${
-                          isSelected
-                            ? "bg-[#900EB0]/10 text-[#900EB0] font-bold"
-                            : "text-slate-700 dark:text-slate-200"
-                        }`}
-                      >
-                        <span>
-                          {t.tokenId} - {t.examTitle} ({t.totalQuestions}{" "}
-                          প্রশ্ন)
-                        </span>
-                        {isSelected && (
-                          <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                        )}
-                      </DropdownMenuItem>
-                    );
-                  })
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
+          <div className="flex-1 max-w-md">
+            <NativeSelect
+              aria-label="সক্রিয় টোকেন নির্বাচন করুন"
+              value={activeTokenId || ""}
+              disabled={tokens.length === 0}
+              onChange={(e) => {
+                const nextId = e.target.value;
+                setInternalTokenId(nextId);
+                if (onTokenChange) onTokenChange(nextId);
+              }}
+              className="text-xs dark:border-white/10 dark:bg-slate-800 dark:text-slate-200 [&>option]:bg-white [&>option]:text-slate-800 dark:[&>option]:bg-slate-900 dark:[&>option]:text-slate-100"
+            >
+              {tokens.length === 0 ? (
+                <option value="">কোনো টোকেন তৈরি নেই</option>
+              ) : (
+                tokens.map((t) => (
+                  <option key={t._id} value={t.tokenId}>
+                    {t.tokenId} - {t.examTitle} ({t.totalQuestions} প্রশ্ন)
+                  </option>
+                ))
+              )}
+            </NativeSelect>
           </div>
         </div>
 

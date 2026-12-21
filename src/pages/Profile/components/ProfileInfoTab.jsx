@@ -1,6 +1,5 @@
 import {
   Camera,
-  ChevronDown,
   Globe,
   GraduationCap,
   Loader2,
@@ -9,12 +8,7 @@ import {
   Save,
 } from "lucide-react";
 import BdAddressSelect from "../../../components/BdAddressSelect";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "../../../components/ui/dropdown-menu";
+import { NativeSelect } from "../../../components/ui/native-select";
 
 export default function ProfileInfoTab({ profile }) {
   const {
@@ -223,58 +217,29 @@ export default function ProfileInfoTab({ profile }) {
                 <label className="text-xs font-semibold text-slate-600">
                   পদবি (Designation)
                 </label>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <button
-                      type="button"
-                      className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-[var(--purple-600)] transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none"
-                    >
-                      <span>{designation || "পদবি নির্বাচন করুন"}</span>
-                      <ChevronDown className="size-3.5 text-slate-400" />
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)]">
-                    <DropdownMenuItem
-                      onSelect={() => setDesignation("")}
-                      className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-[var(--purple-700)] hover:bg-slate-50 ${
-                        !designation
-                          ? "bg-purple-50 text-[var(--purple-700)]"
-                          : "text-slate-700"
-                      }`}
-                    >
-                      <span>পদবি নির্বাচন করুন</span>
-                      {!designation && (
-                        <span className="size-1 rounded-full bg-[var(--purple-600)]" />
-                      )}
-                    </DropdownMenuItem>
-                    {[
-                      "সহকারী শিক্ষক",
-                      "সিনিয়র শিক্ষক",
-                      "প্রধান শিক্ষক",
-                      "প্রভাষক",
-                      "সহকারী অধ্যাপক",
-                      "সহযোগী অধ্যাপক",
-                      "অধ্যাপক",
-                      "প্রিন্সিপাল",
-                      "অন্যান্য",
-                    ].map((deg) => (
-                      <DropdownMenuItem
-                        key={deg}
-                        onSelect={() => setDesignation(deg)}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-[var(--purple-700)] hover:bg-slate-50 ${
-                          designation === deg
-                            ? "bg-purple-50 text-[var(--purple-700)]"
-                            : "text-slate-700"
-                        }`}
-                      >
-                        <span>{deg}</span>
-                        {designation === deg && (
-                          <span className="size-1 rounded-full bg-[var(--purple-600)]" />
-                        )}
-                      </DropdownMenuItem>
-                    ))}
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <NativeSelect
+                  aria-label="পদবি"
+                  value={designation}
+                  onChange={(e) => setDesignation(e.target.value)}
+                  className="text-xs sm:text-sm"
+                >
+                  <option value="">পদবি নির্বাচন করুন</option>
+                  {[
+                    "সহকারী শিক্ষক",
+                    "সিনিয়র শিক্ষক",
+                    "প্রধান শিক্ষক",
+                    "প্রভাষক",
+                    "সহকারী অধ্যাপক",
+                    "সহযোগী অধ্যাপক",
+                    "অধ্যাপক",
+                    "প্রিন্সিপাল",
+                    "অন্যান্য",
+                  ].map((deg) => (
+                    <option key={deg} value={deg}>
+                      {deg}
+                    </option>
+                  ))}
+                </NativeSelect>
               </div>
             </div>
 
@@ -302,159 +267,57 @@ export default function ProfileInfoTab({ profile }) {
                 <label className="text-xs font-semibold text-slate-600">
                   প্রতিষ্ঠানের ধরন <span className="text-red-500">*</span>
                 </label>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <button
-                      type="button"
-                      className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-[var(--purple-600)] transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none"
-                    >
-                      <span>
-                        {institutionTypeLabels[institutionType] ||
-                          "নির্বাচন করুন"}
-                      </span>
-                      <ChevronDown className="size-3.5 text-slate-400" />
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)]">
-                    <DropdownMenuItem
-                      onSelect={() => setInstitutionType("")}
-                      className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-[var(--purple-700)] hover:bg-slate-50 ${
-                        !institutionType
-                          ? "bg-purple-50 text-[var(--purple-700)]"
-                          : "text-slate-700"
-                      }`}
-                    >
-                      <span>নির্বাচন করুন</span>
-                      {!institutionType && (
-                        <span className="size-1 rounded-full bg-[var(--purple-600)]" />
-                      )}
-                    </DropdownMenuItem>
-                    {Object.entries(institutionTypeLabels).map(
-                      ([val, label]) => (
-                        <DropdownMenuItem
-                          key={val}
-                          onSelect={() => setInstitutionType(val)}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-[var(--purple-700)] hover:bg-slate-50 ${
-                            institutionType === val
-                              ? "bg-purple-50 text-[var(--purple-700)]"
-                              : "text-slate-700"
-                          }`}
-                        >
-                          <span>{label}</span>
-                          {institutionType === val && (
-                            <span className="size-1 rounded-full bg-[var(--purple-600)]" />
-                          )}
-                        </DropdownMenuItem>
-                      ),
-                    )}
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <NativeSelect
+                  aria-label="প্রতিষ্ঠানের ধরন"
+                  value={institutionType}
+                  onChange={(e) => setInstitutionType(e.target.value)}
+                  className="text-xs sm:text-sm"
+                >
+                  <option value="">নির্বাচন করুন</option>
+                  {Object.entries(institutionTypeLabels).map(([val, label]) => (
+                    <option key={val} value={val}>
+                      {label}
+                    </option>
+                  ))}
+                </NativeSelect>
               </div>
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-slate-600">
                   মাধ্যম <span className="text-red-500">*</span>
                 </label>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <button
-                      type="button"
-                      className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-[var(--purple-600)] transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none"
-                    >
-                      <span>
-                        {institutionMediumLabels[institutionMedium] ||
-                          "নির্বাচন করুন"}
-                      </span>
-                      <ChevronDown className="size-3.5 text-slate-400" />
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)]">
-                    <DropdownMenuItem
-                      onSelect={() => setInstitutionMedium("")}
-                      className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-[var(--purple-700)] hover:bg-slate-50 ${
-                        !institutionMedium
-                          ? "bg-purple-50 text-[var(--purple-700)]"
-                          : "text-slate-700"
-                      }`}
-                    >
-                      <span>নির্বাচন করুন</span>
-                      {!institutionMedium && (
-                        <span className="size-1 rounded-full bg-[var(--purple-600)]" />
-                      )}
-                    </DropdownMenuItem>
-                    {Object.entries(institutionMediumLabels).map(
-                      ([val, label]) => (
-                        <DropdownMenuItem
-                          key={val}
-                          onSelect={() => setInstitutionMedium(val)}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-[var(--purple-700)] hover:bg-slate-50 ${
-                            institutionMedium === val
-                              ? "bg-purple-50 text-[var(--purple-700)]"
-                              : "text-slate-700"
-                          }`}
-                        >
-                          <span>{label}</span>
-                          {institutionMedium === val && (
-                            <span className="size-1 rounded-full bg-[var(--purple-600)]" />
-                          )}
-                        </DropdownMenuItem>
-                      ),
-                    )}
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <NativeSelect
+                  aria-label="মাধ্যম"
+                  value={institutionMedium}
+                  onChange={(e) => setInstitutionMedium(e.target.value)}
+                  className="text-xs sm:text-sm"
+                >
+                  <option value="">নির্বাচন করুন</option>
+                  {Object.entries(institutionMediumLabels).map(
+                    ([val, label]) => (
+                      <option key={val} value={val}>
+                        {label}
+                      </option>
+                    ),
+                  )}
+                </NativeSelect>
               </div>
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-slate-600">
                   ছাত্র-ছাত্রীর সংখ্যা <span className="text-red-500">*</span>
                 </label>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <button
-                      type="button"
-                      className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-[var(--purple-600)] transition-all rounded-xl text-xs font-semibold text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none"
-                    >
-                      <span>
-                        {studentRanges.find(
-                          (r) => r.value === studentCountRange,
-                        )?.label || "নির্বাচন করুন"}
-                      </span>
-                      <ChevronDown className="size-3.5 text-slate-400" />
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)]">
-                    <DropdownMenuItem
-                      onSelect={() => setStudentCountRange("")}
-                      className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-[var(--purple-700)] hover:bg-slate-50 ${
-                        !studentCountRange
-                          ? "bg-purple-50 text-[var(--purple-700)]"
-                          : "text-slate-700"
-                      }`}
-                    >
-                      <span>নির্বাচন করুন</span>
-                      {!studentCountRange && (
-                        <span className="size-1 rounded-full bg-[var(--purple-600)]" />
-                      )}
-                    </DropdownMenuItem>
-                    {studentRanges.map((range) => {
-                      const isSelected = studentCountRange === range.value;
-                      return (
-                        <DropdownMenuItem
-                          key={range.value}
-                          onSelect={() => setStudentCountRange(range.value)}
-                          className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-purple-50 focus:text-[var(--purple-700)] hover:bg-slate-50 ${
-                            isSelected
-                              ? "bg-purple-50 text-[var(--purple-700)]"
-                              : "text-slate-700"
-                          }`}
-                        >
-                          <span>{range.label}</span>
-                          {isSelected && (
-                            <span className="size-1 rounded-full bg-[var(--purple-600)]" />
-                          )}
-                        </DropdownMenuItem>
-                      );
-                    })}
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <NativeSelect
+                  aria-label="ছাত্র-ছাত্রীর সংখ্যা"
+                  value={studentCountRange}
+                  onChange={(e) => setStudentCountRange(e.target.value)}
+                  className="text-xs sm:text-sm"
+                >
+                  <option value="">নির্বাচন করুন</option>
+                  {studentRanges.map((range) => (
+                    <option key={range.value} value={range.value}>
+                      {range.label}
+                    </option>
+                  ))}
+                </NativeSelect>
               </div>
             </div>
 

@@ -8,13 +8,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   CATEGORIES_MAP,
   getCategoryDisplayName,
@@ -552,52 +547,19 @@ export default function MyQuestions() {
                     <GraduationCap className="size-3" />
                     ধরণ
                   </label>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
-                        <span>
-                          {TYPE_LABELS[qm.filterType] ||
-                            qm.filterType ||
-                            "সকল ধরণ"}
-                        </span>
-                        <ChevronDown className="size-3.5 text-slate-400" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
-                      <DropdownMenuItem
-                        onSelect={() => handleFilterTypeChange("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                          !qm.filterType
-                            ? "bg-[#900EB0]/8 text-[#900EB0]"
-                            : "text-slate-700"
-                        }`}
-                      >
-                        <span>সকল ধরণ</span>
-                        {!qm.filterType && (
-                          <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                        )}
-                      </DropdownMenuItem>
-                      {filterActiveTypes.map((type) => {
-                        const isSelected = qm.filterType === type;
-                        return (
-                          <DropdownMenuItem
-                            key={type}
-                            onSelect={() => handleFilterTypeChange(type)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                              isSelected
-                                ? "bg-[#900EB0]/8 text-[#900EB0]"
-                                : "text-slate-700"
-                            }`}
-                          >
-                            <span>{TYPE_LABELS[type] || type}</span>
-                            {isSelected && (
-                              <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                            )}
-                          </DropdownMenuItem>
-                        );
-                      })}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <NativeSelect
+                    aria-label="ধরণ ফিল্টার"
+                    value={qm.filterType || ""}
+                    onChange={(e) => handleFilterTypeChange(e.target.value)}
+                    className="text-xs font-normal"
+                  >
+                    <option value="">সকল ধরণ</option>
+                    {filterActiveTypes.map((type) => (
+                      <option key={type} value={type}>
+                        {TYPE_LABELS[type] || type}
+                      </option>
+                    ))}
+                  </NativeSelect>
                 </div>
 
                 {/* Academic Level */}
@@ -605,52 +567,19 @@ export default function MyQuestions() {
                   <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     স্তর
                   </label>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
-                        <span>
-                          {LEVEL_LABELS[qm.filterLevel] ||
-                            qm.filterLevel ||
-                            "সকল স্তর"}
-                        </span>
-                        <ChevronDown className="size-3.5 text-slate-400" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
-                      <DropdownMenuItem
-                        onSelect={() => handleFilterLevelChange("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                          !qm.filterLevel
-                            ? "bg-[#900EB0]/8 text-[#900EB0]"
-                            : "text-slate-700"
-                        }`}
-                      >
-                        <span>সকল স্তর</span>
-                        {!qm.filterLevel && (
-                          <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                        )}
-                      </DropdownMenuItem>
-                      {filterActiveLevels.map((lvl) => {
-                        const isSelected = qm.filterLevel === lvl;
-                        return (
-                          <DropdownMenuItem
-                            key={lvl}
-                            onSelect={() => handleFilterLevelChange(lvl)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                              isSelected
-                                ? "bg-[#900EB0]/8 text-[#900EB0]"
-                                : "text-slate-700"
-                            }`}
-                          >
-                            <span>{LEVEL_LABELS[lvl] || lvl}</span>
-                            {isSelected && (
-                              <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                            )}
-                          </DropdownMenuItem>
-                        );
-                      })}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <NativeSelect
+                    aria-label="স্তর ফিল্টার"
+                    value={qm.filterLevel || ""}
+                    onChange={(e) => handleFilterLevelChange(e.target.value)}
+                    className="text-xs font-normal"
+                  >
+                    <option value="">সকল স্তর</option>
+                    {filterActiveLevels.map((lvl) => (
+                      <option key={lvl} value={lvl}>
+                        {LEVEL_LABELS[lvl] || lvl}
+                      </option>
+                    ))}
+                  </NativeSelect>
                 </div>
 
                 {/* Class */}
@@ -658,61 +587,23 @@ export default function MyQuestions() {
                   <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     শ্রেণী
                   </label>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
-                        <span>
-                          {CLASSES_MAP.find((c) => c.value === qm.filterClass)
-                            ?.label ||
-                            qm.filterClass ||
-                            "সকল শ্রেণী"}
-                        </span>
-                        <ChevronDown className="size-3.5 text-slate-400" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
-                      <DropdownMenuItem
-                        onSelect={() => {
-                          qm.setFilterClass("");
-                          qm.setFilterSubjectId("");
-                          qm.setFilterChapter("");
-                        }}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                          !qm.filterClass
-                            ? "bg-[#900EB0]/8 text-[#900EB0]"
-                            : "text-slate-700"
-                        }`}
-                      >
-                        <span>সকল শ্রেণী</span>
-                        {!qm.filterClass && (
-                          <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                        )}
-                      </DropdownMenuItem>
-                      {filterActiveClasses.map((c) => {
-                        const isSelected = qm.filterClass === c.value;
-                        return (
-                          <DropdownMenuItem
-                            key={c.value}
-                            onSelect={() => {
-                              qm.setFilterClass(c.value);
-                              qm.setFilterSubjectId("");
-                              qm.setFilterChapter("");
-                            }}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                              isSelected
-                                ? "bg-[#900EB0]/8 text-[#900EB0]"
-                                : "text-slate-700"
-                            }`}
-                          >
-                            <span>{c.label}</span>
-                            {isSelected && (
-                              <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                            )}
-                          </DropdownMenuItem>
-                        );
-                      })}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <NativeSelect
+                    aria-label="শ্রেণী ফিল্টার"
+                    value={qm.filterClass || ""}
+                    onChange={(e) => {
+                      qm.setFilterClass(e.target.value);
+                      qm.setFilterSubjectId("");
+                      qm.setFilterChapter("");
+                    }}
+                    className="text-xs font-normal"
+                  >
+                    <option value="">সকল শ্রেণী</option>
+                    {filterActiveClasses.map((c) => (
+                      <option key={c.value} value={c.value}>
+                        {c.label}
+                      </option>
+                    ))}
+                  </NativeSelect>
                 </div>
 
                 {/* Subject */}
@@ -720,61 +611,23 @@ export default function MyQuestions() {
                   <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     বিষয়
                   </label>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button
-                        disabled={qm.filterClass && filterSubjects.length === 0}
-                        className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none disabled:bg-slate-100/50 disabled:text-slate-400 disabled:cursor-not-allowed"
-                      >
-                        <span>
-                          {filterSubjects.find(
-                            (s) => s._id === qm.filterSubjectId,
-                          )?.subjectName || "সকল বিষয়"}
-                        </span>
-                        <ChevronDown className="size-3.5 text-slate-400" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
-                      <DropdownMenuItem
-                        onSelect={() => {
-                          qm.setFilterSubjectId("");
-                          qm.setFilterChapter("");
-                        }}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                          !qm.filterSubjectId
-                            ? "bg-[#900EB0]/8 text-[#900EB0]"
-                            : "text-slate-700"
-                        }`}
-                      >
-                        <span>সকল বিষয়</span>
-                        {!qm.filterSubjectId && (
-                          <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                        )}
-                      </DropdownMenuItem>
-                      {filterSubjects.map((s) => {
-                        const isSelected = qm.filterSubjectId === s._id;
-                        return (
-                          <DropdownMenuItem
-                            key={s._id}
-                            onSelect={() => {
-                              qm.setFilterSubjectId(s._id);
-                              qm.setFilterChapter("");
-                            }}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                              isSelected
-                                ? "bg-[#900EB0]/8 text-[#900EB0]"
-                                : "text-slate-700"
-                            }`}
-                          >
-                            <span>{s.subjectName}</span>
-                            {isSelected && (
-                              <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                            )}
-                          </DropdownMenuItem>
-                        );
-                      })}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <NativeSelect
+                    aria-label="বিষয় ফিল্টার"
+                    disabled={qm.filterClass && filterSubjects.length === 0}
+                    value={qm.filterSubjectId || ""}
+                    onChange={(e) => {
+                      qm.setFilterSubjectId(e.target.value);
+                      qm.setFilterChapter("");
+                    }}
+                    className="text-xs font-normal"
+                  >
+                    <option value="">সকল বিষয়</option>
+                    {filterSubjects.map((s) => (
+                      <option key={s._id} value={s._id}>
+                        {s.subjectName}
+                      </option>
+                    ))}
+                  </NativeSelect>
                 </div>
 
                 {/* Chapter */}
@@ -782,67 +635,31 @@ export default function MyQuestions() {
                   <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     অধ্যায়
                   </label>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button
-                        disabled={!qm.filterSubjectId}
-                        className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none disabled:bg-slate-100/50 disabled:text-slate-400 disabled:cursor-not-allowed"
+                  <NativeSelect
+                    aria-label="অধ্যায় ফিল্টার"
+                    disabled={!qm.filterSubjectId}
+                    value={
+                      qm.filterChapter !== "" && qm.filterChapter != null
+                        ? String(qm.filterChapter)
+                        : ""
+                    }
+                    onChange={(e) =>
+                      qm.setFilterChapter(
+                        e.target.value === "" ? "" : Number(e.target.value),
+                      )
+                    }
+                    className="text-xs font-normal"
+                  >
+                    <option value="">সকল অধ্যায়</option>
+                    {filterChapters.map((ch) => (
+                      <option
+                        key={ch.chapterNumber}
+                        value={String(ch.chapterNumber)}
                       >
-                        <span>
-                          {(() => {
-                            const ch = filterChapters.find(
-                              (c) =>
-                                String(c.chapterNumber) ===
-                                String(qm.filterChapter),
-                            );
-                            return ch
-                              ? `অধ্যায় ${ch.chapterNumber}: ${ch.chapterName}`
-                              : "সকল অধ্যায়";
-                          })()}
-                        </span>
-                        <ChevronDown className="size-3.5 text-slate-400" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
-                      <DropdownMenuItem
-                        onSelect={() => qm.setFilterChapter("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                          !qm.filterChapter
-                            ? "bg-[#900EB0]/8 text-[#900EB0]"
-                            : "text-slate-700"
-                        }`}
-                      >
-                        <span>সকল অধ্যায়</span>
-                        {!qm.filterChapter && (
-                          <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                        )}
-                      </DropdownMenuItem>
-                      {filterChapters.map((ch) => {
-                        const isSelected =
-                          String(qm.filterChapter) === String(ch.chapterNumber);
-                        return (
-                          <DropdownMenuItem
-                            key={ch.chapterNumber}
-                            onSelect={() =>
-                              qm.setFilterChapter(ch.chapterNumber)
-                            }
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                              isSelected
-                                ? "bg-[#900EB0]/8 text-[#900EB0]"
-                                : "text-slate-700"
-                            }`}
-                          >
-                            <span className="truncate">
-                              অধ্যায় {ch.chapterNumber}: {ch.chapterName}
-                            </span>
-                            {isSelected && (
-                              <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                            )}
-                          </DropdownMenuItem>
-                        );
-                      })}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                        অধ্যায় {ch.chapterNumber}: {ch.chapterName}
+                      </option>
+                    ))}
+                  </NativeSelect>
                 </div>
 
                 {/* Category */}
@@ -850,63 +667,20 @@ export default function MyQuestions() {
                   <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     প্রশ্ন ধরণ
                   </label>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button
-                        disabled={qm.filterClass && filterSubjects.length === 0}
-                        className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none disabled:bg-slate-100/50 disabled:text-slate-400 disabled:cursor-not-allowed"
-                      >
-                        <span>
-                          {(() => {
-                            const activeCats = getActiveCategories();
-                            return (
-                              activeCats.find(
-                                (cat) => cat.value === qm.filterCategory,
-                              )?.label || "সকল ধরণ"
-                            );
-                          })()}
-                        </span>
-                        <ChevronDown className="size-3.5 text-slate-400" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
-                      <DropdownMenuItem
-                        onSelect={() => qm.setFilterCategory("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                          !qm.filterCategory
-                            ? "bg-[#900EB0]/8 text-[#900EB0]"
-                            : "text-slate-700"
-                        }`}
-                      >
-                        <span>সকল ধরণ</span>
-                        {!qm.filterCategory && (
-                          <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                        )}
-                      </DropdownMenuItem>
-                      {(() => {
-                        const activeCats = getActiveCategories();
-                        return activeCats.map((cat) => {
-                          const isSelected = qm.filterCategory === cat.value;
-                          return (
-                            <DropdownMenuItem
-                              key={cat.value}
-                              onSelect={() => qm.setFilterCategory(cat.value)}
-                              className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                                isSelected
-                                  ? "bg-[#900EB0]/8 text-[#900EB0]"
-                                  : "text-slate-700"
-                              }`}
-                            >
-                              <span>{cat.label}</span>
-                              {isSelected && (
-                                <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                              )}
-                            </DropdownMenuItem>
-                          );
-                        });
-                      })()}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <NativeSelect
+                    aria-label="প্রশ্ন ধরণ ফিল্টার"
+                    disabled={qm.filterClass && filterSubjects.length === 0}
+                    value={qm.filterCategory || ""}
+                    onChange={(e) => qm.setFilterCategory(e.target.value)}
+                    className="text-xs font-normal"
+                  >
+                    <option value="">সকল ধরণ</option>
+                    {getActiveCategories().map((cat) => (
+                      <option key={cat.value} value={cat.value}>
+                        {cat.label}
+                      </option>
+                    ))}
+                  </NativeSelect>
                 </div>
 
                 {/* Difficulty */}
@@ -914,53 +688,19 @@ export default function MyQuestions() {
                   <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     কাঠিন্য
                   </label>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
-                        <span>
-                          {qm.filterDifficulty
-                            ? DIFFICULTY_MAP[qm.filterDifficulty]?.label ||
-                              qm.filterDifficulty
-                            : "সকল কাঠিন্য"}
-                        </span>
-                        <ChevronDown className="size-3.5 text-slate-400" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
-                      <DropdownMenuItem
-                        onSelect={() => qm.setFilterDifficulty("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                          !qm.filterDifficulty
-                            ? "bg-[#900EB0]/8 text-[#900EB0]"
-                            : "text-slate-700"
-                        }`}
-                      >
-                        <span>সকল কাঠিন্য</span>
-                        {!qm.filterDifficulty && (
-                          <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                        )}
-                      </DropdownMenuItem>
-                      {Object.keys(DIFFICULTY_MAP).map((k) => {
-                        const isSelected = qm.filterDifficulty === k;
-                        return (
-                          <DropdownMenuItem
-                            key={k}
-                            onSelect={() => qm.setFilterDifficulty(k)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                              isSelected
-                                ? "bg-[#900EB0]/8 text-[#900EB0]"
-                                : "text-slate-700"
-                            }`}
-                          >
-                            <span>{DIFFICULTY_MAP[k].label}</span>
-                            {isSelected && (
-                              <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                            )}
-                          </DropdownMenuItem>
-                        );
-                      })}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <NativeSelect
+                    aria-label="কাঠিন্য ফিল্টার"
+                    value={qm.filterDifficulty || ""}
+                    onChange={(e) => qm.setFilterDifficulty(e.target.value)}
+                    className="text-xs font-normal"
+                  >
+                    <option value="">সকল কাঠিন্য</option>
+                    {Object.keys(DIFFICULTY_MAP).map((k) => (
+                      <option key={k} value={k}>
+                        {DIFFICULTY_MAP[k].label}
+                      </option>
+                    ))}
+                  </NativeSelect>
                 </div>
 
                 {/* Version */}
@@ -968,57 +708,16 @@ export default function MyQuestions() {
                   <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
                     ভার্সন
                   </label>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <button className="w-full h-10 px-3 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-normal text-slate-700 flex justify-between items-center shadow-sm backdrop-blur-sm cursor-pointer select-none">
-                        <span>
-                          {qm.filterVersion === "Bangla"
-                            ? "বাংলা"
-                            : qm.filterVersion === "English"
-                              ? "ইংরেজি"
-                              : "সকল ভার্সন"}
-                        </span>
-                        <ChevronDown className="size-3.5 text-slate-400" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] w-[var(--radix-dropdown-menu-trigger-width)] max-h-56 overflow-y-auto">
-                      <DropdownMenuItem
-                        onSelect={() => qm.setFilterVersion("")}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                          !qm.filterVersion
-                            ? "bg-[#900EB0]/8 text-[#900EB0]"
-                            : "text-slate-700"
-                        }`}
-                      >
-                        <span>সকল ভার্সন</span>
-                        {!qm.filterVersion && (
-                          <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                        )}
-                      </DropdownMenuItem>
-                      {[
-                        { value: "Bangla", label: "বাংলা" },
-                        { value: "English", label: "ইংরেজি" },
-                      ].map((v) => {
-                        const isSelected = qm.filterVersion === v.value;
-                        return (
-                          <DropdownMenuItem
-                            key={v.value}
-                            onSelect={() => qm.setFilterVersion(v.value)}
-                            className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 group ${
-                              isSelected
-                                ? "bg-[#900EB0]/8 text-[#900EB0]"
-                                : "text-slate-700"
-                            }`}
-                          >
-                            <span>{v.label}</span>
-                            {isSelected && (
-                              <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                            )}
-                          </DropdownMenuItem>
-                        );
-                      })}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <NativeSelect
+                    aria-label="ভার্সন ফিল্টার"
+                    value={qm.filterVersion || ""}
+                    onChange={(e) => qm.setFilterVersion(e.target.value)}
+                    className="text-xs font-normal"
+                  >
+                    <option value="">সকল ভার্সন</option>
+                    <option value="Bangla">বাংলা</option>
+                    <option value="English">ইংরেজি</option>
+                  </NativeSelect>
                 </div>
               </div>
             </motion.div>
@@ -1140,32 +839,20 @@ export default function MyQuestions() {
               <span className="text-slate-500 text-xs whitespace-nowrap">
                 প্রদর্শন:
               </span>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button className="h-7 sm:h-8 px-2 sm:px-2.5 border border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.65] hover:border-[#900EB0]/40 focus:outline-none transition-all rounded-xl text-xs font-bold text-slate-700 flex items-center gap-1 cursor-pointer select-none">
-                    <span>{pageSize.toLocaleString("bn-BD")} টি</span>
-                    <ChevronDown className="size-3 text-slate-400" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  align="end"
-                  className="bg-white/95 backdrop-blur-xl border border-black/[0.08] rounded-xl shadow-xl p-1 z-[100] w-24"
-                >
-                  {[10, 20, 50, 100].map((size) => (
-                    <DropdownMenuItem
-                      key={size}
-                      onSelect={() => setPageSize(size)}
-                      className={`text-center px-2 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer focus:bg-[#900EB0]/8 focus:text-[#900EB0] hover:bg-slate-50 ${
-                        pageSize === size
-                          ? "bg-[#900EB0]/8 text-[#900EB0]"
-                          : "text-slate-700"
-                      }`}
-                    >
-                      {size.toLocaleString("bn-BD")} টি
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <NativeSelect
+                aria-label="প্রতি পৃষ্ঠায় প্রশ্নের সংখ্যা"
+                size="sm"
+                value={String(pageSize)}
+                onChange={(e) => setPageSize(Number(e.target.value))}
+                wrapperClassName="w-auto min-w-[76px]"
+                className="h-7 sm:h-8 text-xs font-normal"
+              >
+                {[10, 20, 50, 100].map((size) => (
+                  <option key={size} value={String(size)}>
+                    {size.toLocaleString("bn-BD")} টি
+                  </option>
+                ))}
+              </NativeSelect>
             </div>
           </div>
           <motion.div

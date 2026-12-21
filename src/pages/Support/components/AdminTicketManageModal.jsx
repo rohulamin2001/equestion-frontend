@@ -12,8 +12,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
-  CheckCircle2,
   ChevronDown,
   Loader2,
   Lock,
@@ -92,73 +92,39 @@ export function AdminTicketManageModal({
 
                 {/* Quick Controls */}
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  {/* Status Dropdown */}
-                  <DropdownMenu modal={false}>
-                    <DropdownMenuTrigger asChild>
-                      <button className="h-7 sm:h-8 px-2 sm:px-3 bg-white/15 hover:bg-white/25 text-white border border-white/25 rounded-xl text-[11px] sm:text-xs font-semibold backdrop-blur-md transition flex items-center gap-1 sm:gap-1.5 cursor-pointer shadow-2xs">
-                        <span>
-                          {statusConfig[ticketDetails.status]?.label ||
-                            ticketDetails.status}
-                        </span>
-                        <ChevronDown className="size-3 text-white/70" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent
-                      align="end"
-                      className="bg-slate-900/95 backdrop-blur-xl border border-white/10 text-white rounded-xl shadow-2xl p-1.5 space-y-0.5 z-[10060] min-w-[170px]"
-                    >
-                      {Object.entries(statusConfig).map(([key, config]) => (
-                        <DropdownMenuItem
-                          key={key}
-                          onSelect={() => handleStatusChange(key)}
-                          className={`w-full px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer flex items-center justify-between transition ${
-                            ticketDetails.status === key
-                              ? "bg-purple-600/30 text-purple-300 font-semibold"
-                              : "text-slate-200 hover:bg-white/10"
-                          }`}
-                        >
-                          <span>{config.label}</span>
-                          {ticketDetails.status === key && (
-                            <CheckCircle2 className="size-3.5 text-purple-400" />
-                          )}
-                        </DropdownMenuItem>
-                      ))}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  {/* Status Select */}
+                  <NativeSelect
+                    aria-label="টিকেট স্ট্যাটাস"
+                    variant="translucent"
+                    size="sm"
+                    value={ticketDetails.status}
+                    onChange={(e) => handleStatusChange(e.target.value)}
+                    wrapperClassName="w-auto min-w-[120px]"
+                    className="h-7 sm:h-8 text-[11px] sm:text-xs"
+                  >
+                    {Object.entries(statusConfig).map(([key, config]) => (
+                      <option key={key} value={key}>
+                        {config.label}
+                      </option>
+                    ))}
+                  </NativeSelect>
 
-                  {/* Priority Dropdown */}
-                  <DropdownMenu modal={false}>
-                    <DropdownMenuTrigger asChild>
-                      <button className="h-7 sm:h-8 px-2 sm:px-3 bg-white/15 hover:bg-white/25 text-white border border-white/25 rounded-xl text-[11px] sm:text-xs font-semibold backdrop-blur-md transition flex items-center gap-1 sm:gap-1.5 cursor-pointer shadow-2xs">
-                        <span>
-                          {priorityConfig[ticketDetails.priority]?.label ||
-                            ticketDetails.priority}
-                        </span>
-                        <ChevronDown className="size-3 text-white/70" />
-                      </button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent
-                      align="end"
-                      className="bg-slate-900/95 backdrop-blur-xl border border-white/10 text-white rounded-xl shadow-2xl p-1.5 space-y-0.5 z-[10060] min-w-[160px]"
-                    >
-                      {Object.entries(priorityConfig).map(([key, config]) => (
-                        <DropdownMenuItem
-                          key={key}
-                          onSelect={() => handlePriorityChange(key)}
-                          className={`w-full px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer flex items-center justify-between transition ${
-                            ticketDetails.priority === key
-                              ? "bg-purple-600/30 text-purple-300 font-semibold"
-                              : "text-slate-200 hover:bg-white/10"
-                          }`}
-                        >
-                          <span>{config.label}</span>
-                          {ticketDetails.priority === key && (
-                            <CheckCircle2 className="size-3.5 text-purple-400" />
-                          )}
-                        </DropdownMenuItem>
-                      ))}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  {/* Priority Select */}
+                  <NativeSelect
+                    aria-label="টিকেট প্রাইওরিটি"
+                    variant="translucent"
+                    size="sm"
+                    value={ticketDetails.priority}
+                    onChange={(e) => handlePriorityChange(e.target.value)}
+                    wrapperClassName="w-auto min-w-[105px]"
+                    className="h-7 sm:h-8 text-[11px] sm:text-xs"
+                  >
+                    {Object.entries(priorityConfig).map(([key, config]) => (
+                      <option key={key} value={key}>
+                        {config.label}
+                      </option>
+                    ))}
+                  </NativeSelect>
 
                   {/* Modal Close Button */}
                   <button

@@ -1,12 +1,7 @@
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
-import { CheckCircle2, ChevronDown, RotateCcw, Search, X } from "lucide-react";
+import { NativeSelect } from "@/components/ui/native-select";
+import { RotateCcw, Search, X } from "lucide-react";
 
 export function AdminTicketFilters({
   searchQuery,
@@ -45,148 +40,52 @@ export function AdminTicketFilters({
 
       <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap w-full sm:w-auto">
         {/* Status Filter */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button className="h-10 px-3.5 border border-black/[0.08] bg-white/65 hover:bg-white rounded-xl text-xs font-semibold text-slate-700 focus:outline-none backdrop-blur-md transition shadow-2xs flex items-center gap-2 cursor-pointer group">
-              <span>
-                {statusFilter
-                  ? statusConfig[statusFilter]?.label || statusFilter
-                  : "সকল স্ট্যাটাস"}
-              </span>
-              <ChevronDown className="size-3.5 text-slate-400 group-hover:text-slate-600 transition-transform duration-200" />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="start"
-            className="bg-white/95 backdrop-blur-xl border border-slate-200/60 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] min-w-[160px]"
-          >
-            <DropdownMenuItem
-              onSelect={() => setStatusFilter("")}
-              className={`w-full px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer flex items-center justify-between transition ${
-                !statusFilter
-                  ? "bg-purple-50 text-purple-700 font-semibold"
-                  : "text-slate-700 hover:bg-slate-50"
-              }`}
-            >
-              <span>সকল স্ট্যাটাস</span>
-              {!statusFilter && (
-                <CheckCircle2 className="size-3.5 text-purple-600" />
-              )}
-            </DropdownMenuItem>
-            {Object.entries(statusConfig).map(([key, config]) => (
-              <DropdownMenuItem
-                key={key}
-                onSelect={() => setStatusFilter(key)}
-                className={`w-full px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer flex items-center justify-between transition ${
-                  statusFilter === key
-                    ? "bg-purple-50 text-purple-700 font-semibold"
-                    : "text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                <span>{config.label}</span>
-                {statusFilter === key && (
-                  <CheckCircle2 className="size-3.5 text-purple-600" />
-                )}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <NativeSelect
+          aria-label="স্ট্যাটাস ফিল্টার"
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+          wrapperClassName="w-auto min-w-[140px]"
+          className="text-xs sm:text-sm"
+        >
+          <option value="">সকল স্ট্যাটাস</option>
+          {Object.entries(statusConfig).map(([key, config]) => (
+            <option key={key} value={key}>
+              {config.label}
+            </option>
+          ))}
+        </NativeSelect>
 
         {/* Priority Filter */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button className="h-10 px-3.5 border border-black/[0.08] bg-white/65 hover:bg-white rounded-xl text-xs font-semibold text-slate-700 focus:outline-none backdrop-blur-md transition shadow-2xs flex items-center gap-2 cursor-pointer group">
-              <span>
-                {priorityFilter
-                  ? priorityConfig[priorityFilter]?.label || priorityFilter
-                  : "সকল প্রাইওরিটি"}
-              </span>
-              <ChevronDown className="size-3.5 text-slate-400 group-hover:text-slate-600 transition-transform duration-200" />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="start"
-            className="bg-white/95 backdrop-blur-xl border border-slate-200/60 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] min-w-[160px]"
-          >
-            <DropdownMenuItem
-              onSelect={() => setPriorityFilter("")}
-              className={`w-full px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer flex items-center justify-between transition ${
-                !priorityFilter
-                  ? "bg-purple-50 text-purple-700 font-semibold"
-                  : "text-slate-700 hover:bg-slate-50"
-              }`}
-            >
-              <span>সকল প্রাইওরিটি</span>
-              {!priorityFilter && (
-                <CheckCircle2 className="size-3.5 text-purple-600" />
-              )}
-            </DropdownMenuItem>
-            {Object.entries(priorityConfig).map(([key, config]) => (
-              <DropdownMenuItem
-                key={key}
-                onSelect={() => setPriorityFilter(key)}
-                className={`w-full px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer flex items-center justify-between transition ${
-                  priorityFilter === key
-                    ? "bg-purple-50 text-purple-700 font-semibold"
-                    : "text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                <span>{config.label}</span>
-                {priorityFilter === key && (
-                  <CheckCircle2 className="size-3.5 text-purple-600" />
-                )}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <NativeSelect
+          aria-label="প্রাইওরিটি ফিল্টার"
+          value={priorityFilter}
+          onChange={(e) => setPriorityFilter(e.target.value)}
+          wrapperClassName="w-auto min-w-[140px]"
+          className="text-xs sm:text-sm"
+        >
+          <option value="">সকল প্রাইওরিটি</option>
+          {Object.entries(priorityConfig).map(([key, config]) => (
+            <option key={key} value={key}>
+              {config.label}
+            </option>
+          ))}
+        </NativeSelect>
 
         {/* Category Filter */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button className="h-10 px-3.5 border border-black/[0.08] bg-white/65 hover:bg-white rounded-xl text-xs font-semibold text-slate-700 focus:outline-none backdrop-blur-md transition shadow-2xs flex items-center gap-2 cursor-pointer group">
-              <span>
-                {categoryFilter
-                  ? categoryLabels[categoryFilter] || categoryFilter
-                  : "সকল ক্যাটাগরি"}
-              </span>
-              <ChevronDown className="size-3.5 text-slate-400 group-hover:text-slate-600 transition-transform duration-200" />
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="start"
-            className="bg-white/95 backdrop-blur-xl border border-slate-200/60 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[100] min-w-[180px]"
-          >
-            <DropdownMenuItem
-              onSelect={() => setCategoryFilter("")}
-              className={`w-full px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer flex items-center justify-between transition ${
-                !categoryFilter
-                  ? "bg-purple-50 text-purple-700 font-semibold"
-                  : "text-slate-700 hover:bg-slate-50"
-              }`}
-            >
-              <span>সকল ক্যাটাগরি</span>
-              {!categoryFilter && (
-                <CheckCircle2 className="size-3.5 text-purple-600" />
-              )}
-            </DropdownMenuItem>
-            {Object.keys(categoryLabels).map((cat) => (
-              <DropdownMenuItem
-                key={cat}
-                onSelect={() => setCategoryFilter(cat)}
-                className={`w-full px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer flex items-center justify-between transition ${
-                  categoryFilter === cat
-                    ? "bg-purple-50 text-purple-700 font-semibold"
-                    : "text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                <span>{categoryLabels[cat]}</span>
-                {categoryFilter === cat && (
-                  <CheckCircle2 className="size-3.5 text-purple-600" />
-                )}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <NativeSelect
+          aria-label="ক্যাটাগরি ফিল্টার"
+          value={categoryFilter}
+          onChange={(e) => setCategoryFilter(e.target.value)}
+          wrapperClassName="w-auto min-w-[160px]"
+          className="text-xs sm:text-sm"
+        >
+          <option value="">সকল ক্যাটাগরি</option>
+          {Object.keys(categoryLabels).map((cat) => (
+            <option key={cat} value={cat}>
+              {categoryLabels[cat]}
+            </option>
+          ))}
+        </NativeSelect>
 
         {(statusFilter || priorityFilter || categoryFilter || searchQuery) && (
           <Button

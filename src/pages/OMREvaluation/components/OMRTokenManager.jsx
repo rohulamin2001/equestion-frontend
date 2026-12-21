@@ -1,14 +1,8 @@
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { NativeSelect } from "@/components/ui/native-select";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   BarChart3,
   BookOpen,
-  ChevronDown,
   Copy,
   Edit,
   FileCheck,
@@ -654,52 +648,39 @@ export default function OMRTokenManager({ onSelectTokenForEvaluation }) {
                       />
                     </div>
 
-                    {/* OMR Template (Ultra Modern DropdownMenu with 20, 40, 60, 80, 100) */}
+                    {/* OMR Template */}
                     <div>
                       <label className="block font-semibold mb-1.5 text-slate-700 dark:text-slate-300">
                         OMR টেমপ্লেট *
                       </label>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <button
-                            type="button"
-                            className="w-full h-10 px-3.5 border border-black/[0.08] dark:border-white/10 bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 hover:border-[#900EB0]/40 focus:outline-none focus:ring-2 focus:ring-[#900EB0]/20 transition-all rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 flex justify-between items-center shadow-xs backdrop-blur-sm cursor-pointer select-none"
+                      <NativeSelect
+                        aria-label="OMR টেমপ্লেট"
+                        value={
+                          selectedTemplate?.totalQuestions !== undefined
+                            ? String(selectedTemplate.totalQuestions)
+                            : ""
+                        }
+                        onChange={(e) => {
+                          const tpl = templateOptions.find(
+                            (item) =>
+                              String(item.totalQuestions) === e.target.value,
+                          );
+                          if (tpl) handleTemplateChange(tpl);
+                        }}
+                        className="text-xs dark:border-white/10 dark:bg-slate-800 dark:text-slate-200 [&>option]:bg-white [&>option]:text-slate-800 dark:[&>option]:bg-slate-900 dark:[&>option]:text-slate-100"
+                      >
+                        {!selectedTemplate && (
+                          <option value="">টেমপ্লেট নির্বাচন করুন</option>
+                        )}
+                        {templateOptions.map((tpl) => (
+                          <option
+                            key={tpl.totalQuestions}
+                            value={String(tpl.totalQuestions)}
                           >
-                            <span className="truncate">
-                              {selectedTemplate?.title ||
-                                "টেমপ্লেট নির্বাচন করুন"}
-                            </span>
-                            <ChevronDown className="w-4 h-4 text-slate-400 shrink-0 ml-2" />
-                          </button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent
-                          align="start"
-                          className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-black/[0.08] dark:border-slate-800 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[999999] w-[var(--radix-dropdown-menu-trigger-width)] min-w-[240px] max-h-60 overflow-y-auto"
-                        >
-                          {templateOptions.map((tpl) => {
-                            const isSelected =
-                              selectedTemplate?.totalQuestions ===
-                              tpl.totalQuestions;
-                            return (
-                              <DropdownMenuItem
-                                key={tpl.totalQuestions}
-                                onSelect={() => handleTemplateChange(tpl)}
-                                onClick={() => handleTemplateChange(tpl)}
-                                className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/10 focus:text-[#900EB0] hover:bg-purple-50/60 dark:hover:bg-slate-800 group ${
-                                  isSelected
-                                    ? "bg-[#900EB0]/10 text-[#900EB0] font-bold"
-                                    : "text-slate-700 dark:text-slate-200"
-                                }`}
-                              >
-                                <span>{tpl.title}</span>
-                                {isSelected && (
-                                  <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                                )}
-                              </DropdownMenuItem>
-                            );
-                          })}
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                            {tpl.title}
+                          </option>
+                        ))}
+                      </NativeSelect>
                     </div>
 
                     {/* Subject */}
@@ -719,50 +700,30 @@ export default function OMRTokenManager({ onSelectTokenForEvaluation }) {
                       />
                     </div>
 
-                    {/* Negative Marks (Ultra Modern DropdownMenu) */}
+                    {/* Negative Marks */}
                     <div>
                       <label className="block font-semibold mb-1.5 text-slate-700 dark:text-slate-300">
                         নেগেটিভ মার্ক
                       </label>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <button
-                            type="button"
-                            className="w-full h-10 px-3.5 border border-black/[0.08] dark:border-white/10 bg-white/80 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 hover:border-[#900EB0]/40 focus:outline-none focus:ring-2 focus:ring-[#900EB0]/20 transition-all rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 flex justify-between items-center shadow-xs backdrop-blur-sm cursor-pointer select-none"
-                          >
-                            <span className="truncate">
-                              {NEGATIVE_MARK_OPTIONS.find(
-                                (o) => o.value === negativeMarks,
-                              )?.label || `${negativeMarks}`}
-                            </span>
-                            <ChevronDown className="w-4 h-4 text-slate-400 shrink-0 ml-2" />
-                          </button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent
-                          align="start"
-                          className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-black/[0.08] dark:border-slate-800 rounded-xl shadow-xl p-1.5 space-y-0.5 z-[999999] w-[var(--radix-dropdown-menu-trigger-width)] min-w-[220px] max-h-60 overflow-y-auto"
-                        >
-                          {NEGATIVE_MARK_OPTIONS.map((opt) => {
-                            const isSelected = negativeMarks === opt.value;
-                            return (
-                              <DropdownMenuItem
-                                key={opt.value}
-                                onSelect={() => setNegativeMarks(opt.value)}
-                                className={`w-full text-left px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center justify-between cursor-pointer focus:bg-[#900EB0]/10 focus:text-[#900EB0] hover:bg-purple-50/60 dark:hover:bg-slate-800 group ${
-                                  isSelected
-                                    ? "bg-[#900EB0]/10 text-[#900EB0] font-bold"
-                                    : "text-slate-700 dark:text-slate-200"
-                                }`}
-                              >
-                                <span>{opt.label}</span>
-                                {isSelected && (
-                                  <span className="size-1.5 rounded-full bg-[#900EB0]" />
-                                )}
-                              </DropdownMenuItem>
-                            );
-                          })}
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                      <NativeSelect
+                        aria-label="নেগেটিভ মার্ক"
+                        value={String(negativeMarks)}
+                        onChange={(e) => {
+                          const opt = NEGATIVE_MARK_OPTIONS.find(
+                            (o) => String(o.value) === e.target.value,
+                          );
+                          setNegativeMarks(
+                            opt ? opt.value : Number(e.target.value),
+                          );
+                        }}
+                        className="text-xs dark:border-white/10 dark:bg-slate-800 dark:text-slate-200 [&>option]:bg-white [&>option]:text-slate-800 dark:[&>option]:bg-slate-900 dark:[&>option]:text-slate-100"
+                      >
+                        {NEGATIVE_MARK_OPTIONS.map((opt) => (
+                          <option key={opt.value} value={String(opt.value)}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </NativeSelect>
                     </div>
 
                     {/* Marks Per Question */}
