@@ -305,7 +305,7 @@ export default function QuestionApproval() {
       <QuestionFolderExplorer hierarchy={hierarchy} />
 
       {/* Filters & Control bar */}
-      <div className="bg-glass p-3.5 sm:p-5 rounded-2xl border border-black/[0.05] backdrop-blur-md shadow-sm space-y-3 sm:space-y-4">
+      <div className="bg-white p-3.5 sm:p-5 rounded-2xl border border-black/[0.05] shadow-sm">
         <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-4 items-center justify-between">
           {/* Left search */}
           <div className="relative w-full sm:max-w-md">
@@ -421,9 +421,10 @@ export default function QuestionApproval() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25, ease: "easeInOut" }}
-              className="overflow-hidden border-t border-black/[0.05]"
+              className="overflow-hidden"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-3 pb-1">
+              <div className="pt-3 sm:pt-4">
+                <div className="border-t border-black/[0.05] grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-3 pb-1">
                 {/* Institution Type */}
                 <div className="space-y-1">
                   <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
@@ -600,6 +601,7 @@ export default function QuestionApproval() {
                     <option value="Bangla">বাংলা</option>
                     <option value="English">ইংরেজি</option>
                   </NativeSelect>
+                </div>
                 </div>
               </div>
             </motion.div>
