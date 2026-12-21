@@ -12,14 +12,14 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("./assets/fonts/SolaimanLipi-Normal.ttf") format("truetype");
+  src: url("./assets/fonts/SolaimanLipi-Normal.woff2") format("woff2");
 }
 @font-face {
   font-family: "SolaimanLipi";
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url("./assets/fonts/SolaimanLipi-Bold.ttf") format("truetype");
+  src: url("./assets/fonts/SolaimanLipi-Bold.woff2") format("woff2");
 }
 
 /* 2. Kalpurush */
@@ -28,7 +28,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("./assets/fonts/kalpurush.ttf") format("truetype");
+  src: url("./assets/fonts/kalpurush.woff2") format("woff2");
 }
 
 /* 3. Purno */
@@ -37,21 +37,21 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("./assets/fonts/Purno Regular.ttf") format("truetype");
+  src: url("./assets/fonts/Purno Regular.woff2") format("woff2");
 }
 @font-face {
   font-family: "Purno";
   font-weight: 400;
   font-style: italic;
   font-display: swap;
-  src: url("./assets/fonts/Purno Italic.ttf") format("truetype");
+  src: url("./assets/fonts/Purno Italic.woff2") format("woff2");
 }
 @font-face {
   font-family: "Purno";
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url("./assets/fonts/Purno Bold.ttf") format("truetype");
+  src: url("./assets/fonts/Purno Bold.woff2") format("woff2");
 }
 
 /* 4. Tiro Bangla */
@@ -60,14 +60,14 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("./assets/fonts/TiroBangla-Regular.ttf") format("truetype");
+  src: url("./assets/fonts/TiroBangla-Regular.woff2") format("woff2");
 }
 @font-face {
   font-family: "TiroBangla";
   font-weight: 400;
   font-style: italic;
   font-display: swap;
-  src: url("./assets/fonts/TiroBangla-Italic.ttf") format("truetype");
+  src: url("./assets/fonts/TiroBangla-Italic.woff2") format("woff2");
 }
 
 /* 5. Nikosh */
@@ -76,7 +76,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("./assets/fonts/Nikosh.ttf") format("truetype");
+  src: url("./assets/fonts/Nikosh.woff2") format("woff2");
 }
 
 /* 6. SutonnyMJ */
@@ -85,7 +85,7 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("./assets/fonts/SutonnyOMJ.ttf") format("truetype");
+  src: url("./assets/fonts/SutonnyOMJ.woff2") format("woff2");
 }
 
 /* 7. Noto Sans Bengali */
@@ -94,14 +94,14 @@
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url("./assets/fonts/NotoSansBengali-Regular.ttf") format("truetype");
+  src: url("./assets/fonts/NotoSansBengali-Regular.woff2") format("woff2");
 }
 @font-face {
   font-family: "Noto Sans Bengali";
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url("./assets/fonts/NotoSansBengali-Bold.ttf") format("truetype");
+  src: url("./assets/fonts/NotoSansBengali-Bold.woff2") format("woff2");
 }
 
 @tailwind base;
