@@ -9,11 +9,9 @@ import {
   DEFAULT_SECONDARY_CLASSES,
   MADRASAH_CLASSES_MAP,
 } from "../constants/classes";
-import { useUserContext } from "../context/UserContext";
 import apiClient from "../lib/apiClient";
 
 export function useAcademicConfig() {
-  const { userProfile } = useUserContext();
 
   const {
     data: config,

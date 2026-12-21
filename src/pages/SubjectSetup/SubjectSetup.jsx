@@ -23,17 +23,14 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import {
-  RippleButton,
-  RippleButtonRipples,
-} from "@/components/ui/ripple-button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { isEnglishSubject } from "@/constants/categories";
 import { isGroupEnabledClass } from "@/constants/classes";
 import {
   Award,
   BookOpen,
   Calendar,
   ChevronRight,
-  Code,
   Edit,
   Globe,
   GraduationCap,
@@ -47,12 +44,12 @@ import {
   Tag,
   Trash2,
 } from "lucide-react";
-import { isEnglishSubject } from "@/constants/categories";
+import { useRef } from "react";
+import CategoryPickerGrid from "./components/CategoryPickerGrid";
+import SubjectCard from "./components/SubjectCard";
 import {
   LEVEL_LABELS,
-  PREDEFINED_CATEGORIES,
   TYPE_LABELS,
-  getGroupLabel,
   useSubjectSetup,
 } from "./hook/useSubjectSetup";
 
@@ -118,24 +115,35 @@ export default function SubjectSetup() {
     setIsEditModalOpen,
     subjects,
     subjectsLoading,
+    subjectsFetching,
     addSubjectMutation,
     updateSubjectMutation,
     deleteSubjectMutation,
     handleAddYear,
     handleRemoveYear,
-    handleToggleCategory,
+    handleToggleCreateCategory,
+    handleToggleEditCategory,
     handleCreateSubjectSubmit,
     handleEditSubjectSubmit,
     handleOpenEditModal,
     isClass9to12,
   } = useSubjectSetup();
 
+  const newYearInputRef = useRef(null);
+  const editYearInputRef = useRef(null);
+
   const activeColor = TYPE_COLORS[selectedType] || TYPE_COLORS.School;
+  const showVersionBadge = !config?.versions || config.versions.length > 1;
+  const isEnglishNew =
+    isEnglishSubject(subjectName) || subjectVersion === "English";
+  const isEnglishEdit =
+    isEnglishSubject(editingSubject?.subjectName) ||
+    editingSubject?.version === "English";
 
   return (
     <div className="space-y-6 pb-12 w-full font-sans">
       {/* Header section */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-glass p-6 rounded-2xl border shadow-sm">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
         <div>
           <h1 className="text-2xl font-bold text-slate-800 tracking-tight flex items-center gap-2">
             <Sliders className="size-6 text-primary" />
@@ -149,7 +157,7 @@ export default function SubjectSetup() {
       </div>
 
       {/* Cascading Filter Selection (Hierarchy tabs styled) */}
-      <div className="relative w-full bg-glass p-6 rounded-2xl border shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="relative w-full bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Column 1: Type Selection */}
         <div className="space-y-3.5">
           <h4 className="text-xs font-semibold text-slate-400 uppercase tracking-wider pl-1 flex items-center gap-1.5 font-sans">
@@ -246,7 +254,7 @@ export default function SubjectSetup() {
       {/* Main Setup Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         {/* Left Side: Create Subject Form (1 col) */}
-        <div className="bg-glass p-6 rounded-2xl border shadow-sm space-y-5">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-5">
           <h3 className="font-semibold text-slate-800 text-base border-b pb-3 flex items-center gap-2">
             <Plus className="size-4.5 text-primary" />
             <span>নতুন বিষয় যোগ করুন ({currentClassLabel})</span>
@@ -396,11 +404,11 @@ export default function SubjectSetup() {
               </label>
               <div className="flex gap-2">
                 <Input
+                  ref={newYearInputRef}
                   type="number"
-                  id="new-year-setup-input"
                   placeholder="বছর (যেমন: ২০২৬)"
                   disabled={addSubjectMutation.isPending}
-                  className="h-11 px-4 rounded-xl border border-slate-200 bg-white/70 text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-purple-100 transition-all"
+                  className="h-11 px-4 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-purple-100 transition-colors"
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       e.preventDefault();
@@ -416,15 +424,13 @@ export default function SubjectSetup() {
                   type="button"
                   disabled={addSubjectMutation.isPending}
                   onClick={() => {
-                    const input = document.getElementById(
-                      "new-year-setup-input",
-                    );
+                    const input = newYearInputRef.current;
                     if (input?.value.trim()) {
                       handleAddYear(input.value.trim());
                       input.value = "";
                     }
                   }}
-                  className="h-11 px-5 rounded-xl bg-primary hover:bg-purple-700 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+                  className="h-11 px-5 rounded-xl bg-primary hover:bg-purple-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
                 >
                   <Plus className="size-3.5" />
                 </Button>
@@ -460,66 +466,18 @@ export default function SubjectSetup() {
                 <Grid className="size-3.5 text-primary" />
                 <span>প্রশ্নের ক্যাটাগরি</span>
               </label>
-              <div className="grid grid-cols-2 gap-2">
-                {(() => {
-                  const isEnglishNew =
-                    isEnglishSubject(subjectName) || subjectVersion === "English";
-                  return PREDEFINED_CATEGORIES.map((cat) => {
-                    const isChecked = subjectCategories.includes(cat.value);
-                    const displayLabel = isEnglishNew
-                      ? cat.englishLabel || cat.label
-                      : cat.label;
-                    return (
-                      <label
-                        key={cat.value}
-                        className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl border text-xs font-semibold cursor-pointer select-none transition-all duration-150 ${
-                          isChecked
-                            ? "bg-purple-50 border-purple-300 text-purple-700 shadow-sm"
-                            : "bg-white/60 border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-white/80"
-                        }`}
-                      >
-                        <span
-                          className={`size-4 rounded-md border flex items-center justify-center flex-shrink-0 transition-all ${
-                            isChecked
-                              ? "bg-primary border-primary"
-                              : "bg-white border-slate-300"
-                          }`}
-                        >
-                          {isChecked && (
-                            <svg
-                              className="size-2.5 text-white"
-                              viewBox="0 0 10 10"
-                              fill="none"
-                            >
-                              <path
-                                d="M1.5 5L4 7.5L8.5 2.5"
-                                stroke="currentColor"
-                                strokeWidth="1.8"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                          )}
-                        </span>
-                        <input
-                          type="checkbox"
-                          checked={isChecked}
-                          onChange={() => handleToggleCategory(cat.value)}
-                          disabled={addSubjectMutation.isPending}
-                          className="sr-only"
-                        />
-                        <span className="leading-tight">{displayLabel}</span>
-                      </label>
-                    );
-                  });
-                })()}
-              </div>
+              <CategoryPickerGrid
+                selectedCategories={subjectCategories}
+                isEnglish={isEnglishNew}
+                disabled={addSubjectMutation.isPending}
+                onToggle={handleToggleCreateCategory}
+              />
             </div>
 
-            <RippleButton
+            <Button
               type="submit"
               disabled={addSubjectMutation.isPending}
-              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-purple-800 hover:from-purple-700 hover:to-purple-900 text-white font-semibold h-12 rounded-xl shadow-md shadow-purple-200 cursor-pointer transition-all"
+              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-purple-800 hover:from-purple-700 hover:to-purple-900 text-white font-semibold h-12 rounded-xl shadow-sm cursor-pointer transition-colors"
             >
               {addSubjectMutation.isPending ? (
                 <>
@@ -532,19 +490,18 @@ export default function SubjectSetup() {
                   বিষয় যুক্ত করুন
                 </>
               )}
-              <RippleButtonRipples color="rgba(255, 255, 255, 0.3)" />
-            </RippleButton>
+            </Button>
           </form>
         </div>
 
         <div className="lg:col-span-2 space-y-4">
-          <div className="bg-glass p-5 rounded-2xl border shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <h3 className="font-semibold text-slate-800 text-base flex items-center gap-2">
               <BookOpen className="size-5 text-primary" />
               <span>বিষয়ের তালিকা ({currentClassLabel})</span>
             </h3>
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-              {(!config?.versions || config.versions.length > 1) && (
+              {showVersionBadge && (
                 <div className="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200">
                   {[
                     { value: "All", label: "সব ভার্সন" },
@@ -555,7 +512,7 @@ export default function SubjectSetup() {
                     <button
                       key={tab.value}
                       onClick={() => setListVersionFilter(tab.value)}
-                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition-colors cursor-pointer ${
                         listVersionFilter === tab.value
                           ? "bg-white text-primary shadow-sm"
                           : "text-slate-500 hover:text-slate-700"
@@ -573,14 +530,40 @@ export default function SubjectSetup() {
           </div>
 
           {subjectsLoading ? (
-            <div className="bg-glass rounded-2xl border p-16 flex flex-col items-center justify-center space-y-3">
-              <Loader2 className="size-8 text-primary animate-spin" />
-              <p className="text-slate-500 text-sm">
-                বিষয়ের তালিকা লোড হচ্ছে...
-              </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {Array.from({ length: 4 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white border border-slate-200/80 p-5 rounded-2xl shadow-sm space-y-4"
+                >
+                  <div className="flex justify-between items-center">
+                    <div className="flex gap-2">
+                      <Skeleton className="h-6 w-20 rounded-lg" />
+                      <Skeleton className="h-5 w-14 rounded-md" />
+                    </div>
+                    <div className="flex gap-1.5">
+                      <Skeleton className="size-8 rounded-lg" />
+                      <Skeleton className="size-8 rounded-lg" />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Skeleton className="h-5 w-40 rounded-md" />
+                    <Skeleton className="h-3.5 w-52 rounded-md" />
+                  </div>
+                  <div className="pt-2 border-t border-slate-100 flex gap-2">
+                    <Skeleton className="h-5 w-14 rounded-md" />
+                    <Skeleton className="h-5 w-14 rounded-md" />
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    <Skeleton className="h-5 w-16 rounded-md" />
+                    <Skeleton className="h-5 w-20 rounded-md" />
+                    <Skeleton className="h-5 w-14 rounded-md" />
+                  </div>
+                </div>
+              ))}
             </div>
           ) : subjects.length === 0 ? (
-            <div className="bg-glass border rounded-2xl shadow-sm p-16 text-center max-w-md mx-auto">
+            <div className="bg-white border border-slate-200/80 rounded-2xl shadow-sm p-16 text-center max-w-md mx-auto">
               <BookOpen className="size-12 text-slate-400 mb-3 mx-auto" />
               <p className="text-slate-800 font-semibold mb-1">
                 কোনো বিষয় পাওয়া যায়নি
@@ -591,132 +574,20 @@ export default function SubjectSetup() {
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div
+              className={`grid grid-cols-1 sm:grid-cols-2 gap-4 transition-opacity duration-150 ${
+                subjectsFetching ? "opacity-75" : "opacity-100"
+              }`}
+            >
               {subjects.map((sub) => (
-                <div
+                <SubjectCard
                   key={sub._id}
-                  className="bg-glass border p-5 rounded-2xl shadow-sm space-y-4 hover:shadow-md transition-all duration-200 hover:bg-white/[0.60] relative group flex flex-col justify-between"
-                >
-                  <div className="space-y-2.5">
-                    {/* Top Row: Code Badge & Actions */}
-                    <div className="flex justify-between items-start gap-2">
-                      <div className="flex flex-wrap gap-1.5 items-center">
-                        {sub.subjectCode ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-purple-50 border border-purple-200/60 text-purple-700 text-[11px] font-semibold rounded-lg">
-                            <Code className="size-3.5" />
-                            কোড: {sub.subjectCode}
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-slate-50 border border-slate-200 text-slate-400 text-[10px] font-medium rounded-lg">
-                            কোড নেই
-                          </span>
-                        )}
-                        {(!config?.versions || config.versions.length > 1) && (
-                          <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded-md border ${
-                              sub.version === "English"
-                                ? "bg-purple-50 border-purple-200 text-purple-700 shadow-sm"
-                                : sub.version === "Madrasah"
-                                  ? "bg-emerald-50 border-emerald-200 text-emerald-700 shadow-sm"
-                                  : "bg-purple-50 border-purple-200 text-purple-700 shadow-sm"
-                            }`}
-                          >
-                            {sub.version === "English"
-                              ? "ইংরেজি"
-                              : sub.version === "Madrasah"
-                                ? "মাদ্রাসা"
-                                : "বাংলা"}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center gap-1.5 opacity-30 group-hover:opacity-100 transition-opacity">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => handleOpenEditModal(sub)}
-                          className="h-8 w-8 rounded-lg text-slate-600 hover:text-primary hover:bg-purple-50 border border-slate-100 shadow-sm"
-                          title="সম্পাদনা করুন"
-                        >
-                          <Edit className="size-3.5" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => setSubjectToDelete(sub)}
-                          className="h-8 w-8 rounded-lg text-red-500 hover:text-red-600 hover:bg-red-50 border border-slate-100 shadow-sm"
-                          title="মুছে ফেলুন"
-                        >
-                          <Trash2 className="size-3.5" />
-                        </Button>
-                      </div>
-                    </div>
-
-                    {/* Subject Details */}
-                    <div>
-                      <h4 className="font-semibold text-slate-800 text-[15px] leading-snug">
-                        {sub.subjectName}
-                      </h4>
-                      <p className="text-[11px] text-slate-500 mt-1 font-medium">
-                        শ্রেণী: {currentClassLabel}
-                        {sub.group &&
-                          sub.group !== "General" &&
-                          ` • গ্রুপ: ${getGroupLabel(sub.group)}`}
-                        {sub.totalMarks != null &&
-                          ` • পূর্ণমান: ${sub.totalMarks}`}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Active Years badges */}
-                  <div className="pt-2 border-t border-slate-100 flex flex-wrap gap-1 items-center">
-                    <span className="text-[11px] font-semibold text-slate-400 mr-1 uppercase">
-                      শিক্ষাবর্ষ:
-                    </span>
-                    {sub.years &&
-                      sub.years.map((yr) => (
-                        <span
-                          key={yr}
-                          className="bg-purple-50/80 border border-purple-100 text-purple-700 font-semibold text-[11px] px-2 py-0.5 rounded-md"
-                        >
-                          {yr}
-                        </span>
-                      ))}
-                  </div>
-
-                  {/* Configured Categories badges */}
-                  <div className="flex flex-wrap gap-1 items-center">
-                    <span className="text-[11px] font-semibold text-slate-400 mr-1 uppercase">
-                      ক্যাটাগরি:
-                    </span>
-                    {sub.categories && sub.categories.length > 0 ? (
-                      sub.categories.map((cat) => {
-                        const isEnglishRow =
-                          isEnglishSubject(sub.subjectName) || sub.version === "English";
-                        const matched = PREDEFINED_CATEGORIES.find(
-                          (c) => c.value === cat,
-                        );
-                        const badgeText = matched
-                          ? isEnglishRow
-                            ? matched.englishLabel || matched.label
-                            : matched.label
-                          : cat;
-                        return (
-                          <span
-                            key={cat}
-                            className="bg-purple-50/80 border border-purple-100 text-purple-700 font-semibold text-[11px] px-2 py-0.5 rounded-md"
-                          >
-                            {badgeText}
-                          </span>
-                        );
-                      })
-                    ) : (
-                      <span className="text-[10px] text-slate-400 italic">
-                        কোনোটি নয় (ডিফল্ট)
-                      </span>
-                    )}
-                  </div>
-                </div>
+                  subject={sub}
+                  currentClassLabel={currentClassLabel}
+                  showVersionBadge={showVersionBadge}
+                  onEdit={handleOpenEditModal}
+                  onDelete={setSubjectToDelete}
+                />
               ))}
             </div>
           )}
@@ -733,7 +604,7 @@ export default function SubjectSetup() {
           }
         }}
       >
-        <DialogContent className="max-w-md p-0 bg-glass-elevated backdrop-blur-xl border border-slate-200/50 rounded-2xl relative shadow-2xl flex flex-col max-h-[90vh]">
+        <DialogContent className="max-w-md p-0 bg-white border border-slate-200 rounded-2xl relative shadow-xl flex flex-col max-h-[90vh]">
           <DialogHeader className="text-left px-6 pt-5 pb-3 border-b border-slate-100 shrink-0">
             <DialogTitle className="font-semibold text-slate-800 text-[16px] tracking-tight flex items-center gap-2">
               <Edit className="size-4 text-primary" />
@@ -904,8 +775,8 @@ export default function SubjectSetup() {
                   </label>
                   <div className="flex gap-2">
                     <Input
+                      ref={editYearInputRef}
                       type="number"
-                      id="edit-year-input"
                       placeholder="বছর (যেমন: ২০২৬)"
                       disabled={updateSubjectMutation.isPending}
                       className="h-9 rounded-xl border border-slate-200 px-3 text-sm focus:border-primary focus:ring-2 focus:ring-purple-100"
@@ -925,8 +796,7 @@ export default function SubjectSetup() {
                       variant="outline"
                       disabled={updateSubjectMutation.isPending}
                       onClick={() => {
-                        const input =
-                          document.getElementById("edit-year-input");
+                        const input = editYearInputRef.current;
                         if (input && input.value.trim()) {
                           handleAddYear(input.value.trim(), true);
                           input.value = "";
@@ -956,75 +826,23 @@ export default function SubjectSetup() {
                   </div>
                 </div>
 
-                {/* Edit Categories — custom pill style */}
+                {/* Edit Categories — memoized grid */}
                 <div className="space-y-2">
                   <label className="text-xs font-semibold text-slate-600 block">
                     প্রশ্নের ক্যাটাগরি
                   </label>
-                  <div className="grid grid-cols-2 gap-2">
-                    {(() => {
-                      const isEnglishEdit =
-                        isEnglishSubject(editingSubject?.subjectName) ||
-                        editingSubject?.version === "English";
-                      return PREDEFINED_CATEGORIES.map((cat) => {
-                        const isChecked = (
-                          editingSubject.categories || []
-                        ).includes(cat.value);
-                        const displayLabel = isEnglishEdit
-                          ? cat.englishLabel || cat.label
-                          : cat.label;
-                        return (
-                          <label
-                            key={cat.value}
-                            className={`flex items-center gap-2.5 px-3 py-2 rounded-xl border text-xs font-semibold cursor-pointer select-none transition-all duration-150 ${
-                              isChecked
-                                ? "bg-purple-50 border-purple-300 text-purple-700 shadow-sm"
-                                : "bg-white/60 border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-white/80"
-                            }`}
-                          >
-                            <span
-                              className={`size-4 rounded-md border flex items-center justify-center flex-shrink-0 transition-all ${
-                                isChecked
-                                  ? "bg-primary border-primary"
-                                  : "bg-white border-slate-300"
-                              }`}
-                            >
-                              {isChecked && (
-                                <svg
-                                  className="size-2.5 text-white"
-                                  viewBox="0 0 10 10"
-                                  fill="none"
-                                >
-                                  <path
-                                    d="M1.5 5L4 7.5L8.5 2.5"
-                                    stroke="currentColor"
-                                    strokeWidth="1.8"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                  />
-                                </svg>
-                              )}
-                            </span>
-                            <input
-                              type="checkbox"
-                              checked={isChecked}
-                              onChange={() =>
-                                handleToggleCategory(cat.value, true)
-                              }
-                              disabled={updateSubjectMutation.isPending}
-                              className="sr-only"
-                            />
-                            <span className="leading-tight">{displayLabel}</span>
-                          </label>
-                        );
-                      });
-                    })()}
-                  </div>
+                  <CategoryPickerGrid
+                    selectedCategories={editingSubject.categories || []}
+                    isEnglish={isEnglishEdit}
+                    disabled={updateSubjectMutation.isPending}
+                    onToggle={handleToggleEditCategory}
+                    compact
+                  />
                 </div>
               </div>
 
               {/* Sticky footer — always visible */}
-              <DialogFooter className="px-6 py-4 border-t border-slate-100 flex gap-2 justify-end shrink-0 bg-white/60 backdrop-blur-sm rounded-b-2xl">
+              <DialogFooter className="px-6 py-4 border-t border-slate-100 flex gap-2 justify-end shrink-0 bg-white rounded-b-2xl">
                 <DialogClose asChild>
                   <ModalCancelButton disabled={updateSubjectMutation.isPending}>
                     বাতিল
@@ -1056,7 +874,7 @@ export default function SubjectSetup() {
         <AlertDialogPopup>
           <AlertDialogHeader>
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 mb-3">
-              <Trash2 className="h-6 w-6 text-red-600 animate-bounce" />
+              <Trash2 className="h-6 w-6 text-red-600" />
             </div>
             <AlertDialogTitle className="text-center font-semibold text-slate-900 text-base">
               আপনি কি নিশ্চিত?

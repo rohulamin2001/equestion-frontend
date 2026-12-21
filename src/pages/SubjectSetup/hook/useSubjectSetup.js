@@ -2,11 +2,28 @@ import { CATEGORIES_MAP } from "@/constants/categories";
 import { isGroupEnabledClass } from "@/constants/classes";
 import { useAcademicConfig } from "@/hooks/useAcademicConfig";
 import apiClient from "@/lib/apiClient";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
+import { useCallback, useMemo, useState } from "react";
 import { toast } from "sonner";
 
-export const PREDEFINED_CATEGORIES = CATEGORIES_MAP.map((c) => c);
+export const PREDEFINED_CATEGORIES = CATEGORIES_MAP;
+
+// O(1) lookup map so subject card badges avoid repeated linear .find() scans across 57 categories
+export const CATEGORY_BY_VALUE = new Map(
+  PREDEFINED_CATEGORIES.map((cat) => [cat.value, cat]),
+);
+
+const DEFAULT_CATEGORIES = [
+  "MCQ",
+  "Creative",
+  "ShortAnswer",
+  "BroadQuestion",
+];
 
 export const TYPE_LABELS = {
   School: "স্কুল (School)",
@@ -38,7 +55,8 @@ export const getGroupLabel = (groupName) => {
 
 export function useSubjectSetup() {
   const queryClient = useQueryClient();
-  const { allowedClasses, config } = useAcademicConfig();
+  const { allowedClasses, config, isLoading: configLoading } =
+    useAcademicConfig();
 
   // Active filter state (raw user choices)
   const [userSelectedType, setUserSelectedType] = useState(null);
@@ -75,47 +93,45 @@ export function useSubjectSetup() {
       : "Class 6";
 
   // Custom setter for class selection
-  const setSelectedClass = (
-    clsVal,
-    targetTypeOverride,
-    targetLevelOverride,
-  ) => {
-    const type =
-      targetTypeOverride !== undefined ? targetTypeOverride : userSelectedType;
-    const level =
-      targetLevelOverride !== undefined
-        ? targetLevelOverride
-        : userSelectedLevel;
+  const setSelectedClass = useCallback(
+    (clsVal, targetTypeOverride, targetLevelOverride) => {
+      const type =
+        targetTypeOverride !== undefined
+          ? targetTypeOverride
+          : userSelectedType;
+      const level =
+        targetLevelOverride !== undefined
+          ? targetLevelOverride
+          : userSelectedLevel;
 
-    const clsObj =
-      allowedClasses.find(
-        (c) =>
-          c.value === clsVal &&
-          (type === null || c.type === type) &&
-          (level === null || c.level === level),
-      ) || allowedClasses.find((c) => c.value === clsVal);
+      const clsObj =
+        allowedClasses.find(
+          (c) =>
+            c.value === clsVal &&
+            (type === null || c.type === type) &&
+            (level === null || c.level === level),
+        ) || allowedClasses.find((c) => c.value === clsVal);
 
-    if (clsObj) {
-      setUserSelectedType(clsObj.type);
-      setUserSelectedLevel(clsObj.level);
-      setUserSelectedClass(clsVal);
-    } else {
-      setUserSelectedClass(clsVal);
-    }
-  };
+      if (clsObj) {
+        setUserSelectedType(clsObj.type);
+        setUserSelectedLevel(clsObj.level);
+        setUserSelectedClass(clsVal);
+      } else {
+        setUserSelectedClass(clsVal);
+      }
+    },
+    [allowedClasses, userSelectedLevel, userSelectedType],
+  );
 
   // Form Fields
   const [subjectName, setSubjectName] = useState("");
   const [subjectCode, setSubjectCode] = useState("");
   const [subjectTotalMarks, setSubjectTotalMarks] = useState("");
   const [subjectGroup, setSubjectGroup] = useState("General");
-  const [subjectYears, setSubjectYears] = useState([new Date().getFullYear()]);
-  const [subjectCategories, setSubjectCategories] = useState([
-    "MCQ",
-    "Creative",
-    "ShortAnswer",
-    "BroadQuestion",
+  const [subjectYears, setSubjectYears] = useState(() => [
+    new Date().getFullYear(),
   ]);
+  const [subjectCategories, setSubjectCategories] = useState(DEFAULT_CATEGORIES);
 
   // Version Field
   const activeVersions =
@@ -137,14 +153,27 @@ export function useSubjectSetup() {
   const [subjectToDelete, setSubjectToDelete] = useState(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
-  const activeTypes = Array.from(new Set(allowedClasses.map((c) => c.type)));
-  const activeLevels = Array.from(
-    new Set(
-      allowedClasses.filter((c) => c.type === selectedType).map((c) => c.level),
-    ),
+  const activeTypes = useMemo(
+    () => Array.from(new Set(allowedClasses.map((c) => c.type))),
+    [allowedClasses],
   );
-  const classesForLevel = allowedClasses.filter(
-    (c) => c.type === selectedType && c.level === selectedLevel,
+  const activeLevels = useMemo(
+    () =>
+      Array.from(
+        new Set(
+          allowedClasses
+            .filter((c) => c.type === selectedType)
+            .map((c) => c.level),
+        ),
+      ),
+    [allowedClasses, selectedType],
+  );
+  const classesForLevel = useMemo(
+    () =>
+      allowedClasses.filter(
+        (c) => c.type === selectedType && c.level === selectedLevel,
+      ),
+    [allowedClasses, selectedLevel, selectedType],
   );
 
   const currentClassLabel =
@@ -155,29 +184,45 @@ export function useSubjectSetup() {
         c.level === selectedLevel,
     )?.label || selectedClass;
 
-  // Fetch Subjects Query
-  const { data: subjects = [], isLoading: subjectsLoading } = useQuery({
-    queryKey: [
-      "subjects",
-      selectedType,
-      selectedLevel,
-      selectedClass,
-      listVersionFilter,
-    ],
+  // Fetch all versions for the selected class once (wait for academicConfig to avoid duplicate fallback calls)
+  const {
+    data: allSubjectsForClass = [],
+    isLoading: subjectsQueryLoading,
+    isFetching: subjectsFetching,
+  } = useQuery({
+    queryKey: ["subjects", selectedType, selectedLevel, selectedClass],
     queryFn: async () => {
-      const params = {
-        className: selectedClass,
-        institutionType: selectedType,
-        academicLevel: selectedLevel,
-      };
-      if (listVersionFilter !== "All") {
-        params.version = listVersionFilter;
-      }
-      const response = await apiClient.get("/subjects", { params });
+      const response = await apiClient.get("/subjects", {
+        params: {
+          className: selectedClass,
+          institutionType: selectedType,
+          academicLevel: selectedLevel,
+        },
+      });
       return response.data.subjects;
     },
-    enabled: !!selectedClass,
+    enabled: Boolean(selectedClass) && !configLoading,
+    staleTime: 5 * 60 * 1000,
+    placeholderData: keepPreviousData,
   });
+
+  // Client-side version tab filtering -> 0ms instant switching with zero extra network calls
+  const subjects = useMemo(() => {
+    if (listVersionFilter === "All") return allSubjectsForClass;
+    return allSubjectsForClass.filter((s) => s.version === listVersionFilter);
+  }, [allSubjectsForClass, listVersionFilter]);
+
+  const subjectsLoading = configLoading || subjectsQueryLoading;
+
+  const resetForm = useCallback(() => {
+    setSubjectName("");
+    setSubjectCode("");
+    setSubjectTotalMarks("");
+    setSubjectGroup("General");
+    setSubjectYears([new Date().getFullYear()]);
+    setSubjectCategories(DEFAULT_CATEGORIES);
+    setUserSelectedVersion("Bangla");
+  }, []);
 
   // Add Subject Mutation
   const addSubjectMutation = useMutation({
@@ -235,57 +280,69 @@ export function useSubjectSetup() {
     },
   });
 
-  const handleAddYear = (year, isEdit = false) => {
+  const handleAddYear = useCallback((year, isEdit = false) => {
     const y = Number(year);
-    if (!y || isNaN(y)) return;
+    if (!y || Number.isNaN(y)) return;
     if (isEdit) {
-      if (editingSubject.years.includes(y)) return;
-      setEditingSubject({
-        ...editingSubject,
-        years: [...editingSubject.years, y].sort((a, b) => a - b),
+      setEditingSubject((prev) => {
+        if (!prev || prev.years.includes(y)) return prev;
+        return {
+          ...prev,
+          years: [...prev.years, y].sort((a, b) => a - b),
+        };
       });
     } else {
-      if (subjectYears.includes(y)) return;
-      setSubjectYears([...subjectYears, y].sort((a, b) => a - b));
+      setSubjectYears((prev) => {
+        if (prev.includes(y)) return prev;
+        return [...prev, y].sort((a, b) => a - b);
+      });
     }
-  };
+  }, []);
 
-  const handleRemoveYear = (year, isEdit = false) => {
+  const handleRemoveYear = useCallback((year, isEdit = false) => {
     const y = Number(year);
     if (isEdit) {
-      setEditingSubject({
-        ...editingSubject,
-        years: editingSubject.years.filter((item) => item !== y),
+      setEditingSubject((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          years: prev.years.filter((item) => item !== y),
+        };
       });
     } else {
-      setSubjectYears(subjectYears.filter((item) => item !== y));
+      setSubjectYears((prev) => prev.filter((item) => item !== y));
     }
-  };
+  }, []);
 
-  const handleToggleCategory = (catVal, isEdit = false) => {
-    if (isEdit) {
-      const currentCats = editingSubject.categories || [];
+  const handleToggleCreateCategory = useCallback((catVal) => {
+    setSubjectCategories((prev) =>
+      prev.includes(catVal)
+        ? prev.filter((c) => c !== catVal)
+        : [...prev, catVal],
+    );
+  }, []);
+
+  const handleToggleEditCategory = useCallback((catVal) => {
+    setEditingSubject((prev) => {
+      if (!prev) return prev;
+      const currentCats = prev.categories || [];
       const updated = currentCats.includes(catVal)
         ? currentCats.filter((c) => c !== catVal)
         : [...currentCats, catVal];
-      setEditingSubject({ ...editingSubject, categories: updated });
-    } else {
-      const updated = subjectCategories.includes(catVal)
-        ? subjectCategories.filter((c) => c !== catVal)
-        : [...subjectCategories, catVal];
-      setSubjectCategories(updated);
-    }
-  };
+      return { ...prev, categories: updated };
+    });
+  }, []);
 
-  const resetForm = () => {
-    setSubjectName("");
-    setSubjectCode("");
-    setSubjectTotalMarks("");
-    setSubjectGroup("General");
-    setSubjectYears([new Date().getFullYear()]);
-    setSubjectCategories(["MCQ", "Creative", "ShortAnswer", "BroadQuestion"]);
-    setUserSelectedVersion("Bangla");
-  };
+  const handleToggleCategory = useCallback(
+    (catVal, isEdit = false) => {
+      if (isEdit) {
+        handleToggleEditCategory(catVal);
+      } else {
+        handleToggleCreateCategory(catVal);
+      }
+    },
+    [handleToggleCreateCategory, handleToggleEditCategory],
+  );
 
   const handleCreateSubjectSubmit = (e) => {
     e.preventDefault();
@@ -324,12 +381,7 @@ export function useSubjectSetup() {
             : null,
         group: isClass9to12 ? editingSubject.group : "General",
         years: editingSubject.years,
-        categories: editingSubject.categories || [
-          "MCQ",
-          "Creative",
-          "ShortAnswer",
-          "BroadQuestion",
-        ],
+        categories: editingSubject.categories || DEFAULT_CATEGORIES,
         institutionType: editingSubject.institutionType,
         academicLevel: editingSubject.academicLevel,
         version: editingSubject.version || "Bangla",
@@ -337,45 +389,50 @@ export function useSubjectSetup() {
     });
   };
 
-  const handleOpenEditModal = (sub) => {
-    setEditingSubject({
-      ...sub,
-      categories:
-        sub.categories && sub.categories.length > 0
-          ? sub.categories
-          : ["MCQ", "Creative", "ShortAnswer", "BroadQuestion"],
-      version:
-        sub.version ||
-        (config?.versions && config.versions.length > 0
-          ? config.versions[0]
-          : "Bangla"),
-    });
-    setIsEditModalOpen(true);
-  };
+  const handleOpenEditModal = useCallback(
+    (sub) => {
+      setEditingSubject({
+        ...sub,
+        categories:
+          sub.categories && sub.categories.length > 0
+            ? sub.categories
+            : DEFAULT_CATEGORIES,
+        version: sub.version || defaultVersion,
+      });
+      setIsEditModalOpen(true);
+    },
+    [defaultVersion],
+  );
 
-  const handleTypeChange = (type) => {
-    setUserSelectedType(type);
-    const lvls = Array.from(
-      new Set(
-        allowedClasses.filter((c) => c.type === type).map((c) => c.level),
-      ),
-    );
-    if (lvls.length > 0) {
-      setUserSelectedLevel(lvls[0]);
-      const cls = allowedClasses.filter(
-        (c) => c.type === type && c.level === lvls[0],
+  const handleTypeChange = useCallback(
+    (type) => {
+      setUserSelectedType(type);
+      const lvls = Array.from(
+        new Set(
+          allowedClasses.filter((c) => c.type === type).map((c) => c.level),
+        ),
       );
-      if (cls.length > 0) setSelectedClass(cls[0].value, type, lvls[0]);
-    }
-  };
+      if (lvls.length > 0) {
+        setUserSelectedLevel(lvls[0]);
+        const cls = allowedClasses.filter(
+          (c) => c.type === type && c.level === lvls[0],
+        );
+        if (cls.length > 0) setSelectedClass(cls[0].value, type, lvls[0]);
+      }
+    },
+    [allowedClasses, setSelectedClass],
+  );
 
-  const handleLevelChange = (level) => {
-    setUserSelectedLevel(level);
-    const cls = allowedClasses.filter(
-      (c) => c.type === selectedType && c.level === level,
-    );
-    if (cls.length > 0) setSelectedClass(cls[0].value, selectedType, level);
-  };
+  const handleLevelChange = useCallback(
+    (level) => {
+      setUserSelectedLevel(level);
+      const cls = allowedClasses.filter(
+        (c) => c.type === selectedType && c.level === level,
+      );
+      if (cls.length > 0) setSelectedClass(cls[0].value, selectedType, level);
+    },
+    [allowedClasses, selectedType, setSelectedClass],
+  );
 
   const isClass9to12 = isGroupEnabledClass(selectedClass);
 
@@ -423,6 +480,7 @@ export function useSubjectSetup() {
     // Data
     subjects,
     subjectsLoading,
+    subjectsFetching,
 
     // Mutations
     addSubjectMutation,
@@ -433,6 +491,8 @@ export function useSubjectSetup() {
     handleAddYear,
     handleRemoveYear,
     handleToggleCategory,
+    handleToggleCreateCategory,
+    handleToggleEditCategory,
     resetForm,
     handleCreateSubjectSubmit,
     handleEditSubjectSubmit,
