@@ -23,12 +23,14 @@ function SyllabusChapterRow({
   }, [chapter.topicsString]);
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 border-l-4 border-l-primary bg-slate-50/60 space-y-4">
+    <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-4">
       {/* Chapter Header Bar */}
       <div className="flex justify-between items-center border-b border-slate-200/70 pb-2.5">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center justify-center rounded-full size-6 bg-purple-100 text-purple-700 font-normal text-xs">
-            {chapter.chapterNumber}
+          <span className="inline-grid place-items-center shrink-0 aspect-square size-6 rounded-full bg-purple-100 text-purple-700 font-normal text-xs leading-none tabular-nums">
+            <span className="leading-none translate-y-[0.5px]">
+              {chapter.chapterNumber}
+            </span>
           </span>
           <span className="text-xs font-normal text-slate-600 uppercase tracking-wider">
             অধ্যায় বিবরণ
