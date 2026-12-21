@@ -36,7 +36,6 @@ import {
   FileQuestion,
   Filter,
   FolderSearch,
-  GraduationCap,
   HelpCircle,
   Layers3,
   ListFilter,
@@ -543,12 +542,11 @@ export default function MyQuestions() {
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 pt-3 pb-1">
                 {/* Institution Type */}
                 <div className="space-y-1">
-                  <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans flex items-center gap-1">
-                    <GraduationCap className="size-3" />
-                    ধরণ
+                  <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
+                    প্রতিষ্ঠানের ধরণ
                   </label>
                   <NativeSelect
-                    aria-label="ধরণ ফিল্টার"
+                    aria-label="প্রতিষ্ঠানের ধরণ ফিল্টার"
                     value={qm.filterType || ""}
                     onChange={(e) => handleFilterTypeChange(e.target.value)}
                     className="text-xs font-normal"
@@ -565,10 +563,10 @@ export default function MyQuestions() {
                 {/* Academic Level */}
                 <div className="space-y-1">
                   <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
-                    স্তর
+                    শিক্ষার স্তর
                   </label>
                   <NativeSelect
-                    aria-label="স্তর ফিল্টার"
+                    aria-label="শিক্ষার স্তর ফিল্টার"
                     value={qm.filterLevel || ""}
                     onChange={(e) => handleFilterLevelChange(e.target.value)}
                     className="text-xs font-normal"
@@ -665,10 +663,10 @@ export default function MyQuestions() {
                 {/* Category */}
                 <div className="space-y-1">
                   <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
-                    প্রশ্ন ধরণ
+                    প্রশ্নের ধরণ
                   </label>
                   <NativeSelect
-                    aria-label="প্রশ্ন ধরণ ফিল্টার"
+                    aria-label="প্রশ্নের ধরণ ফিল্টার"
                     disabled={qm.filterClass && filterSubjects.length === 0}
                     value={qm.filterCategory || ""}
                     onChange={(e) => qm.setFilterCategory(e.target.value)}
@@ -686,10 +684,10 @@ export default function MyQuestions() {
                 {/* Difficulty */}
                 <div className="space-y-1">
                   <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
-                    কাঠিন্য
+                    কাঠিন্যতা
                   </label>
                   <NativeSelect
-                    aria-label="কাঠিন্য ফিল্টার"
+                    aria-label="কাঠিন্যতা ফিল্টার"
                     value={qm.filterDifficulty || ""}
                     onChange={(e) => qm.setFilterDifficulty(e.target.value)}
                     className="text-xs font-normal"
