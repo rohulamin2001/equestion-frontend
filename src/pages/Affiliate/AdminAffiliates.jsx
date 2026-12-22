@@ -34,7 +34,6 @@ import {
   Users,
   XCircle,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
 import { useAdminAffiliates } from "./hook/useAdminAffiliates";
 
 export default function AdminAffiliates() {
@@ -134,12 +133,12 @@ export default function AdminAffiliates() {
       <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-800 tracking-tight flex items-center gap-2 font-sans">
+            <h1 className="text-xl sm:text-2xl font-semibold text-slate-800 tracking-tight flex items-center gap-2 font-sans">
               <Sparkles className="size-6 text-primary" />
               <span>অ্যাফিলিয়েট প্রোগ্রাম ব্যবস্থাপনা</span>
             </h1>
             <span
-              className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+              className={`px-2.5 py-0.5 rounded-full text-xs font-normal ${
                 settings.isProgramEnabled
                   ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                   : "bg-slate-100 text-slate-600 border border-slate-200"
@@ -157,9 +156,10 @@ export default function AdminAffiliates() {
 
         <div className="flex items-center gap-3">
           <button
+            type="button"
             onClick={handleRunReleaseJob}
             disabled={isRunningReleaseJob}
-            className="px-4 py-2.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 rounded-xl transition-all flex items-center gap-2 border border-slate-200 shadow-sm disabled:opacity-50 cursor-pointer"
+            className="px-4 py-2.5 text-xs sm:text-sm font-normal text-slate-700 bg-white hover:bg-slate-50 rounded-xl transition-colors flex items-center gap-2 border border-slate-200 shadow-xs disabled:opacity-50 cursor-pointer"
             title="১৪ দিন অতিক্রম করা সেলসগুলো এভেইলেবল ব্যালেন্সে পাঠাতে চালান"
           >
             <Clock
@@ -170,31 +170,27 @@ export default function AdminAffiliates() {
         </div>
       </div>
 
-      {/* Main Tabs List (Modern spring animated pill tabs) */}
-      <div className="flex flex-wrap gap-2 p-1.5 bg-black/[0.02] border border-black/[0.05] rounded-2xl backdrop-blur-sm">
+      {/* Main Tabs List */}
+      <div className="flex flex-wrap gap-2 p-1.5 bg-white border border-slate-100 rounded-2xl shadow-sm">
         {AFFILIATE_TABS.map((tab) => {
           const IconComponent = tab.icon;
           const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}
+              type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`relative flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer select-none ${
-                isActive ? "text-white" : "text-slate-600 hover:bg-black/[0.03]"
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-normal transition-colors cursor-pointer select-none ${
+                isActive
+                  ? "bg-primary text-white shadow-xs"
+                  : "text-slate-600 hover:bg-slate-100"
               }`}
             >
-              {isActive && (
-                <motion.div
-                  layoutId="affiliateActiveTabBackground"
-                  className="absolute inset-0 bg-gradient-to-r from-primary to-indigo-700 rounded-xl -z-10 shadow-md shadow-primary/20"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-              <IconComponent className="size-4 relative z-10" />
-              <span className="relative z-10">{tab.label}</span>
+              <IconComponent className="size-4" />
+              <span>{tab.label}</span>
               {tab.badge !== undefined && tab.badge > 0 && (
                 <span
-                  className={`relative z-10 ml-1.5 px-2 py-0.5 text-xs rounded-full font-bold ${
+                  className={`ml-1 px-2 py-0.5 text-xs rounded-full font-normal ${
                     isActive
                       ? "bg-white/20 text-white"
                       : "bg-indigo-50 text-indigo-700 border border-indigo-200"
@@ -220,34 +216,32 @@ export default function AdminAffiliates() {
                   isProgramEnabled: !prev.isProgramEnabled,
                 }))
               }
-              className={`flex items-center justify-between p-4 rounded-xl border transition-all duration-300 cursor-pointer select-none group ${
+              className={`flex items-center justify-between p-4 rounded-xl border transition-colors cursor-pointer select-none ${
                 settings.isProgramEnabled
-                  ? "bg-primary/[0.04] border-primary/30 shadow-sm"
+                  ? "bg-primary/[0.04] border-primary/30"
                   : "bg-slate-50 border-slate-200 hover:border-slate-300"
               }`}
             >
               <div>
-                <label className="text-sm font-bold text-slate-800 cursor-pointer">
+                <label className="text-sm sm:text-[15px] font-medium text-slate-800 cursor-pointer">
                   অ্যাফিলিয়েট প্রোগ্রাম সক্রিয় রাখুন
                 </label>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs sm:text-[13px] text-slate-500 mt-0.5">
                   বন্ধ থাকলে নতুন আবেদন ও অ্যাফিলিয়েট কুপন ব্যবহার সাময়িকভাবে
                   বন্ধ থাকবে।
                 </p>
               </div>
               <div
-                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-300 ease-in-out cursor-pointer ${
-                  settings.isProgramEnabled
-                    ? "bg-primary shadow-sm shadow-primary/30"
-                    : "bg-slate-200"
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-150 cursor-pointer ${
+                  settings.isProgramEnabled ? "bg-primary" : "bg-slate-200"
                 }`}
               >
-                <motion.span
-                  animate={{
-                    x: settings.isProgramEnabled ? 22 : 2,
-                  }}
-                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                  className="inline-block h-4 w-4 rounded-full bg-white shadow-md"
+                <span
+                  className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-150 ${
+                    settings.isProgramEnabled
+                      ? "translate-x-[22px]"
+                      : "translate-x-[2px]"
+                  }`}
                 />
               </div>
             </div>
@@ -262,7 +256,7 @@ export default function AdminAffiliates() {
             >
               <ShieldCheck className="w-5 h-5 shrink-0 mt-0.5 text-indigo-600" />
               <div>
-                <p className="font-bold">
+                <p className="font-medium">
                   মার্কেটিং কস্ট ক্যাপ গার্ড: সর্বোচ্চ{" "}
                   {settings.maxMarketingCostPercent || 30}%
                 </p>
@@ -278,7 +272,7 @@ export default function AdminAffiliates() {
             {/* Rates Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <label className="block text-sm font-medium text-slate-700">
                   ডিফল্ট গ্রাহক ডিসকাউন্ট (%)
                 </label>
                 <input
@@ -293,15 +287,15 @@ export default function AdminAffiliates() {
                     }))
                   }
                   required
-                  className="mt-1.5 block w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1.5 block w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 text-sm font-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
-                <span className="text-[11px] text-slate-500 mt-1 block">
+                <span className="text-xs text-slate-500 mt-1 block">
                   কুপন দিয়ে গ্রাহক যে পরিমাণ ছাড় পাবেন
                 </span>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <label className="block text-sm font-medium text-slate-700">
                   ডিফল্ট অ্যাফিলিয়েট কমিশন (%)
                 </label>
                 <input
@@ -316,9 +310,9 @@ export default function AdminAffiliates() {
                     }))
                   }
                   required
-                  className="mt-1.5 block w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1.5 block w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 text-sm font-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
-                <span className="text-[11px] text-slate-500 mt-1 block">
+                <span className="text-xs text-slate-500 mt-1 block">
                   নেট পেইড মূল্যের ওপর কমিশন হার
                 </span>
               </div>
@@ -327,7 +321,7 @@ export default function AdminAffiliates() {
             {/* Hold Period & Milestone Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <label className="block text-sm font-medium text-slate-700">
                   রিফান্ড হোল্ড পিরিয়ড (দিন)
                 </label>
                 <input
@@ -342,15 +336,15 @@ export default function AdminAffiliates() {
                     }))
                   }
                   required
-                  className="mt-1.5 block w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1.5 block w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 text-sm font-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
-                <span className="text-[11px] text-slate-500 mt-1 block">
+                <span className="text-xs text-slate-500 mt-1 block">
                   কমিশন রিলিজের পূর্ববর্তী সুরক্ষা সময় (ডিফল্ট ১৪ দিন)
                 </span>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <label className="block text-sm font-medium text-slate-700">
                   নূন্যতম উইথড্রয়াল (টাকা)
                 </label>
                 <input
@@ -367,15 +361,15 @@ export default function AdminAffiliates() {
                     }))
                   }
                   required
-                  className="mt-1.5 block w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1.5 block w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 text-sm font-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
-                <span className="text-[11px] text-slate-500 mt-1 block">
+                <span className="text-xs text-slate-500 mt-1 block">
                   ডিফল্ট ৳৫,০০০ টাকা (৫০,০০০ পয়সা)
                 </span>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+                <label className="block text-sm font-medium text-slate-700">
                   কোয়ালিফাইং সেলস টার্গেট
                 </label>
                 <input
@@ -390,9 +384,9 @@ export default function AdminAffiliates() {
                     }))
                   }
                   required
-                  className="mt-1.5 block w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="mt-1.5 block w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-800 text-sm font-normal focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
-                <span className="text-[11px] text-slate-500 mt-1 block">
+                <span className="text-xs text-slate-500 mt-1 block">
                   প্রথম উইথড্র করার পূর্বশর্ত সেল সংখ্যা (ডিফল্ট ৩)
                 </span>
               </div>
@@ -402,7 +396,7 @@ export default function AdminAffiliates() {
               <button
                 type="submit"
                 disabled={isSavingSettings || isCapExceeded}
-                className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white font-normal text-sm shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
               >
                 {isSavingSettings ? (
                   <>
@@ -425,12 +419,13 @@ export default function AdminAffiliates() {
       {activeTab === "applications" && (
         <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm">
           <div className="p-4 border-b border-slate-200 flex items-center justify-between">
-            <h3 className="font-bold text-slate-800 text-sm">
+            <h3 className="font-medium text-slate-800 text-sm sm:text-base">
               অপেক্ষমান আবেদন তালিকা ({applications.length})
             </h3>
             <button
+              type="button"
               onClick={fetchApplications}
-              className="p-1.5 text-slate-500 hover:text-slate-800"
+              className="p-1.5 text-slate-500 hover:text-slate-800 cursor-pointer"
               title="রিফ্রেশ"
             >
               <RefreshCw className="w-4 h-4" />
@@ -439,14 +434,14 @@ export default function AdminAffiliates() {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[11px]">
+              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider text-xs font-medium">
                 <tr>
-                  <th className="py-3 px-4">আবেদনকারী</th>
-                  <th className="py-3 px-4">যোগাযোগ</th>
-                  <th className="py-3 px-4">পেশা</th>
-                  <th className="py-3 px-4">ঠিকানা</th>
-                  <th className="py-3 px-4">আবেদনের তারিখ</th>
-                  <th className="py-3 px-4 text-right">পদক্ষেপ</th>
+                  <th className="py-3 px-4 font-medium">আবেদনকারী</th>
+                  <th className="py-3 px-4 font-medium">যোগাযোগ</th>
+                  <th className="py-3 px-4 font-medium">পেশা</th>
+                  <th className="py-3 px-4 font-medium">ঠিকানা</th>
+                  <th className="py-3 px-4 font-medium">আবেদনের তারিখ</th>
+                  <th className="py-3 px-4 font-medium text-right">পদক্ষেপ</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
@@ -459,7 +454,7 @@ export default function AdminAffiliates() {
                 ) : (
                   applications.map((app) => (
                     <tr key={app._id} className="hover:bg-slate-50/50">
-                      <td className="py-3 px-4 font-bold text-slate-800">
+                      <td className="py-3 px-4 font-medium text-slate-800">
                         {app.fullName}
                       </td>
                       <td className="py-3 px-4">
@@ -485,19 +480,21 @@ export default function AdminAffiliates() {
                       </td>
                       <td className="py-3 px-4 text-right space-x-2">
                         <button
+                          type="button"
                           onClick={() => handleApproveApp(app._id)}
                           disabled={isProcessingApp}
-                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs shadow-sm transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-normal text-xs shadow-xs transition-colors cursor-pointer"
                         >
                           অনুমোদন
                         </button>
                         <button
+                          type="button"
                           onClick={() => {
                             setSelectedApplication(app);
                             setIsRejectModalOpen(true);
                           }}
                           disabled={isProcessingApp}
-                          className="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium text-xs transition-colors"
+                          className="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-normal text-xs transition-colors cursor-pointer"
                         >
                           প্রত্যাখ্যান
                         </button>
@@ -550,7 +547,7 @@ export default function AdminAffiliates() {
               <button
                 type="button"
                 onClick={() => fetchAffiliates()}
-                className="px-4 py-2.5 bg-primary hover:bg-primary/95 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+                className="px-4 py-2.5 bg-primary hover:bg-primary/95 text-white rounded-xl text-xs sm:text-sm font-normal shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer shrink-0"
               >
                 <Filter className="size-3.5" />
                 <span>ফিল্টার</span>
@@ -561,16 +558,16 @@ export default function AdminAffiliates() {
           {/* Affiliates Table */}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[11px]">
+              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider text-xs font-medium">
                 <tr>
-                  <th className="py-3 px-4">অ্যাফিলিয়েট</th>
-                  <th className="py-3 px-4">কুপন কোড</th>
-                  <th className="py-3 px-4">রিভিউ স্ট্যাটাস</th>
-                  <th className="py-3 px-4">কন্ট্রোল স্ট্যাটাস</th>
-                  <th className="py-3 px-4">কোয়ালিফাইড সেলস</th>
-                  <th className="py-3 px-4">এভেইলেবল ব্যালেন্স</th>
-                  <th className="py-3 px-4">উত্তোলন সম্পন্ন</th>
-                  <th className="py-3 px-4 text-right">অ্যাকশন</th>
+                  <th className="py-3 px-4 font-medium">অ্যাফিলিয়েট</th>
+                  <th className="py-3 px-4 font-medium">কুপন কোড</th>
+                  <th className="py-3 px-4 font-medium">রিভিউ স্ট্যাটাস</th>
+                  <th className="py-3 px-4 font-medium">কন্ট্রোল স্ট্যাটাস</th>
+                  <th className="py-3 px-4 font-medium">কোয়ালিফাইড সেলস</th>
+                  <th className="py-3 px-4 font-medium">এভেইলেবল ব্যালেন্স</th>
+                  <th className="py-3 px-4 font-medium">উত্তোলন সম্পন্ন</th>
+                  <th className="py-3 px-4 font-medium text-right">অ্যাকশন</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
@@ -584,7 +581,7 @@ export default function AdminAffiliates() {
                   affiliatesList.map((aff) => (
                     <tr key={aff._id} className="hover:bg-slate-50/50">
                       <td className="py-3 px-4">
-                        <div className="font-bold text-slate-800">
+                        <div className="font-medium text-slate-800">
                           {aff.fullName}
                         </div>
                         <div className="text-[11px] text-slate-500 font-mono">
@@ -592,13 +589,13 @@ export default function AdminAffiliates() {
                         </div>
                       </td>
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200 text-indigo-700 font-mono font-bold text-[11px]">
+                        <span className="px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200 text-indigo-700 font-mono font-normal text-xs">
                           {aff.couponCode}
                         </span>
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                          className={`px-2.5 py-0.5 rounded-full text-xs font-normal ${
                             aff.reviewStatus === "Approved"
                               ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                               : aff.reviewStatus === "Rejected"
@@ -619,32 +616,32 @@ export default function AdminAffiliates() {
                           <DropdownMenuTrigger asChild>
                             <button
                               type="button"
-                              className="inline-flex items-center justify-between gap-1.5 px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white hover:bg-slate-50 hover:border-slate-300 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-semibold text-slate-700 transition-all duration-200 ease-out cursor-pointer min-w-[115px] group"
+                              className="inline-flex items-center justify-between gap-1.5 px-2.5 py-1.5 border border-slate-200 rounded-lg text-xs bg-white hover:bg-slate-50 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-normal text-slate-700 transition-colors cursor-pointer min-w-[115px]"
                             >
                               <span className="flex items-center gap-1.5">
                                 <span
-                                  className={`size-1.5 rounded-full transition-all duration-300 group-hover:scale-125 ${
+                                  className={`size-1.5 rounded-full ${
                                     aff.accountControlStatus === "Enabled"
-                                      ? "bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.5)]"
+                                      ? "bg-emerald-500"
                                       : aff.accountControlStatus === "Suspended"
-                                        ? "bg-amber-500 shadow-[0_0_6px_rgba(245,158,11,0.5)]"
-                                        : "bg-rose-500 shadow-[0_0_6px_rgba(244,63,94,0.5)]"
+                                        ? "bg-amber-500"
+                                        : "bg-rose-500"
                                   }`}
                                 />
                                 <span
                                   className={
                                     aff.accountControlStatus === "Enabled"
-                                      ? "text-emerald-700 font-bold"
+                                      ? "text-emerald-700 font-normal"
                                       : aff.accountControlStatus === "Suspended"
-                                        ? "text-amber-700 font-bold"
-                                        : "text-rose-700 font-bold"
+                                        ? "text-amber-700 font-normal"
+                                        : "text-rose-700 font-normal"
                                   }
                                 >
                                   {aff.accountControlStatus}
                                 </span>
                               </span>
                               <ChevronDown
-                                className={`size-3.5 text-slate-400 transition-transform duration-200 group-hover:text-slate-600 ${
+                                className={`size-3.5 text-slate-400 transition-transform duration-150 ${
                                   activeControlDropdownAffId === aff._id
                                     ? "rotate-180"
                                     : ""
@@ -684,9 +681,9 @@ export default function AdminAffiliates() {
                                   onSelect={() =>
                                     handleControlStatusSelect(aff, opt.key)
                                   }
-                                  className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 flex items-center justify-between cursor-pointer focus:bg-slate-50 hover:bg-slate-50 ${
+                                  className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-normal transition-colors flex items-center justify-between cursor-pointer focus:bg-slate-50 hover:bg-slate-50 ${
                                     isSelected
-                                      ? "bg-slate-100/80 font-bold"
+                                      ? "bg-slate-100/80"
                                       : "text-slate-700"
                                   }`}
                                 >
@@ -707,10 +704,10 @@ export default function AdminAffiliates() {
                           </DropdownMenuContent>
                         </DropdownMenu>
                       </td>
-                      <td className="py-3 px-4 font-semibold text-slate-700">
+                      <td className="py-3 px-4 font-normal text-slate-700">
                         {aff.successfulQualifyingSalesCount || 0} / ৩
                       </td>
-                      <td className="py-3 px-4 font-bold text-emerald-600">
+                      <td className="py-3 px-4 font-normal text-emerald-600">
                         ৳
                         {((aff.balance?.available || 0) / 100).toLocaleString(
                           "bn-BD",
@@ -744,7 +741,7 @@ export default function AdminAffiliates() {
       {activeTab === "withdrawals" && (
         <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm space-y-4 p-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
               {[
                 "ALL",
                 "Pending",
@@ -755,14 +752,15 @@ export default function AdminAffiliates() {
               ].map((status) => (
                 <button
                   key={status}
+                  type="button"
                   onClick={() => {
                     setWithdrawalFilter(status);
                     fetchWithdrawals();
                   }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-normal transition-colors cursor-pointer whitespace-nowrap ${
                     withdrawalFilter === status
-                      ? "bg-indigo-600 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-primary text-white shadow-xs"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
                   }`}
                 >
                   {status}
@@ -771,8 +769,9 @@ export default function AdminAffiliates() {
             </div>
 
             <button
+              type="button"
               onClick={fetchWithdrawals}
-              className="p-1.5 text-slate-500 hover:text-slate-800"
+              className="p-1.5 text-slate-500 hover:text-slate-800 cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
@@ -780,15 +779,15 @@ export default function AdminAffiliates() {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[11px]">
+              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider text-xs font-medium">
                 <tr>
-                  <th className="py-3 px-4">তারিখ</th>
-                  <th className="py-3 px-4">অ্যাফিলিয়েট</th>
-                  <th className="py-3 px-4">পরিমাণ (টাকা)</th>
-                  <th className="py-3 px-4">মাধ্যম</th>
-                  <th className="py-3 px-4">অ্যাকাউন্ট বিবরণ</th>
-                  <th className="py-3 px-4">স্ট্যাটাস</th>
-                  <th className="py-3 px-4 text-right">পদক্ষেপ</th>
+                  <th className="py-3 px-4 font-medium">তারিখ</th>
+                  <th className="py-3 px-4 font-medium">অ্যাফিলিয়েট</th>
+                  <th className="py-3 px-4 font-medium">পরিমাণ (টাকা)</th>
+                  <th className="py-3 px-4 font-medium">মাধ্যম</th>
+                  <th className="py-3 px-4 font-medium">অ্যাকাউন্ট বিবরণ</th>
+                  <th className="py-3 px-4 font-medium">স্ট্যাটাস</th>
+                  <th className="py-3 px-4 font-medium text-right">পদক্ষেপ</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
@@ -808,17 +807,17 @@ export default function AdminAffiliates() {
                         })}
                       </td>
                       <td className="py-3 px-4">
-                        <div className="font-bold text-slate-800">
+                        <div className="font-medium text-slate-800">
                           {w.affiliateId?.fullName || "Affiliate"}
                         </div>
                         <div className="text-[11px] text-slate-500 font-mono">
                           {w.affiliateId?.phoneNumber}
                         </div>
                       </td>
-                      <td className="py-3 px-4 font-bold text-slate-800 text-sm">
+                      <td className="py-3 px-4 font-medium text-slate-800 text-sm">
                         ৳{(w.amountMinor / 100).toLocaleString("bn-BD")}
                       </td>
-                      <td className="py-3 px-4 font-semibold text-slate-700">
+                      <td className="py-3 px-4 font-normal text-slate-700">
                         {w.paymentMethod}
                       </td>
                       <td className="py-3 px-4 font-mono text-slate-600">
@@ -828,7 +827,7 @@ export default function AdminAffiliates() {
                       </td>
                       <td className="py-3 px-4">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                          className={`px-2.5 py-0.5 rounded-full text-xs font-normal ${
                             w.status === "Paid"
                               ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                               : w.status === "Approved" ||
@@ -846,17 +845,19 @@ export default function AdminAffiliates() {
                         {w.status === "Pending" && (
                           <>
                             <button
+                              type="button"
                               onClick={() => handleApproveWithdrawal(w._id)}
-                              className="px-2.5 py-1 rounded bg-indigo-600 text-white font-medium text-[11px] hover:bg-indigo-500"
+                              className="px-2.5 py-1 rounded bg-indigo-600 text-white font-normal text-xs hover:bg-indigo-500 cursor-pointer"
                             >
                               অনুমোদন
                             </button>
                             <button
+                              type="button"
                               onClick={() => {
                                 setSelectedWithdrawalForReject(w);
                                 setWithdrawalRejectReason("");
                               }}
-                              className="px-2.5 py-1 rounded bg-slate-200 text-slate-700 font-medium text-[11px] hover:bg-slate-300"
+                              className="px-2.5 py-1 rounded bg-slate-200 text-slate-700 font-normal text-xs hover:bg-slate-300 cursor-pointer"
                             >
                               বাতিল
                             </button>
@@ -865,10 +866,11 @@ export default function AdminAffiliates() {
 
                         {w.status === "Approved" && (
                           <button
+                            type="button"
                             onClick={() =>
                               handleStartProcessingWithdrawal(w._id)
                             }
-                            className="px-2.5 py-1 rounded bg-blue-600 text-white font-medium text-[11px] hover:bg-blue-500"
+                            className="px-2.5 py-1 rounded bg-blue-600 text-white font-normal text-xs hover:bg-blue-500 cursor-pointer"
                           >
                             প্রসেসিং শুরু
                           </button>
@@ -877,21 +879,23 @@ export default function AdminAffiliates() {
                         {w.status === "Processing" && (
                           <>
                             <button
+                              type="button"
                               onClick={() => {
                                 setSelectedWithdrawalForPaid(w);
                                 setTransactionId("");
                                 setPaidNotes("");
                               }}
-                              className="px-2.5 py-1 rounded bg-emerald-600 text-white font-medium text-[11px] hover:bg-emerald-500"
+                              className="px-2.5 py-1 rounded bg-emerald-600 text-white font-normal text-xs hover:bg-emerald-500 cursor-pointer"
                             >
                               পেইড কনফার্ম
                             </button>
                             <button
+                              type="button"
                               onClick={() => {
                                 setSelectedWithdrawalForReject(w);
                                 setWithdrawalRejectReason("");
                               }}
-                              className="px-2.5 py-1 rounded bg-slate-200 text-slate-700 font-medium text-[11px] hover:bg-slate-300"
+                              className="px-2.5 py-1 rounded bg-slate-200 text-slate-700 font-normal text-xs hover:bg-slate-300 cursor-pointer"
                             >
                               বাতিল ও রিফান্ড
                             </button>
@@ -929,24 +933,24 @@ export default function AdminAffiliates() {
         <DialogContent
           from="top"
           showCloseButton={!isProcessingApp}
-          className="max-w-lg p-0 border border-slate-200/50 overflow-hidden bg-glass-elevated backdrop-blur-xl shadow-2xl rounded-2xl relative"
+          className="max-w-lg p-0 border border-slate-200 overflow-hidden bg-white shadow-2xl rounded-2xl relative"
         >
           <form
             onSubmit={handleRejectApp}
             className="flex flex-col h-full max-h-[85vh]"
           >
-            <DialogHeader className="bg-transparent px-6 pt-6 pb-5 border-b border-slate-200/50 relative flex flex-col space-y-0 mb-0 text-left">
+            <DialogHeader className="bg-transparent px-6 pt-6 pb-5 border-b border-slate-100 relative flex flex-col space-y-0 mb-0 text-left">
               <div className="flex items-start gap-4 pr-8">
-                <div className="p-2 bg-rose-500/10 border border-rose-500/20 text-rose-600 rounded-xl shrink-0 mt-0.5 shadow-sm shadow-rose-500/5">
+                <div className="p-2 bg-rose-500/10 border border-rose-500/20 text-rose-600 rounded-xl shrink-0 mt-0.5">
                   <XCircle className="size-5" />
                 </div>
                 <div className="space-y-1">
-                  <DialogTitle className="font-bold text-slate-800 text-[17px] tracking-tight leading-snug">
+                  <DialogTitle className="font-semibold text-slate-800 text-[17px] tracking-tight leading-snug">
                     আবেদন প্রত্যাখ্যানের কারণ
                   </DialogTitle>
                   <DialogDescription className="text-slate-500 text-[13px] font-normal leading-relaxed">
                     আবেদনকারী:{" "}
-                    <span className="font-semibold text-slate-700">
+                    <span className="font-medium text-slate-700">
                       {selectedApplication?.fullName}
                     </span>{" "}
                     ({selectedApplication?.phoneNumber})
@@ -957,7 +961,7 @@ export default function AdminAffiliates() {
 
             <div className="px-6 py-5 space-y-4 overflow-y-auto flex-1 min-h-0 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <label className="text-sm font-medium text-slate-600 block">
                   প্রত্যাখ্যানের সুনির্দিষ্ট কারণ{" "}
                   <span className="text-rose-500">*</span>
                 </label>
@@ -968,21 +972,24 @@ export default function AdminAffiliates() {
                   rows={3}
                   disabled={isProcessingApp}
                   placeholder="আবেদন অসম্পূর্ণ বা নীতিমালার সাথে সাংঘর্ষিক হওয়ার সুনির্দিষ্ট কারণ লিখুন..."
-                  className="w-full p-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-50 focus:border-indigo-500 text-xs text-slate-700 font-medium transition-all shadow-sm resize-none"
+                  className="w-full p-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 text-sm text-slate-700 font-normal transition-colors resize-none"
                 />
               </div>
             </div>
 
-            <DialogFooter className="bg-transparent px-6 py-3.5 border-t border-slate-200/50 flex flex-col-reverse sm:flex-row justify-end gap-2.5 mt-0">
+            <DialogFooter className="bg-transparent px-6 py-3.5 border-t border-slate-100 flex flex-col-reverse sm:flex-row justify-end gap-2.5 mt-0">
               <DialogClose asChild>
-                <ModalCancelButton disabled={isProcessingApp}>
+                <ModalCancelButton
+                  disabled={isProcessingApp}
+                  className="font-normal"
+                >
                   বাতিল করুন
                 </ModalCancelButton>
               </DialogClose>
               <ModalSubmitButton
                 type="submit"
                 disabled={isProcessingApp}
-                className="!bg-rose-600 hover:!bg-rose-700 !shadow-rose-600/20"
+                className="!bg-rose-600 !bg-none font-normal"
               >
                 {isProcessingApp ? (
                   <>
@@ -1007,24 +1014,24 @@ export default function AdminAffiliates() {
       >
         <DialogContent
           from="top"
-          className="max-w-lg p-0 border border-slate-200/50 overflow-hidden bg-glass-elevated backdrop-blur-xl shadow-2xl rounded-2xl relative"
+          className="max-w-lg p-0 border border-slate-200 overflow-hidden bg-white shadow-2xl rounded-2xl relative"
         >
           <form
             onSubmit={handleSaveCustomSettings}
             className="flex flex-col h-full max-h-[85vh]"
           >
-            <DialogHeader className="bg-transparent px-6 pt-6 pb-5 border-b border-slate-200/50 relative flex flex-col space-y-0 mb-0 text-left">
+            <DialogHeader className="bg-transparent px-6 pt-6 pb-5 border-b border-slate-100 relative flex flex-col space-y-0 mb-0 text-left">
               <div className="flex items-start gap-4 pr-8">
-                <div className="p-2 bg-primary/10 border border-primary/20 text-primary rounded-xl shrink-0 mt-0.5 shadow-sm shadow-primary/5">
+                <div className="p-2 bg-primary/10 border border-primary/20 text-primary rounded-xl shrink-0 mt-0.5">
                   <Sliders className="size-5" />
                 </div>
                 <div className="space-y-1">
-                  <DialogTitle className="font-bold text-slate-800 text-[17px] tracking-tight leading-snug">
+                  <DialogTitle className="font-semibold text-slate-800 text-[17px] tracking-tight leading-snug">
                     কাস্টম পলিসি ও শর্তাবলী নির্ধারণ
                   </DialogTitle>
                   <DialogDescription className="text-slate-500 text-[13px] font-normal leading-relaxed">
                     অ্যাফিলিয়েট:{" "}
-                    <span className="font-semibold text-slate-700">
+                    <span className="font-medium text-slate-700">
                       {selectedAffiliateForCustom?.fullName}
                     </span>{" "}
                     ({selectedAffiliateForCustom?.couponCode})
@@ -1041,140 +1048,129 @@ export default function AdminAffiliates() {
                     useCustomSettings: !prev.useCustomSettings,
                   }))
                 }
-                className={`flex items-center justify-between p-4 rounded-xl border transition-all duration-300 cursor-pointer select-none group ${
+                className={`flex items-center justify-between p-4 rounded-xl border transition-colors cursor-pointer select-none ${
                   customSettingsForm.useCustomSettings
-                    ? "bg-primary/[0.04] border-primary/30 shadow-sm"
-                    : "bg-slate-50/80 border-slate-200/80 hover:bg-slate-50 hover:border-slate-300"
+                    ? "bg-primary/[0.04] border-primary/30"
+                    : "bg-slate-50/80 border-slate-200/80 hover:border-slate-300"
                 }`}
               >
                 <div className="pr-4">
-                  <span className="text-xs sm:text-sm font-bold text-slate-800 block cursor-pointer">
+                  <span className="text-sm sm:text-[15px] font-medium text-slate-800 block cursor-pointer">
                     ব্যক্তিগত কাস্টম পলিসি সক্রিয় করুন
                   </span>
-                  <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-500 mt-0.5">
                     সক্রিয় করলে গ্লোবাল পলিসির পরিবর্তে এই নির্দিষ্ট মানগুলো
                     প্রযোজ্য হবে
                   </p>
                 </div>
                 <div
-                  className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-300 ease-in-out cursor-pointer ${
+                  className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors duration-150 cursor-pointer ${
                     customSettingsForm.useCustomSettings
-                      ? "bg-primary shadow-sm shadow-primary/30"
+                      ? "bg-primary"
                       : "bg-slate-200"
                   }`}
                 >
-                  <motion.span
-                    animate={{
-                      x: customSettingsForm.useCustomSettings ? 22 : 2,
-                    }}
-                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                    className="inline-block h-4 w-4 rounded-full bg-white shadow-md"
+                  <span
+                    className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-150 ${
+                      customSettingsForm.useCustomSettings
+                        ? "translate-x-[22px]"
+                        : "translate-x-[2px]"
+                    }`}
                   />
                 </div>
               </div>
 
-              <AnimatePresence initial={false}>
-                {customSettingsForm.useCustomSettings && (
-                  <motion.div
-                    key="custom-settings-fields"
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{
-                      opacity: { duration: 0.2 },
-                      height: {
-                        duration: 0.28,
-                        ease: [0.04, 0.62, 0.23, 0.98],
-                      },
-                    }}
-                    className="overflow-hidden space-y-4 pt-1"
-                  >
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                          কাস্টম ডিসকাউন্ট (%)
-                        </label>
-                        <Input
-                          type="number"
-                          min="0"
-                          max="100"
-                          value={customSettingsForm.discountValue}
-                          onChange={(e) =>
-                            setCustomSettingsForm((prev) => ({
-                              ...prev,
-                              discountValue: Number(e.target.value),
-                            }))
-                          }
-                          className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs font-semibold"
-                        />
-                      </div>
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                          কাস্টম কমিশন (%)
-                        </label>
-                        <Input
-                          type="number"
-                          min="0"
-                          max="100"
-                          value={customSettingsForm.commissionValue}
-                          onChange={(e) =>
-                            setCustomSettingsForm((prev) => ({
-                              ...prev,
-                              commissionValue: Number(e.target.value),
-                            }))
-                          }
-                          className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs font-semibold"
-                        />
-                      </div>
+              {customSettingsForm.useCustomSettings && (
+                <div className="space-y-4 pt-1">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-sm font-medium text-slate-600 block">
+                        কাস্টম ডিসকাউন্ট (%)
+                      </label>
+                      <Input
+                        type="number"
+                        min="0"
+                        max="100"
+                        value={customSettingsForm.discountValue}
+                        onChange={(e) =>
+                          setCustomSettingsForm((prev) => ({
+                            ...prev,
+                            discountValue: Number(e.target.value),
+                          }))
+                        }
+                        className="px-4 py-3 rounded-xl border border-slate-200 bg-white focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-100 focus-visible:ring-offset-0 h-11 transition-colors text-slate-700 text-sm font-normal"
+                      />
                     </div>
+                    <div className="space-y-1.5">
+                      <label className="text-sm font-medium text-slate-600 block">
+                        কাস্টম কমিশন (%)
+                      </label>
+                      <Input
+                        type="number"
+                        min="0"
+                        max="100"
+                        value={customSettingsForm.commissionValue}
+                        onChange={(e) =>
+                          setCustomSettingsForm((prev) => ({
+                            ...prev,
+                            commissionValue: Number(e.target.value),
+                          }))
+                        }
+                        className="px-4 py-3 rounded-xl border border-slate-200 bg-white focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-100 focus-visible:ring-offset-0 h-11 transition-colors text-slate-700 text-sm font-normal"
+                      />
+                    </div>
+                  </div>
 
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                          সর্বনিম্ন উইথড্রয়াল (টাকা)
-                        </label>
-                        <Input
-                          type="number"
-                          min="100"
-                          value={customSettingsForm.minWithdrawalTaka}
-                          onChange={(e) =>
-                            setCustomSettingsForm((prev) => ({
-                              ...prev,
-                              minWithdrawalTaka: Number(e.target.value),
-                            }))
-                          }
-                          className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs font-semibold"
-                        />
-                      </div>
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-                          অ্যাক্টিভেশন সেলস সংখ্যা
-                        </label>
-                        <Input
-                          type="number"
-                          min="1"
-                          max="50"
-                          value={customSettingsForm.activationSalesCount}
-                          onChange={(e) =>
-                            setCustomSettingsForm((prev) => ({
-                              ...prev,
-                              activationSalesCount: Number(e.target.value),
-                            }))
-                          }
-                          className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs font-semibold"
-                        />
-                      </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-sm font-medium text-slate-600 block">
+                        সর্বনিম্ন উইথড্রয়াল (টাকা)
+                      </label>
+                      <Input
+                        type="number"
+                        min="100"
+                        value={customSettingsForm.minWithdrawalTaka}
+                        onChange={(e) =>
+                          setCustomSettingsForm((prev) => ({
+                            ...prev,
+                            minWithdrawalTaka: Number(e.target.value),
+                          }))
+                        }
+                        className="px-4 py-3 rounded-xl border border-slate-200 bg-white focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-100 focus-visible:ring-offset-0 h-11 transition-colors text-slate-700 text-sm font-normal"
+                      />
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    <div className="space-y-1.5">
+                      <label className="text-sm font-medium text-slate-600 block">
+                        অ্যাক্টিভেশন সেলস সংখ্যা
+                      </label>
+                      <Input
+                        type="number"
+                        min="1"
+                        max="50"
+                        value={customSettingsForm.activationSalesCount}
+                        onChange={(e) =>
+                          setCustomSettingsForm((prev) => ({
+                            ...prev,
+                            activationSalesCount: Number(e.target.value),
+                          }))
+                        }
+                        className="px-4 py-3 rounded-xl border border-slate-200 bg-white focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-100 focus-visible:ring-offset-0 h-11 transition-colors text-slate-700 text-sm font-normal"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
-            <DialogFooter className="bg-transparent px-6 py-3.5 border-t border-slate-200/50 flex flex-col-reverse sm:flex-row justify-end gap-2.5 mt-0">
+            <DialogFooter className="bg-transparent px-6 py-3.5 border-t border-slate-100 flex flex-col-reverse sm:flex-row justify-end gap-2.5 mt-0">
               <DialogClose asChild>
-                <ModalCancelButton type="button">বাতিল করুন</ModalCancelButton>
+                <ModalCancelButton type="button" className="font-normal">
+                  বাতিল করুন
+                </ModalCancelButton>
               </DialogClose>
-              <ModalSubmitButton type="submit">সংরক্ষণ করুন</ModalSubmitButton>
+              <ModalSubmitButton type="submit" className="font-normal">
+                সংরক্ষণ করুন
+              </ModalSubmitButton>
             </DialogFooter>
           </form>
         </DialogContent>
@@ -1189,19 +1185,19 @@ export default function AdminAffiliates() {
       >
         <DialogContent
           from="top"
-          className="max-w-lg p-0 border border-slate-200/50 overflow-hidden bg-glass-elevated backdrop-blur-xl shadow-2xl rounded-2xl relative"
+          className="max-w-lg p-0 border border-slate-200 overflow-hidden bg-white shadow-2xl rounded-2xl relative"
         >
           <form
             onSubmit={handleConfirmPaidWithdrawal}
             className="flex flex-col h-full max-h-[85vh]"
           >
-            <DialogHeader className="bg-transparent px-6 pt-6 pb-5 border-b border-slate-200/50 relative flex flex-col space-y-0 mb-0 text-left">
+            <DialogHeader className="bg-transparent px-6 pt-6 pb-5 border-b border-slate-100 relative flex flex-col space-y-0 mb-0 text-left">
               <div className="flex items-start gap-4 pr-8">
-                <div className="p-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 rounded-xl shrink-0 mt-0.5 shadow-sm shadow-emerald-500/5">
+                <div className="p-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 rounded-xl shrink-0 mt-0.5">
                   <CheckCircle2 className="size-5" />
                 </div>
                 <div className="space-y-1">
-                  <DialogTitle className="font-bold text-slate-800 text-[17px] tracking-tight leading-snug">
+                  <DialogTitle className="font-semibold text-slate-800 text-[17px] tracking-tight leading-snug">
                     উইথড্রয়াল পরিশোধ নিশ্চিতকরণ (Confirm Paid)
                   </DialogTitle>
                   <DialogDescription className="text-slate-500 text-[13px] font-normal leading-relaxed">
@@ -1218,7 +1214,7 @@ export default function AdminAffiliates() {
 
             <div className="px-6 py-5 space-y-4 overflow-y-auto flex-1 min-h-0 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <label className="text-sm font-medium text-slate-600 block">
                   ট্রানজেকশন আইডি (TrxID){" "}
                   <span className="text-rose-500">*</span>
                 </label>
@@ -1228,12 +1224,12 @@ export default function AdminAffiliates() {
                   onChange={(e) => setTransactionId(e.target.value)}
                   required
                   placeholder="যেমন: BKG89102938"
-                  className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs font-mono font-semibold"
+                  className="px-4 py-3 rounded-xl border border-slate-200 bg-white focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-100 focus-visible:ring-offset-0 h-11 transition-colors text-slate-700 text-sm font-mono font-normal"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <label className="text-sm font-medium text-slate-600 block">
                   অ্যাডমিন নোট (ঐচ্ছিক)
                 </label>
                 <Input
@@ -1241,18 +1237,20 @@ export default function AdminAffiliates() {
                   value={paidNotes}
                   onChange={(e) => setPaidNotes(e.target.value)}
                   placeholder="যেমন: বিকাশ মারফত পেইড সম্পন্ন"
-                  className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs font-semibold"
+                  className="px-4 py-3 rounded-xl border border-slate-200 bg-white focus-visible:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-100 focus-visible:ring-offset-0 h-11 transition-colors text-slate-700 text-sm font-normal"
                 />
               </div>
             </div>
 
-            <DialogFooter className="bg-transparent px-6 py-3.5 border-t border-slate-200/50 flex flex-col-reverse sm:flex-row justify-end gap-2.5 mt-0">
+            <DialogFooter className="bg-transparent px-6 py-3.5 border-t border-slate-100 flex flex-col-reverse sm:flex-row justify-end gap-2.5 mt-0">
               <DialogClose asChild>
-                <ModalCancelButton type="button">বাতিল করুন</ModalCancelButton>
+                <ModalCancelButton type="button" className="font-normal">
+                  বাতিল করুন
+                </ModalCancelButton>
               </DialogClose>
               <ModalSubmitButton
                 type="submit"
-                className="!bg-emerald-600 hover:!bg-emerald-700 !shadow-emerald-600/20"
+                className="!bg-emerald-600 !bg-none font-normal"
               >
                 সফল পেইড নিশ্চিত করুন
               </ModalSubmitButton>
@@ -1270,19 +1268,19 @@ export default function AdminAffiliates() {
       >
         <DialogContent
           from="top"
-          className="max-w-lg p-0 border border-slate-200/50 overflow-hidden bg-glass-elevated backdrop-blur-xl shadow-2xl rounded-2xl relative"
+          className="max-w-lg p-0 border border-slate-200 overflow-hidden bg-white shadow-2xl rounded-2xl relative"
         >
           <form
             onSubmit={handleRejectWithdrawal}
             className="flex flex-col h-full max-h-[85vh]"
           >
-            <DialogHeader className="bg-transparent px-6 pt-6 pb-5 border-b border-slate-200/50 relative flex flex-col space-y-0 mb-0 text-left">
+            <DialogHeader className="bg-transparent px-6 pt-6 pb-5 border-b border-slate-100 relative flex flex-col space-y-0 mb-0 text-left">
               <div className="flex items-start gap-4 pr-8">
-                <div className="p-2 bg-rose-500/10 border border-rose-500/20 text-rose-600 rounded-xl shrink-0 mt-0.5 shadow-sm shadow-rose-500/5">
+                <div className="p-2 bg-rose-500/10 border border-rose-500/20 text-rose-600 rounded-xl shrink-0 mt-0.5">
                   <XCircle className="size-5" />
                 </div>
                 <div className="space-y-1">
-                  <DialogTitle className="font-bold text-slate-800 text-[17px] tracking-tight leading-snug">
+                  <DialogTitle className="font-semibold text-slate-800 text-[17px] tracking-tight leading-snug">
                     উইথড্রয়াল বাতিল ও রিফান্ড
                   </DialogTitle>
                   <DialogDescription className="text-slate-500 text-[13px] font-normal leading-relaxed">
@@ -1299,7 +1297,7 @@ export default function AdminAffiliates() {
 
             <div className="px-6 py-5 space-y-4 overflow-y-auto flex-1 min-h-0 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <label className="text-sm font-medium text-slate-600 block">
                   বাতিলের স্পষ্ট কারণ <span className="text-rose-500">*</span>
                 </label>
                 <textarea
@@ -1308,18 +1306,20 @@ export default function AdminAffiliates() {
                   required
                   rows={3}
                   placeholder="যেমন: অ্যাকাউন্ট নম্বর সঠিক নয় বা বিকাশ অ্যাকাউন্টে লিমিট অতিক্রম হয়েছে..."
-                  className="w-full p-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-50 focus:border-indigo-500 text-xs text-slate-700 font-medium transition-all shadow-sm resize-none"
+                  className="w-full p-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 text-sm text-slate-700 font-normal transition-colors resize-none"
                 />
               </div>
             </div>
 
-            <DialogFooter className="bg-transparent px-6 py-3.5 border-t border-slate-200/50 flex flex-col-reverse sm:flex-row justify-end gap-2.5 mt-0">
+            <DialogFooter className="bg-transparent px-6 py-3.5 border-t border-slate-100 flex flex-col-reverse sm:flex-row justify-end gap-2.5 mt-0">
               <DialogClose asChild>
-                <ModalCancelButton type="button">বাতিল করুন</ModalCancelButton>
+                <ModalCancelButton type="button" className="font-normal">
+                  বাতিল করুন
+                </ModalCancelButton>
               </DialogClose>
               <ModalSubmitButton
                 type="submit"
-                className="!bg-rose-600 hover:!bg-rose-700 !shadow-rose-600/20"
+                className="!bg-rose-600 !bg-none font-normal"
               >
                 বাতিল ও ব্যালেন্স রিফান্ড করুন
               </ModalSubmitButton>
@@ -1352,7 +1352,7 @@ export default function AdminAffiliates() {
           onEscapeKeyDown={(e) => {
             if (statusChangeModal.isSubmitting) e.preventDefault();
           }}
-          className="max-w-lg p-0 border border-slate-200/50 overflow-hidden bg-glass-elevated backdrop-blur-xl shadow-2xl rounded-2xl relative"
+          className="max-w-lg p-0 border border-slate-200 overflow-hidden bg-white shadow-2xl rounded-2xl relative"
         >
           <form
             onSubmit={async (e) => {
@@ -1368,13 +1368,13 @@ export default function AdminAffiliates() {
             }}
             className="flex flex-col h-full max-h-[85vh]"
           >
-            <DialogHeader className="bg-transparent px-6 pt-6 pb-5 border-b border-slate-200/50 relative flex flex-col space-y-0 mb-0 text-left">
+            <DialogHeader className="bg-transparent px-6 pt-6 pb-5 border-b border-slate-100 relative flex flex-col space-y-0 mb-0 text-left">
               <div className="flex items-start gap-4 pr-8">
                 <div
-                  className={`p-2 rounded-xl shrink-0 mt-0.5 shadow-sm ${
+                  className={`p-2 rounded-xl shrink-0 mt-0.5 ${
                     statusChangeModal.newStatus === "Suspended"
-                      ? "bg-amber-500/10 border border-amber-500/20 text-amber-600 shadow-amber-500/5"
-                      : "bg-rose-500/10 border border-rose-500/20 text-rose-600 shadow-rose-500/5"
+                      ? "bg-amber-500/10 border border-amber-500/20 text-amber-600"
+                      : "bg-rose-500/10 border border-rose-500/20 text-rose-600"
                   }`}
                 >
                   {statusChangeModal.newStatus === "Suspended" ? (
@@ -1384,14 +1384,14 @@ export default function AdminAffiliates() {
                   )}
                 </div>
                 <div className="space-y-1">
-                  <DialogTitle className="font-bold text-slate-800 text-[17px] tracking-tight leading-snug">
+                  <DialogTitle className="font-semibold text-slate-800 text-[17px] tracking-tight leading-snug">
                     {statusChangeModal.newStatus === "Suspended"
                       ? "অ্যাকাউন্ট সাময়িক স্থগিত (Suspend) করুন"
                       : "অ্যাকাউন্ট নিষ্ক্রিয় (Disable) করুন"}
                   </DialogTitle>
                   <DialogDescription className="text-slate-500 text-[13px] font-normal leading-relaxed">
                     অ্যাফিলিয়েট:{" "}
-                    <span className="font-semibold text-slate-700">
+                    <span className="font-medium text-slate-700">
                       {statusChangeModal.affiliate?.fullName}
                     </span>{" "}
                     ({statusChangeModal.affiliate?.phoneNumber})
@@ -1402,7 +1402,7 @@ export default function AdminAffiliates() {
 
             <div className="px-6 py-5 space-y-4 overflow-y-auto flex-1 min-h-0 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
               <div
-                className={`p-3.5 rounded-xl text-xs leading-relaxed border ${
+                className={`p-3.5 rounded-xl text-xs sm:text-[13px] leading-relaxed border ${
                   statusChangeModal.newStatus === "Suspended"
                     ? "bg-amber-50/80 border-amber-200/80 text-amber-800"
                     : "bg-rose-50/80 border-rose-200/80 text-rose-800"
@@ -1414,7 +1414,7 @@ export default function AdminAffiliates() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <label className="text-sm font-medium text-slate-600 block">
                   {statusChangeModal.newStatus === "Suspended"
                     ? "স্থগিতকরণের কারণ (ঐচ্ছিক)"
                     : "নিষ্ক্রিয়করণের কারণ (ঐচ্ছিক)"}
@@ -1434,14 +1434,17 @@ export default function AdminAffiliates() {
                       ? "যেমন: সন্দেহজনক ট্রাফিক বা অভিযোগের প্রেক্ষিতে সাময়িক তদন্ত..."
                       : "যেমন: সার্ভিস পলিসি ভঙ্গের কারণে অ্যাকাউন্ট বাতিল..."
                   }
-                  className="w-full p-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-50 focus:border-indigo-500 text-xs text-slate-700 font-medium transition-all shadow-sm resize-none"
+                  className="w-full p-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 text-sm text-slate-700 font-normal transition-colors resize-none"
                 />
               </div>
             </div>
 
-            <DialogFooter className="bg-transparent px-6 py-3.5 border-t border-slate-200/50 flex flex-col-reverse sm:flex-row justify-end gap-2.5 mt-0">
+            <DialogFooter className="bg-transparent px-6 py-3.5 border-t border-slate-100 flex flex-col-reverse sm:flex-row justify-end gap-2.5 mt-0">
               <DialogClose asChild>
-                <ModalCancelButton disabled={statusChangeModal.isSubmitting}>
+                <ModalCancelButton
+                  disabled={statusChangeModal.isSubmitting}
+                  className="font-normal"
+                >
                   বাতিল করুন
                 </ModalCancelButton>
               </DialogClose>
@@ -1450,8 +1453,8 @@ export default function AdminAffiliates() {
                 disabled={statusChangeModal.isSubmitting}
                 className={
                   statusChangeModal.newStatus === "Suspended"
-                    ? "!bg-amber-600 hover:!bg-amber-700 !shadow-amber-600/20"
-                    : "!bg-rose-600 hover:!bg-rose-700 !shadow-rose-600/20"
+                    ? "!bg-amber-600 !bg-none font-normal"
+                    : "!bg-rose-600 !bg-none font-normal"
                 }
               >
                 {statusChangeModal.isSubmitting ? (
