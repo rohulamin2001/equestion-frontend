@@ -23,20 +23,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   RippleButton,
   RippleButtonRipples,
 } from "@/components/ui/ripple-button";
 import {
   AlertCircle,
-  ChevronDown,
   Eye,
   EyeOff,
   Info,
@@ -55,7 +49,6 @@ import { useUserContext } from "@/context/UserContext";
 import { useNavigate } from "react-router-dom";
 import RoleChangeConfirmDialog from "./components/RoleChangeConfirmDialog";
 import RolePermissionsModal from "./components/RolePermissionsModal";
-import { ROLE_CONFIGS } from "./constants/rolePermissions";
 import { useStaffManagement } from "./hook/useStaffManagement";
 
 const ROLE_COLORS = {
@@ -76,6 +69,13 @@ const BENGALI_ROLES = {
   Subscriber: "সাবস্ক্রাইবার",
 };
 
+const STAFF_ROLE_KEYS = [
+  "Admin",
+  "Content Manager",
+  "Question Creator",
+  "Support Team",
+];
+
 export default function StaffManagement() {
   const { startImpersonation } = useUserContext();
   const navigate = useNavigate();
@@ -86,8 +86,6 @@ export default function StaffManagement() {
     setIsModalOpen,
     staffToDelete,
     setStaffToDelete,
-    activeDropdownMemberId,
-    setActiveDropdownMemberId,
     firstName,
     setFirstName,
     lastName,
@@ -100,8 +98,6 @@ export default function StaffManagement() {
     setRole,
     showPassword,
     setShowPassword,
-    isRoleDropdownOpen,
-    setIsRoleDropdownOpen,
     staffList,
     loading,
     error,
@@ -151,7 +147,7 @@ export default function StaffManagement() {
       {/* Header section */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800 tracking-tight font-sans">
+          <h1 className="text-2xl font-semibold text-slate-800 tracking-tight font-sans">
             স্টাফ ব্যবস্থাপনা
           </h1>
           <p className="text-slate-500 text-sm mt-1 font-bengali">
@@ -164,7 +160,7 @@ export default function StaffManagement() {
             type="button"
             variant="outline"
             onClick={() => openPermissionsGuide()}
-            className="flex items-center gap-2 px-4 py-6 rounded-xl border-slate-200 text-slate-700 hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition font-semibold font-bengali shadow-xs cursor-pointer"
+            className="flex items-center gap-2 px-4 py-6 rounded-xl border-slate-200 text-slate-700 hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition font-normal font-bengali shadow-xs cursor-pointer"
           >
             <ShieldCheck className="size-[18px] text-primary" />
             রোল ও পারমিশন গাইড
@@ -172,7 +168,7 @@ export default function StaffManagement() {
 
           <RippleButton
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-6 rounded-xl bg-primary text-white hover:bg-primary/95 transition font-semibold font-bengali"
+            className="flex items-center gap-2 px-5 py-6 rounded-xl bg-primary text-white hover:bg-primary/95 transition font-normal font-bengali"
           >
             <UserPlus className="size-[18px]" />
             নতুন স্টাফ যোগ করুন
@@ -193,7 +189,7 @@ export default function StaffManagement() {
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
           />
         </div>
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 shrink-0">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 shrink-0">
           {[
             { id: "all", label: "সকল" },
             { id: "Admin", label: "এডমিন" },
@@ -203,11 +199,12 @@ export default function StaffManagement() {
           ].map((item) => (
             <button
               key={item.id}
+              type="button"
               onClick={() => setRoleFilter(item.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold font-bengali transition-all cursor-pointer whitespace-nowrap ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-normal font-bengali transition cursor-pointer whitespace-nowrap ${
                 roleFilter === item.id
-                  ? "bg-primary text-white shadow-sm"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  ? "bg-primary text-white shadow-xs"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
               }`}
             >
               {item.label}
@@ -228,7 +225,7 @@ export default function StaffManagement() {
         ) : error ? (
           <div className="flex flex-col items-center justify-center p-16 text-center max-w-md mx-auto">
             <AlertCircle className="size-10 text-red-500 mb-3" />
-            <p className="text-slate-800 font-semibold mb-1">
+            <p className="text-slate-800 font-medium mb-1">
               তালিকা লোড করা যায়নি
             </p>
             <p className="text-slate-500 text-sm mb-4">{error}</p>
@@ -239,7 +236,7 @@ export default function StaffManagement() {
         ) : staffList.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-16 text-center max-w-md mx-auto">
             <UserCheck className="size-12 text-slate-400 mb-3" />
-            <p className="text-slate-800 font-semibold mb-1">
+            <p className="text-slate-800 font-medium mb-1">
               কোনো স্টাফ পাওয়া যায়নি
             </p>
             <p className="text-slate-500 text-sm">
@@ -252,19 +249,19 @@ export default function StaffManagement() {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-slate-50/70 border-b border-slate-100">
-                  <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider font-sans">
+                  <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
                     নাম ও প্রোফাইল
                   </th>
-                  <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider font-sans">
+                  <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
                     মোবাইল নাম্বার
                   </th>
-                  <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider font-sans">
+                  <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
                     রোল (পদবি)
                   </th>
-                  <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider font-sans">
+                  <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
                     ২FA সিকিউরিটি
                   </th>
-                  <th className="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider font-sans">
+                  <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
                     অ্যাকশন
                   </th>
                 </tr>
@@ -301,16 +298,16 @@ export default function StaffManagement() {
                               src={member.imageUrl}
                               alt={member.fullName}
                             />
-                            <AvatarFallback className="bg-slate-100 text-slate-700 font-semibold text-sm">
+                            <AvatarFallback className="bg-slate-100 text-slate-700 font-medium text-sm">
                               {initials}
                             </AvatarFallback>
                           </Avatar>
                           <div>
-                            <span className="block font-semibold text-slate-800 text-[15px]">
+                            <span className="block font-medium text-slate-800 text-[15px]">
                               {member.fullName}
                             </span>
                             {isSelf && (
-                              <span className="inline-block bg-slate-100 text-slate-600 text-[10px] px-1.5 py-0.5 rounded font-medium mt-0.5">
+                              <span className="inline-block bg-slate-100 text-slate-600 text-[10px] px-1.5 py-0.5 rounded font-normal mt-0.5">
                                 আপনি নিজে
                               </span>
                             )}
@@ -322,118 +319,25 @@ export default function StaffManagement() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         {canModifyRole ? (
-                          <DropdownMenu
-                            modal={false}
-                            open={activeDropdownMemberId === member._id}
-                            onOpenChange={(open) =>
-                              setActiveDropdownMemberId(
-                                open ? member._id : null,
-                              )
+                          <NativeSelect
+                            aria-label={`${member.fullName || member.phoneNumber}-এর রোল পরিবর্তন`}
+                            value={member.role}
+                            disabled={updateRolePending}
+                            onChange={(e) =>
+                              initiateRoleChange(member, e.target.value)
                             }
+                            wrapperClassName="w-auto min-w-[160px]"
+                            className="h-9 rounded-lg text-xs sm:text-[13px] font-bengali"
                           >
-                            <DropdownMenuTrigger asChild>
-                              <button
-                                type="button"
-                                className="inline-flex items-center justify-between gap-2 px-3 py-1.5 border border-slate-200 rounded-lg text-sm bg-white hover:bg-slate-50 hover:border-slate-300 hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary font-semibold text-slate-700 transition-all duration-300 ease-out cursor-pointer min-w-[140px] hover:-translate-y-[1px] active:translate-y-0 group"
-                              >
-                                <span className="flex items-center gap-2">
-                                  <span
-                                    className={`size-1.5 rounded-full transition-all duration-300 group-hover:scale-125 ${
-                                      member.role === "Admin"
-                                        ? "bg-orange-500 group-hover:shadow-[0_0_6px_rgba(249,115,22,0.6)]"
-                                        : member.role === "Content Manager"
-                                          ? "bg-blue-500 group-hover:shadow-[0_0_6px_rgba(59,130,246,0.6)]"
-                                          : member.role === "Question Creator"
-                                            ? "bg-emerald-500 group-hover:shadow-[0_0_6px_rgba(16,185,129,0.6)]"
-                                            : member.role === "Support Team"
-                                              ? "bg-purple-500 group-hover:shadow-[0_0_6px_rgba(168,85,247,0.6)]"
-                                              : "bg-slate-500"
-                                    }`}
-                                  />
-                                  {BENGALI_ROLES[member.role] || member.role}
-                                </span>
-                                <ChevronDown
-                                  className={`size-4 text-slate-400 transition-all duration-300 group-hover:text-slate-600 group-hover:translate-y-[1px] ${activeDropdownMemberId === member._id ? "rotate-180" : ""}`}
-                                />
-                              </button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent
-                              align="start"
-                              className="w-[260px] bg-white border border-slate-100 rounded-xl shadow-xl p-1.5 space-y-1 z-[10060]"
-                            >
-                              <div className="px-2.5 py-1.5 border-b border-slate-100 flex items-center justify-between">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-sans">
-                                  পদবি (রোল) নির্বাচন
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    openPermissionsGuide(member.role);
-                                  }}
-                                  className="text-[10px] font-bold text-primary hover:underline flex items-center gap-1 cursor-pointer"
-                                >
-                                  <Info className="size-3" />
-                                  গাইড দেখুন
-                                </button>
-                              </div>
-                              {[
-                                "Admin",
-                                "Content Manager",
-                                "Question Creator",
-                                "Support Team",
-                              ].map((roleKey) => {
-                                const isSelected = member.role === roleKey;
-                                const conf = ROLE_CONFIGS[roleKey];
-                                return (
-                                  <DropdownMenuItem
-                                    key={roleKey}
-                                    onSelect={() =>
-                                      initiateRoleChange(member, roleKey)
-                                    }
-                                    className={`w-full text-left px-3 py-2 rounded-lg transition-all duration-200 cursor-pointer focus:bg-primary/5 focus:text-primary hover:bg-slate-50/80 group/item ${
-                                      isSelected
-                                        ? "bg-primary/5 text-primary"
-                                        : "text-slate-700"
-                                    }`}
-                                  >
-                                    <div className="flex-1 min-w-0">
-                                      <div className="flex items-center justify-between">
-                                        <span className="flex items-center gap-1.5 font-bold text-xs">
-                                          <span
-                                            className={`size-1.5 rounded-full transition-all duration-300 group-hover/item:scale-125 ${
-                                              roleKey === "Admin"
-                                                ? "bg-orange-500 group-hover/item:shadow-[0_0_6px_rgba(249,115,22,0.6)]"
-                                                : roleKey === "Content Manager"
-                                                  ? "bg-blue-500 group-hover/item:shadow-[0_0_6px_rgba(59,130,246,0.6)]"
-                                                  : roleKey ===
-                                                      "Question Creator"
-                                                    ? "bg-emerald-500 group-hover/item:shadow-[0_0_6px_rgba(16,185,129,0.6)]"
-                                                    : roleKey === "Support Team"
-                                                      ? "bg-purple-500 group-hover/item:shadow-[0_0_6px_rgba(168,85,247,0.6)]"
-                                                      : "bg-slate-500"
-                                            }`}
-                                          />
-                                          {BENGALI_ROLES[roleKey]}
-                                        </span>
-                                        {isSelected && (
-                                          <span className="size-1.5 rounded-full bg-primary" />
-                                        )}
-                                      </div>
-                                      {conf?.tagline && (
-                                        <span className="block text-[10px] text-slate-400 font-normal font-bengali truncate mt-0.5">
-                                          {conf.tagline}
-                                        </span>
-                                      )}
-                                    </div>
-                                  </DropdownMenuItem>
-                                );
-                              })}
-                            </DropdownMenuContent>
-                          </DropdownMenu>
+                            {STAFF_ROLE_KEYS.map((roleKey) => (
+                              <option key={roleKey} value={roleKey}>
+                                {BENGALI_ROLES[roleKey]}
+                              </option>
+                            ))}
+                          </NativeSelect>
                         ) : (
                           <span
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border ${ROLE_COLORS[member.role] || ROLE_COLORS["Subscriber"]}`}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-normal border font-bengali ${ROLE_COLORS[member.role] || ROLE_COLORS["Subscriber"]}`}
                           >
                             <Shield className="size-3" />
                             {BENGALI_ROLES[member.role] || member.role}
@@ -442,11 +346,11 @@ export default function StaffManagement() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         {member.twoFactorEnabled ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-200/60 font-bengali">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-normal bg-emerald-50 text-emerald-600 border border-emerald-200/60 font-bengali">
                             <ShieldCheck className="size-3.5" /> ২FA সক্রিয়
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-500 border border-slate-200/60 font-bengali">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-normal bg-slate-100 text-slate-500 border border-slate-200/60 font-bengali">
                             <ShieldOff className="size-3.5" /> ২FA নিষ্ক্রিয়
                           </span>
                         )}
@@ -478,7 +382,7 @@ export default function StaffManagement() {
                             <Button
                               variant="outline"
                               size="sm"
-                              className="text-amber-600 hover:text-amber-700 hover:bg-amber-50 border-amber-200/80 px-2.5 py-1.5 rounded-lg text-xs font-bold font-bengali flex items-center gap-1.5 cursor-pointer shadow-none"
+                              className="text-amber-600 hover:text-amber-700 hover:bg-amber-50 border-amber-200/80 px-2.5 py-1.5 rounded-lg text-xs font-normal font-bengali flex items-center gap-1.5 cursor-pointer shadow-none"
                               title="ব্যবহারকারীর ২-স্টেপ ২FA রিসেট করুন"
                               onClick={() => setUserToReset2FA(member)}
                             >
@@ -546,7 +450,7 @@ export default function StaffManagement() {
                   <UserPlus className="size-5" />
                 </div>
                 <div className="space-y-1">
-                  <DialogTitle className="font-bold text-slate-800 text-[17px] tracking-tight leading-snug">
+                  <DialogTitle className="font-semibold text-slate-800 text-[17px] tracking-tight leading-snug">
                     নতুন স্টাফ মেম্বার যোগ করুন
                   </DialogTitle>
                   <DialogDescription className="text-slate-500 text-[13px] font-normal leading-relaxed">
@@ -559,7 +463,7 @@ export default function StaffManagement() {
             <div className="px-6 py-5 space-y-4 overflow-y-auto flex-1 min-h-0 scrollbar-thin scrollbar-thumb-slate-200 scrollbar-track-transparent">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  <label className="text-xs font-medium text-slate-500 uppercase tracking-wider">
                     First Name (নামের প্রথম অংশ)
                   </label>
                   <Input
@@ -568,11 +472,11 @@ export default function StaffManagement() {
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     disabled={formLoading}
-                    className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs font-semibold"
+                    className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs sm:text-sm font-normal"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  <label className="text-xs font-medium text-slate-500 uppercase tracking-wider">
                     Last Name (নামের শেষ অংশ)
                   </label>
                   <Input
@@ -581,13 +485,13 @@ export default function StaffManagement() {
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     disabled={formLoading}
-                    className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs font-semibold"
+                    className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs sm:text-sm font-normal"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <label className="text-xs font-medium text-slate-500 uppercase tracking-wider">
                   Mobile Number (মোবাইল নাম্বার)
                 </label>
                 <Input
@@ -597,12 +501,12 @@ export default function StaffManagement() {
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
                   disabled={formLoading}
-                  className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs font-semibold"
+                  className="px-4 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs sm:text-sm font-normal"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                <label className="text-xs font-medium text-slate-500 uppercase tracking-wider">
                   Password (পাসওয়ার্ড)
                 </label>
                 <div className="relative">
@@ -614,7 +518,7 @@ export default function StaffManagement() {
                     onChange={(e) => setPassword(e.target.value)}
                     disabled={formLoading}
                     minLength={6}
-                    className="pl-4 pr-11 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs font-semibold w-full"
+                    className="pl-4 pr-11 py-3 rounded-xl border border-slate-200 bg-white/75 hover:border-indigo-400 hover:bg-white focus-visible:bg-white focus-visible:border-indigo-500 focus-visible:ring-4 focus-visible:ring-indigo-50/50 focus-visible:ring-offset-0 h-11 transition-all shadow-sm text-slate-700 text-xs sm:text-sm font-normal w-full"
                   />
                   <button
                     type="button"
@@ -632,93 +536,38 @@ export default function StaffManagement() {
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                  <label
+                    htmlFor="staff-role-select"
+                    className="text-xs font-medium text-slate-500 uppercase tracking-wider block"
+                  >
                     Staff Role (পদবি নির্বাচন)
                   </label>
                   <button
                     type="button"
                     onClick={() => openPermissionsGuide(role)}
-                    className="text-[11px] font-bold text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-[11px] font-normal text-primary hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <Info className="size-3" />
                     পারমিশন বিবরণ
                   </button>
                 </div>
 
-                <DropdownMenu
-                  modal={false}
-                  open={isRoleDropdownOpen}
-                  onOpenChange={setIsRoleDropdownOpen}
+                <NativeSelect
+                  id="staff-role-select"
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                  disabled={formLoading}
+                  size="lg"
+                  leadingIcon={Shield}
+                  iconClassName="text-indigo-500"
+                  className="text-xs sm:text-sm font-bengali"
                 >
-                  <DropdownMenuTrigger asChild>
-                    <button
-                      type="button"
-                      disabled={formLoading}
-                      className="w-full px-4 border border-slate-200 rounded-xl text-xs bg-white/75 hover:bg-white hover:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-50 focus:border-indigo-500 font-semibold text-slate-700 flex justify-between items-center h-11 shadow-sm disabled:bg-slate-50 disabled:text-slate-400 cursor-pointer transition-all duration-200"
-                    >
-                      <span className="flex items-center gap-2">
-                        <Shield className="size-4 text-indigo-500" />
-                        {BENGALI_ROLES[role] || role}
-                      </span>
-                      <ChevronDown
-                        className={`size-4 text-slate-400 transition-transform duration-200 ${isRoleDropdownOpen ? "rotate-180" : ""}`}
-                      />
-                    </button>
-                  </DropdownMenuTrigger>
-
-                  <DropdownMenuContent
-                    align="start"
-                    className="w-[var(--radix-dropdown-menu-trigger-width)] bg-glass-elevated backdrop-blur-xl border border-slate-200/50 rounded-xl shadow-xl p-1.5 space-y-1 z-[10060]"
-                  >
-                    {[
-                      "Admin",
-                      "Content Manager",
-                      "Question Creator",
-                      "Support Team",
-                    ].map((roleKey) => {
-                      const isSelected = role === roleKey;
-                      const conf = ROLE_CONFIGS[roleKey];
-                      return (
-                        <DropdownMenuItem
-                          key={roleKey}
-                          onSelect={() => setRole(roleKey)}
-                          className={`w-full text-left px-3.5 py-2.5 rounded-lg transition flex items-center justify-between cursor-pointer focus:bg-indigo-50 focus:text-indigo-600 hover:bg-slate-50/80 group ${
-                            isSelected
-                              ? "bg-indigo-50 text-indigo-600"
-                              : "text-slate-700"
-                          }`}
-                        >
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center justify-between">
-                              <span className="flex items-center gap-2 font-semibold text-xs sm:text-sm">
-                                <span
-                                  className={`size-1.5 rounded-full ${
-                                    roleKey === "Admin"
-                                      ? "bg-orange-500"
-                                      : roleKey === "Content Manager"
-                                        ? "bg-blue-500"
-                                        : roleKey === "Question Creator"
-                                          ? "bg-emerald-500"
-                                          : "bg-purple-500"
-                                  }`}
-                                />
-                                {BENGALI_ROLES[roleKey]}
-                              </span>
-                              {isSelected && (
-                                <span className="size-1.5 rounded-full bg-indigo-600" />
-                              )}
-                            </div>
-                            {conf?.tagline && (
-                              <span className="block text-[11px] text-slate-400 font-normal font-bengali truncate mt-0.5">
-                                {conf.tagline}
-                              </span>
-                            )}
-                          </div>
-                        </DropdownMenuItem>
-                      );
-                    })}
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                  {STAFF_ROLE_KEYS.map((roleKey) => (
+                    <option key={roleKey} value={roleKey}>
+                      {BENGALI_ROLES[roleKey]}
+                    </option>
+                  ))}
+                </NativeSelect>
               </div>
             </div>
 
@@ -757,7 +606,7 @@ export default function StaffManagement() {
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 mb-3">
               <Trash2 className="h-6 w-6 text-red-600 animate-bounce" />
             </div>
-            <AlertDialogTitle className="text-center font-bold text-slate-900 text-lg">
+            <AlertDialogTitle className="text-center font-semibold text-slate-900 text-lg">
               আপনি কি নিশ্চিত?
             </AlertDialogTitle>
             <AlertDialogDescription className="text-center text-slate-500 text-sm mt-2">
@@ -778,7 +627,7 @@ export default function StaffManagement() {
               না, বাতিল করুন
             </AlertDialogCancel>
             <AlertDialogAction
-              className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-semibold flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-normal flex items-center justify-center gap-2"
               disabled={deleteStaffPending}
               onClick={async (e) => {
                 e.preventDefault();
@@ -817,13 +666,13 @@ export default function StaffManagement() {
                 <div className="p-2.5 bg-amber-500/10 border border-amber-500/20 text-amber-600 rounded-xl shrink-0">
                   <ShieldOff className="size-5" />
                 </div>
-                <AlertDialogTitle className="font-bold text-slate-800 text-lg">
+                <AlertDialogTitle className="font-semibold text-slate-800 text-lg">
                   ২-স্টেপ নিরাপত্তা (2FA) রিসেট করুন
                 </AlertDialogTitle>
               </div>
               <AlertDialogDescription className="text-slate-600 text-xs leading-relaxed pt-1">
                 আপনি কি নিশ্চিতভাবে{" "}
-                <strong className="text-slate-900 font-bold font-sans">
+                <strong className="text-slate-900 font-semibold font-sans">
                   {userToReset2FA?.fullName || userToReset2FA?.phoneNumber}
                 </strong>
                 -এর ২-স্টেপ টু-ফ্যাক্টর সিকিউরিটি রিসেট করতে চান?
@@ -845,7 +694,7 @@ export default function StaffManagement() {
               <AlertDialogAction
                 disabled={reset2FAPending}
                 onClick={handleConfirmReset2FA}
-                className="flex-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold cursor-pointer"
+                className="flex-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-normal cursor-pointer"
               >
                 {reset2FAPending ? (
                   <Loader2 className="size-4 animate-spin mx-auto" />
