@@ -616,7 +616,7 @@ export default function StaffManagement() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel
-              className="w-full sm:w-auto"
+              className="w-full sm:w-auto hover:bg-white hover:text-slate-700"
               disabled={deleteStaffPending}
               onClick={() => {
                 if (!deleteStaffPending) {
@@ -627,7 +627,7 @@ export default function StaffManagement() {
               না, বাতিল করুন
             </AlertDialogCancel>
             <AlertDialogAction
-              className="w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white font-normal flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-red-600 hover:bg-red-600 text-white font-normal flex items-center justify-center gap-2"
               disabled={deleteStaffPending}
               onClick={async (e) => {
                 e.preventDefault();
@@ -687,14 +687,14 @@ export default function StaffManagement() {
               <AlertDialogCancel
                 disabled={reset2FAPending}
                 onClick={() => setUserToReset2FA(null)}
-                className="flex-1 rounded-xl cursor-pointer"
+                className="flex-1 rounded-xl hover:bg-white hover:text-slate-700 cursor-pointer"
               >
                 বাতিল করুন
               </AlertDialogCancel>
               <AlertDialogAction
                 disabled={reset2FAPending}
                 onClick={handleConfirmReset2FA}
-                className="flex-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-normal cursor-pointer"
+                className="flex-1 rounded-xl bg-amber-600 hover:bg-amber-600 text-white font-normal cursor-pointer"
               >
                 {reset2FAPending ? (
                   <Loader2 className="size-4 animate-spin mx-auto" />

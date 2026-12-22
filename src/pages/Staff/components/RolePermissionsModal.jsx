@@ -1,3 +1,4 @@
+import { ModalCancelButton } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -106,22 +107,22 @@ export default function RolePermissionsModal({
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent
         from="top"
-        className="max-w-4xl p-0 border border-slate-200/80 overflow-hidden bg-white/95 backdrop-blur-2xl shadow-2xl rounded-2xl relative"
+        className="max-w-4xl p-0 border border-slate-200/80 overflow-hidden bg-white shadow-2xl rounded-2xl relative"
       >
         {/* Header */}
-        <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-100 flex flex-col space-y-0 text-left bg-gradient-to-r from-slate-50/70 via-indigo-50/20 to-white">
+        <DialogHeader className="px-6 pt-6 pb-4 border-b border-slate-100 flex flex-col space-y-0 text-left bg-slate-50/60">
           <div className="flex items-start gap-3.5 pr-8">
-            <div className="p-2.5 bg-primary/10 border border-primary/20 text-primary rounded-xl shrink-0 shadow-sm shadow-primary/5">
+            <div className="p-2.5 bg-primary/10 border border-primary/20 text-primary rounded-xl shrink-0">
               <Shield className="size-5" />
             </div>
             <div>
-              <DialogTitle className="font-bold text-slate-800 text-lg tracking-tight flex items-center gap-2">
+              <DialogTitle className="font-semibold text-slate-800 text-lg sm:text-xl tracking-tight flex flex-wrap items-center gap-2 font-bengali">
                 রোল ও পারমিশন ডিরেক্টরি
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                <span className="text-xs font-normal px-2.5 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 font-bengali">
                   ২৪টি ফিচার ম্যাট্রিক্স
                 </span>
               </DialogTitle>
-              <DialogDescription className="text-slate-500 text-xs mt-1 leading-relaxed font-bengali">
+              <DialogDescription className="text-slate-500 text-xs sm:text-sm mt-1 leading-relaxed font-bengali">
                 স্টাফ বা ব্যবহারকারীদের পদবি পরিবর্তনের পূর্বে সিস্টেমের প্রতিটি ফিচারের অনুমোদিত ও সীমাবদ্ধ স্ট্যাটাস যাচাই করে নিন।
               </DialogDescription>
             </div>
@@ -129,8 +130,8 @@ export default function RolePermissionsModal({
         </DialogHeader>
 
         {/* Role Tabs */}
-        <div className="px-6 pt-3 pb-2 border-b border-slate-100 bg-slate-50/50">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+        <div className="px-6 pt-3 pb-2.5 border-b border-slate-100 bg-white">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             {ORDERED_ROLES.map((roleKey) => {
               const conf = ROLE_CONFIGS[roleKey];
               const isSelected = selectedRoleKey === roleKey;
@@ -142,16 +143,16 @@ export default function RolePermissionsModal({
                     setSelectedRoleKey(roleKey);
                     // keep filter or reset if desired
                   }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 flex items-center gap-1.5 shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-normal font-bengali transition flex items-center gap-1.5 shrink-0 cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? "bg-slate-900 text-white shadow-sm scale-[1.02]"
-                      : "bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                      ? "bg-primary text-white shadow-xs"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
                   }`}
                 >
                   <span
-                    className={`size-2 rounded-full transition-all ${
+                    className={`size-2 rounded-full ${
                       isSelected
-                        ? "bg-white ring-2 ring-white/30"
+                        ? "bg-white"
                         : conf.dotColor
                     }`}
                   />
@@ -169,47 +170,47 @@ export default function RolePermissionsModal({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div className="flex flex-wrap items-center gap-2">
                 <span
-                  className={`px-3 py-1 rounded-full text-xs font-bold border ${activeRole.badgeColor}`}
+                  className={`px-3 py-1 rounded-full text-xs sm:text-sm font-normal border font-bengali ${activeRole.badgeColor}`}
                 >
                   {activeRole.bengaliTitle} ({activeRole.title})
                 </span>
-                <span className="text-xs text-slate-400 font-sans">•</span>
-                <span className="text-xs font-medium text-slate-600 font-bengali">
+                <span className="text-xs sm:text-sm text-slate-400 font-sans">•</span>
+                <span className="text-xs sm:text-sm font-normal text-slate-600 font-bengali">
                   {activeRole.tagline}
                 </span>
               </div>
 
               {/* Status Summary Pill */}
               <div className="flex items-center gap-1.5 self-start sm:self-auto shrink-0">
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                  <CheckCircle2 className="size-3 text-emerald-600" />
+                <span className="px-2.5 py-1 rounded-full text-xs font-normal bg-emerald-50 text-emerald-700 border border-emerald-200/80 inline-flex items-center gap-1 font-bengali">
+                  <CheckCircle2 className="size-3.5 text-emerald-600" />
                   {allowedCount}টি অনুমোদিত
                 </span>
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 flex items-center gap-1">
-                  <XCircle className="size-3 text-slate-400" />
+                <span className="px-2.5 py-1 rounded-full text-xs font-normal bg-slate-100 text-slate-600 border border-slate-200/80 inline-flex items-center gap-1 font-bengali">
+                  <XCircle className="size-3.5 text-slate-400" />
                   {restrictedCount}টি সীমাবদ্ধ
                 </span>
               </div>
             </div>
 
-            <p className="text-slate-600 text-xs sm:text-[13px] mt-3 leading-relaxed font-bengali">
+            <p className="text-slate-600 text-sm mt-3 leading-relaxed font-bengali">
               {activeRole.description}
             </p>
           </div>
 
           {/* Key Responsibilities */}
           <div className="space-y-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5 font-sans">
-              <Sparkles className="size-3.5 text-amber-500" />
+            <h4 className="text-xs sm:text-sm font-medium uppercase tracking-wider text-slate-700 flex items-center gap-1.5 font-bengali">
+              <Sparkles className="size-4 text-amber-500" />
               প্রধান দায়িত্ব ও ভূমিকা (Key Responsibilities)
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               {activeRole.responsibilities.map((resp, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-2 p-2.5 rounded-lg bg-slate-50/70 border border-slate-100 text-xs text-slate-700 font-bengali leading-snug"
+                  className="flex items-start gap-2 p-2.5 rounded-lg bg-slate-50/70 border border-slate-100 text-xs sm:text-[13.5px] text-slate-700 font-bengali leading-snug"
                 >
-                  <span className="size-1.5 rounded-full bg-slate-400 mt-1.5 shrink-0" />
+                  <span className="size-1.5 rounded-full bg-slate-400 mt-2 shrink-0" />
                   <span>{resp}</span>
                 </div>
               ))}
@@ -219,20 +220,20 @@ export default function RolePermissionsModal({
           {/* Full Features Filter & Search Bar */}
           <div className="space-y-3 pt-2">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5 font-sans">
-                <ShieldAlert className="size-3.5 text-indigo-500" />
+              <h4 className="text-xs sm:text-sm font-medium uppercase tracking-wider text-slate-700 flex items-center gap-1.5 font-bengali">
+                <ShieldAlert className="size-4 text-indigo-500" />
                 সকল ফিচার ও পারমিশন স্ট্যাটাস ({filteredFeatures.length}টি ফিচার)
               </h4>
 
               {/* Status Filter Buttons */}
-              <div className="flex items-center gap-1 self-start sm:self-auto">
+              <div className="flex items-center gap-1.5 self-start sm:self-auto flex-wrap">
                 <button
                   type="button"
                   onClick={() => setStatusFilter("all")}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer transition ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-normal font-bengali cursor-pointer transition whitespace-nowrap ${
                     statusFilter === "all"
-                      ? "bg-slate-800 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-primary text-white shadow-xs"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
                   }`}
                 >
                   সকল ({activeRole.features.length})
@@ -240,10 +241,10 @@ export default function RolePermissionsModal({
                 <button
                   type="button"
                   onClick={() => setStatusFilter("allowed")}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer transition ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-normal font-bengali cursor-pointer transition whitespace-nowrap ${
                     statusFilter === "allowed"
-                      ? "bg-emerald-600 text-white"
-                      : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                      ? "bg-emerald-600 text-white shadow-xs"
+                      : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100/80"
                   }`}
                 >
                   অনুমোদিত ({allowedCount})
@@ -251,10 +252,10 @@ export default function RolePermissionsModal({
                 <button
                   type="button"
                   onClick={() => setStatusFilter("restricted")}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer transition ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-normal font-bengali cursor-pointer transition whitespace-nowrap ${
                     statusFilter === "restricted"
-                      ? "bg-rose-600 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-rose-600 text-white shadow-xs"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
                   }`}
                 >
                   সীমাবদ্ধ ({restrictedCount})
@@ -263,27 +264,27 @@ export default function RolePermissionsModal({
             </div>
 
             {/* Live Search and Category Filter */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-slate-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
                 <input
                   type="text"
                   placeholder="ফিচারের নাম দিয়ে ফিল্টার করুন (যেমন: প্রশ্ন, ওএমআর, স্টাফ)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bengali focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
+                  className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 text-xs sm:text-sm font-normal font-bengali focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition"
                 />
               </div>
 
               {/* Category Pills */}
-              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5 shrink-0">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => setActiveCategory("all")}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition whitespace-nowrap ${
+                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-normal font-bengali cursor-pointer transition whitespace-nowrap ${
                     activeCategory === "all"
-                      ? "bg-primary text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-primary text-white shadow-xs"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
                   }`}
                 >
                   সকল ক্যাটাগরি
@@ -293,10 +294,10 @@ export default function RolePermissionsModal({
                     key={cat}
                     type="button"
                     onClick={() => setActiveCategory(cat)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition whitespace-nowrap ${
+                    className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-normal font-bengali cursor-pointer transition whitespace-nowrap ${
                       activeCategory === cat
-                        ? "bg-primary text-white"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                        ? "bg-primary text-white shadow-xs"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
                     }`}
                   >
                     {cat}
@@ -307,7 +308,7 @@ export default function RolePermissionsModal({
 
             {/* Categorized Features List */}
             {Object.keys(groupedFeatures).length === 0 ? (
-              <div className="p-8 text-center text-slate-400 bg-slate-50/50 rounded-xl border border-slate-100 text-xs font-bengali">
+              <div className="p-8 text-center text-slate-400 bg-slate-50/50 rounded-xl border border-slate-100 text-sm font-bengali">
                 কোনো ফিচার পাওয়া যায়নি।
               </div>
             ) : (
@@ -321,25 +322,25 @@ export default function RolePermissionsModal({
                     return (
                       <div key={category} className="space-y-2">
                         {/* Category Heading */}
-                        <div className="flex items-center gap-2 border-b border-slate-100 pb-1 pt-1">
-                          <CategoryIcon className="size-3.5 text-slate-400" />
-                          <h5 className="text-xs font-bold text-slate-700 font-sans">
+                        <div className="flex items-center gap-2 border-b border-slate-100 pb-1.5 pt-1">
+                          <CategoryIcon className="size-4 text-slate-400" />
+                          <h5 className="text-sm font-medium text-slate-700 font-bengali">
                             {category}
                           </h5>
-                          <span className="text-[10px] text-slate-400 font-medium">
+                          <span className="text-xs text-slate-400 font-normal font-bengali">
                             ({feats.length}টি ফিচার)
                           </span>
                         </div>
 
                         {/* Features Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                           {feats.map((feat) => (
                             <div
                               key={feat.id}
-                              className={`p-3 rounded-xl border transition-all flex items-start gap-2.5 ${
+                              className={`p-3 rounded-xl border transition-colors flex items-start gap-2.5 ${
                                 feat.allowed
-                                  ? "bg-emerald-50/40 border-emerald-200 hover:bg-emerald-50/70"
-                                  : "bg-slate-50/60 border-slate-200/70 opacity-65 hover:opacity-90"
+                                  ? "bg-emerald-50/40 border-emerald-200/80"
+                                  : "bg-slate-50/60 border-slate-200/70 opacity-75"
                               }`}
                             >
                               {feat.allowed ? (
@@ -348,9 +349,9 @@ export default function RolePermissionsModal({
                                 <XCircle className="size-4 text-slate-400 shrink-0 mt-0.5" />
                               )}
                               <div className="flex-1 min-w-0">
-                                <div className="flex items-center justify-between gap-1.5">
+                                <div className="flex items-center justify-between gap-2">
                                   <span
-                                    className={`text-xs font-bold truncate ${
+                                    className={`text-sm font-medium truncate font-bengali ${
                                       feat.allowed
                                         ? "text-slate-900"
                                         : "text-slate-600"
@@ -359,16 +360,16 @@ export default function RolePermissionsModal({
                                     {feat.name}
                                   </span>
                                   <span
-                                    className={`text-[10px] px-2 py-0.5 rounded-md font-bold shrink-0 ${
+                                    className={`text-xs px-2.5 py-0.5 rounded-full font-normal shrink-0 border font-bengali ${
                                       feat.allowed
-                                        ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                                        : "bg-slate-200/70 text-slate-600 border border-slate-200"
+                                        ? "bg-emerald-50 text-emerald-700 border-emerald-200/80"
+                                        : "bg-slate-100 text-slate-600 border-slate-200/80"
                                     }`}
                                   >
                                     {feat.allowed ? "অনুমোদিত" : "সীমাবদ্ধ"}
                                   </span>
                                 </div>
-                                <p className="text-[11px] text-slate-500 font-bengali leading-snug mt-0.5 line-clamp-2">
+                                <p className="text-xs sm:text-[13px] text-slate-500 font-bengali font-normal leading-snug mt-1 line-clamp-2">
                                   {feat.description}
                                 </p>
                               </div>
@@ -385,7 +386,7 @@ export default function RolePermissionsModal({
 
           {/* Super Admin Notice if applicable */}
           {selectedRoleKey === ROLE_KEYS.SUPER_ADMIN && (
-            <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-amber-800 text-xs font-bengali flex items-start gap-2">
+            <div className="p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-amber-800 text-xs sm:text-sm font-bengali font-normal flex items-start gap-2">
               <Info className="size-4 text-amber-600 shrink-0 mt-0.5" />
               <span>
                 সুপার এডমিন রোলটি শুধুমাত্র প্রধান সিস্টেম অ্যাডমিনিস্ট্রেটরদের জন্য নির্ধারিত। এই রোলের মেম্বাররা অন্য যে কারো পদবি পরিবর্তন ও স্টাফদের অ্যাকাউন্ট মুছে ফেলার পূর্ণ ক্ষমতা রাখেন।
@@ -395,17 +396,17 @@ export default function RolePermissionsModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 border-t border-slate-100 bg-slate-50/60 flex items-center justify-between">
-          <span className="text-[11px] text-slate-400 font-bengali">
+        <div className="px-6 py-3.5 border-t border-slate-100 bg-slate-50/60 flex items-center justify-between gap-3">
+          <span className="text-xs text-slate-400 font-bengali">
             সাইডবার ও রুট পারমিশন অনুযায়ী রিয়েল-টাইম তথ্য প্রদর্শিত হচ্ছে।
           </span>
-          <button
+          <ModalCancelButton
             type="button"
             onClick={() => onOpenChange(false)}
-            className="px-4 py-2 text-xs font-bold rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition shadow-xs cursor-pointer"
+            className="font-normal font-bengali text-xs sm:text-sm shrink-0"
           >
             বন্ধ করুন
-          </button>
+          </ModalCancelButton>
         </div>
       </DialogContent>
     </Dialog>

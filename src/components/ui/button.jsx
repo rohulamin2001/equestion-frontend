@@ -31,8 +31,9 @@ const ModalCancelButton = React.forwardRef(
     <RippleButton
       ref={ref}
       variant="outline"
+      hoverScale={1}
       className={cn(
-        "px-5 rounded-xl text-slate-600 border border-slate-200 hover:bg-slate-50 hover:text-slate-900 transition-all font-semibold text-sm h-10 flex items-center justify-center gap-1.5",
+        "px-5 rounded-xl bg-white text-slate-600 border border-slate-200 hover:bg-white hover:text-slate-600 transition-colors font-semibold text-sm h-10 flex items-center justify-center gap-1.5",
         className,
       )}
       {...props}
@@ -48,8 +49,9 @@ const ModalSubmitButton = React.forwardRef(
   ({ className, children, ...props }, ref) => (
     <RippleButton
       ref={ref}
+      hoverScale={1}
       className={cn(
-        "flex items-center justify-center gap-1.5 px-6 rounded-xl bg-transparent bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 hover:shadow-md hover:shadow-indigo-500/15 active:scale-95 text-white font-semibold text-sm h-10 transition-all border-0 shadow-sm",
+        "flex items-center justify-center gap-1.5 px-6 rounded-xl bg-transparent bg-gradient-to-r from-indigo-600 to-violet-600 active:scale-95 text-white font-semibold text-sm h-10 transition-colors border-0 shadow-sm",
         className,
       )}
       {...props}
