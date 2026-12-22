@@ -1,3 +1,4 @@
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   CalendarPlus,
   CheckCircle2,
@@ -129,32 +130,35 @@ export default function SubscriberFiltersBar({
 
         {/* Bottom Row: Dropdown Filters & Date Range */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1 border-t border-slate-100">
-          <select
+          <NativeSelect
+            aria-label="ধরন ফিল্টার"
             value={userTypeFilter}
             onChange={(e) => setUserTypeFilter(e.target.value)}
-            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
+            className="text-xs sm:text-[13.5px]"
           >
             <option value="all">সব ধরন (শিক্ষক/প্রতিষ্ঠান)</option>
             <option value="Teacher">শিক্ষক (Teacher)</option>
             <option value="Institution">প্রতিষ্ঠান (Institution)</option>
             <option value="unset">অনবোর্ডিং অসম্পূর্ণ</option>
-          </select>
+          </NativeSelect>
 
-          <select
+          <NativeSelect
+            aria-label="ভার্সন ফিল্টার"
             value={versionFilter}
             onChange={(e) => setVersionFilter(e.target.value)}
-            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
+            className="text-xs sm:text-[13.5px]"
           >
             <option value="all">সব ভার্সন</option>
             <option value="Bangla">বাংলা ভার্সন</option>
             <option value="English">ইংরেজি ভার্সন</option>
             <option value="Madrasah">মাদ্রাসা ভার্সন</option>
-          </select>
+          </NativeSelect>
 
-          <select
+          <NativeSelect
+            aria-label="প্যাকেজ ফিল্টার"
             value={packageFilter}
             onChange={(e) => setPackageFilter(e.target.value)}
-            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
+            className="text-xs sm:text-[13.5px]"
           >
             <option value="all">সব প্যাকেজ</option>
             {packages.map((pkg) => (
@@ -162,14 +166,14 @@ export default function SubscriberFiltersBar({
                 {pkg.title} ({pkg.version})
               </option>
             ))}
-          </select>
+          </NativeSelect>
 
           <input
             type="date"
             value={dateFrom}
             onChange={(e) => setDateFrom(e.target.value)}
             title="যোগদানের তারিখ (হতে)"
-            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
+            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-primary transition-colors"
           />
 
           <input
@@ -177,20 +181,21 @@ export default function SubscriberFiltersBar({
             value={dateTo}
             onChange={(e) => setDateTo(e.target.value)}
             title="যোগদানের তারিখ (পর্যন্ত)"
-            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
+            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-purple-100 focus:border-primary transition-colors"
           />
 
-          <select
+          <NativeSelect
+            aria-label="সাজানোর ক্রম"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-[13.5px] font-normal text-slate-700 focus:outline-none focus:border-primary"
+            className="text-xs sm:text-[13.5px]"
           >
             <option value="newest">সর্বশেষ যোগদান</option>
             <option value="oldest">সবার আগে যোগদান</option>
             <option value="spent_desc">সর্বোচ্চ পেমেন্ট (LTV)</option>
             <option value="expiry_asc">আগে মেয়াদ শেষ</option>
             <option value="last_active">সর্বশেষ সক্রিয়</option>
-          </select>
+          </NativeSelect>
         </div>
       </div>
 
