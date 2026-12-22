@@ -176,11 +176,11 @@ export default function CampaignSettings() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-5">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-bold border border-purple-200 mb-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-normal border border-purple-200 mb-2">
             <Sparkles className="size-3.5" />
             <span>হোম ও ল্যান্ডিং পেজ ক্যাম্পেইন</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight">
             ক্যাম্পেইন কন্ট্রোল
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
@@ -188,20 +188,6 @@ export default function CampaignSettings() {
             অন/অফ ও পরিচালনা করুন।
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={handleSave}
-          disabled={saving}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-purple-600 hover:bg-purple-700 shadow-md active:scale-95 transition disabled:opacity-50 cursor-pointer shrink-0"
-        >
-          {saving ? (
-            <Loader2 className="size-4 animate-spin" />
-          ) : (
-            <Save className="size-4" />
-          )}
-          <span>{saving ? "সংরক্ষণ হচ্ছে..." : "সেটিংস সংরক্ষণ করুন"}</span>
-        </button>
       </div>
 
       <div className="grid grid-cols-1 gap-6">
@@ -215,7 +201,7 @@ export default function CampaignSettings() {
                 <Megaphone className="size-5" />
               </div>
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-foreground">
+                <h2 className="text-base sm:text-lg font-medium text-foreground">
                   ১. টপ ব্যানার (Top Announcement Banner)
                 </h2>
                 <p className="text-xs text-muted-foreground">
@@ -238,10 +224,10 @@ export default function CampaignSettings() {
               />
               <label
                 htmlFor="top-banner-active"
-                className="text-xs sm:text-sm font-bold cursor-pointer select-none min-w-16"
+                className="text-xs sm:text-sm font-normal cursor-pointer select-none min-w-16"
               >
                 {topBanner.isActive ? (
-                  <span className="text-purple-600 dark:text-purple-400 font-extrabold">
+                  <span className="text-purple-600 dark:text-purple-400 font-medium">
                     চালু আছে
                   </span>
                 ) : (
@@ -257,7 +243,7 @@ export default function CampaignSettings() {
           <div className="space-y-4 pt-1">
             {/* Banner Image Upload */}
             <div>
-              <label className="block text-xs sm:text-sm font-bold text-foreground mb-1.5">
+              <label className="block text-xs sm:text-sm font-normal text-foreground mb-1.5">
                 ব্যানার ইমেজ (ছবি আপলোড):
               </label>
 
@@ -281,7 +267,7 @@ export default function CampaignSettings() {
                     <button
                       type="button"
                       onClick={() => bannerFileInputRef.current?.click()}
-                      className="px-3 py-1.5 bg-white text-slate-800 rounded-lg text-xs font-bold hover:bg-slate-100 transition cursor-pointer flex items-center gap-1.5"
+                      className="px-3 py-1.5 bg-white text-slate-800 rounded-lg text-xs font-normal hover:bg-slate-100 transition cursor-pointer flex items-center gap-1.5"
                     >
                       <Upload className="size-3.5" />
                       <span>পরিবর্তন করুন</span>
@@ -291,7 +277,7 @@ export default function CampaignSettings() {
                       onClick={() =>
                         setTopBanner((prev) => ({ ...prev, imageUrl: "" }))
                       }
-                      className="px-3 py-1.5 bg-red-600 text-white rounded-lg text-xs font-bold hover:bg-red-700 transition cursor-pointer flex items-center gap-1.5"
+                      className="px-3 py-1.5 bg-red-600 text-white rounded-lg text-xs font-normal hover:bg-red-700 transition cursor-pointer flex items-center gap-1.5"
                     >
                       <Trash2 className="size-3.5" />
                       <span>মুছুন</span>
@@ -309,7 +295,7 @@ export default function CampaignSettings() {
                     <ImageIcon className="size-8 text-slate-400" />
                   )}
                   <div className="text-xs sm:text-sm text-slate-600">
-                    <span className="font-bold text-purple-700 hover:underline">
+                    <span className="font-medium text-purple-700 hover:underline">
                       ক্লিক করে ছবি আপলোড করুন
                     </span>{" "}
                     (যেকোনো সাইজ — কাটা ছাড়াই ফুল উইডথে প্রদর্শিত হবে)
@@ -333,7 +319,7 @@ export default function CampaignSettings() {
               />
 
               <div className="mt-2.5">
-                <label className="block text-[11px] font-semibold text-muted-foreground mb-1">
+                <label className="block text-[11px] font-normal text-muted-foreground mb-1">
                   অথবা ছবির সরাসরি লিঙ্ক (Image URL) পেস্ট করুন:
                 </label>
                 <input
@@ -353,7 +339,7 @@ export default function CampaignSettings() {
 
             {/* URL Destination Box */}
             <div>
-              <label className="block text-xs sm:text-sm font-bold text-foreground mb-1.5">
+              <label className="block text-xs sm:text-sm font-normal text-foreground mb-1.5">
                 ব্যানার ক্লিক ইউআরএল (URL):
               </label>
               <div className="relative">
@@ -378,7 +364,7 @@ export default function CampaignSettings() {
 
             {/* Optional Banner Text */}
             <div>
-              <label className="block text-xs sm:text-sm font-bold text-foreground mb-1.5">
+              <label className="block text-xs sm:text-sm font-normal text-foreground mb-1.5">
                 ব্যানার টেক্সট (ঐচ্ছিক):
               </label>
               <input
@@ -408,7 +394,7 @@ export default function CampaignSettings() {
                 <ImageIcon className="size-5" />
               </div>
               <div>
-                <h2 className="text-base sm:text-lg font-bold text-foreground">
+                <h2 className="text-base sm:text-lg font-medium text-foreground">
                   ২. পপআপ মডাল (Popup Modal)
                 </h2>
                 <p className="text-xs text-muted-foreground">
@@ -432,10 +418,10 @@ export default function CampaignSettings() {
               />
               <label
                 htmlFor="popup-modal-active"
-                className="text-xs sm:text-sm font-bold cursor-pointer select-none min-w-16"
+                className="text-xs sm:text-sm font-normal cursor-pointer select-none min-w-16"
               >
                 {popupModal.isActive ? (
-                  <span className="text-purple-600 dark:text-purple-400 font-extrabold">
+                  <span className="text-purple-600 dark:text-purple-400 font-medium">
                     চালু আছে
                   </span>
                 ) : (
@@ -451,7 +437,7 @@ export default function CampaignSettings() {
           <div className="space-y-4 pt-1">
             {/* Modal Image Upload */}
             <div>
-              <label className="block text-xs sm:text-sm font-bold text-foreground mb-1.5">
+              <label className="block text-xs sm:text-sm font-normal text-foreground mb-1.5">
                 পপআপ পোস্টার/ছবি আপলোড:
               </label>
 
@@ -475,7 +461,7 @@ export default function CampaignSettings() {
                     <button
                       type="button"
                       onClick={() => modalFileInputRef.current?.click()}
-                      className="px-3.5 py-2 bg-white text-slate-800 rounded-xl text-xs font-bold hover:bg-slate-100 transition cursor-pointer flex items-center gap-1.5"
+                      className="px-3.5 py-2 bg-white text-slate-800 rounded-xl text-xs font-normal hover:bg-slate-100 transition cursor-pointer flex items-center gap-1.5"
                     >
                       <Upload className="size-3.5" />
                       <span>পরিবর্তন করুন</span>
@@ -485,7 +471,7 @@ export default function CampaignSettings() {
                       onClick={() =>
                         setPopupModal((prev) => ({ ...prev, imageUrl: "" }))
                       }
-                      className="px-3.5 py-2 bg-red-600 text-white rounded-xl text-xs font-bold hover:bg-red-700 transition cursor-pointer flex items-center gap-1.5"
+                      className="px-3.5 py-2 bg-red-600 text-white rounded-xl text-xs font-normal hover:bg-red-700 transition cursor-pointer flex items-center gap-1.5"
                     >
                       <Trash2 className="size-3.5" />
                       <span>মুছুন</span>
@@ -503,7 +489,7 @@ export default function CampaignSettings() {
                     <ImageIcon className="size-9 text-slate-400" />
                   )}
                   <div className="text-xs sm:text-sm text-slate-600">
-                    <span className="font-bold text-purple-700 hover:underline">
+                    <span className="font-medium text-purple-700 hover:underline">
                       ক্লিক করে পপআপ ছবি আপলোড করুন
                     </span>{" "}
                     (ব্যানার/পোস্টার সাইজ e.g. 600x600 বা 800x600)
@@ -527,7 +513,7 @@ export default function CampaignSettings() {
               />
 
               <div className="mt-2.5">
-                <label className="block text-[11px] font-semibold text-muted-foreground mb-1">
+                <label className="block text-[11px] font-normal text-muted-foreground mb-1">
                   অথবা ছবির সরাসরি লিঙ্ক (Image URL) পেস্ট করুন:
                 </label>
                 <input
@@ -547,7 +533,7 @@ export default function CampaignSettings() {
 
             {/* URL Destination Box */}
             <div>
-              <label className="block text-xs sm:text-sm font-bold text-foreground mb-1.5">
+              <label className="block text-xs sm:text-sm font-normal text-foreground mb-1.5">
                 পপআপ ক্লিক ইউআরএল (URL):
               </label>
               <div className="relative">
@@ -577,7 +563,7 @@ export default function CampaignSettings() {
                 <button
                   type="button"
                   onClick={() => setTestModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-purple-800 bg-purple-50 hover:bg-purple-100/80 border border-purple-200 transition cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-normal text-purple-800 bg-purple-50 hover:bg-purple-100/80 border border-purple-200 transition cursor-pointer"
                 >
                   <Eye className="size-4" />
                   <span>স্ক্রিনে মডালটি টেস্ট করুন</span>
@@ -594,7 +580,7 @@ export default function CampaignSettings() {
           type="button"
           onClick={handleSave}
           disabled={saving}
-          className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-bold text-sm text-white bg-purple-600 hover:bg-purple-700 shadow-lg active:scale-95 transition disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl font-normal text-sm text-white bg-purple-600 hover:bg-purple-700 shadow-lg active:scale-95 transition disabled:opacity-50 cursor-pointer"
         >
           {saving ? (
             <Loader2 className="size-4 animate-spin" />
