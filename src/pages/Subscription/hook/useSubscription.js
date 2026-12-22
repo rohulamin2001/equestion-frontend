@@ -50,7 +50,7 @@ export const useSubscription = () => {
     },
   });
 
-  // Payment Gateway Checkout (PortPos v2)
+  // Payment Gateway Checkout
   const checkoutMutation = useMutation({
     mutationFn: async (payload) => {
       const idempotencyKey = payload.idempotencyKey || crypto.randomUUID();

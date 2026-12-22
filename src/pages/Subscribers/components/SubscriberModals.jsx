@@ -880,7 +880,7 @@ export function OrderInvoiceModal({ open, onClose, order, subscriber }) {
               </p>
               <p className="font-bold text-slate-800 mt-0.5">{order.status}</p>
               <p className="text-slate-500 text-[11px]">
-                গেটওয়ে: {order.paymentGateway || "PortPos"}
+                গেটওয়ে: {order.paymentGateway || "অনলাইন পেমেন্ট"}
               </p>
             </div>
           </div>
