@@ -1,3 +1,4 @@
+import paystationGatewayImg from "@/assets/payments/paystation-gateway.png";
 import { Link } from "react-router-dom";
 
 const FOOTER_TEXT_COLUMNS = [
@@ -188,8 +189,20 @@ export default function LandingFooter() {
           ))}
         </div>
 
+        <div className="mt-7 flex justify-center sm:mt-8">
+          <img
+            src={paystationGatewayImg}
+            alt="Verified by PayStation - VISA, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, Upay সহ সকল পেমেন্ট মাধ্যম"
+            width={2000}
+            height={489}
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-full object-contain"
+          />
+        </div>
+
         <div
-          className="mt-[34px] h-px bg-[var(--fmain-divider)]"
+          className="mt-5 h-px bg-[var(--fmain-divider)] sm:mt-6"
           aria-hidden="true"
         />
 
