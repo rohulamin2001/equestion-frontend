@@ -17,10 +17,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import {
-  RippleButton,
-  RippleButtonRipples,
-} from "@/components/ui/ripple-button";
 import apiClient from "@/lib/apiClient";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -37,7 +33,6 @@ import {
   Sliders,
   Trash2,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -277,9 +272,9 @@ export default function MetadataSetup() {
   return (
     <div className="space-y-6 pb-12 w-full font-sans">
       {/* Page Header */}
-      <div className="bg-glass p-6 rounded-2xl border shadow-sm flex items-center justify-between">
+      <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800 tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl font-semibold text-slate-800 tracking-tight flex items-center gap-2">
             <Sliders className="size-6 text-primary" />
             <span>মেটাডাটা সেটআপ</span>
           </h1>
@@ -291,272 +286,258 @@ export default function MetadataSetup() {
       </div>
 
       {/* Tabs list */}
-      <div className="flex flex-wrap gap-2 p-1.5 bg-black/[0.02] border border-black/[0.05] rounded-2xl backdrop-blur-sm">
+      <div className="flex flex-wrap gap-2 p-1.5 bg-white border border-slate-100 rounded-2xl shadow-sm">
         {TABS.map((tab) => {
           const IconComponent = tab.icon;
           const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}
+              type="button"
               onClick={() => handleTabChange(tab.id)}
-              className={`relative flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition cursor-pointer select-none ${
-                isActive ? "text-white" : "text-slate-600 hover:bg-black/[0.03]"
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-normal transition-colors cursor-pointer select-none ${
+                isActive
+                  ? "bg-primary text-white shadow-xs"
+                  : "text-slate-600 hover:bg-slate-100"
               }`}
             >
-              {isActive && (
-                <motion.div
-                  layoutId="activeTabBackground"
-                  className="absolute inset-0 bg-gradient-to-r from-purple-600 to-purple-800 rounded-xl -z-10 shadow-md shadow-purple-200"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-              <IconComponent className="size-4 relative z-10" />
-              <span className="relative z-10">{tab.label}</span>
+              <IconComponent className="size-4" />
+              <span>{tab.label}</span>
             </button>
           );
         })}
       </div>
 
       {/* Main Grid: Input Form (Left/Top) & Paginated Table (Right/Bottom) */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -15 }}
-          transition={{ duration: 0.25 }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start"
-        >
-          {/* Entry Creation Form */}
-          <div className="bg-glass p-6 rounded-2xl border shadow-sm space-y-4">
-            <h2 className="font-semibold text-slate-800 text-[16px] border-b pb-3 flex items-center gap-2">
-              <Plus className="size-4 text-primary" />
-              <span>নতুন এন্ট্রি যোগ করুন</span>
-            </h2>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        {/* Entry Creation Form */}
+        <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm space-y-4">
+          <h2 className="font-medium text-slate-800 text-[16px] border-b border-slate-100 pb-3 flex items-center gap-2">
+            <Plus className="size-4 text-primary" />
+            <span>নতুন এন্ট্রি যোগ করুন</span>
+          </h2>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="space-y-1.5">
+              <label className="text-sm font-medium text-slate-600 block">
+                {TABS.find((t) => t.id === activeTab)?.label} নাম
+              </label>
+              <Input
+                type="text"
+                value={newValue}
+                onChange={(e) => setNewValue(e.target.value)}
+                placeholder={
+                  TABS.find((t) => t.id === activeTab)?.placeholder
+                }
+                className="bg-white border border-slate-200 focus-visible:ring-purple-100 focus-visible:border-primary h-11 text-sm font-normal rounded-xl"
+              />
+            </div>
+
+            {activeTab === "Board" && (
               <div className="space-y-1.5">
-                <label className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block">
-                  {TABS.find((t) => t.id === activeTab)?.label} নাম
+                <label className="text-sm font-medium text-slate-600 block">
+                  সংক্ষিপ্ত নাম (যেমন: ঢা বো)
                 </label>
                 <Input
                   type="text"
-                  value={newValue}
-                  onChange={(e) => setNewValue(e.target.value)}
-                  placeholder={
-                    TABS.find((t) => t.id === activeTab)?.placeholder
-                  }
-                  className="bg-white/70 border border-slate-200 focus-visible:ring-purple-100 focus-visible:border-primary h-11 text-sm rounded-xl"
+                  value={newShortValue}
+                  onChange={(e) => setNewShortValue(e.target.value)}
+                  placeholder="সংক্ষিপ্ত নাম লিখুন"
+                  className="bg-white border border-slate-200 focus-visible:ring-purple-100 focus-visible:border-primary h-11 text-sm font-normal rounded-xl"
                 />
-              </div>
-
-              {activeTab === "Board" && (
-                <div className="space-y-1.5 animate-in fade-in duration-200">
-                  <label className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide block">
-                    সংক্ষিপ্ত নাম (যেমন: ঢা বো)
-                  </label>
-                  <Input
-                    type="text"
-                    value={newShortValue}
-                    onChange={(e) => setNewShortValue(e.target.value)}
-                    placeholder="সংক্ষিপ্ত নাম লিখুন"
-                    className="bg-white/70 border border-slate-200 focus-visible:ring-purple-100 focus-visible:border-primary h-11 text-sm rounded-xl"
-                  />
-                </div>
-              )}
-
-              <RippleButton
-                type="submit"
-                disabled={createMutation.isPending}
-                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-purple-800 hover:from-purple-700 hover:to-purple-900 text-white font-semibold h-11 rounded-xl shadow-md shadow-purple-200 disabled:opacity-50 cursor-pointer transition-all"
-              >
-                {createMutation.isPending ? (
-                  <Loader2 className="size-4 animate-spin" />
-                ) : (
-                  <Plus className="size-4" />
-                )}
-                <span>সংরক্ষণ করুন</span>
-                <RippleButtonRipples color="rgba(255, 255, 255, 0.3)" />
-              </RippleButton>
-            </form>
-          </div>
-
-          {/* Paginated Data Table */}
-          <div className="lg:col-span-2 bg-glass rounded-2xl border shadow-sm overflow-hidden">
-            <div className="p-5 border-b flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <h2 className="font-semibold text-slate-800 text-[16px]">
-                নিবন্ধিত {TABS.find((t) => t.id === activeTab)?.label} তালিকা
-              </h2>
-
-              {/* School / Metadata Search Box */}
-              <div className="relative min-w-[240px] sm:w-64">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
-                <Input
-                  type="text"
-                  value={searchTerm}
-                  onChange={(e) => {
-                    setSearchTerm(e.target.value);
-                    setCurrentPage(1);
-                  }}
-                  placeholder={`${TABS.find((t) => t.id === activeTab)?.label} নাম দিয়ে খুঁজুন...`}
-                  className="pl-9 pr-8 bg-white/70 border border-slate-200 h-10 text-xs focus-visible:ring-purple-100 focus-visible:border-primary rounded-xl"
-                />
-                {searchTerm && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSearchTerm("");
-                      setCurrentPage(1);
-                    }}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-semibold transition p-0.5"
-                    title="মুছে ফেলুন"
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
-            </div>
-
-            {isLoading ? (
-              <div className="py-20 flex justify-center items-center">
-                <Loader2 className="size-8 text-primary animate-spin" />
-              </div>
-            ) : rawMetadata.length === 0 ? (
-              <div className="py-16 text-center text-slate-400 italic text-sm">
-                কোনো তথ্য পাওয়া যায়নি। বাম পাশের ফর্ম থেকে নতুন তথ্য যুক্ত করুন।
-              </div>
-            ) : filteredMetadata.length === 0 ? (
-              <div className="py-16 text-center text-slate-400 text-sm">
-                &ldquo;
-                <span className="font-semibold text-slate-600">
-                  {searchTerm}
-                </span>
-                &rdquo; নাম দিয়ে কোনো{" "}
-                {TABS.find((t) => t.id === activeTab)?.label} খুঁজে পাওয়া যায়নি।
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-black/[0.04] bg-black/[0.01] text-xs font-semibold text-slate-400 uppercase">
-                      <th className="py-3 px-5 w-16">ক্রম</th>
-                      <th className="py-3 px-5">নাম / লেবেল</th>
-                      <th className="py-3 px-5 w-32 text-center">স্ট্যাটাস</th>
-                      <th className="py-3 px-5 w-28 text-right">অ্যাকশন</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-black/[0.03]">
-                    {paginatedMetadata.map((item, index) => {
-                      const rowNumber = startIndex + index + 1;
-                      return (
-                        <tr
-                          key={item._id}
-                          className="hover:bg-black/[0.01] text-sm text-slate-700 font-semibold"
-                        >
-                          <td className="py-3.5 px-5 font-semibold text-slate-400">
-                            {rowNumber}
-                          </td>
-                          <td className="py-3.5 px-5 text-slate-800">
-                            {item.name}
-                            {activeTab === "Board" && item.shortName && (
-                              <span className="text-slate-400 font-normal text-xs ml-1.5">
-                                ({item.shortName})
-                              </span>
-                            )}
-                          </td>
-                          <td className="py-3.5 px-5">
-                            <div className="flex justify-center items-center">
-                              <button
-                                type="button"
-                                onClick={() => toggleMutation.mutate(item._id)}
-                                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-purple-200 ${
-                                  item.isActive ? "bg-primary" : "bg-slate-200"
-                                }`}
-                              >
-                                <span
-                                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out ${
-                                    item.isActive
-                                      ? "translate-x-5"
-                                      : "translate-x-0"
-                                  }`}
-                                />
-                              </button>
-                            </div>
-                          </td>
-                          <td className="py-3.5 px-5">
-                            <div className="flex justify-end gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() => openEditDialog(item)}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-primary hover:bg-purple-50 transition cursor-pointer"
-                                title="সম্পাদন করুন"
-                              >
-                                <Edit2 className="size-4" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => setDeletingItem(item)}
-                                className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition cursor-pointer"
-                                title="মুছে ফেলুন"
-                              >
-                                <Trash2 className="size-4" />
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-
-                {/* Pagination controls */}
-                {totalPages > 1 && (
-                  <div className="px-5 py-4 border-t border-black/[0.04] bg-black/[0.005] flex justify-between items-center text-xs text-slate-500 font-semibold">
-                    <div>
-                      মোট {totalItems}টি এন্ট্রির মধ্যে {startIndex + 1} -{" "}
-                      {endIndex} দেখানো হচ্ছে।
-                    </div>
-                    <div className="flex gap-2">
-                      <Button
-                        variant="outline"
-                        onClick={() =>
-                          setCurrentPage((p) => Math.max(1, p - 1))
-                        }
-                        disabled={currentPage === 1}
-                        className="h-8 px-3 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-1 text-[11px] font-semibold"
-                      >
-                        <ChevronLeft className="size-3.5" />
-                        পূর্ববর্তী
-                      </Button>
-                      <div className="flex items-center px-2 font-semibold text-slate-700">
-                        পৃষ্ঠা {currentPage} / {totalPages}
-                      </div>
-                      <Button
-                        variant="outline"
-                        onClick={() =>
-                          setCurrentPage((p) => Math.min(totalPages, p + 1))
-                        }
-                        disabled={currentPage === totalPages}
-                        className="h-8 px-3 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-1 text-[11px] font-semibold"
-                      >
-                        পরবর্তী
-                        <ChevronRight className="size-3.5" />
-                      </Button>
-                    </div>
-                  </div>
-                )}
               </div>
             )}
+
+            <Button
+              type="submit"
+              disabled={createMutation.isPending}
+              className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-normal h-11 rounded-xl shadow-xs disabled:opacity-50 cursor-pointer"
+            >
+              {createMutation.isPending ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Plus className="size-4" />
+              )}
+              <span>সংরক্ষণ করুন</span>
+            </Button>
+          </form>
+        </div>
+
+        {/* Paginated Data Table */}
+        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
+          <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h2 className="font-medium text-slate-800 text-[16px]">
+              নিবন্ধিত {TABS.find((t) => t.id === activeTab)?.label} তালিকা
+            </h2>
+
+            {/* School / Metadata Search Box */}
+            <div className="relative min-w-[240px] sm:w-64">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+              <Input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setCurrentPage(1);
+                }}
+                placeholder={`${TABS.find((t) => t.id === activeTab)?.label} নাম দিয়ে খুঁজুন...`}
+                className="pl-9 pr-8 bg-white border border-slate-200 h-10 text-xs sm:text-sm font-normal focus-visible:ring-purple-100 focus-visible:border-primary rounded-xl"
+              />
+              {searchTerm && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchTerm("");
+                    setCurrentPage(1);
+                  }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-normal transition-colors p-0.5 cursor-pointer"
+                  title="মুছে ফেলুন"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
           </div>
-        </motion.div>
-      </AnimatePresence>
+
+          {isLoading ? (
+            <div className="py-20 flex justify-center items-center">
+              <Loader2 className="size-8 text-primary animate-spin" />
+            </div>
+          ) : rawMetadata.length === 0 ? (
+            <div className="py-16 text-center text-slate-400 italic text-sm">
+              কোনো তথ্য পাওয়া যায়নি। বাম পাশের ফর্ম থেকে নতুন তথ্য যুক্ত করুন।
+            </div>
+          ) : filteredMetadata.length === 0 ? (
+            <div className="py-16 text-center text-slate-400 text-sm">
+              &ldquo;
+              <span className="font-medium text-slate-600">
+                {searchTerm}
+              </span>
+              &rdquo; নাম দিয়ে কোনো{" "}
+              {TABS.find((t) => t.id === activeTab)?.label} খুঁজে পাওয়া যায়নি।
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-100 bg-slate-50/70 text-xs font-medium text-slate-500 uppercase">
+                    <th className="py-3 px-5 w-16">ক্রম</th>
+                    <th className="py-3 px-5">নাম / লেবেল</th>
+                    <th className="py-3 px-5 w-32 text-center">স্ট্যাটাস</th>
+                    <th className="py-3 px-5 w-28 text-right">অ্যাকশন</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {paginatedMetadata.map((item, index) => {
+                    const rowNumber = startIndex + index + 1;
+                    return (
+                      <tr
+                        key={item._id}
+                        className="hover:bg-slate-50/60 text-sm text-slate-700 font-normal"
+                      >
+                        <td className="py-3.5 px-5 font-normal text-slate-400">
+                          {rowNumber}
+                        </td>
+                        <td className="py-3.5 px-5 text-slate-800">
+                          {item.name}
+                          {activeTab === "Board" && item.shortName && (
+                            <span className="text-slate-400 font-normal text-xs ml-1.5">
+                              ({item.shortName})
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-3.5 px-5">
+                          <div className="flex justify-center items-center">
+                            <button
+                              type="button"
+                              onClick={() => toggleMutation.mutate(item._id)}
+                              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-purple-200 ${
+                                item.isActive ? "bg-primary" : "bg-slate-200"
+                              }`}
+                            >
+                              <span
+                                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition-transform duration-200 ease-in-out ${
+                                  item.isActive
+                                    ? "translate-x-5"
+                                    : "translate-x-0"
+                                }`}
+                              />
+                            </button>
+                          </div>
+                        </td>
+                        <td className="py-3.5 px-5">
+                          <div className="flex justify-end gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => openEditDialog(item)}
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-primary hover:bg-purple-50 transition-colors cursor-pointer"
+                              title="সম্পাদন করুন"
+                            >
+                              <Edit2 className="size-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setDeletingItem(item)}
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-colors cursor-pointer"
+                              title="মুছে ফেলুন"
+                            >
+                              <Trash2 className="size-4" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+
+              {/* Pagination controls */}
+              {totalPages > 1 && (
+                <div className="px-5 py-4 border-t border-slate-100 bg-slate-50/40 flex flex-col sm:flex-row gap-3 justify-between items-center text-xs text-slate-500 font-normal">
+                  <div>
+                    মোট {totalItems}টি এন্ট্রির মধ্যে {startIndex + 1} -{" "}
+                    {endIndex} দেখানো হচ্ছে।
+                  </div>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      onClick={() =>
+                        setCurrentPage((p) => Math.max(1, p - 1))
+                      }
+                      disabled={currentPage === 1}
+                      className="h-8 px-3 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-1 text-xs font-normal"
+                    >
+                      <ChevronLeft className="size-3.5" />
+                      পূর্ববর্তী
+                    </Button>
+                    <div className="flex items-center px-2 font-normal text-slate-700">
+                      পৃষ্ঠা {currentPage} / {totalPages}
+                    </div>
+                    <Button
+                      variant="outline"
+                      onClick={() =>
+                        setCurrentPage((p) => Math.min(totalPages, p + 1))
+                      }
+                      disabled={currentPage === totalPages}
+                      className="h-8 px-3 rounded-lg border border-slate-200 hover:bg-slate-50 flex items-center gap-1 text-xs font-normal"
+                    >
+                      পরবর্তী
+                      <ChevronRight className="size-3.5" />
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
 
       {/* Edit dialog */}
       <Dialog
         open={!!editingItem}
         onOpenChange={(open) => !open && setEditingItem(null)}
       >
-        <DialogContent className="max-w-md bg-glass-elevated backdrop-blur-xl border border-slate-200/50 rounded-2xl shadow-2xl z-50">
+        <DialogContent className="max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl z-50">
           <DialogHeader>
             <DialogTitle className="font-semibold text-slate-800 text-lg flex items-center gap-2">
               <Edit2 className="size-4 text-primary" />
@@ -566,27 +547,27 @@ export default function MetadataSetup() {
 
           <div className="space-y-4 py-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+              <label className="text-sm font-medium text-slate-600 block">
                 {TABS.find((t) => t.id === activeTab)?.label} নাম
               </label>
               <Input
                 type="text"
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
-                className="bg-white/70 border border-slate-200 focus-visible:ring-purple-100 focus-visible:border-primary h-11 text-sm rounded-xl"
+                className="bg-white border border-slate-200 focus-visible:ring-purple-100 focus-visible:border-primary h-11 text-sm font-normal rounded-xl"
               />
             </div>
 
             {activeTab === "Board" && (
-              <div className="space-y-1.5 animate-in fade-in duration-200">
-                <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
+              <div className="space-y-1.5">
+                <label className="text-sm font-medium text-slate-600 block">
                   সংক্ষিপ্ত নাম (যেমন: ঢা বো)
                 </label>
                 <Input
                   type="text"
                   value={editShortName}
                   onChange={(e) => setEditShortName(e.target.value)}
-                  className="bg-white/70 border border-slate-200 focus-visible:ring-purple-100 focus-visible:border-primary h-11 text-sm rounded-xl"
+                  className="bg-white border border-slate-200 focus-visible:ring-purple-100 focus-visible:border-primary h-11 text-sm font-normal rounded-xl"
                 />
               </div>
             )}
@@ -596,14 +577,14 @@ export default function MetadataSetup() {
             <Button
               variant="outline"
               onClick={() => setEditingItem(null)}
-              className="border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl h-10 px-5 font-semibold cursor-pointer"
+              className="border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl h-10 px-5 font-normal cursor-pointer"
             >
               বাতিল
             </Button>
             <Button
               onClick={handleEditSubmit}
               disabled={editMutation.isPending}
-              className="bg-primary hover:bg-purple-700 text-white rounded-xl h-10 px-5 font-semibold cursor-pointer shadow-md shadow-purple-200"
+              className="bg-primary hover:bg-primary/90 text-white rounded-xl h-10 px-5 font-normal cursor-pointer shadow-xs"
             >
               {editMutation.isPending && (
                 <Loader2 className="size-4 animate-spin mr-2" />
@@ -619,26 +600,28 @@ export default function MetadataSetup() {
         open={!!deletingItem}
         onOpenChange={(open) => !open && setDeletingItem(null)}
       >
-        <AlertDialogPopup className="max-w-md bg-glass-elevated backdrop-blur-xl border border-slate-200/50 rounded-2xl shadow-2xl z-50">
+        <AlertDialogPopup className="max-w-md bg-white border border-slate-200 rounded-2xl shadow-2xl z-50">
           <AlertDialogHeader>
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-50 mb-3">
-              <Trash2 className="h-6 w-6 text-red-600 animate-bounce" />
+              <Trash2 className="h-6 w-6 text-red-600" />
             </div>
             <AlertDialogTitle className="font-semibold text-slate-900 text-center text-base">
               আপনি কি নিশ্চিত?
             </AlertDialogTitle>
-            <AlertDialogDescription className="text-xs font-semibold text-slate-500 text-center leading-relaxed">
+            <AlertDialogDescription className="text-xs sm:text-sm font-normal text-slate-500 text-center leading-relaxed">
               আপনি মেটাডাটা অপশন{" "}
-              <strong>&ldquo;{deletingItem?.name}&rdquo;</strong> মুছে ফেলতে
-              যাচ্ছেন। এটি চিরতরে মুছে যাবে এবং প্রশ্ন তৈরির ড্রপডাউনে আর পাওয়া
-              যাবে না।
+              <strong className="font-semibold text-slate-800">
+                &ldquo;{deletingItem?.name}&rdquo;
+              </strong>{" "}
+              মুছে ফেলতে যাচ্ছেন। এটি চিরতরে মুছে যাবে এবং প্রশ্ন তৈরির ড্রপডাউনে
+              আর পাওয়া যাবে না।
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="flex gap-2">
             <AlertDialogCancel
               onClick={() => setDeletingItem(null)}
               disabled={deleteMutation.isPending}
-              className="border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl h-10 px-5 font-semibold cursor-pointer text-xs"
+              className="border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl h-10 px-5 font-normal cursor-pointer text-xs sm:text-sm"
             >
               বাতিল
             </AlertDialogCancel>
@@ -648,7 +631,7 @@ export default function MetadataSetup() {
                 if (deletingItem) deleteMutation.mutate(deletingItem._id);
               }}
               disabled={deleteMutation.isPending}
-              className="bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white rounded-xl h-10 px-5 font-semibold cursor-pointer shadow-md shadow-red-200 text-xs"
+              className="bg-red-600 hover:bg-red-700 text-white rounded-xl h-10 px-5 font-normal cursor-pointer shadow-xs text-xs sm:text-sm"
             >
               {deleteMutation.isPending && (
                 <Loader2 className="size-4 animate-spin mr-2" />
