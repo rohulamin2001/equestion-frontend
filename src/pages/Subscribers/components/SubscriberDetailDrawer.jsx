@@ -185,7 +185,7 @@ export default function SubscriberDetailDrawer({
               {loading || !subscriber ? (
                 <div className="flex items-center gap-3 py-2">
                   <Loader2 className="size-5 animate-spin text-primary" />
-                  <span className="text-sm font-semibold text-slate-600 font-bengali">
+                  <span className="text-sm sm:text-base font-normal text-slate-600 font-bengali">
                     সাবস্ক্রাইবারের তথ্য লোড হচ্ছে...
                   </span>
                 </div>
@@ -197,13 +197,13 @@ export default function SubscriberDetailDrawer({
                       alt={displayName}
                       className="object-cover"
                     />
-                    <AvatarFallback className="bg-purple-50 text-primary font-bold">
+                    <AvatarFallback className="bg-purple-50 text-primary font-medium">
                       {initials || "U"}
                     </AvatarFallback>
                   </Avatar>
                   <div className="min-w-0 space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h2 className="text-base sm:text-lg font-extrabold text-slate-900 truncate">
+                      <h2 className="text-lg sm:text-xl font-medium text-slate-900 truncate">
                         {displayName}
                       </h2>
                       <span
@@ -215,8 +215,8 @@ export default function SubscriberDetailDrawer({
                         {statusInfo.label}
                       </span>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                      <span className="font-bold text-slate-700 font-sans">
+                    <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500">
+                      <span className="font-normal text-slate-700 font-sans">
                         {subscriber.phoneNumber}
                       </span>
                       {subscriber.institutionName && (
@@ -232,35 +232,35 @@ export default function SubscriberDetailDrawer({
                     <div className="flex flex-wrap items-center gap-1.5 pt-1 font-bengali">
                       <a
                         href={`tel:${subscriber.phoneNumber}`}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold transition"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-normal transition"
                       >
-                        <Phone className="size-3" /> কল
+                        <Phone className="size-3.5" /> কল
                       </a>
                       {waPhone && (
                         <a
                           href={`https://wa.me/${waPhone}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-normal transition"
                         >
-                          <MessageCircle className="size-3" /> WhatsApp
+                          <MessageCircle className="size-3.5" /> WhatsApp
                         </a>
                       )}
                       <button
                         type="button"
                         onClick={() => onOpenSms([subscriber])}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold transition cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-normal transition cursor-pointer"
                       >
-                        <MessageSquare className="size-3" /> SMS
+                        <MessageSquare className="size-3.5" /> SMS
                       </button>
                       {isSuperAdmin && (
                         <button
                           type="button"
                           onClick={() => onImpersonate(subscriber)}
                           disabled={mutationsPending.impersonate}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 text-[11px] font-bold transition cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/70 text-xs font-normal transition cursor-pointer"
                         >
-                          <Eye className="size-3" /> View as User
+                          <Eye className="size-3.5" /> View as User
                         </button>
                       )}
                     </div>
@@ -278,7 +278,7 @@ export default function SubscriberDetailDrawer({
               </button>
             </div>
 
-            {/* Drawer Tabs (Compact Pill Nav, Zero Scrollbar) */}
+            {/* Drawer Tabs */}
             {!loading && subscriber && (
               <>
                 <div className="px-4 sm:px-5 py-2.5 border-b border-slate-100 bg-slate-50/70 shrink-0">
@@ -291,13 +291,13 @@ export default function SubscriberDetailDrawer({
                           key={tab.id}
                           type="button"
                           onClick={() => setActiveTab(tab.id)}
-                          className={`inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-all whitespace-nowrap cursor-pointer font-bengali ${
+                          className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs whitespace-nowrap cursor-pointer font-bengali ${
                             active
-                              ? "bg-white text-primary shadow-sm ring-1 ring-purple-200/80"
-                              : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
+                              ? "bg-white text-primary font-medium ring-1 ring-purple-200/80"
+                              : "text-slate-600 font-normal hover:text-slate-900 hover:bg-white/60"
                           }`}
                         >
-                          <Icon className="size-3 shrink-0" />
+                          <Icon className="size-3.5 shrink-0" />
                           <span>{tab.label}</span>
                         </button>
                       );
@@ -311,14 +311,14 @@ export default function SubscriberDetailDrawer({
                   {activeTab === "overview" && (
                     <div className="space-y-4">
                       {subscriber.isAccountSuspended && (
-                        <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 flex items-start gap-3 text-xs text-rose-800">
+                        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 flex items-start gap-3 text-sm text-rose-800">
                           <AlertTriangle className="size-4 shrink-0 mt-0.5 text-rose-600" />
                           <div>
-                            <p className="font-bold">
+                            <p className="font-medium">
                               এই অ্যাকাউন্টটি স্থগিত করা রয়েছে
                             </p>
                             {subscriber.accountSuspendedReason && (
-                              <p className="mt-0.5 text-rose-700">
+                              <p className="mt-0.5 text-rose-700 font-normal">
                                 কারণ: {subscriber.accountSuspendedReason}
                               </p>
                             )}
@@ -327,21 +327,21 @@ export default function SubscriberDetailDrawer({
                       )}
 
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="text-sm font-bold text-slate-800">
+                        <h3 className="text-base font-medium text-slate-800">
                           ব্যক্তিগত ও প্রতিষ্ঠানের তথ্য
                         </h3>
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
                             onClick={() => onOpenEditProfile(subscriber)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-normal text-slate-700 cursor-pointer"
                           >
                             <Edit3 className="size-3.5" /> তথ্য এডিট করুন
                           </button>
                           <button
                             type="button"
                             onClick={() => onOpenSuspendAccount(subscriber)}
-                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-normal cursor-pointer border ${
                               subscriber.isAccountSuspended
                                 ? "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
                                 : "bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100"
@@ -362,35 +362,35 @@ export default function SubscriberDetailDrawer({
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                        <div className="bg-white rounded-xl border border-slate-200/70 p-3.5 space-y-2">
-                          <p className="text-[11px] font-bold text-slate-400 uppercase flex items-center gap-1.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+                        <div className="bg-white rounded-xl border border-slate-200/70 p-4 space-y-2.5">
+                          <p className="text-xs font-normal text-slate-500 flex items-center gap-1.5">
                             {subscriber.userType === "Institution" ? (
-                              <Building2 className="size-3.5" />
+                              <Building2 className="size-4" />
                             ) : (
-                              <GraduationCap className="size-3.5" />
+                              <GraduationCap className="size-4" />
                             )}
                             সাধারণ পরিচয়
                           </p>
-                          <div className="space-y-1.5 text-slate-700">
+                          <div className="space-y-2 text-slate-700 font-normal">
                             <p>
-                              <span className="text-slate-400">ধরন:</span>{" "}
-                              <strong>
+                              <span className="text-slate-500">ধরন:</span>{" "}
+                              <span className="text-slate-800">
                                 {subscriber.userType === "Institution"
                                   ? "প্রতিষ্ঠান (Institution)"
                                   : subscriber.userType === "Teacher"
                                     ? "শিক্ষক (Teacher)"
                                     : "অনবোর্ডিং সম্পন্ন হয়নি"}
-                              </strong>
+                              </span>
                             </p>
                             {subscriber.designation && (
                               <p>
-                                <span className="text-slate-400">পদবি:</span>{" "}
+                                <span className="text-slate-500">পদবি:</span>{" "}
                                 {subscriber.designation}
                               </p>
                             )}
                             <p>
-                              <span className="text-slate-400">ইমেইল:</span>{" "}
+                              <span className="text-slate-500">ইমেইল:</span>{" "}
                               <span className="font-sans">
                                 {subscriber.email ||
                                   subscriber.officialEmail ||
@@ -398,36 +398,35 @@ export default function SubscriberDetailDrawer({
                               </span>
                             </p>
                             <p>
-                              <span className="text-slate-400">
+                              <span className="text-slate-500">
                                 যোগদানের তারিখ:
                               </span>{" "}
                               {formatBengaliDate(subscriber.createdAt)}
                             </p>
                             <p>
-                              <span className="text-slate-400">
+                              <span className="text-slate-500">
                                 মোট খরচ (LTV):
                               </span>{" "}
-                              <strong className="text-primary">
+                              <span className="font-medium text-primary">
                                 {formatCurrencyBDT(subscriber.totalSpent || 0)}
-                              </strong>
+                              </span>
                             </p>
                           </div>
                         </div>
 
-                        <div className="bg-white rounded-xl border border-slate-200/70 p-3.5 space-y-2">
-                          <p className="text-[11px] font-bold text-slate-400 uppercase flex items-center gap-1.5">
-                            <Building2 className="size-3.5" /> প্রতিষ্ঠানের
-                            বিবরণ
+                        <div className="bg-white rounded-xl border border-slate-200/70 p-4 space-y-2.5">
+                          <p className="text-xs font-normal text-slate-500 flex items-center gap-1.5">
+                            <Building2 className="size-4" /> প্রতিষ্ঠানের বিবরণ
                           </p>
-                          <div className="space-y-1.5 text-slate-700">
+                          <div className="space-y-2 text-slate-700 font-normal">
                             <p>
-                              <span className="text-slate-400">নাম:</span>{" "}
-                              <strong>
+                              <span className="text-slate-500">নাম:</span>{" "}
+                              <span className="text-slate-800">
                                 {subscriber.institutionName || "—"}
-                              </strong>
+                              </span>
                             </p>
                             <p>
-                              <span className="text-slate-400">
+                              <span className="text-slate-500">
                                 ধরন ও মিডিয়াম:
                               </span>{" "}
                               {INSTITUTION_TYPE_LABELS[
@@ -438,21 +437,21 @@ export default function SubscriberDetailDrawer({
                                 : ""}
                             </p>
                             <p>
-                              <span className="text-slate-400">
+                              <span className="text-slate-500">
                                 EIIN / কোড:
                               </span>{" "}
                               {subscriber.eiin || "—"} /{" "}
                               {subscriber.institutionCode || "—"}
                             </p>
                             <p>
-                              <span className="text-slate-400">
+                              <span className="text-slate-500">
                                 শিক্ষার্থী সংখ্যা:
                               </span>{" "}
                               {subscriber.studentCountRange || "—"}
                             </p>
                             {subscriber.addressInfo?.fullAddress && (
-                              <p className="flex items-start gap-1 text-slate-600 pt-0.5">
-                                <MapPin className="size-3.5 shrink-0 mt-0.5 text-slate-400" />
+                              <p className="flex items-start gap-1.5 text-slate-600 pt-0.5">
+                                <MapPin className="size-4 shrink-0 mt-0.5 text-slate-400" />
                                 <span>
                                   {[
                                     subscriber.addressInfo.fullAddress,
@@ -473,8 +472,8 @@ export default function SubscriberDetailDrawer({
                   {/* TAB 2: SUBSCRIPTIONS */}
                   {activeTab === "subscriptions" && (
                     <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-sm font-bold text-slate-800">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-base font-medium text-slate-800">
                           সাবস্ক্রিপশন ও এক্সেসসমূহ (
                           {(
                             subscriber.subscriptions?.length || 0
@@ -484,19 +483,19 @@ export default function SubscriberDetailDrawer({
                         <button
                           type="button"
                           onClick={() => onOpenAssign(subscriber)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 cursor-pointer shadow-xs"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-white text-xs sm:text-sm font-normal hover:bg-primary/90 cursor-pointer"
                         >
-                          <PlusCircle className="size-3.5" /> নতুন প্ল্যান দিন
+                          <PlusCircle className="size-4" /> নতুন প্ল্যান দিন
                         </button>
                       </div>
 
                       {!subscriber.subscriptions ||
                       subscriber.subscriptions.length === 0 ? (
-                        <div className="bg-white rounded-xl border border-slate-200/70 p-8 text-center text-xs text-slate-400">
+                        <div className="bg-white rounded-xl border border-slate-200/70 p-8 text-center text-sm text-slate-400">
                           এই গ্রাহকের কোনো সাবস্ক্রিপশন নেই।
                         </div>
                       ) : (
-                        <div className="space-y-2.5">
+                        <div className="space-y-3">
                           {subscriber.subscriptions.map((sub) => {
                             const isExpired =
                               new Date(sub.endDate).getTime() <= nowTs;
@@ -511,41 +510,41 @@ export default function SubscriberDetailDrawer({
                                       : "border-purple-200/70"
                                 }`}
                               >
-                                <div className="space-y-1 min-w-0">
+                                <div className="space-y-1.5 min-w-0">
                                   <div className="flex items-center gap-2 flex-wrap">
-                                    <p className="text-xs sm:text-sm font-bold text-slate-800">
+                                    <p className="text-sm sm:text-base font-medium text-slate-800">
                                       {getSubTitle(sub)}
                                     </p>
-                                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">
+                                    <span className="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-xs font-normal">
                                       {VERSION_LABELS[sub.version] ||
                                         sub.version}
                                     </span>
                                     {sub.assignedByAdmin?.isManual && (
-                                      <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">
+                                      <span className="px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-xs font-normal">
                                         অ্যাডমিন বরাদ্দ
                                       </span>
                                     )}
                                     {sub.isSuspended && (
-                                      <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">
+                                      <span className="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-xs font-normal">
                                         স্থগিত
                                       </span>
                                     )}
                                     {!sub.isSuspended && isExpired && (
-                                      <span className="px-2 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px] font-bold">
+                                      <span className="px-2 py-0.5 rounded bg-slate-200 text-slate-600 text-xs font-normal">
                                         মেয়াদ শেষ
                                       </span>
                                     )}
                                   </div>
-                                  <p className="text-[11px] text-slate-500">
+                                  <p className="text-xs sm:text-sm text-slate-500 font-normal">
                                     শুরু: {formatBengaliDate(sub.startDate)} •
                                     মেয়াদ শেষ:{" "}
-                                    <strong className="text-slate-700">
+                                    <span className="text-slate-700">
                                       {formatBengaliDate(sub.endDate)}
-                                    </strong>{" "}
+                                    </span>{" "}
                                     ({getRemainingDaysText(sub.endDate)})
                                   </p>
                                   {sub.assignedByAdmin?.note && (
-                                    <p className="text-[11px] text-slate-400 italic">
+                                    <p className="text-xs text-slate-400 italic">
                                       নোট: {sub.assignedByAdmin.note}
                                     </p>
                                   )}
@@ -560,7 +559,7 @@ export default function SubscriberDetailDrawer({
                                         subscription: sub,
                                       })
                                     }
-                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-normal cursor-pointer"
                                   >
                                     <CalendarPlus className="size-3.5" /> মেয়াদ
                                     বাড়ান
@@ -576,7 +575,7 @@ export default function SubscriberDetailDrawer({
                                         },
                                       })
                                     }
-                                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold cursor-pointer ${
+                                    className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-normal cursor-pointer ${
                                       sub.isSuspended
                                         ? "bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
                                         : "bg-amber-50 text-amber-700 hover:bg-amber-100"
@@ -606,7 +605,7 @@ export default function SubscriberDetailDrawer({
                                       className="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer"
                                       title="সাবস্ক্রিপশন মুছুন"
                                     >
-                                      <Trash2 className="size-3.5" />
+                                      <Trash2 className="size-4" />
                                     </button>
                                   )}
                                 </div>
@@ -620,30 +619,30 @@ export default function SubscriberDetailDrawer({
 
                   {/* TAB 3: ORDERS & INVOICES */}
                   {activeTab === "orders" && (
-                    <div className="space-y-3">
-                      <h3 className="text-sm font-bold text-slate-800">
+                    <div className="space-y-3.5">
+                      <h3 className="text-base font-medium text-slate-800">
                         পেমেন্ট ও অর্ডার হিস্ট্রি (
                         {orders.length.toLocaleString("bn-BD")})
                       </h3>
 
                       {orders.length === 0 ? (
-                        <div className="bg-white rounded-xl border border-slate-200/70 p-8 text-center text-xs text-slate-400">
+                        <div className="bg-white rounded-xl border border-slate-200/70 p-8 text-center text-sm text-slate-400">
                           এখনো কোনো অর্ডার বা পেমেন্ট রেকর্ড নেই।
                         </div>
                       ) : (
-                        <div className="space-y-2.5">
+                        <div className="space-y-3">
                           {orders.map((ord) => (
                             <div
                               key={ord._id}
-                              className="bg-white rounded-xl border border-slate-200/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                              className="bg-white rounded-xl border border-slate-200/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm"
                             >
                               <div className="space-y-1">
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <span className="font-mono font-bold text-slate-800">
+                                  <span className="font-mono font-normal text-slate-800">
                                     #{ord.orderNumber}
                                   </span>
                                   <span
-                                    className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                    className={`px-2 py-0.5 rounded-full text-xs font-normal ${
                                       ord.status === "PAID"
                                         ? "bg-emerald-50 text-emerald-700"
                                         : ord.status === "PENDING"
@@ -654,22 +653,22 @@ export default function SubscriberDetailDrawer({
                                     {ord.status}
                                   </span>
                                 </div>
-                                <p className="font-semibold text-slate-700">
+                                <p className="font-medium text-slate-700">
                                   {ord.packageSnapshot?.title ||
                                     ord.purchaseType}{" "}
                                   ({VERSION_LABELS[ord.version] || ord.version})
                                 </p>
-                                <p className="text-[11px] text-slate-400">
+                                <p className="text-xs sm:text-sm text-slate-500 font-normal">
                                   তারিখ: {formatBengaliDate(ord.createdAt)} •
                                   পেমেন্ট:{" "}
-                                  <strong className="text-slate-700">
+                                  <span className="text-slate-800">
                                     {formatCurrencyBDT(ord.finalAmount)}
-                                  </strong>
+                                  </span>
                                   {ord.discountAmount > 0 &&
                                     ` (ছাড়: ${formatCurrencyBDT(ord.discountAmount)})`}
                                 </p>
                                 {ord.affiliateSnapshot?.affiliateId && (
-                                  <p className="text-[11px] text-purple-600 font-semibold">
+                                  <p className="text-xs text-purple-600 font-normal">
                                     অ্যাফিলিয়েট রেফারেল:{" "}
                                     {ord.affiliateSnapshot.affiliateId
                                       .fullName ||
@@ -681,7 +680,7 @@ export default function SubscriberDetailDrawer({
                               <button
                                 type="button"
                                 onClick={() => onOpenInvoice(ord, subscriber)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-primary hover:text-white text-slate-700 text-[11px] font-bold transition cursor-pointer shrink-0"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-primary hover:text-white text-slate-700 text-xs sm:text-sm font-normal transition cursor-pointer shrink-0"
                               >
                                 <Printer className="size-3.5" /> ইনভয়েস দেখুন
                               </button>
@@ -695,35 +694,35 @@ export default function SubscriberDetailDrawer({
                   {/* TAB 4: USAGE ANALYTICS */}
                   {activeTab === "usage" && (
                     <div className="space-y-4">
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                         <div className="bg-white rounded-xl border border-slate-200/70 p-4 space-y-1">
-                          <p className="text-[11px] text-slate-400 font-bold flex items-center gap-1.5">
-                            <FileText className="size-3.5 text-indigo-500" />{" "}
+                          <p className="text-xs sm:text-sm text-slate-500 font-normal flex items-center gap-1.5">
+                            <FileText className="size-4 text-indigo-500" />{" "}
                             তৈরিকৃত প্রশ্নপত্র
                           </p>
-                          <p className="text-2xl font-extrabold text-slate-800">
+                          <p className="text-2xl font-semibold text-slate-800">
                             {(usageStats.questionSetsCount || 0).toLocaleString(
                               "bn-BD",
                             )}
                           </p>
                         </div>
                         <div className="bg-white rounded-xl border border-slate-200/70 p-4 space-y-1">
-                          <p className="text-[11px] text-slate-400 font-bold flex items-center gap-1.5">
-                            <KeyRound className="size-3.5 text-purple-500" />{" "}
-                            OMR টোকেন তৈরি
+                          <p className="text-xs sm:text-sm text-slate-500 font-normal flex items-center gap-1.5">
+                            <KeyRound className="size-4 text-purple-500" /> OMR
+                            টোকেন তৈরি
                           </p>
-                          <p className="text-2xl font-extrabold text-slate-800">
+                          <p className="text-2xl font-semibold text-slate-800">
                             {(usageStats.omrTokensCount || 0).toLocaleString(
                               "bn-BD",
                             )}
                           </p>
                         </div>
                         <div className="bg-white rounded-xl border border-slate-200/70 p-4 space-y-1">
-                          <p className="text-[11px] text-slate-400 font-bold flex items-center gap-1.5">
-                            <ScanLine className="size-3.5 text-emerald-500" />{" "}
-                            OMR মূল্যায়ন স্ক্যান
+                          <p className="text-xs sm:text-sm text-slate-500 font-normal flex items-center gap-1.5">
+                            <ScanLine className="size-4 text-emerald-500" /> OMR
+                            মূল্যায়ন স্ক্যান
                           </p>
-                          <p className="text-2xl font-extrabold text-slate-800">
+                          <p className="text-2xl font-semibold text-slate-800">
                             {(
                               usageStats.omrEvaluationsCount || 0
                             ).toLocaleString("bn-BD")}
@@ -733,25 +732,25 @@ export default function SubscriberDetailDrawer({
 
                       {usageStats.recentQuestionSets?.length > 0 && (
                         <div className="bg-white rounded-xl border border-slate-200/70 p-4 space-y-2.5">
-                          <h4 className="text-xs font-bold text-slate-700">
+                          <h4 className="text-sm font-medium text-slate-700">
                             সাম্প্রতিক তৈরিকৃত প্রশ্নপত্র
                           </h4>
-                          <div className="divide-y divide-slate-100 text-xs">
+                          <div className="divide-y divide-slate-100 text-sm">
                             {usageStats.recentQuestionSets.map((qs) => (
                               <div
                                 key={qs._id}
-                                className="py-2 flex items-center justify-between gap-2"
+                                className="py-2.5 flex items-center justify-between gap-2"
                               >
                                 <div>
-                                  <p className="font-bold text-slate-800">
+                                  <p className="font-normal text-slate-800">
                                     {qs.examName}
                                   </p>
-                                  <p className="text-[11px] text-slate-500">
+                                  <p className="text-xs text-slate-500">
                                     {qs.className} • {qs.subjectName} (
                                     {qs.category})
                                   </p>
                                 </div>
-                                <span className="text-[11px] text-slate-400">
+                                <span className="text-xs text-slate-400">
                                   {formatBengaliDate(qs.createdAt)}
                                 </span>
                               </div>
@@ -760,7 +759,7 @@ export default function SubscriberDetailDrawer({
                         </div>
                       )}
 
-                      <div className="rounded-xl border border-slate-200/70 bg-slate-50 p-3.5 text-[11px] text-slate-500 flex items-center gap-2">
+                      <div className="rounded-xl border border-slate-200/70 bg-slate-50 p-3.5 text-xs sm:text-sm text-slate-500 flex items-center gap-2">
                         <Monitor className="size-4 text-slate-400 shrink-0" />
                         <span>
                           অনলাইন পরীক্ষা মডিউল চালু হলে এখানে অনলাইন এক্সামের
@@ -774,8 +773,8 @@ export default function SubscriberDetailDrawer({
                   {activeTab === "security" && (
                     <div className="space-y-4">
                       <div className="bg-white rounded-xl border border-slate-200/70 p-4 flex flex-wrap items-center justify-between gap-3">
-                        <div className="space-y-1 text-xs">
-                          <p className="font-bold text-slate-800 flex items-center gap-1.5">
+                        <div className="space-y-1 text-sm">
+                          <p className="font-medium text-slate-800 flex items-center gap-1.5">
                             {subscriber.twoFactorEnabled ? (
                               <ShieldCheck className="size-4 text-emerald-600" />
                             ) : (
@@ -786,7 +785,7 @@ export default function SubscriberDetailDrawer({
                               ? "চালু আছে"
                               : "বন্ধ আছে"}
                           </p>
-                          <p className="text-[11px] text-slate-500">
+                          <p className="text-xs sm:text-sm text-slate-500 font-normal">
                             গ্রাহকের পাসওয়ার্ড ভুলে গেলে বা সিম হারিয়ে গেলে
                             নিচের বাটন থেকে সহায়তা করুন।
                           </p>
@@ -795,7 +794,7 @@ export default function SubscriberDetailDrawer({
                           <button
                             type="button"
                             onClick={() => onOpenResetPassword(subscriber)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-normal cursor-pointer"
                           >
                             <KeyRound className="size-3.5" /> পাসওয়ার্ড রিসেট
                           </button>
@@ -804,7 +803,7 @@ export default function SubscriberDetailDrawer({
                               type="button"
                               onClick={() => onReset2FA(subscriber._id)}
                               disabled={mutationsPending.reset2FA}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-normal cursor-pointer"
                             >
                               <ShieldAlert className="size-3.5" /> 2FA রিসেট
                             </button>
@@ -812,8 +811,8 @@ export default function SubscriberDetailDrawer({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between">
-                        <h4 className="text-xs font-bold text-slate-700">
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="text-sm font-medium text-slate-700">
                           লগইনকৃত ডিভাইসসমূহ (
                           {(
                             subscriber.deviceSessions?.length || 0
@@ -827,7 +826,7 @@ export default function SubscriberDetailDrawer({
                               onRevokeSession({ userId: subscriber._id })
                             }
                             disabled={mutationsPending.revokeSession}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-normal cursor-pointer"
                           >
                             <LogOut className="size-3.5" /> সব ডিভাইস লগআউট করান
                           </button>
@@ -836,23 +835,23 @@ export default function SubscriberDetailDrawer({
 
                       {!subscriber.deviceSessions ||
                       subscriber.deviceSessions.length === 0 ? (
-                        <div className="bg-white rounded-xl border border-slate-200/70 p-6 text-center text-xs text-slate-400">
+                        <div className="bg-white rounded-xl border border-slate-200/70 p-6 text-center text-sm text-slate-400">
                           বর্তমানে কোনো অ্যাক্টিভ ডিভাইস সেশন নেই।
                         </div>
                       ) : (
-                        <div className="space-y-2">
+                        <div className="space-y-2.5">
                           {subscriber.deviceSessions.map((sess) => (
                             <div
                               key={sess.sessionId}
-                              className="bg-white rounded-xl border border-slate-200/70 p-3.5 flex items-center justify-between gap-3 text-xs"
+                              className="bg-white rounded-xl border border-slate-200/70 p-3.5 flex items-center justify-between gap-3 text-sm"
                             >
                               <div className="space-y-0.5 min-w-0">
-                                <p className="font-bold text-slate-800">
+                                <p className="font-normal text-slate-800">
                                   {sess.deviceType || "Device"} •{" "}
                                   {sess.browser || "Browser"} ({sess.os || "OS"}
                                   )
                                 </p>
-                                <p className="text-[11px] text-slate-500 font-sans">
+                                <p className="text-xs text-slate-500 font-sans">
                                   IP: {sess.ipAddress || "অজানা"} • সক্রিয়:{" "}
                                   {formatRelativeTime(sess.lastActiveAt)}
                                 </p>
@@ -865,7 +864,7 @@ export default function SubscriberDetailDrawer({
                                     sessionId: sess.sessionId,
                                   })
                                 }
-                                className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-[11px] font-bold cursor-pointer shrink-0"
+                                className="px-3 py-1 rounded-lg bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-xs font-normal cursor-pointer shrink-0"
                               >
                                 লগআউট
                               </button>
@@ -881,7 +880,7 @@ export default function SubscriberDetailDrawer({
                     <div className="space-y-5">
                       {/* Admin Internal Notes */}
                       <div className="bg-white rounded-xl border border-slate-200/70 p-4 space-y-3">
-                        <h3 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                        <h3 className="text-sm font-medium text-slate-800 flex items-center gap-1.5">
                           <StickyNote className="size-4 text-amber-500" />{" "}
                           অ্যাডমিন ইন্টারনাল নোটস (শুধুমাত্র অ্যাডমিনদের জন্য)
                         </h3>
@@ -895,16 +894,16 @@ export default function SubscriberDetailDrawer({
                             placeholder="নতুন নোট লিখুন (যেমন: ফোনে কথা হয়েছে, রিনিউ করবে)..."
                             value={noteInput}
                             onChange={(e) => setNoteInput(e.target.value)}
-                            className="flex-1 h-9 px-3 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-primary"
+                            className="flex-1 h-10 px-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-primary"
                           />
                           <button
                             type="submit"
                             disabled={
                               mutationsPending.addNote || !noteInput.trim()
                             }
-                            className="inline-flex items-center gap-1 px-3.5 h-9 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary/90 disabled:opacity-50 cursor-pointer"
+                            className="inline-flex items-center gap-1 px-4 h-10 rounded-xl bg-primary text-white text-xs sm:text-sm font-normal hover:bg-primary/90 disabled:opacity-50 cursor-pointer"
                           >
-                            <Plus className="size-3.5" /> যোগ করুন
+                            <Plus className="size-4" /> যোগ করুন
                           </button>
                         </form>
 
@@ -913,11 +912,13 @@ export default function SubscriberDetailDrawer({
                             {subscriber.adminNotes.map((n) => (
                               <div
                                 key={n._id}
-                                className="p-2.5 rounded-xl bg-amber-50/50 border border-amber-200/60 flex items-start justify-between gap-2 text-xs"
+                                className="p-3 rounded-xl bg-amber-50/50 border border-amber-200/60 flex items-start justify-between gap-2 text-sm"
                               >
                                 <div className="space-y-0.5">
-                                  <p className="text-slate-800">{n.note}</p>
-                                  <p className="text-[10px] text-slate-400">
+                                  <p className="text-slate-800 font-normal">
+                                    {n.note}
+                                  </p>
+                                  <p className="text-xs text-slate-400">
                                     {n.authorName} •{" "}
                                     {formatRelativeTime(n.createdAt)}
                                   </p>
@@ -933,13 +934,13 @@ export default function SubscriberDetailDrawer({
                                   className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
                                   title="নোট মুছুন"
                                 >
-                                  <Trash2 className="size-3.5" />
+                                  <Trash2 className="size-4" />
                                 </button>
                               </div>
                             ))}
                           </div>
                         ) : (
-                          <p className="text-[11px] text-slate-400 italic">
+                          <p className="text-xs sm:text-sm text-slate-400 italic">
                             এখনো কোনো ইন্টারনাল নোট যোগ করা হয়নি।
                           </p>
                         )}
@@ -947,22 +948,22 @@ export default function SubscriberDetailDrawer({
 
                       {/* Support Tickets */}
                       <div className="bg-white rounded-xl border border-slate-200/70 p-4 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-sm font-medium text-slate-800 flex items-center gap-1.5">
                             <HelpCircle className="size-4 text-indigo-500" />{" "}
                             সাপোর্ট টিকিটসমূহ (
                             {tickets.length.toLocaleString("bn-BD")})
                           </h3>
                           <Link
                             to="/dashboard/support-management"
-                            className="text-[11px] font-bold text-primary hover:underline flex items-center gap-1"
+                            className="text-xs sm:text-sm font-normal text-primary hover:underline flex items-center gap-1"
                           >
-                            সাপোর্ট সেন্টারে যান <Send className="size-3" />
+                            সাপোর্ট সেন্টারে যান <Send className="size-3.5" />
                           </Link>
                         </div>
 
                         {tickets.length === 0 ? (
-                          <p className="text-[11px] text-slate-400 italic">
+                          <p className="text-xs sm:text-sm text-slate-400 italic">
                             এই গ্রাহকের কোনো সাপোর্ট টিকিট নেই।
                           </p>
                         ) : (
@@ -970,18 +971,18 @@ export default function SubscriberDetailDrawer({
                             {tickets.map((t) => (
                               <div
                                 key={t._id}
-                                className="p-3 rounded-xl border border-slate-100 bg-slate-50/50 flex items-center justify-between gap-2 text-xs"
+                                className="p-3 rounded-xl border border-slate-100 bg-slate-50/50 flex items-center justify-between gap-2 text-sm"
                               >
                                 <div>
-                                  <p className="font-bold text-slate-800">
+                                  <p className="font-normal text-slate-800">
                                     #{t.ticketId} — {t.subject}
                                   </p>
-                                  <p className="text-[11px] text-slate-500">
+                                  <p className="text-xs text-slate-500">
                                     {t.category} •{" "}
                                     {formatBengaliDate(t.createdAt)}
                                   </p>
                                 </div>
-                                <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">
+                                <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-normal">
                                   {t.status}
                                 </span>
                               </div>
