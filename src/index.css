@@ -1093,6 +1093,27 @@ img[class*="question-image"],
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
+
+  /* Scoped isolation for Subscriber Payment Invoice PDF/Print */
+  body[data-print-mode="invoice"] * {
+    visibility: hidden !important;
+  }
+  body[data-print-mode="invoice"] #printable-invoice,
+  body[data-print-mode="invoice"] #printable-invoice * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body[data-print-mode="invoice"] #printable-invoice {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    padding: 28px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
   .katex {
     font-size: 1.05em;
     text-rendering: optimizeLegibility;

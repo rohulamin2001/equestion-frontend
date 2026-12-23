@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Laptop, Smartphone, Tablet } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { useUserContext } from "../../../context/UserContext";
 import apiClient, { getAccessToken } from "../../../lib/apiClient";
@@ -37,7 +38,15 @@ export function useProfile() {
     }
   })();
 
-  const [activeTab, setActiveTab] = useState("info"); // 'info', 'security', 'subscriptions'
+  const [searchParams] = useSearchParams();
+  const initialTabParam = searchParams.get("tab");
+  const initialTab = ["info", "security", "subscriptions"].includes(
+    initialTabParam,
+  )
+    ? initialTabParam
+    : "info";
+
+  const [activeTab, setActiveTab] = useState(initialTab); // 'info', 'security', 'subscriptions'
   const [loading, setLoading] = useState(false);
   const fileInputRef = useRef(null);
 

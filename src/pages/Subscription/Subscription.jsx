@@ -15,9 +15,11 @@ import {
   Gift,
   Loader2,
   PackageOpen,
+  Receipt,
   ShieldCheck,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { translateSubscriptionKey } from "../../constants/subscriptions";
 import { useUserContext } from "../../context/UserContext";
@@ -34,6 +36,7 @@ import { useSubscription } from "./hook/useSubscription";
 
 export default function Subscription() {
   const { refreshProfile } = useUserContext();
+  const navigate = useNavigate();
 
   const {
     packages: packagesList,
@@ -354,10 +357,20 @@ export default function Subscription() {
 
       {/* Current Active Subscriptions Status */}
       <div className="bg-glass rounded-2xl p-6 border shadow-sm space-y-4">
-        <h2 className="text-base font-semibold text-slate-800 flex items-center gap-2">
-          <ShieldCheck className="size-5 text-primary" />
-          <span>আপনার সক্রিয় লাইসেন্স সমূহ</span>
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-base font-semibold text-slate-800 flex items-center gap-2">
+            <ShieldCheck className="size-5 text-primary" />
+            <span>আপনার সক্রিয় লাইসেন্স সমূহ</span>
+          </h2>
+          <button
+            type="button"
+            onClick={() => navigate("/dashboard/profile?tab=subscriptions")}
+            className="inline-flex h-9 items-center gap-1.5 px-3.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-normal font-bengali cursor-pointer"
+          >
+            <Receipt className="size-4 text-primary" />
+            <span>লেনদেন ও ইনভয়েস</span>
+          </button>
+        </div>
 
         {subsLoading ? (
           <div className="flex justify-center py-8">
