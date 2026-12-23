@@ -73,10 +73,10 @@ export default function SubscriberQuickActions() {
               <IconComp className="size-4.5" />
             </span>
             <div>
-              <p className="text-[13px] font-normal text-slate-800 group-hover:text-[#720A7B] leading-relaxed transition-colors">
+              <p className="text-sm sm:text-[15px] font-normal text-slate-800 group-hover:text-[#720A7B] leading-relaxed transition-colors">
                 {action.title}
               </p>
-              <p className="text-[11px] font-normal text-slate-500 leading-normal mt-0.5">
+              <p className="text-xs sm:text-[13px] font-normal text-slate-500 leading-normal mt-0.5">
                 {action.subtitle}
               </p>
             </div>

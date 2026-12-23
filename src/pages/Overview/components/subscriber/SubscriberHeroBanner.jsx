@@ -65,16 +65,16 @@ export default function SubscriberHeroBanner({
 
           <div className="space-y-1.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg sm:text-2xl font-semibold text-slate-800 leading-relaxed py-0.5 truncate">
+              <h1 className="text-xl sm:text-[26px] font-semibold text-slate-800 leading-relaxed py-0.5 truncate">
                 স্বাগতম, {profile?.fullName || "শিক্ষক"}
               </h1>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-100/90 text-[#720A7B] border border-purple-200/80 text-xs font-normal shrink-0">
-                <UserCheck className="size-3" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-purple-100/90 text-[#720A7B] border border-purple-200/80 text-xs sm:text-[13px] font-normal shrink-0">
+                <UserCheck className="size-3.5" />
                 {USER_TYPE_LABELS[profile?.userType] || "সাবস্ক্রাইবার"}
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-normal text-slate-500">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-normal text-slate-500">
               {profile?.institutionName ? (
                 <span className="inline-flex items-center gap-1 text-slate-700">
                   <Building2 className="size-3.5 text-[#900EB0]" />
@@ -115,11 +115,11 @@ export default function SubscriberHeroBanner({
               }`}
             >
               <div className="space-y-0.5 min-w-0">
-                <div className="flex items-center gap-1.5 text-xs font-normal">
+                <div className="flex items-center gap-1.5 text-sm font-normal">
                   {expiringSoon ? (
-                    <AlertTriangle className="size-3.5 text-amber-600 shrink-0" />
+                    <AlertTriangle className="size-4 text-amber-600 shrink-0" />
                   ) : (
-                    <ShieldCheck className="size-3.5 text-emerald-600 shrink-0" />
+                    <ShieldCheck className="size-4 text-emerald-600 shrink-0" />
                   )}
                   <span
                     className="truncate max-w-[200px] leading-relaxed py-0.5"
@@ -128,11 +128,11 @@ export default function SubscriberHeroBanner({
                     {nearest.title}
                   </span>
                 </div>
-                <div className="flex items-center gap-2 text-[11px] font-normal opacity-80">
-                  <Calendar className="size-3 shrink-0" />
+                <div className="flex items-center gap-2 text-xs font-normal opacity-80">
+                  <Calendar className="size-3.5 shrink-0" />
                   <span>মেয়াদ: {formatShortBanglaDate(nearest.endDate)}</span>
                   {subscription.activeCount > 1 && (
-                    <span className="px-1.5 py-0.2 rounded bg-white/80 font-normal text-[10px]">
+                    <span className="px-1.5 py-0.2 rounded bg-white/80 font-normal text-xs">
                       +{toBanglaDigits(subscription.activeCount - 1)} টি
                     </span>
                   )}
@@ -141,7 +141,7 @@ export default function SubscriberHeroBanner({
 
               <div className="text-right shrink-0 space-y-1">
                 <span
-                  className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-normal ${
+                  className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-normal ${
                     expiringSoon
                       ? "bg-amber-600 text-white"
                       : "bg-emerald-600 text-white"
@@ -152,7 +152,7 @@ export default function SubscriberHeroBanner({
                 {expiringSoon && (
                   <Link
                     to="/dashboard/subscription"
-                    className="block text-[11px] font-normal text-amber-800 hover:underline"
+                    className="block text-xs font-normal text-amber-800 hover:underline"
                   >
                     রিনিউ করুন →
                   </Link>
@@ -165,15 +165,15 @@ export default function SubscriberHeroBanner({
               className="rounded-2xl border border-rose-200 bg-rose-50/85 hover:bg-rose-100/80 px-4 py-3 flex items-center justify-between gap-4 transition group"
             >
               <div className="space-y-0.5">
-                <div className="flex items-center gap-1.5 text-xs font-normal text-rose-800">
+                <div className="flex items-center gap-1.5 text-sm font-normal text-rose-800">
                   <Crown className="size-4 text-rose-600" />
                   <span>কোনো সক্রিয় প্যাকেজ নেই</span>
                 </div>
-                <p className="text-[11px] font-normal text-rose-700/80">
+                <p className="text-xs font-normal text-rose-700/80">
                   প্রশ্ন তৈরি ও ডাউনলোড আনলক করতে প্যাকেজ নিন
                 </p>
               </div>
-              <span className="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-normal inline-flex items-center gap-1 shrink-0 group-hover:bg-rose-700 transition">
+              <span className="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-normal inline-flex items-center gap-1 shrink-0 group-hover:bg-rose-700 transition">
                 অ্যাক্টিভ করুন
                 <ChevronRight className="size-3.5" />
               </span>
