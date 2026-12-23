@@ -69,7 +69,7 @@ export default function ProfileInfoTab({ profile }) {
   } = profile;
 
   return (
-    <div className="bg-glass-elevated backdrop-blur-xl p-6 md:p-8 rounded-2xl border border-slate-200/60 shadow-soft space-y-8">
+    <div className="bg-glass-elevated backdrop-blur-xl p-6 md:p-8 rounded-2xl border border-slate-200/60 space-y-8">
       {/* Custom Avatar Upload Section */}
       <div className="flex flex-col items-center space-y-4 border-b border-slate-200/60 pb-6">
         <div

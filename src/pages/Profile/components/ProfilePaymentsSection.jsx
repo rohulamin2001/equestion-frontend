@@ -197,7 +197,7 @@ export default function ProfilePaymentsSection({ userProfile }) {
   };
 
   return (
-    <div className="bg-white p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/80 shadow-sm space-y-5 font-bengali">
+    <div className="bg-white p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/80 space-y-5 font-bengali">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
@@ -231,7 +231,7 @@ export default function ProfilePaymentsSection({ userProfile }) {
             onClick={() => handleFilterChange(tab.id)}
             className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-normal font-bengali transition-colors cursor-pointer whitespace-nowrap ${
               statusFilter === tab.id
-                ? "bg-primary text-white shadow-xs"
+                ? "bg-primary text-white"
                 : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
             }`}
           >

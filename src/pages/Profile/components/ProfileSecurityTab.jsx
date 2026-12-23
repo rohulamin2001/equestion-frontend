@@ -105,7 +105,7 @@ export default function ProfileSecurityTab({ profile }) {
   return (
     <div className="space-y-6">
       {/* Custom Password Update Card */}
-      <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 shadow-soft space-y-4">
+      <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 space-y-4">
         <div className="flex items-center justify-between border-b border-slate-200/60 pb-3 gap-2">
           <h3 className="text-sm sm:text-lg font-medium text-slate-800 flex items-center gap-2 font-bengali">
             <div className="p-2 bg-purple-100/60 text-[var(--purple-700)] rounded-xl shrink-0 border border-purple-200/60">
@@ -255,7 +255,7 @@ export default function ProfileSecurityTab({ profile }) {
       </div>
 
       {/* Account Security Card */}
-      <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 shadow-soft space-y-4 font-bengali">
+      <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 space-y-4 font-bengali">
         <h3 className="text-sm sm:text-lg font-medium text-slate-800 flex items-center gap-2 border-b border-slate-200/60 pb-3">
           <div className="p-2 bg-purple-100/60 text-[var(--purple-700)] rounded-xl shrink-0 border border-purple-200/60">
             <ShieldCheck className="size-4 sm:size-5" />
@@ -387,7 +387,7 @@ export default function ProfileSecurityTab({ profile }) {
       </div>
 
       {/* Custom Active Sessions / Devices Card */}
-      <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 shadow-soft space-y-4">
+      <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-3">
           <h3 className="text-sm sm:text-lg font-medium text-slate-800 flex items-center gap-2 font-bengali">
             <div className="p-2 bg-purple-100/60 text-[var(--purple-700)] rounded-xl shrink-0 border border-purple-200/60">

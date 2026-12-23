@@ -51,7 +51,7 @@ export default function Profile() {
       </div>
 
       {/* Tab Selector */}
-      <div className="bg-slate-100/80 p-1.5 sm:p-2 rounded-2xl flex overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden border border-slate-200/60 shadow-inner">
+      <div className="bg-slate-100/80 p-1.5 sm:p-2 rounded-2xl flex overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden border border-slate-200/60">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;

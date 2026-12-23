@@ -14,7 +14,7 @@ export default function ProfileSubscriptionsTab({ profile }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 shadow-soft space-y-4 sm:space-y-6">
+      <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 space-y-4 sm:space-y-6">
       <div>
         <h3 className="text-sm sm:text-lg font-medium text-slate-800 flex items-center gap-2 mb-1 text-left font-bengali">
           <div className="p-2 bg-purple-100/60 text-[var(--purple-700)] rounded-xl shrink-0 border border-purple-200/60">
