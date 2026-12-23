@@ -59,7 +59,7 @@ export default function Profile() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 min-w-max py-2 sm:py-2.5 px-4 sm:px-2 rounded-xl text-[10px] sm:text-sm font-normal flex items-center justify-center gap-1.5 sm:gap-2 font-bengali cursor-pointer whitespace-nowrap border ${
+              className={`flex-1 min-w-max py-2 sm:py-2.5 px-4 sm:px-2 rounded-xl text-xs sm:text-[15px] font-normal flex items-center justify-center gap-1.5 sm:gap-2 font-bengali cursor-pointer whitespace-nowrap border ${
                 isActive
                   ? "bg-white text-[var(--purple-800)] border-purple-200/60"
                   : "bg-transparent text-slate-500 border-transparent hover:text-slate-800"

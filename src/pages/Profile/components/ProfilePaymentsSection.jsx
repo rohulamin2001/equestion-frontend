@@ -158,7 +158,7 @@ export default function ProfilePaymentsSection({ userProfile }) {
         <button
           type="button"
           onClick={() => setSelectedPayment(payment)}
-          className="inline-flex h-8 items-center gap-1.5 px-3 rounded-lg bg-primary text-white text-xs font-normal cursor-pointer whitespace-nowrap"
+          className="inline-flex h-8 items-center gap-1.5 px-3 rounded-lg bg-primary text-white text-xs sm:text-sm font-normal cursor-pointer whitespace-nowrap"
         >
           <FileText className="size-3.5" />
           <span>ইনভয়েস</span>
@@ -176,7 +176,7 @@ export default function ProfilePaymentsSection({ userProfile }) {
           onClick={() =>
             navigate(`/dashboard/payment/status?paymentId=${payment.id}`)
           }
-          className="inline-flex h-8 items-center gap-1.5 px-3 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs font-normal cursor-pointer whitespace-nowrap"
+          className="inline-flex h-8 items-center gap-1.5 px-3 rounded-lg bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-normal cursor-pointer whitespace-nowrap"
         >
           <RefreshCw className="size-3.5" />
           <span>{isReview ? "বিস্তারিত" : "যাচাই করুন"}</span>
@@ -201,7 +201,7 @@ export default function ProfilePaymentsSection({ userProfile }) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-base sm:text-lg font-semibold text-slate-800 flex items-center gap-2">
+          <h3 className="text-sm sm:text-lg font-medium text-slate-800 flex items-center gap-2">
             <span className="p-2 bg-purple-50 text-primary rounded-xl shrink-0 border border-purple-200/60">
               <Receipt className="size-4 sm:size-5" />
             </span>
@@ -278,17 +278,17 @@ export default function ProfilePaymentsSection({ userProfile }) {
           {/* Desktop Table */}
           <div className="hidden md:block overflow-x-auto border border-slate-200/80 rounded-xl">
             <table className="w-full text-left border-collapse">
-              <thead className="bg-slate-50 border-b border-slate-200/80 text-xs font-medium text-slate-500">
+              <thead className="bg-slate-50 border-b border-slate-200/80 text-xs sm:text-sm font-normal text-slate-600">
                 <tr>
-                  <th className="px-4 py-3 font-medium">তারিখ</th>
-                  <th className="px-4 py-3 font-medium">প্যাকেজ ও অর্ডার</th>
-                  <th className="px-4 py-3 font-medium">মাধ্যম ও TrxID</th>
-                  <th className="px-4 py-3 font-medium">মূল্য</th>
-                  <th className="px-4 py-3 font-medium">স্ট্যাটাস</th>
-                  <th className="px-4 py-3 font-medium text-right">অ্যাকশন</th>
+                  <th className="px-4 py-3 font-normal">তারিখ</th>
+                  <th className="px-4 py-3 font-normal">প্যাকেজ ও অর্ডার</th>
+                  <th className="px-4 py-3 font-normal">মাধ্যম ও TrxID</th>
+                  <th className="px-4 py-3 font-normal">মূল্য</th>
+                  <th className="px-4 py-3 font-normal">স্ট্যাটাস</th>
+                  <th className="px-4 py-3 font-normal text-right">অ্যাকশন</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
+              <tbody className="divide-y divide-slate-100 text-sm">
                 {payments.map((payment) => {
                   const badge = STATUS_BADGE[payment.status] || {
                     label: payment.status,

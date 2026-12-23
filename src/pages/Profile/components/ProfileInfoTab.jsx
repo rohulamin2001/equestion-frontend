@@ -106,12 +106,12 @@ export default function ProfileInfoTab({ profile }) {
           accept="image/*"
         />
         <div className="text-center">
-          <h4 className="text-sm font-medium text-slate-800 font-sans">
+          <h4 className="text-base font-medium text-slate-800 font-sans">
             {!isSubscriber || isTeacher
               ? "প্রোফাইল ছবি পরিবর্তন করুন"
               : "প্রতিষ্ঠানের লোগো পরিবর্তন করুন"}
           </h4>
-          <p className="text-xs text-slate-400 font-bengali mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-400 font-bengali mt-0.5">
             JPG, PNG ফরম্যাটে সর্বোচ্চ ৫ মেগাবাইট
           </p>
         </div>
@@ -122,17 +122,17 @@ export default function ProfileInfoTab({ profile }) {
         {!isSubscriber && (
           <div className="space-y-4 font-bengali">
             <div className="flex items-center gap-2 border-b border-slate-200/60 pb-3">
-              <span className="text-xs font-normal text-slate-500">
+              <span className="text-xs sm:text-sm font-normal text-slate-500">
                 আপনার রোল:
               </span>
-              <span className="px-3 py-1 rounded-full text-xs font-normal bg-purple-100/60 text-[var(--purple-700)] border border-purple-200/60 font-sans">
+              <span className="px-3 py-1 rounded-full text-xs sm:text-sm font-normal bg-purple-100/60 text-[var(--purple-700)] border border-purple-200/60 font-sans">
                 {roleLabels[role] || role}
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   প্রথম নাম <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -144,7 +144,7 @@ export default function ProfileInfoTab({ profile }) {
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   শেষ নাম <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -158,7 +158,7 @@ export default function ProfileInfoTab({ profile }) {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-normal text-slate-600">
+              <label className="text-sm font-normal text-slate-600">
                 মোবাইল নম্বর (অপরিবর্তনযোগ্য)
               </label>
               <input
@@ -176,7 +176,7 @@ export default function ProfileInfoTab({ profile }) {
           <div className="space-y-4 font-bengali">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   প্রথম নাম <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -188,7 +188,7 @@ export default function ProfileInfoTab({ profile }) {
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   শেষ নাম <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -203,7 +203,7 @@ export default function ProfileInfoTab({ profile }) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   মোবাইল নম্বর (অপরিবর্তনযোগ্য)
                 </label>
                 <input
@@ -214,14 +214,14 @@ export default function ProfileInfoTab({ profile }) {
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   পদবি (Designation)
                 </label>
                 <NativeSelect
                   aria-label="পদবি"
                   value={designation}
                   onChange={(e) => setDesignation(e.target.value)}
-                  className="text-xs sm:text-sm"
+                  className="text-sm"
                 >
                   <option value="">পদবি নির্বাচন করুন</option>
                   {[
@@ -244,7 +244,7 @@ export default function ProfileInfoTab({ profile }) {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-normal text-slate-600">
+              <label className="text-sm font-normal text-slate-600">
                 প্রতিষ্ঠানের নাম <span className="text-red-500">*</span>
               </label>
               <input
@@ -264,14 +264,14 @@ export default function ProfileInfoTab({ profile }) {
             {/* Type, Medium, Name */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   প্রতিষ্ঠানের ধরন <span className="text-red-500">*</span>
                 </label>
                 <NativeSelect
                   aria-label="প্রতিষ্ঠানের ধরন"
                   value={institutionType}
                   onChange={(e) => setInstitutionType(e.target.value)}
-                  className="text-xs sm:text-sm"
+                  className="text-sm"
                 >
                   <option value="">নির্বাচন করুন</option>
                   {Object.entries(institutionTypeLabels).map(([val, label]) => (
@@ -282,14 +282,14 @@ export default function ProfileInfoTab({ profile }) {
                 </NativeSelect>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   মাধ্যম <span className="text-red-500">*</span>
                 </label>
                 <NativeSelect
                   aria-label="মাধ্যম"
                   value={institutionMedium}
                   onChange={(e) => setInstitutionMedium(e.target.value)}
-                  className="text-xs sm:text-sm"
+                  className="text-sm"
                 >
                   <option value="">নির্বাচন করুন</option>
                   {Object.entries(institutionMediumLabels).map(
@@ -302,14 +302,14 @@ export default function ProfileInfoTab({ profile }) {
                 </NativeSelect>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   ছাত্র-ছাত্রীর সংখ্যা <span className="text-red-500">*</span>
                 </label>
                 <NativeSelect
                   aria-label="ছাত্র-ছাত্রীর সংখ্যা"
                   value={studentCountRange}
                   onChange={(e) => setStudentCountRange(e.target.value)}
-                  className="text-xs sm:text-sm"
+                  className="text-sm"
                 >
                   <option value="">নির্বাচন করুন</option>
                   {studentRanges.map((range) => (
@@ -322,7 +322,7 @@ export default function ProfileInfoTab({ profile }) {
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-normal text-slate-600">
+              <label className="text-sm font-normal text-slate-600">
                 প্রতিষ্ঠানের নাম <span className="text-red-500">*</span>
               </label>
               <input
@@ -337,7 +337,7 @@ export default function ProfileInfoTab({ profile }) {
             {/* Founder & Founding Year */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   প্রতিষ্ঠাতার নাম <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -349,7 +349,7 @@ export default function ProfileInfoTab({ profile }) {
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   প্রতিষ্ঠা সাল <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -365,7 +365,7 @@ export default function ProfileInfoTab({ profile }) {
             {/* EIIN & Code */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   EIIN (ঐচ্ছিক)
                 </label>
                 <input
@@ -376,7 +376,7 @@ export default function ProfileInfoTab({ profile }) {
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   প্রতিষ্ঠান কোড (ঐচ্ছিক)
                 </label>
                 <input
@@ -407,7 +407,7 @@ export default function ProfileInfoTab({ profile }) {
               />
 
               <div className="space-y-1">
-                <label className="text-[11px] font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   সম্পূর্ণ ঠিকানা <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -415,7 +415,7 @@ export default function ProfileInfoTab({ profile }) {
                   required
                   value={fullAddress}
                   onChange={(e) => setFullAddress(e.target.value)}
-                  className="w-full h-9 px-3 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-[var(--purple-600)] text-xs"
+                  className="w-full h-10 px-3 rounded-lg border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-[var(--purple-600)] text-sm"
                   placeholder="রোড নম্বর, হোল্ডিং, গ্রাম ইত্যাদি"
                 />
               </div>
@@ -424,7 +424,7 @@ export default function ProfileInfoTab({ profile }) {
             {/* Communication fields */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   যোগাযোগের মোবাইল <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -439,7 +439,7 @@ export default function ProfileInfoTab({ profile }) {
                 </div>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   অফিসিয়াল ইমেইল (ঐচ্ছিক)
                 </label>
                 <div className="relative">
@@ -453,7 +453,7 @@ export default function ProfileInfoTab({ profile }) {
                 </div>
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-normal text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   অফিসিয়াল ওয়েবসাইট (ঐচ্ছিক)
                 </label>
                 <div className="relative">
@@ -475,7 +475,7 @@ export default function ProfileInfoTab({ profile }) {
           <button
             type="submit"
             disabled={loading}
-            className="flex items-center justify-center gap-2 px-8 py-3 rounded-xl text-xs sm:text-sm font-normal text-white bg-gradient-to-r from-[var(--purple-800)] to-[var(--purple-600)] shadow-md shadow-purple-600/25 hover:shadow-lg hover:shadow-purple-600/35 active:scale-[0.98] transition-all duration-200 disabled:opacity-50 cursor-pointer"
+            className="flex items-center justify-center gap-2 px-8 py-3 rounded-xl text-sm font-normal text-white bg-gradient-to-r from-[var(--purple-800)] to-[var(--purple-600)] shadow-md shadow-purple-600/25 hover:shadow-lg hover:shadow-purple-600/35 active:scale-[0.98] transition-all duration-200 disabled:opacity-50 cursor-pointer"
           >
             {loading ? (
               <>

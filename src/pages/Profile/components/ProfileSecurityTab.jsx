@@ -107,7 +107,7 @@ export default function ProfileSecurityTab({ profile }) {
       {/* Custom Password Update Card */}
       <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 shadow-soft space-y-4">
         <div className="flex items-center justify-between border-b border-slate-200/60 pb-3 gap-2">
-          <h3 className="text-xs sm:text-base font-bold text-slate-800 flex items-center gap-2 font-bengali">
+          <h3 className="text-sm sm:text-lg font-medium text-slate-800 flex items-center gap-2 font-bengali">
             <div className="p-2 bg-purple-100/60 text-[var(--purple-700)] rounded-xl shrink-0 border border-purple-200/60">
               <KeyRound className="size-4 sm:size-5" />
             </div>
@@ -116,7 +116,7 @@ export default function ProfileSecurityTab({ profile }) {
           <button
             type="button"
             onClick={() => setShowPasswordForm(!showPasswordForm)}
-            className="text-[11px] sm:text-xs font-bold text-[var(--purple-700)] hover:text-[var(--purple-900)] px-3 py-1.5 rounded-xl hover:bg-purple-100/60 transition-all duration-200 shrink-0 border border-purple-200/40 cursor-pointer"
+            className="text-xs sm:text-sm font-normal text-[var(--purple-700)] hover:text-[var(--purple-900)] px-3 py-1.5 rounded-xl hover:bg-purple-100/60 transition-all duration-200 shrink-0 border border-purple-200/40 cursor-pointer"
           >
             {showPasswordForm ? "বাতিল করুন" : "আপডেট করুন"}
           </button>
@@ -130,7 +130,7 @@ export default function ProfileSecurityTab({ profile }) {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Current Password - Full Width */}
               <div className="space-y-1.5 md:col-span-2">
-                <label className="text-xs font-semibold text-slate-600">
+                <label className="text-sm font-normal text-slate-600">
                   বর্তমান পাসওয়ার্ড <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
@@ -159,13 +159,13 @@ export default function ProfileSecurityTab({ profile }) {
               {/* New Password */}
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center h-6">
-                  <label className="text-xs font-semibold text-slate-600">
+                  <label className="text-sm font-normal text-slate-600">
                     নতুন পাসওয়ার্ড <span className="text-red-500">*</span>
                   </label>
                   <button
                     type="button"
                     onClick={generateSecurePassword}
-                    className="text-[10px] font-bold text-[var(--purple-700)] hover:text-[var(--purple-900)] flex items-center gap-1 transition-all duration-200 cursor-pointer"
+                    className="text-xs font-normal text-[var(--purple-700)] hover:text-[var(--purple-900)] flex items-center gap-1 transition-all duration-200 cursor-pointer"
                   >
                     <Sparkles className="h-3 w-3 text-amber-500" />
                     পাসওয়ার্ড জেনারেট করুন
@@ -192,7 +192,7 @@ export default function ProfileSecurityTab({ profile }) {
                     )}
                   </button>
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1 leading-relaxed">
+                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
                   * পাসওয়ার্ডে অন্তত ৮টি অক্ষর, একটি বড় হাতের অক্ষর, একটি ছোট
                   হাতের অক্ষর, একটি সংখ্যা এবং একটি বিশেষ চিহ্নের সংমিশ্রণ থাকতে
                   হবে।
@@ -202,7 +202,7 @@ export default function ProfileSecurityTab({ profile }) {
               {/* Confirm Password */}
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center h-6">
-                  <label className="text-xs font-semibold text-slate-600">
+                  <label className="text-sm font-normal text-slate-600">
                     নতুন পাসওয়ার্ড পুনরায় নিশ্চিত করুন{" "}
                     <span className="text-red-500">*</span>
                   </label>
@@ -235,7 +235,7 @@ export default function ProfileSecurityTab({ profile }) {
               <button
                 type="submit"
                 disabled={passwordLoading}
-                className="flex items-center justify-center gap-2 px-8 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[var(--purple-800)] to-[var(--purple-600)] shadow-md shadow-purple-600/25 hover:shadow-lg hover:shadow-purple-600/35 active:scale-[0.98] transition-all duration-200 disabled:opacity-50 cursor-pointer"
+                className="flex items-center justify-center gap-2 px-8 py-3 rounded-xl text-sm font-normal text-white bg-gradient-to-r from-[var(--purple-800)] to-[var(--purple-600)] shadow-md shadow-purple-600/25 hover:shadow-lg hover:shadow-purple-600/35 active:scale-[0.98] transition-all duration-200 disabled:opacity-50 cursor-pointer"
               >
                 {passwordLoading ? (
                   <>
@@ -256,7 +256,7 @@ export default function ProfileSecurityTab({ profile }) {
 
       {/* Account Security Card */}
       <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 shadow-soft space-y-4 font-bengali">
-        <h3 className="text-xs sm:text-base font-bold text-slate-800 flex items-center gap-2 border-b border-slate-200/60 pb-3">
+        <h3 className="text-sm sm:text-lg font-medium text-slate-800 flex items-center gap-2 border-b border-slate-200/60 pb-3">
           <div className="p-2 bg-purple-100/60 text-[var(--purple-700)] rounded-xl shrink-0 border border-purple-200/60">
             <ShieldCheck className="size-4 sm:size-5" />
           </div>
@@ -270,16 +270,16 @@ export default function ProfileSecurityTab({ profile }) {
             </div>
             <div>
               {" "}
-              <p className="text-xs sm:text-sm font-bold text-slate-800 font-sans tracking-tight">
+              <p className="text-sm sm:text-base font-medium text-slate-800 font-sans tracking-tight">
                 এনক্রিপ্টেড
               </p>
-              <p className="text-[10px] sm:text-xs text-slate-500 font-bengali mt-0.5">
+              <p className="text-xs sm:text-sm text-slate-500 font-bengali mt-0.5">
                 আপনার অ্যাকাউন্টটি এনক্রিপ্টেড টোকেন এবং বহু-ডিভাইস সুরক্ষা
                 ব্যবস্থার মাধ্যমে সুরক্ষিত।
               </p>
             </div>
           </div>
-          <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-200/60 whitespace-nowrap shrink-0">
+          <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-normal bg-emerald-50 text-emerald-600 border border-emerald-200/60 whitespace-nowrap shrink-0">
             <CheckCircle2 className="size-3 sm:size-3.5" />
             সুরক্ষিত
           </span>
@@ -293,11 +293,11 @@ export default function ProfileSecurityTab({ profile }) {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <p className="text-xs sm:text-sm font-bold text-slate-800 font-sans tracking-tight">
+                <p className="text-sm sm:text-base font-medium text-slate-800 font-sans tracking-tight">
                   ২-স্টেপ টু-ফ্যাক্টর নিরাপত্তা (2FA)
                 </p>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold border whitespace-nowrap ${
+                  className={`px-2.5 py-0.5 rounded-full text-xs font-normal border whitespace-nowrap ${
                     is2FAEnabled
                       ? "bg-emerald-50 text-emerald-600 border-emerald-200/60"
                       : "bg-amber-50 text-amber-600 border-amber-200/60"
@@ -306,7 +306,7 @@ export default function ProfileSecurityTab({ profile }) {
                   {is2FAEnabled ? "সক্রিয় রয়েছে" : "নিষ্ক্রিয় রয়েছে"}
                 </span>
               </div>
-              <p className="text-[10px] sm:text-xs text-slate-500 font-bengali mt-0.5">
+              <p className="text-xs sm:text-sm text-slate-500 font-bengali mt-0.5">
                 লগইনের সময় নিবন্ধিত ফোন নম্বরে পাঠানো ৬ ডিজিটের OTP ব্যবহার করে
                 দ্বিস্তরী নিরাপত্তা প্রদান করে।
               </p>
@@ -318,7 +318,7 @@ export default function ProfileSecurityTab({ profile }) {
               <button
                 type="button"
                 onClick={() => setIsDisableModalOpen(true)}
-                className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200/60 transition cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-normal text-red-600 bg-red-50 hover:bg-red-100 border border-red-200/60 transition cursor-pointer"
               >
                 2FA বন্ধ করুন
               </button>
@@ -327,7 +327,7 @@ export default function ProfileSecurityTab({ profile }) {
                 type="button"
                 onClick={() => setIsEnableConfirmOpen(true)}
                 disabled={sendEnableOtp.isPending}
-                className="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[var(--purple-800)] to-[var(--purple-600)] shadow-sm hover:shadow transition disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
+                className="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-normal text-white bg-gradient-to-r from-[var(--purple-800)] to-[var(--purple-600)] shadow-sm hover:shadow transition disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
               >
                 {sendEnableOtp.isPending ? (
                   <>
@@ -349,10 +349,10 @@ export default function ProfileSecurityTab({ profile }) {
         >
           <AlertDialogPopup className="p-4 sm:p-6 max-w-[92vw] sm:max-w-md rounded-2xl">
             <AlertDialogHeader className="space-y-1 sm:space-y-1.5 mb-3 sm:mb-4">
-              <AlertDialogTitle className="text-sm sm:text-lg font-bold text-slate-900 font-bengali">
+              <AlertDialogTitle className="text-base sm:text-lg font-medium text-slate-900 font-bengali">
                 টু-ফ্যাক্টর নিরাপত্তা (2FA) সক্রিয় করুন
               </AlertDialogTitle>
-              <AlertDialogDescription className="text-xs sm:text-sm text-slate-500 font-bengali leading-relaxed">
+              <AlertDialogDescription className="text-sm text-slate-500 font-bengali leading-relaxed">
                 আপনি কি নিশ্চিতভাবে আপনার অ্যাকাউন্টে টু-ফ্যাক্টর নিরাপত্তা
                 (2FA) সক্রিয় করতে চান? নিশ্চিত করলে আপনার নিবন্ধিত ফোন নম্বরে
                 একটি OTP কোড পাঠানো হবে।
@@ -389,13 +389,13 @@ export default function ProfileSecurityTab({ profile }) {
       {/* Custom Active Sessions / Devices Card */}
       <div className="bg-glass-elevated backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-2xl border border-slate-200/60 shadow-soft space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/60 pb-3">
-          <h3 className="text-xs sm:text-base font-bold text-slate-800 flex items-center gap-2 font-bengali">
+          <h3 className="text-sm sm:text-lg font-medium text-slate-800 flex items-center gap-2 font-bengali">
             <div className="p-2 bg-purple-100/60 text-[var(--purple-700)] rounded-xl shrink-0 border border-purple-200/60">
               <Laptop className="size-4 sm:size-5" />
             </div>
             <span>সক্রিয় সেশন ও ডিভাইস ট্র্যাকিং</span>
             {!sessionsLoading && activeSessions.length > 0 && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-purple-100/70 text-[var(--purple-700)] border border-purple-200/60 font-sans">
+              <span className="px-2 py-0.5 rounded-full text-xs font-normal bg-purple-100/70 text-[var(--purple-700)] border border-purple-200/60 font-sans">
                 {activeSessions.length}
               </span>
             )}
@@ -406,7 +406,7 @@ export default function ProfileSecurityTab({ profile }) {
               type="button"
               onClick={() => setIsClearOthersModalOpen(true)}
               disabled={clearingOtherSessions || revokingSession}
-              className="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100/80 px-3 py-1.5 rounded-xl border border-red-200/60 transition-all duration-200 shrink-0 cursor-pointer disabled:opacity-50 font-bengali"
+              className="flex items-center gap-1.5 text-xs sm:text-sm font-normal text-red-600 hover:text-red-700 bg-red-50 hover:bg-red-100/80 px-3 py-1.5 rounded-xl border border-red-200/60 transition-all duration-200 shrink-0 cursor-pointer disabled:opacity-50 font-bengali"
             >
               {clearingOtherSessions ? (
                 <>
@@ -429,7 +429,7 @@ export default function ProfileSecurityTab({ profile }) {
               <Loader2 className="size-6 text-[var(--purple-600)] animate-spin" />
             </div>
           ) : activeSessions.length === 0 ? (
-            <div className="text-center py-6 text-xs sm:text-sm text-slate-500">
+            <div className="text-center py-6 text-sm text-slate-500">
               কোনো সক্রিয় সেশন পাওয়া যায়নি।
             </div>
           ) : (
@@ -468,29 +468,29 @@ export default function ProfileSecurityTab({ profile }) {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h5 className="text-xs sm:text-sm font-bold text-slate-800 font-sans tracking-tight truncate">
+                        <h5 className="text-sm sm:text-base font-medium text-slate-800 font-sans tracking-tight truncate">
                           {os}
                         </h5>
                         {isCurrent && (
-                          <span className="px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-200/60 whitespace-nowrap shrink-0 flex items-center gap-1.5">
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-normal bg-emerald-50 text-emerald-600 border border-emerald-200/60 whitespace-nowrap shrink-0 flex items-center gap-1.5">
                             <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                             বর্তমানে সক্রিয়
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] sm:text-xs text-slate-600 font-sans font-medium mt-0.5 truncate">
+                      <p className="text-xs sm:text-sm text-slate-600 font-sans font-normal mt-0.5 truncate">
                         ব্রাউজার:{" "}
-                        <span className="text-slate-800 font-semibold">
+                        <span className="text-slate-800 font-normal">
                           {browser}
                         </span>
                       </p>
-                      <p className="text-[10px] sm:text-xs text-slate-400 mt-0.5 truncate">
+                      <p className="text-xs sm:text-sm text-slate-400 mt-0.5 truncate">
                         আইপি এড্রেস:{" "}
-                        <span className="font-sans font-semibold text-slate-600">
+                        <span className="font-sans font-normal text-slate-600">
                           {ipDisplay}
                         </span>
                       </p>
-                      <p className="text-[9.5px] sm:text-[11px] text-slate-400 mt-0.5">
+                      <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
                         সর্বশেষ সক্রিয়:{" "}
                         <span className="font-sans text-slate-500">
                           {formatSessionDate(
@@ -517,7 +517,7 @@ export default function ProfileSecurityTab({ profile }) {
                         <DropdownMenuItem
                           onClick={() => setSessionToRevoke(session)}
                           variant="destructive"
-                          className="text-red-600 hover:bg-red-50 focus:bg-red-50 focus:text-red-700 font-sans cursor-pointer text-xs flex items-center gap-1.5 rounded-lg px-3 py-2"
+                          className="text-red-600 hover:bg-red-50 focus:bg-red-50 focus:text-red-700 font-sans cursor-pointer text-sm flex items-center gap-1.5 rounded-lg px-3 py-2"
                         >
                           <LogOut className="size-3.5" />
                           লগআউট করুন
@@ -534,7 +534,7 @@ export default function ProfileSecurityTab({ profile }) {
                   <button
                     type="button"
                     onClick={() => setShowAllSessions((prev) => !prev)}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[var(--purple-700)] hover:text-[var(--purple-900)] bg-purple-50/70 hover:bg-purple-100/70 border border-purple-200/60 transition-all duration-200 cursor-pointer font-bengali"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-normal text-[var(--purple-700)] hover:text-[var(--purple-900)] bg-purple-50/70 hover:bg-purple-100/70 border border-purple-200/60 transition-all duration-200 cursor-pointer font-bengali"
                   >
                     {showAllSessions ? (
                       <>
@@ -560,10 +560,10 @@ export default function ProfileSecurityTab({ profile }) {
         >
           <AlertDialogPopup className="p-4 sm:p-6 max-w-[92vw] sm:max-w-md rounded-2xl">
             <AlertDialogHeader className="space-y-1 sm:space-y-1.5 mb-3 sm:mb-4">
-              <AlertDialogTitle className="text-sm sm:text-lg font-bold text-slate-900 font-bengali">
+              <AlertDialogTitle className="text-base sm:text-lg font-medium text-slate-900 font-bengali">
                 ডিভাইস লগ আউট করুন
               </AlertDialogTitle>
-              <AlertDialogDescription className="text-xs sm:text-sm text-slate-500 font-bengali leading-relaxed">
+              <AlertDialogDescription className="text-sm text-slate-500 font-bengali leading-relaxed">
                 আপনি কি নিশ্চিতভাবে এই ডিভাইসটি থেকে আপনার অ্যাকাউন্ট লগ আউট
                 করতে চান?
               </AlertDialogDescription>
@@ -587,10 +587,10 @@ export default function ProfileSecurityTab({ profile }) {
         >
           <AlertDialogPopup className="p-4 sm:p-6 max-w-[92vw] sm:max-w-md rounded-2xl">
             <AlertDialogHeader className="space-y-1 sm:space-y-1.5 mb-3 sm:mb-4">
-              <AlertDialogTitle className="text-sm sm:text-lg font-bold text-slate-900 font-bengali">
+              <AlertDialogTitle className="text-base sm:text-lg font-medium text-slate-900 font-bengali">
                 অন্যান্য সব সেশন ক্লিয়ার করুন
               </AlertDialogTitle>
-              <AlertDialogDescription className="text-xs sm:text-sm text-slate-500 font-bengali leading-relaxed">
+              <AlertDialogDescription className="text-sm text-slate-500 font-bengali leading-relaxed">
                 আপনার বর্তমান সক্রিয় ডিভাইসটি রেখে বাকি সব (
                 {otherSessionsCount}টি) লগইন হিস্ট্রি ও ডিভাইস সেশন স্থায়ীভাবে
                 মুছে ফেলা হবে। ওই ডিভাইসগুলোতে পুনরায় লগইন করতে হবে।
