@@ -1,7 +1,5 @@
-import { getCategoryJsonSample } from "@/constants/categoryJsonSamples";
 import { isGroupEnabledClass } from "@/constants/classes";
 import apiClient from "@/lib/apiClient";
-import { validateCategoryQuestionsJson } from "@/lib/jsonQuestionValidator";
 import {
   getCreativePartCount,
   getCreativePresetMarks,
@@ -781,7 +779,10 @@ export function useQuestionManagement(options = {}) {
 
   // Insert sample Category JSON template without top-level metadata (metadata will be auto-injected from UI)
   const handleInsertSampleCategoryJson = useCallback(
-    (subType = "All") => {
+    async (subType = "All") => {
+      const { getCategoryJsonSample } = await import(
+        "@/constants/categoryJsonSamples"
+      );
       const sample = getCategoryJsonSample(formCategory, subType);
       setRawPastedJsonText(JSON.stringify(sample, null, 2));
     },
@@ -804,6 +805,9 @@ export function useQuestionManagement(options = {}) {
       return;
     }
 
+    const { validateCategoryQuestionsJson } = await import(
+      "@/lib/jsonQuestionValidator"
+    );
     const validation = validateCategoryQuestionsJson(
       rawPastedJsonText,
       formCategory,

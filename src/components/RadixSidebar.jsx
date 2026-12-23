@@ -56,6 +56,11 @@ import {
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  prefetchQuestionRoutesForRole,
+  prefetchRoute,
+} from "@/utils/routePreloaders";
+import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const DATA = {
@@ -304,6 +309,19 @@ export const RadixSidebar = ({ className = "" }) => {
   const { role, userProfile, logout } = useUserContext();
   const currentRole = role || "Subscriber";
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (navigator?.connection?.saveData) return;
+
+    const trigger = () => prefetchQuestionRoutesForRole(currentRole);
+    if ("requestIdleCallback" in window) {
+      const idleId = window.requestIdleCallback(trigger, { timeout: 2000 });
+      return () => window.cancelIdleCallback(idleId);
+    }
+    const timerId = window.setTimeout(trigger, 1500);
+    return () => window.clearTimeout(timerId);
+  }, [currentRole]);
+
   const isInstitution = userProfile?.userType === "Institution";
   const displayName = isInstitution
     ? userProfile?.institutionName || userProfile?.fullName || "প্রতিষ্ঠান"
@@ -407,6 +425,8 @@ export const RadixSidebar = ({ className = "" }) => {
                             ? "var(--sidebar-active-text)"
                             : undefined,
                         }}
+                        onMouseEnter={() => prefetchRoute(item.url)}
+                        onFocus={() => prefetchRoute(item.url)}
                         onClick={() => {
                           if (isMobile) {
                             setOpenMobile(false);

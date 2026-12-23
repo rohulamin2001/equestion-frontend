@@ -1,4 +1,5 @@
 import RichTextRender from "@/components/RichTextRender";
+import QuestionListSkeleton from "@/components/skeletons/QuestionListSkeleton";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -611,12 +612,7 @@ export default function QuestionApproval() {
 
       {/* Main Questions List Container */}
       {isLoading ? (
-        <div className="bg-glass rounded-2xl border border-black/[0.05] p-12 flex flex-col items-center justify-center gap-3">
-          <Loader2 className="size-8 animate-spin text-[#4F46E5]" />
-          <span className="text-slate-500 text-sm font-semibold">
-            প্রশ্নসমূহ লোড হচ্ছে...
-          </span>
-        </div>
+        <QuestionListSkeleton embedded cardCount={5} />
       ) : isError ? (
         <div className="bg-glass rounded-2xl border border-rose-100 p-12 flex flex-col items-center justify-center gap-2 text-rose-600">
           <span className="text-sm font-bold">

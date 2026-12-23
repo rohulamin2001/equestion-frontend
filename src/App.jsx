@@ -9,6 +9,12 @@ import Home from "./pages/Home/Home";
 import AuthDrawer from "./pages/Login/AuthDrawer";
 import Overview from "./pages/Overview/Overview";
 import { lazyWithRetry } from "./utils/lazyWithRetry";
+import {
+  loadAddQuestion,
+  loadMyQuestions,
+  loadQuestionApproval,
+  loadQuestionBank,
+} from "./utils/routePreloaders";
 
 const AcademicSetup = lazyWithRetry(() => import("./pages/AcademicSetup/AcademicSetup"), "academic-setup");
 const AffiliateLanding = lazyWithRetry(() => import("./pages/Affiliate/AffiliateLanding"), "affiliate-landing");
@@ -16,7 +22,7 @@ const AffiliateRegister = lazyWithRetry(() => import("./pages/Affiliate/Affiliat
 const AffiliateLogin = lazyWithRetry(() => import("./pages/Affiliate/AffiliateLogin"), "affiliate-login");
 const AffiliateDashboard = lazyWithRetry(() => import("./pages/Affiliate/AffiliateDashboard"), "affiliate-dashboard");
 const AdminAffiliates = lazyWithRetry(() => import("./pages/Affiliate/AdminAffiliates"), "admin-affiliates");
-const AddQuestion = lazyWithRetry(() => import("./pages/AddQuestion/AddQuestion"), "add-question");
+const AddQuestion = lazyWithRetry(loadAddQuestion, "add-question");
 const BoardQuestionBank = lazyWithRetry(() => import("./pages/BoardQuestionBank/BoardQuestionBank"), "board-question-bank");
 const Books = lazyWithRetry(() => import("./pages/Books/Books"), "books");
 const About = lazyWithRetry(() => import("./pages/Company/About"), "company-about");
@@ -34,7 +40,7 @@ const PrivacyPolicy = lazyWithRetry(() => import("./pages/Legal/PrivacyPolicy"),
 const UsagePolicy = lazyWithRetry(() => import("./pages/Legal/UsagePolicy"), "legal-usage");
 const Login = lazyWithRetry(() => import("./pages/Login/Login"), "login");
 const MetadataSetup = lazyWithRetry(() => import("./pages/MetadataSetup/MetadataSetup"), "metadata-setup");
-const MyQuestions = lazyWithRetry(() => import("./pages/MyQuestions/MyQuestions"), "my-questions");
+const MyQuestions = lazyWithRetry(loadMyQuestions, "my-questions");
 const NotFound = lazyWithRetry(() => import("./pages/NotFound/NotFound"), "not-found");
 const OMREvaluatorPage = lazyWithRetry(() => import("./pages/OMREvaluation/OMREvaluatorPage"), "omr-evaluator");
 const OMRGeneratorPage = lazyWithRetry(() => import("./pages/OMREvaluation/OMRGeneratorPage"), "omr-generator");
@@ -46,8 +52,8 @@ const Pricing = lazyWithRetry(() => import("./pages/Pricing/Pricing"), "pricing"
 const PricingManagement = lazyWithRetry(() => import("./pages/PricingManagement/PricingManagement"), "pricing-management");
 const Profile = lazyWithRetry(() => import("./pages/Profile/Profile"), "profile");
 const PdfProtect = lazyWithRetry(() => import("./pages/PdfProtect/PdfProtect"), "pdf-protect");
-const QuestionApproval = lazyWithRetry(() => import("./pages/QuestionApproval/QuestionApproval"), "question-approval");
-const QuestionBank = lazyWithRetry(() => import("./pages/QuestionBank/QuestionBank"), "question-bank");
+const QuestionApproval = lazyWithRetry(loadQuestionApproval, "question-approval");
+const QuestionBank = lazyWithRetry(loadQuestionBank, "question-bank");
 const QuestionPreview = lazyWithRetry(() => import("./pages/Questions/QuestionPreview"), "question-preview");
 const Questions = lazyWithRetry(() => import("./pages/Questions/Questions"), "questions");
 const QuestionSelect = lazyWithRetry(() => import("./pages/Questions/QuestionSelect"), "question-select");

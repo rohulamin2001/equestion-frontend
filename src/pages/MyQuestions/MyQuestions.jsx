@@ -1,4 +1,5 @@
 import RichTextRender from "@/components/RichTextRender";
+import QuestionListSkeleton from "@/components/skeletons/QuestionListSkeleton";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -727,31 +728,7 @@ export default function MyQuestions() {
 
       {/* Main List Area */}
       {isLoading ? (
-        <div className="space-y-4">
-          {[1, 2, 3].map((n) => (
-            <div
-              key={n}
-              className="bg-glass p-6 rounded-2xl border border-black/[0.06] shadow-sm animate-pulse space-y-4"
-            >
-              <div className="flex justify-between items-center">
-                <div className="flex gap-2">
-                  <div className="h-6 w-20 bg-black/[0.04] rounded-lg" />
-                  <div className="h-6 w-24 bg-black/[0.04] rounded-lg" />
-                  <div className="h-6 w-16 bg-black/[0.04] rounded-lg" />
-                </div>
-                <div className="h-5 w-24 bg-black/[0.04] rounded-full" />
-              </div>
-              <div className="space-y-2">
-                <div className="h-5 w-3/4 bg-black/[0.04] rounded-md" />
-                <div className="h-4 w-1/2 bg-black/[0.04] rounded-md" />
-              </div>
-              <div className="flex gap-2 pt-2 border-t border-black/[0.04]">
-                <div className="h-9 w-20 bg-black/[0.04] rounded-lg" />
-                <div className="h-9 w-20 bg-black/[0.04] rounded-lg" />
-              </div>
-            </div>
-          ))}
-        </div>
+        <QuestionListSkeleton embedded cardCount={5} />
       ) : isError ? (
         <div className="bg-red-50/50 border border-red-100 rounded-2xl p-6 text-center text-red-700 space-y-2">
           <AlertCircle className="size-8 mx-auto text-red-500 animate-bounce" />

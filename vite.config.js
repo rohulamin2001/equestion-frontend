@@ -21,22 +21,29 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (!id.includes("node_modules")) return undefined;
+          const normalizedId = id.replace(/\\/g, "/");
+          if (!normalizedId.includes("/node_modules/")) return undefined;
+          if (normalizedId.includes("/node_modules/katex/")) {
+            return "katex-vendor";
+          }
           if (
-            id.includes("/react/") ||
-            id.includes("/react-dom/") ||
-            id.includes("/react-router-dom/") ||
-            id.includes("/scheduler/")
+            normalizedId.includes("/react/") ||
+            normalizedId.includes("/react-dom/") ||
+            normalizedId.includes("/react-router-dom/") ||
+            normalizedId.includes("/scheduler/")
           ) {
             return "react-vendor";
           }
-          if (id.includes("@tanstack/react-query")) {
+          if (normalizedId.includes("@tanstack/react-query")) {
             return "tanstack-vendor";
           }
-          if (id.includes("radix-ui") || id.includes("@radix-ui")) {
+          if (
+            normalizedId.includes("radix-ui") ||
+            normalizedId.includes("@radix-ui")
+          ) {
             return "radix-vendor";
           }
-          if (id.includes("lucide-react")) {
+          if (normalizedId.includes("lucide-react")) {
             return "icons-vendor";
           }
           return undefined;
