@@ -51,24 +51,40 @@ export default function Profile() {
       </div>
 
       {/* Tab Selector */}
-      <div className="bg-slate-100/80 p-1.5 sm:p-2 rounded-2xl flex overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden border border-slate-200/60">
+      <div
+        role="tablist"
+        aria-label="প্রোফাইল সেটিংস ট্যাব"
+        className="bg-white px-2 sm:px-4 pt-2 rounded-2xl flex items-stretch gap-1 sm:gap-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden border border-slate-200"
+      >
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
           return (
             <button
               key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 min-w-max py-2 sm:py-2.5 px-4 sm:px-2 rounded-xl text-xs sm:text-[15px] font-normal flex items-center justify-center gap-1.5 sm:gap-2 font-bengali cursor-pointer whitespace-nowrap border ${
+              className={`relative flex-1 min-w-max py-2.5 sm:py-3 px-3.5 sm:px-5 rounded-t-xl text-xs sm:text-[15px] flex items-center justify-center gap-2 sm:gap-2.5 font-bengali cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? "bg-white text-[var(--purple-800)] border-purple-200/60"
-                  : "bg-transparent text-slate-500 border-transparent hover:text-slate-800"
+                  ? "bg-purple-50/70 text-[var(--purple-800)] font-medium"
+                  : "bg-transparent text-slate-600 font-normal hover:bg-slate-50 hover:text-[var(--purple-800)]"
               }`}
             >
-              <Icon
-                className={`size-3.5 sm:size-4 shrink-0 ${isActive ? "text-[var(--purple-700)]" : "text-slate-400"}`}
-              />
+              <span
+                className={`size-7 sm:size-8 rounded-lg flex items-center justify-center shrink-0 ${
+                  isActive
+                    ? "bg-[var(--purple-700)] text-white"
+                    : "bg-slate-100 text-slate-500"
+                }`}
+              >
+                <Icon className="size-3.5 sm:size-4" />
+              </span>
               <span>{tab.label}</span>
+              {isActive && (
+                <span className="absolute bottom-0 inset-x-3 h-[3px] rounded-t-full bg-[var(--purple-700)]" />
+              )}
             </button>
           );
         })}
