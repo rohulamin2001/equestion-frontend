@@ -59,14 +59,23 @@ export function useProfile() {
     },
   });
 
-  // Fetch packages for titles fallback
-  const { data: packagesList = [] } = useQuery({
+  // Fetch packages for titles fallback (same shape as shared ["packages"] cache)
+  const { data: packagesData } = useQuery({
     queryKey: ["packages"],
     queryFn: async () => {
       const res = await apiClient.get("/subscriptions/packages");
-      return res.data.packages || [];
+      return {
+        packages: res.data.packages || [],
+        coupons: res.data.coupons || [],
+        activeVersions: res.data.activeVersions || [],
+      };
     },
   });
+  const packagesList = Array.isArray(packagesData?.packages)
+    ? packagesData.packages
+    : Array.isArray(packagesData)
+      ? packagesData
+      : [];
 
   const formatDate = (dateVal) => {
     if (!dateVal) return "";

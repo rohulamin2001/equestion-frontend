@@ -95,7 +95,10 @@ export default function PaymentInvoiceModal({
 
   return (
     <Dialog open={open} onOpenChange={(val) => !val && onClose?.()}>
-      <DialogContent className="max-w-lg p-0 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-2xl">
+      <DialogContent
+        showCloseButton={false}
+        className="max-w-lg p-0 rounded-2xl overflow-hidden bg-white border border-slate-200 shadow-2xl"
+      >
         <DialogTitle className="sr-only">
           পেমেন্ট ইনভয়েস {payment.orderNumber || payment.invoiceNumber || ""}
         </DialogTitle>
