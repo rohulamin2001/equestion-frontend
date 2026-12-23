@@ -1,5 +1,6 @@
 // Utility functions for Questions pages and components
 import { getCategoryDisplayName } from "../../../constants/categories";
+import { getCreativeSubQuestions } from "../../../utils/creativeQuestionUtils";
 
 export const parseBanglaNumber = (val) => {
   if (!val) return 0;
@@ -43,7 +44,7 @@ export const getChapterNames = (set, syllabusList) => {
   return names.join(", ");
 };
 
-export const getCategoryMarkLabel = (category, count) => {
+export const getCategoryMarkLabel = (category, count, questions = null) => {
   const toBengaliNumber = (num) => {
     const banglaDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
     return String(num)
@@ -59,6 +60,16 @@ export const getCategoryMarkLabel = (category, count) => {
     return `${toBengaliNumber(count)} × ২ = ${toBengaliNumber(count * 2)}`;
   }
   if (category === "Creative") {
+    if (Array.isArray(questions) && questions.length > 0) {
+      const total = questions.reduce((sum, q) => {
+        const parts = getCreativeSubQuestions(q?.creativeData, {
+          includeEmpty: true,
+        });
+        const qTotal = parts.reduce((s, p) => s + (Number(p.marks) || 0), 0);
+        return sum + (qTotal > 0 ? qTotal : 10);
+      }, 0);
+      return `মোট = ${toBengaliNumber(total)}`;
+    }
     return `${toBengaliNumber(count)} × ১০ = ${toBengaliNumber(count * 10)}`;
   }
   return "";
@@ -256,9 +267,7 @@ export function extractQuestionMetadata(q, availableChapters = []) {
     (q.category === "MCQ" &&
       (q.mcqData?.correctAnswer !== undefined || q.mcqData?.explanation)) ||
       (q.category === "Creative" &&
-        ["cognitiveA", "cognitiveB", "cognitiveC", "cognitiveD"].some(
-          (k) => q.creativeData?.subQuestions?.[k]?.answer,
-        )) ||
+        getCreativeSubQuestions(q.creativeData).some((sq) => sq.answer)) ||
       (q.generalData?.suggestedAnswer ||
         (Array.isArray(q.generalData?.subQuestions) &&
           q.generalData.subQuestions.some((sq) => sq.answer))),

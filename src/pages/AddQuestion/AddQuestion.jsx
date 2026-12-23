@@ -18,6 +18,10 @@ import { getCategoryJsonPlaceholder } from "@/constants/categoryJsonSamples";
 import { isGroupEnabledClass } from "@/constants/classes";
 import { validateCategoryQuestionsJson } from "@/lib/jsonQuestionValidator";
 import {
+  getCreativeSubQuestions,
+  toBanglaDigits,
+} from "@/utils/creativeQuestionUtils";
+import {
   AlertCircle,
   BookOpen,
   Check,
@@ -2212,24 +2216,70 @@ export default function AddQuestion() {
 
                       {/* Creative sub questions (ক, খ, গ, ঘ) */}
                       <div className="space-y-4 border-t border-black/[0.05] pt-5">
-                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-2">
-                          প্রশ্নসমূহ
-                        </label>
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
+                          <label className="text-xs font-medium text-slate-600">
+                            প্রশ্নসমূহ
+                          </label>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => qm.handleCreativePartCountChange(4)}
+                              className={`px-3 py-1.5 rounded-lg border text-xs font-normal cursor-pointer ${
+                                qm.creativePartCount === 4
+                                  ? "bg-primary text-white border-primary"
+                                  : "bg-white text-slate-700 border-slate-200"
+                              }`}
+                            >
+                              ৪টি প্রশ্ন (ক, খ, গ, ঘ)
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => qm.handleCreativePartCountChange(3)}
+                              className={`px-3 py-1.5 rounded-lg border text-xs font-normal cursor-pointer ${
+                                qm.creativePartCount === 3
+                                  ? "bg-primary text-white border-primary"
+                                  : "bg-white text-slate-700 border-slate-200"
+                              }`}
+                            >
+                              ৩টি প্রশ্ন (ক, খ, গ — যেমন ২+৪+৪)
+                            </button>
+                            <span className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-xs font-normal text-slate-700">
+                              মোট নম্বর:{" "}
+                              {toBanglaDigits(
+                                (Number(qm.creativeMarks?.A) || 0) +
+                                  (Number(qm.creativeMarks?.B) || 0) +
+                                  (Number(qm.creativeMarks?.C) || 0) +
+                                  (qm.creativePartCount === 4
+                                    ? Number(qm.creativeMarks?.D) || 0
+                                    : 0),
+                              )}
+                            </span>
+                          </div>
+                        </div>
 
                         {[
                           {
                             id: "A",
-                            label: "ক) জ্ঞানমূলক (১ নম্বর)",
+                            label:
+                              qm.creativePartCount === 3
+                                ? "ক) প্রথম প্রশ্ন"
+                                : "ক) জ্ঞানমূলক",
                             value: qm.creativeCognitiveA,
                             setter: qm.setCreativeCognitiveA,
-                            placeholder: "যেমন: শব্দ কাকে বলে?",
+                            placeholder:
+                              qm.creativePartCount === 3
+                                ? "যেমন: AB রেখার ঢাল নির্ণয় করো..."
+                                : "যেমন: শব্দ কাকে বলে?",
                             answerValue: qm.creativeCognitiveA_Answer,
                             answerSetter: qm.setCreativeCognitiveA_Answer,
                             answerPlaceholder: "ক নং প্রশ্নের উত্তর...",
                           },
                           {
                             id: "B",
-                            label: "খ) অনুধাবনমূলক (২ নম্বর)",
+                            label:
+                              qm.creativePartCount === 3
+                                ? "খ) দ্বিতীয় প্রশ্ন"
+                                : "খ) অনুধাবনমূলক",
                             value: qm.creativeCognitiveB,
                             setter: qm.setCreativeCognitiveB,
                             placeholder: "যেমন: উদাহরণসহ ব্যাখ্যা করো...",
@@ -2239,7 +2289,10 @@ export default function AddQuestion() {
                           },
                           {
                             id: "C",
-                            label: "গ) প্রয়োগমূলক (৩ নম্বর)",
+                            label:
+                              qm.creativePartCount === 3
+                                ? "গ) তৃতীয় প্রশ্ন"
+                                : "গ) প্রয়োগমূলক",
                             value: qm.creativeCognitiveC,
                             setter: qm.setCreativeCognitiveC,
                             placeholder:
@@ -2248,32 +2301,60 @@ export default function AddQuestion() {
                             answerSetter: qm.setCreativeCognitiveC_Answer,
                             answerPlaceholder: "গ নং প্রশ্নের উত্তর...",
                           },
-                          {
-                            id: "D",
-                            label: "ঘ) উচ্চতর চিন্তাদক্ষতা (৪ নম্বর)",
-                            value: qm.creativeCognitiveD,
-                            setter: qm.setCreativeCognitiveD,
-                            placeholder:
-                              "যেমন: উদ্দীপকের ঘটনাটির যৌক্তিক মূল্যায়ন করো...",
-                            answerValue: qm.creativeCognitiveD_Answer,
-                            answerSetter: qm.setCreativeCognitiveD_Answer,
-                            answerPlaceholder: "ঘ নং প্রশ্নের উত্তর...",
-                          },
+                          ...(qm.creativePartCount === 4
+                            ? [
+                                {
+                                  id: "D",
+                                  label: "ঘ) উচ্চতর চিন্তাদক্ষতা",
+                                  value: qm.creativeCognitiveD,
+                                  setter: qm.setCreativeCognitiveD,
+                                  placeholder:
+                                    "যেমন: উদ্দীপকের ঘটনাটির যৌক্তিক মূল্যায়ন করো...",
+                                  answerValue: qm.creativeCognitiveD_Answer,
+                                  answerSetter: qm.setCreativeCognitiveD_Answer,
+                                  answerPlaceholder: "ঘ নং প্রশ্নের উত্তর...",
+                                },
+                              ]
+                            : []),
                         ].map((item) => (
                           <div
                             key={item.id}
-                            className="space-y-4 p-4 border border-black/[0.04] bg-white/[0.30] rounded-2xl"
+                            className="space-y-4 p-4 border border-slate-200 bg-white rounded-2xl"
                           >
                             <div className="space-y-1.5">
-                              <label className="text-[12px] font-bold text-slate-600 block">
-                                {item.label}
-                              </label>
+                              <div className="flex items-center justify-between gap-3">
+                                <label className="text-xs font-medium text-slate-600 block">
+                                  {item.label} (
+                                  {toBanglaDigits(
+                                    qm.creativeMarks?.[item.id] || 0,
+                                  )}{" "}
+                                  নম্বর)
+                                </label>
+                                <label className="inline-flex items-center gap-1.5 text-xs font-normal text-slate-600 shrink-0">
+                                  <span>নম্বর:</span>
+                                  <input
+                                    type="number"
+                                    min={1}
+                                    max={20}
+                                    value={qm.creativeMarks?.[item.id] ?? ""}
+                                    onChange={(e) => {
+                                      const val = e.target.value;
+                                      qm.setCreativeMarks((prev) => ({
+                                        ...prev,
+                                        [item.id]:
+                                          val === "" ? "" : Number(val),
+                                      }));
+                                    }}
+                                    className="w-16 h-8 px-2 rounded-lg border border-slate-200 bg-white text-center text-xs font-normal text-slate-800 focus:outline-none focus:border-primary"
+                                  />
+                                </label>
+                              </div>
                               <Input
                                 required
                                 placeholder={item.placeholder}
                                 value={item.value}
                                 onChange={(e) => item.setter(e.target.value)}
-                                className="bg-white/[0.45] border-black/[0.08] backdrop-blur-sm focus-visible:ring-purple-600/20 focus-visible:border-purple-600 h-11"
+                                className="bg-white border-slate-200 focus-visible:ring-purple-600/20 focus-visible:border-purple-600 h-11"
                               />
                             </div>
                             <div className="space-y-1.5">
@@ -3180,145 +3261,40 @@ export default function AddQuestion() {
                                 )}
 
                                 <div className="pl-2 space-y-3.5 text-[14px] font-sans font-normal text-slate-800">
-                                  <div className="flex flex-col gap-2">
-                                    <div className="flex justify-between items-start gap-2">
-                                      <span className="w-6 font-normal text-black">
-                                        ক.
-                                      </span>
-                                      <span className="flex-1 font-serif font-normal text-slate-800">
-                                        {q.creativeData.subQuestions?.cognitiveA
-                                          ?.text || "জ্ঞানমূলক প্রশ্ন..."}
-                                      </span>
-                                      <span className="text-slate-700 text-xs font-bold">
-                                        {(
-                                          q.creativeData.subQuestions
-                                            ?.cognitiveA?.marks || 1
-                                        ).toLocaleString("bn-BD")}
-                                      </span>
-                                    </div>
-                                    {q.creativeData.subQuestions?.cognitiveA
-                                      ?.answer && (
-                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
-                                        <span className="font-bold text-green-700 shrink-0 text-[14px]">
-                                          উত্তর:
+                                  {getCreativeSubQuestions(q.creativeData, {
+                                    includeEmpty: true,
+                                  }).map((sub) => (
+                                    <div
+                                      key={sub.key}
+                                      className="flex flex-col gap-2"
+                                    >
+                                      <div className="flex justify-between items-start gap-2">
+                                        <span className="w-6 font-normal text-black">
+                                          {sub.label}.
                                         </span>
-                                        <div className="flex-1 min-w-0">
-                                          <RichTextRender
-                                            content={
-                                              q.creativeData.subQuestions
-                                                .cognitiveA.answer
-                                            }
-                                            inline={true}
-                                            className="text-[14px] font-serif [&_*]:!text-[14px]"
-                                          />
-                                        </div>
-                                      </div>
-                                    )}
-                                  </div>
-                                  <div className="flex flex-col gap-2">
-                                    <div className="flex justify-between items-start gap-2">
-                                      <span className="w-6 font-normal text-black">
-                                        খ.
-                                      </span>
-                                      <span className="flex-1 font-serif font-normal text-slate-800">
-                                        {q.creativeData.subQuestions?.cognitiveB
-                                          ?.text || "অনুধাবনমূলক প্রশ্ন..."}
-                                      </span>
-                                      <span className="text-slate-700 text-xs font-bold">
-                                        {(
-                                          q.creativeData.subQuestions
-                                            ?.cognitiveB?.marks || 2
-                                        ).toLocaleString("bn-BD")}
-                                      </span>
-                                    </div>
-                                    {q.creativeData.subQuestions?.cognitiveB
-                                      ?.answer && (
-                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
-                                        <span className="font-bold text-green-700 shrink-0 text-[14px]">
-                                          উত্তর:
+                                        <span className="flex-1 font-serif font-normal text-slate-800">
+                                          {sub.text || `${sub.title}...`}
                                         </span>
-                                        <div className="flex-1 min-w-0">
-                                          <RichTextRender
-                                            content={
-                                              q.creativeData.subQuestions
-                                                .cognitiveB.answer
-                                            }
-                                            inline={true}
-                                            className="text-[14px] font-serif [&_*]:!text-[14px]"
-                                          />
-                                        </div>
-                                      </div>
-                                    )}
-                                  </div>
-                                  <div className="flex flex-col gap-2">
-                                    <div className="flex justify-between items-start gap-2">
-                                      <span className="w-6 font-normal text-black">
-                                        গ.
-                                      </span>
-                                      <span className="flex-1 font-serif font-normal text-slate-800">
-                                        {q.creativeData.subQuestions?.cognitiveC
-                                          ?.text || "প্রয়োগমূলক প্রশ্ন..."}
-                                      </span>
-                                      <span className="text-slate-700 text-xs font-bold">
-                                        {(
-                                          q.creativeData.subQuestions
-                                            ?.cognitiveC?.marks || 3
-                                        ).toLocaleString("bn-BD")}
-                                      </span>
-                                    </div>
-                                    {q.creativeData.subQuestions?.cognitiveC
-                                      ?.answer && (
-                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[15px] text-green-800 font-serif">
-                                        <span className="font-bold text-green-700 shrink-0">
-                                          উত্তর:
+                                        <span className="text-slate-700 text-xs font-medium">
+                                          {toBanglaDigits(sub.marks)}
                                         </span>
-                                        <div className="flex-1 min-w-0">
-                                          <RichTextRender
-                                            content={
-                                              q.creativeData.subQuestions
-                                                .cognitiveC.answer
-                                            }
-                                            inline={true}
-                                          />
-                                        </div>
                                       </div>
-                                    )}
-                                  </div>
-                                  <div className="flex flex-col gap-2">
-                                    <div className="flex justify-between items-start gap-2">
-                                      <span className="w-6 font-normal text-black">
-                                        ঘ.
-                                      </span>
-                                      <span className="flex-1 font-serif font-normal text-slate-800">
-                                        {q.creativeData.subQuestions?.cognitiveD
-                                          ?.text ||
-                                          "উচ্চতর চিন্তাদক্ষতা প্রশ্ন..."}
-                                      </span>
-                                      <span className="text-slate-700 text-xs font-bold">
-                                        {(
-                                          q.creativeData.subQuestions
-                                            ?.cognitiveD?.marks || 4
-                                        ).toLocaleString("bn-BD")}
-                                      </span>
+                                      {sub.answer && (
+                                        <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
+                                          <span className="font-medium text-green-700 shrink-0 text-[14px]">
+                                            উত্তর:
+                                          </span>
+                                          <div className="flex-1 min-w-0">
+                                            <RichTextRender
+                                              content={sub.answer}
+                                              inline={true}
+                                              className="text-[14px] font-serif [&_*]:!text-[14px]"
+                                            />
+                                          </div>
+                                        </div>
+                                      )}
                                     </div>
-                                    {q.creativeData.subQuestions?.cognitiveD
-                                      ?.answer && (
-                                      <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[15px] text-green-800 font-serif">
-                                        <span className="font-bold text-green-700 shrink-0">
-                                          উত্তর:
-                                        </span>
-                                        <div className="flex-1 min-w-0">
-                                          <RichTextRender
-                                            content={
-                                              q.creativeData.subQuestions
-                                                .cognitiveD.answer
-                                            }
-                                            inline={true}
-                                          />
-                                        </div>
-                                      </div>
-                                    )}
-                                  </div>
+                                  ))}
                                 </div>
                               </div>
                             )}

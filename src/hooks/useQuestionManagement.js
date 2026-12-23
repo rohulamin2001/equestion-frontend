@@ -3,6 +3,10 @@ import { isGroupEnabledClass } from "@/constants/classes";
 import apiClient from "@/lib/apiClient";
 import { validateCategoryQuestionsJson } from "@/lib/jsonQuestionValidator";
 import {
+  getCreativePartCount,
+  getCreativePresetMarks,
+} from "@/utils/creativeQuestionUtils";
+import {
   useInfiniteQuery,
   useMutation,
   useQuery,
@@ -328,6 +332,8 @@ export function useQuestionManagement(options = {}) {
   const [mcqExplanation, setMcqExplanation] = useState("");
 
   // Creative (সৃজনশীল) Specific Form Fields
+  const [creativePartCount, setCreativePartCount] = useState(4);
+  const [creativeMarks, setCreativeMarks] = useState({ A: 1, B: 2, C: 3, D: 4 });
   const [creativeStem, setCreativeStem] = useState("");
   const [creativeCognitiveA, setCreativeCognitiveA] = useState("");
   const [creativeCognitiveA_Answer, setCreativeCognitiveA_Answer] =
@@ -420,6 +426,8 @@ export function useQuestionManagement(options = {}) {
       setMcqCorrectAnswer(0);
       setMcqExplanation("");
 
+      setCreativePartCount(4);
+      setCreativeMarks({ A: 1, B: 2, C: 3, D: 4 });
       setCreativeStem("");
       setCreativeCognitiveA("");
       setCreativeCognitiveA_Answer("");
@@ -594,6 +602,16 @@ export function useQuestionManagement(options = {}) {
       setMcqCorrectAnswer(question.mcqData?.correctAnswer || 0);
       setMcqExplanation(question.mcqData?.explanation || "");
     } else if (question.category === "Creative") {
+      const pCount = getCreativePartCount(question.creativeData);
+      const presets = getCreativePresetMarks(pCount);
+      const subs = question.creativeData?.subQuestions || {};
+      setCreativePartCount(pCount);
+      setCreativeMarks({
+        A: Number(subs.cognitiveA?.marks) || presets.A,
+        B: Number(subs.cognitiveB?.marks) || presets.B,
+        C: Number(subs.cognitiveC?.marks) || presets.C,
+        D: pCount === 4 ? Number(subs.cognitiveD?.marks) || presets.D : 0,
+      });
       setCreativeStem(question.creativeData?.stem || "");
       setCreativeCognitiveA(
         question.creativeData?.subQuestions?.cognitiveA?.text || "",
@@ -1038,46 +1056,55 @@ export function useQuestionManagement(options = {}) {
         }
       }
     } else if (formCategory === "Creative") {
-      payload.creativeData = {
-        stem: isHtmlEmpty(creativeStem) ? "" : creativeStem.trim(),
-        subQuestions: {
-          cognitiveA: {
-            text: isHtmlEmpty(creativeCognitiveA)
-              ? ""
-              : creativeCognitiveA.trim(),
-            answer: isHtmlEmpty(creativeCognitiveA_Answer)
-              ? ""
-              : creativeCognitiveA_Answer.trim(),
-            marks: 1,
-          },
-          cognitiveB: {
-            text: isHtmlEmpty(creativeCognitiveB)
-              ? ""
-              : creativeCognitiveB.trim(),
-            answer: isHtmlEmpty(creativeCognitiveB_Answer)
-              ? ""
-              : creativeCognitiveB_Answer.trim(),
-            marks: 2,
-          },
-          cognitiveC: {
-            text: isHtmlEmpty(creativeCognitiveC)
-              ? ""
-              : creativeCognitiveC.trim(),
-            answer: isHtmlEmpty(creativeCognitiveC_Answer)
-              ? ""
-              : creativeCognitiveC_Answer.trim(),
-            marks: 3,
-          },
-          cognitiveD: {
-            text: isHtmlEmpty(creativeCognitiveD)
-              ? ""
-              : creativeCognitiveD.trim(),
-            answer: isHtmlEmpty(creativeCognitiveD_Answer)
-              ? ""
-              : creativeCognitiveD_Answer.trim(),
-            marks: 4,
-          },
+      const preset = getCreativePresetMarks(creativePartCount);
+      const safeMark = (val, fallback) => {
+        const n = Number(val);
+        return Number.isFinite(n) && n > 0 && n <= 20 ? n : fallback;
+      };
+      const subQuestions = {
+        cognitiveA: {
+          text: isHtmlEmpty(creativeCognitiveA)
+            ? ""
+            : creativeCognitiveA.trim(),
+          answer: isHtmlEmpty(creativeCognitiveA_Answer)
+            ? ""
+            : creativeCognitiveA_Answer.trim(),
+          marks: safeMark(creativeMarks.A, preset.A),
         },
+        cognitiveB: {
+          text: isHtmlEmpty(creativeCognitiveB)
+            ? ""
+            : creativeCognitiveB.trim(),
+          answer: isHtmlEmpty(creativeCognitiveB_Answer)
+            ? ""
+            : creativeCognitiveB_Answer.trim(),
+          marks: safeMark(creativeMarks.B, preset.B),
+        },
+        cognitiveC: {
+          text: isHtmlEmpty(creativeCognitiveC)
+            ? ""
+            : creativeCognitiveC.trim(),
+          answer: isHtmlEmpty(creativeCognitiveC_Answer)
+            ? ""
+            : creativeCognitiveC_Answer.trim(),
+          marks: safeMark(creativeMarks.C, preset.C),
+        },
+      };
+      if (creativePartCount === 4) {
+        subQuestions.cognitiveD = {
+          text: isHtmlEmpty(creativeCognitiveD)
+            ? ""
+            : creativeCognitiveD.trim(),
+          answer: isHtmlEmpty(creativeCognitiveD_Answer)
+            ? ""
+            : creativeCognitiveD_Answer.trim(),
+          marks: safeMark(creativeMarks.D, preset.D),
+        };
+      }
+      payload.creativeData = {
+        partCount: creativePartCount,
+        stem: isHtmlEmpty(creativeStem) ? "" : creativeStem.trim(),
+        subQuestions,
       };
 
       if (isHtmlEmpty(creativeStem)) {
@@ -1104,7 +1131,7 @@ export function useQuestionManagement(options = {}) {
         );
         return null;
       }
-      if (isHtmlEmpty(creativeCognitiveD)) {
+      if (creativePartCount === 4 && isHtmlEmpty(creativeCognitiveD)) {
         toast.error(
           "সৃজনশীল প্রশ্নের 'ঘ' নং প্রশ্ন পূরণ করুন (খালি স্পেস গ্রহণযোগ্য নয়)",
         );
@@ -1155,11 +1182,17 @@ export function useQuestionManagement(options = {}) {
     mcqOptions,
     mcqCorrectAnswer,
     mcqExplanation,
+    creativePartCount,
+    creativeMarks,
     creativeStem,
     creativeCognitiveA,
+    creativeCognitiveA_Answer,
     creativeCognitiveB,
+    creativeCognitiveB_Answer,
     creativeCognitiveC,
+    creativeCognitiveC_Answer,
     creativeCognitiveD,
+    creativeCognitiveD_Answer,
     generalQuestionText,
     generalStem,
     generalSubQuestions,
@@ -1305,6 +1338,16 @@ export function useQuestionManagement(options = {}) {
         setMcqCorrectAnswer(question.mcqData?.correctAnswer || 0);
         setMcqExplanation(question.mcqData?.explanation || "");
       } else if (question.category === "Creative") {
+        const pCount = getCreativePartCount(question.creativeData);
+        const presets = getCreativePresetMarks(pCount);
+        const subs = question.creativeData?.subQuestions || {};
+        setCreativePartCount(pCount);
+        setCreativeMarks({
+          A: Number(subs.cognitiveA?.marks) || presets.A,
+          B: Number(subs.cognitiveB?.marks) || presets.B,
+          C: Number(subs.cognitiveC?.marks) || presets.C,
+          D: pCount === 4 ? Number(subs.cognitiveD?.marks) || presets.D : 0,
+        });
         setCreativeStem(question.creativeData?.stem || "");
         setCreativeCognitiveA(
           question.creativeData?.subQuestions?.cognitiveA?.text || "",
@@ -1803,6 +1846,15 @@ export function useQuestionManagement(options = {}) {
     setMcqExplanation,
 
     // Creative fields & setters
+    creativePartCount,
+    setCreativePartCount,
+    creativeMarks,
+    setCreativeMarks,
+    handleCreativePartCountChange: (nextCount) => {
+      const normalizedCount = Number(nextCount) === 3 ? 3 : 4;
+      setCreativePartCount(normalizedCount);
+      setCreativeMarks(getCreativePresetMarks(normalizedCount));
+    },
     creativeStem,
     setCreativeStem,
     creativeCognitiveA,

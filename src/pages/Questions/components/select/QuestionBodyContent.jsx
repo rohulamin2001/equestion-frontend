@@ -1,15 +1,10 @@
 import RichTextRender from "@/components/RichTextRender";
+import { getCreativeSubQuestions } from "@/utils/creativeQuestionUtils";
 import { getStructuredGeneralData } from "@/utils/generalQuestionUtils";
 import { Check } from "lucide-react";
 import { toBnNumber } from "../../utils/questionUtils";
 
 const OPTION_LETTERS = ["ক", "খ", "গ", "ঘ"];
-const CREATIVE_SUB_KEYS = [
-  { key: "cognitiveA", label: "ক.", defaultMarks: 1 },
-  { key: "cognitiveB", label: "খ.", defaultMarks: 2 },
-  { key: "cognitiveC", label: "গ.", defaultMarks: 3 },
-  { key: "cognitiveD", label: "ঘ.", defaultMarks: 4 },
-];
 const ROMAN_LABELS = ["i.", "ii.", "iii.", "iv."];
 
 /**
@@ -163,15 +158,14 @@ export default function QuestionBodyContent({
 
             {cq.subQuestions && (
               <div className="space-y-2.5 text-[15px] text-slate-700">
-                {CREATIVE_SUB_KEYS.map(({ key, label, defaultMarks }) => {
-                  const sub = cq.subQuestions?.[key];
-                  if (!sub?.text) return null;
+                {getCreativeSubQuestions(cq).map((sub) => {
+                  if (!sub.text) return null;
                   return (
-                    <div key={key} className="space-y-1.5">
+                    <div key={sub.key} className="space-y-1.5">
                       <div className="flex justify-between items-start gap-3">
                         <div className="flex items-start gap-2 flex-1 min-w-0">
                           <span className="w-6 shrink-0 font-semibold text-slate-600">
-                            {label}
+                            {sub.label}.
                           </span>
                           <RichTextRender
                             content={sub.text}
@@ -180,7 +174,7 @@ export default function QuestionBodyContent({
                           />
                         </div>
                         <span className="text-slate-500 text-[14px] font-bold shrink-0">
-                          {toBnNumber(sub.marks || defaultMarks)}
+                          {toBnNumber(sub.marks || sub.defaultMarks)}
                         </span>
                       </div>
                       {isAnswerVisible && sub.answer && (

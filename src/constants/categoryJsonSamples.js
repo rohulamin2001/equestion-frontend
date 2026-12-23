@@ -161,6 +161,34 @@ export const CATEGORY_JSON_SAMPLES = {
         },
       },
     },
+    {
+      difficulty: "Medium",
+      topics: ["সরলরেখা / হিসাববিজ্ঞান (৩-অংশ সৃজনশীল)"],
+      examHistory: [{ board: "ঢাকা বোর্ড", years: ["2026"] }],
+      school: ["নটর ডেম কলেজ"],
+      specialSearch: ["৩-অংশ সৃজনশীল"],
+      creativeData: {
+        partCount: 3,
+        stem: "একটি ত্রিভুজের তিনটি শীর্ষবিন্দু A(2, 3), B(4, -1) এবং C(-2, 5)। (কলেজ উচ্চতর গণিত ও হিসাববিজ্ঞানের জন্য ৩-অংশ: ক, খ, গ — ২+৪+৪)",
+        subQuestions: {
+          cognitiveA: {
+            text: "AB রেখার ঢাল নির্ণয় কর।",
+            answer: "ঢাল = (-1 - 3) / (4 - 2) = -2।",
+            marks: 2,
+          },
+          cognitiveB: {
+            text: "AC রেখার সমীকরণ নির্ণয় কর।",
+            answer: "y - 3 = ((5 - 3)/(-2 - 2))(x - 2) ⇒ x + 2y - 8 = 0।",
+            marks: 4,
+          },
+          cognitiveC: {
+            text: "ABC ত্রিভুজের ক্ষেত্রফল নির্ণয় কর।",
+            answer: "ক্ষেত্রফল = 1/2 |2(-1-5) + 4(5-3) + (-2)(3+1)| = 6 বর্গ একক।",
+            marks: 4,
+          },
+        },
+      },
+    },
   ],
 
   // ৩. সংক্ষিপ্ত প্রশ্ন (ShortAnswer)

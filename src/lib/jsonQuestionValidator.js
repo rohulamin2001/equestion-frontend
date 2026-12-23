@@ -235,6 +235,16 @@ export function validateQuestionsJson(jsonInput) {
         errors.push(`${prefix} [সৃজনশীল]: 'creativeData' অবজেক্ট থাকা আবশ্যক।`);
       } else {
         const cd = q.creativeData;
+        if (
+          cd.partCount !== undefined &&
+          cd.partCount !== null &&
+          ![3, 4].includes(Number(cd.partCount))
+        ) {
+          errors.push(
+            `${prefix} [সৃজনশীল]: 'creativeData.partCount' অবশ্যই 3 অথবা 4 হতে হবে।`,
+          );
+        }
+        const partCount = Number(cd.partCount) === 3 ? 3 : 4;
         if (isHtmlEmpty(cd.stem)) {
           errors.push(
             `${prefix} [সৃজনশীল]: 'creativeData.stem' (উদ্দীপক) থাকা আবশ্যক।`,
@@ -262,9 +272,12 @@ export function validateQuestionsJson(jsonInput) {
               `${prefix} [সৃজনশীল]: 'গ' নং প্রশ্ন (subQuestions.cognitiveC.text) আবশ্যক।`,
             );
           }
-          if (!subQ.cognitiveD || isHtmlEmpty(subQ.cognitiveD.text)) {
+          if (
+            partCount === 4 &&
+            (!subQ.cognitiveD || isHtmlEmpty(subQ.cognitiveD.text))
+          ) {
             errors.push(
-              `${prefix} [সৃজনশীল]: 'ঘ' নং প্রশ্ন (subQuestions.cognitiveD.text) আবশ্যক।`,
+              `${prefix} [সৃজনশীল]: 'ঘ' নং প্রশ্ন (subQuestions.cognitiveD.text) আবশ্যক। (৩টি প্রশ্ন হলে creativeData.partCount: 3 দিন)`,
             );
           }
         }
@@ -445,6 +458,16 @@ export function validateCategoryQuestionsJson(
         errors.push(`${prefix} [সৃজনশীল]: 'creativeData' অবজেক্ট থাকা আবশ্যক।`);
       } else {
         const cd = q.creativeData;
+        if (
+          cd.partCount !== undefined &&
+          cd.partCount !== null &&
+          ![3, 4].includes(Number(cd.partCount))
+        ) {
+          errors.push(
+            `${prefix} [সৃজনশীল]: 'creativeData.partCount' অবশ্যই 3 অথবা 4 হতে হবে।`,
+          );
+        }
+        const partCount = Number(cd.partCount) === 3 ? 3 : 4;
         if (isHtmlEmpty(cd.stem)) {
           errors.push(
             `${prefix} [সৃজনশীল]: 'creativeData.stem' (উদ্দীপক) থাকা আবশ্যক।`,
@@ -471,9 +494,12 @@ export function validateCategoryQuestionsJson(
               `${prefix} [সৃজনশীল]: 'গ' (subQuestions.cognitiveC.text) আবশ্যক।`,
             );
           }
-          if (!subQ.cognitiveD || isHtmlEmpty(subQ.cognitiveD.text)) {
+          if (
+            partCount === 4 &&
+            (!subQ.cognitiveD || isHtmlEmpty(subQ.cognitiveD.text))
+          ) {
             errors.push(
-              `${prefix} [সৃজনশীল]: 'ঘ' (subQuestions.cognitiveD.text) আবশ্যক।`,
+              `${prefix} [সৃজনশীল]: 'ঘ' (subQuestions.cognitiveD.text) আবশ্যক। (৩টি প্রশ্ন হলে creativeData.partCount: 3 দিন)`,
             );
           }
         }

@@ -246,6 +246,44 @@ export const SAMPLE_QUESTIONS_TEMPLATE = [
       },
     },
   },
+  // ৪খ. ৩-অংশ সৃজনশীল প্রশ্ন (কলেজ উচ্চতর গণিত / হিসাববিজ্ঞান — ২+৪+৪)
+  {
+    className: "HSC",
+    institutionType: "College",
+    academicLevel: "Higher Secondary",
+    version: "Bangla",
+    subjectId: "6a65e46462c905bec8b28da4",
+    chapterNumber: 1,
+    category: "Creative",
+    difficulty: "Medium",
+    topics: ["জটিল সংখ্যা / জাবেদা"],
+    year: ["2026"],
+    board: ["ঢাকা বোর্ড"],
+    school: ["নটর ডেম কলেজ"],
+    level: "দক্ষতা",
+    specialSearch: ["৩-অংশ সৃজনশীল"],
+    creativeData: {
+      partCount: 3,
+      stem: "<p>তিনটি লেনদেন: জানুয়ারি ১ — নগদ ১,০০,০০০ টাকা নিয়ে ব্যবসা শুরু। জানুয়ারি ৫ — ২০,০০০ টাকার পণ্য ক্রয়। জানুয়ারি ১০ — ১৫,০০০ টাকার পণ্য বিক্রয়।</p>",
+      subQuestions: {
+        cognitiveA: {
+          text: "<p>প্রারম্ভিক মূলধনের পরিমাণ নির্ণয় করো।</p>",
+          answer: "<p>প্রারম্ভিক মূলধন ১,০০,০০০ টাকা।</p>",
+          marks: 2,
+        },
+        cognitiveB: {
+          text: "<p>লেনদেনগুলোর সাধারণ জাবেদা দাখিলা দাও।</p>",
+          answer: "<p>প্রতিটি লেনদেনের ডেবিট ও ক্রেডিট দাখিলা দেখানো হলো।</p>",
+          marks: 4,
+        },
+        cognitiveC: {
+          text: "<p>নগদান হিসাবের খতিয়ান ও জের নির্ণয় করো।</p>",
+          answer: "<p>নগদান হিসাবের সমাপনী জের ৯৫,০০০ টাকা।</p>",
+          marks: 4,
+        },
+      },
+    },
+  },
   // ৫. সংক্ষিপ্ত উত্তর প্রশ্ন (Short Answer)
   {
     className: "Class 6",

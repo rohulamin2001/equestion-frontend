@@ -1344,42 +1344,45 @@ export default function QuestionApproval() {
                                   </div>
                                 )}
                             </div>
-                            <div className="flex flex-col gap-2">
-                              <div className="flex justify-between items-center ">
-                                <span className="w-6">ঘ.</span>
-                                <RichTextRender
-                                  content={
-                                    q.creativeData.subQuestions?.cognitiveD
-                                      ?.text
-                                  }
-                                  className="flex-1 inline-block text-sm"
-                                />
-                                <span className="text-slate-555 text-[15px] font-bold">
-                                  {(
-                                    q.creativeData.subQuestions?.cognitiveD
-                                      ?.marks || 4
-                                  ).toLocaleString("bn-BD")}
-                                </span>
-                              </div>
-                              {isAnswerVisible &&
-                                q.creativeData.subQuestions?.cognitiveD
-                                  ?.answer && (
-                                  <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
-                                    <span className="font-bold text-green-700 shrink-0">
-                                      উত্তর:
+                            {q.creativeData.partCount !== 3 &&
+                              q.creativeData.subQuestions?.cognitiveD?.text && (
+                                <div className="flex flex-col gap-2">
+                                  <div className="flex justify-between items-center ">
+                                    <span className="w-6">ঘ.</span>
+                                    <RichTextRender
+                                      content={
+                                        q.creativeData.subQuestions?.cognitiveD
+                                          ?.text
+                                      }
+                                      className="flex-1 inline-block text-sm"
+                                    />
+                                    <span className="text-slate-555 text-[15px] font-bold">
+                                      {(
+                                        q.creativeData.subQuestions?.cognitiveD
+                                          ?.marks || 4
+                                      ).toLocaleString("bn-BD")}
                                     </span>
-                                    <div className="flex-1 min-w-0">
-                                      <RichTextRender
-                                        content={
-                                          q.creativeData.subQuestions.cognitiveD
-                                            .answer
-                                        }
-                                        inline={true}
-                                      />
-                                    </div>
                                   </div>
-                                )}
-                            </div>
+                                  {isAnswerVisible &&
+                                    q.creativeData.subQuestions?.cognitiveD
+                                      ?.answer && (
+                                      <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
+                                        <span className="font-bold text-green-700 shrink-0">
+                                          উত্তর:
+                                        </span>
+                                        <div className="flex-1 min-w-0">
+                                          <RichTextRender
+                                            content={
+                                              q.creativeData.subQuestions
+                                                .cognitiveD.answer
+                                            }
+                                            inline={true}
+                                          />
+                                        </div>
+                                      </div>
+                                    )}
+                                </div>
+                              )}
                           </div>
                         </div>
                       </div>
@@ -2417,42 +2420,47 @@ export default function QuestionApproval() {
                                 </div>
                               )}
                           </div>
-                          <div className="flex flex-col gap-2">
-                            <div className="flex justify-between items-center">
-                              <span className="w-6 text-slate-400">ঘ.</span>
-                              <RichTextRender
-                                content={
-                                  selectedPreviewQuestion.creativeData
-                                    .subQuestions?.cognitiveD?.text
-                                }
-                                className="flex-1 inline-block text-sm text-slate-800"
-                              />
-                              <span className="text-slate-555 text-[15px] font-bold">
-                                {(
-                                  selectedPreviewQuestion.creativeData
-                                    .subQuestions?.cognitiveD?.marks || 4
-                                ).toLocaleString("bn-BD")}
-                              </span>
-                            </div>
-                            {showModalAnswers &&
-                              selectedPreviewQuestion.creativeData.subQuestions
-                                ?.cognitiveD?.answer && (
-                                <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
-                                  <span className="font-bold text-green-700 shrink-0">
-                                    উত্তর:
+                          {selectedPreviewQuestion.creativeData.partCount !==
+                            3 &&
+                            selectedPreviewQuestion.creativeData.subQuestions
+                              ?.cognitiveD?.text && (
+                              <div className="flex flex-col gap-2">
+                                <div className="flex justify-between items-center">
+                                  <span className="w-6 text-slate-400">ঘ.</span>
+                                  <RichTextRender
+                                    content={
+                                      selectedPreviewQuestion.creativeData
+                                        .subQuestions?.cognitiveD?.text
+                                    }
+                                    className="flex-1 inline-block text-sm text-slate-800"
+                                  />
+                                  <span className="text-slate-555 text-[15px] font-bold">
+                                    {(
+                                      selectedPreviewQuestion.creativeData
+                                        .subQuestions?.cognitiveD?.marks || 4
+                                    ).toLocaleString("bn-BD")}
                                   </span>
-                                  <div className="flex-1 min-w-0">
-                                    <RichTextRender
-                                      content={
-                                        selectedPreviewQuestion.creativeData
-                                          .subQuestions.cognitiveD.answer
-                                      }
-                                      inline={true}
-                                    />
-                                  </div>
                                 </div>
-                              )}
-                          </div>
+                                {showModalAnswers &&
+                                  selectedPreviewQuestion.creativeData
+                                    .subQuestions?.cognitiveD?.answer && (
+                                    <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
+                                      <span className="font-bold text-green-700 shrink-0">
+                                        উত্তর:
+                                      </span>
+                                      <div className="flex-1 min-w-0">
+                                        <RichTextRender
+                                          content={
+                                            selectedPreviewQuestion.creativeData
+                                              .subQuestions.cognitiveD.answer
+                                          }
+                                          inline={true}
+                                        />
+                                      </div>
+                                    </div>
+                                  )}
+                              </div>
+                            )}
                         </div>
                       </div>
                     )}

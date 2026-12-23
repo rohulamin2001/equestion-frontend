@@ -1,13 +1,8 @@
 import { getCategoryDisplayName } from "@/constants/categories";
+import { getCreativeSubQuestions } from "@/utils/creativeQuestionUtils";
 import { getStructuredGeneralData } from "@/utils/generalQuestionUtils";
 
 const OPTION_LETTERS_BN = ["ক", "খ", "গ", "ঘ", "ঙ"];
-const SUB_KEYS_CREATIVE = [
-  { key: "cognitiveA", label: "ক", defaultMarks: 1 },
-  { key: "cognitiveB", label: "খ", defaultMarks: 2 },
-  { key: "cognitiveC", label: "গ", defaultMarks: 3 },
-  { key: "cognitiveD", label: "ঘ", defaultMarks: 4 },
-];
 
 /**
  * Strips HTML tags to produce concise plain-text preview snippets for drawers.
@@ -95,17 +90,12 @@ export function normalizeQuestionToSnapshot(question, subjectContext = null) {
   // 2. Creative / সৃজনশীল (`question.creativeData`)
   if (category === "Creative" && question.creativeData) {
     const cq = question.creativeData;
-    const rawSubs = cq.subQuestions || {};
-    const subQuestions = SUB_KEYS_CREATIVE.map(({ key, label, defaultMarks }) => {
-      const item = rawSubs[key];
-      if (!item || (!item.text && !item.answer)) return null;
-      return {
-        label,
-        text: item.text || "",
-        answer: item.answer || "",
-        marks: item.marks ?? defaultMarks,
-      };
-    }).filter(Boolean);
+    const subQuestions = getCreativeSubQuestions(cq).map((item) => ({
+      label: item.label,
+      text: item.text || "",
+      answer: item.answer || "",
+      marks: item.marks ?? item.defaultMarks,
+    }));
 
     const totalMarks = subQuestions.reduce(
       (sum, sq) => sum + (Number(sq.marks) || 0),

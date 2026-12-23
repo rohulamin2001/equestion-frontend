@@ -1,5 +1,6 @@
 import Editor from "@/components/Editor";
 import RichTextRender from "@/components/RichTextRender";
+import { getCreativeSubQuestions } from "@/utils/creativeQuestionUtils";
 import { getStructuredGeneralData } from "@/utils/generalQuestionUtils";
 import {
   Check,
@@ -104,12 +105,6 @@ function buildOptionHtml(text = "", imagePath = "") {
 }
 
 const OPTION_LETTERS = ["ক", "খ", "গ", "ঘ"];
-const CQ_LABELS = [
-  { key: "cognitiveA", label: "ক", defaultMarks: 1 },
-  { key: "cognitiveB", label: "খ", defaultMarks: 2 },
-  { key: "cognitiveC", label: "গ", defaultMarks: 3 },
-  { key: "cognitiveD", label: "ঘ", defaultMarks: 4 },
-];
 
 export default function QuestionPreviewCard({
   question = {},
@@ -660,31 +655,33 @@ export default function QuestionPreviewCard({
             উপ-প্রশ্নসমূহ
           </label>
           <div className="space-y-2">
-            {CQ_LABELS.map(({ key, label, defaultMarks }) => {
-              const subObj = cd.subQuestions?.[key] || cd.questions?.[key];
-              const qText =
-                typeof subObj === "string" ? subObj : subObj?.text || "";
-              const marks = subObj?.marks || defaultMarks;
+            {getCreativeSubQuestions(cd, { includeEmpty: true }).map(
+              ({ key, label, defaultMarks }) => {
+                const subObj = cd.subQuestions?.[key] || cd.questions?.[key];
+                const qText =
+                  typeof subObj === "string" ? subObj : subObj?.text || "";
+                const marks = subObj?.marks || defaultMarks;
 
-              return (
-                <div
-                  key={key}
-                  className="p-2.5 rounded-xl border border-slate-200/80 bg-slate-50/40 flex items-start gap-2.5"
-                >
-                  <span className="size-6 rounded-full bg-purple-100 text-purple-700 text-xs font-bold flex items-center justify-center shrink-0">
-                    {label}
-                  </span>
-                  <div className="flex-1 text-xs font-semibold text-slate-800 leading-relaxed">
-                    <RichTextRender
-                      html={qText || `<i>(${label}-এর প্রশ্ন খালি)</i>`}
-                    />
+                return (
+                  <div
+                    key={key}
+                    className="p-2.5 rounded-xl border border-slate-200/80 bg-slate-50/40 flex items-start gap-2.5"
+                  >
+                    <span className="size-6 rounded-full bg-purple-100 text-purple-700 text-xs font-medium flex items-center justify-center shrink-0">
+                      {label}
+                    </span>
+                    <div className="flex-1 text-xs font-normal text-slate-800 leading-relaxed">
+                      <RichTextRender
+                        html={qText || `<i>(${label}-এর প্রশ্ন খালি)</i>`}
+                      />
+                    </div>
+                    <span className="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono font-medium shrink-0">
+                      মান: {marks}
+                    </span>
                   </div>
-                  <span className="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono font-bold shrink-0">
-                    মান: {marks}
-                  </span>
-                </div>
-              );
-            })}
+                );
+              },
+            )}
           </div>
         </div>
       </div>

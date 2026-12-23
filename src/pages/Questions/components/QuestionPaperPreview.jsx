@@ -1,4 +1,5 @@
 import { resolveImageUrl } from "@/lib/imageUtils";
+import { getCreativeSubQuestions } from "@/utils/creativeQuestionUtils";
 import { getStructuredGeneralData } from "@/utils/generalQuestionUtils";
 import {
   AlertTriangle,
@@ -779,6 +780,7 @@ export default function QuestionPaperPreview({
                     {getCategoryMarkLabel(
                       group.category,
                       group.questions.length,
+                      group.questions,
                     ) && (
                       <span>
                         <InlineEditable
@@ -788,6 +790,7 @@ export default function QuestionPaperPreview({
                               : getCategoryMarkLabel(
                                   group.category,
                                   group.questions.length,
+                                  group.questions,
                                 )
                           }
                           onSave={(val) => {
@@ -1186,12 +1189,11 @@ export default function QuestionPaperPreview({
                                   </div>
                                   {q.creativeData.subQuestions && (
                                     <div className="space-y-0.5 text-black text-inherit">
-                                      {Object.entries(
-                                        q.creativeData.subQuestions,
-                                      ).map(([key, sq], sqIdx) => {
-                                        const letter = ["ক", "খ", "গ", "ঘ"][
-                                          sqIdx
-                                        ];
+                                      {getCreativeSubQuestions(
+                                        q.creativeData,
+                                      ).map((sq, sqIdx) => {
+                                        const key = sq.key;
+                                        const letter = sq.label;
                                         return (
                                           <div
                                             key={key}
@@ -1496,13 +1498,13 @@ export default function QuestionPaperPreview({
                                   প্রশ্ন)
                                 </div>
                                 <div className="space-y-1 text-black text-inherit">
-                                  {Object.entries(
-                                    q.creativeData.subQuestions,
-                                  ).map(([key, sq], sqIdx) => {
-                                    const letter = ["ক", "খ", "গ", "ঘ"][sqIdx];
-                                    const ansText =
-                                      sq.answer || sq.suggestedAnswer || "";
-                                    return (
+                                  {getCreativeSubQuestions(q.creativeData).map(
+                                    (sq) => {
+                                      const key = sq.key;
+                                      const letter = sq.label;
+                                      const ansText =
+                                        sq.answer || sq.suggestedAnswer || "";
+                                      return (
                                       <div
                                         key={key}
                                         className="flex items-start gap-2"
