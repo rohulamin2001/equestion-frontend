@@ -40,6 +40,7 @@ const OMREvaluatorPage = lazyWithRetry(() => import("./pages/OMREvaluation/OMREv
 const OMRGeneratorPage = lazyWithRetry(() => import("./pages/OMREvaluation/OMRGeneratorPage"), "omr-generator");
 const OMRTokenPage = lazyWithRetry(() => import("./pages/OMREvaluation/OMRTokenPage"), "omr-token");
 const PaymentMethods = lazyWithRetry(() => import("./pages/Payment/PaymentMethods"), "payment-methods");
+const PaymentMonitoring = lazyWithRetry(() => import("./pages/PaymentMonitoring/PaymentMonitoring"), "payment-monitoring");
 const PaymentStatus = lazyWithRetry(() => import("./pages/Payment/PaymentStatus"), "payment-status");
 const Pricing = lazyWithRetry(() => import("./pages/Pricing/Pricing"), "pricing");
 const PricingManagement = lazyWithRetry(() => import("./pages/PricingManagement/PricingManagement"), "pricing-management");
@@ -361,6 +362,15 @@ export default function App() {
             element={
               <RoleRouteGuard allowedRoles={["Super Admin", "Admin"]}>
                 <PricingManagement />
+              </RoleRouteGuard>
+            }
+          />
+
+          <Route
+            path="admin/payments"
+            element={
+              <RoleRouteGuard allowedRoles={["Super Admin"]} strict>
+                <PaymentMonitoring />
               </RoleRouteGuard>
             }
           />

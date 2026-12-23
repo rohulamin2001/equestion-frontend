@@ -8,6 +8,7 @@ import ContentAndPipelineCard from "./ContentAndPipelineCard";
 import DailyQuestionSubmissionsCard from "./DailyQuestionSubmissionsCard";
 import PlatformOperationsRow from "./PlatformOperationsRow";
 import RevenueAndGrowthCard from "./RevenueAndGrowthCard";
+import SuperAdminPaymentAlerts from "./SuperAdminPaymentAlerts";
 
 /**
  * Executive & Operational Dashboard for Super Admin and Admin roles (`/dashboard`).
@@ -54,6 +55,10 @@ export default function AdminDashboard() {
       />
 
       <AdminQuickActions isSuperAdmin={isSuperAdmin} />
+
+      {isSuperAdmin && dashboard.superAdminPaymentAlerts && (
+        <SuperAdminPaymentAlerts alerts={dashboard.superAdminPaymentAlerts} />
+      )}
 
       <AdminKpiGrid kpis={dashboard.kpis} />
 

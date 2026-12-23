@@ -46,6 +46,7 @@ import {
   PlusCircle,
   Presentation,
   Printer,
+  Activity,
   ScanLine,
   ShieldAlert,
   Sliders,
@@ -222,6 +223,12 @@ const DATA = {
           url: "/dashboard/admin/pricing",
           icon: CreditCard,
           roles: ["Super Admin", "Admin"],
+        },
+        {
+          title: "পেমেন্ট মনিটরিং",
+          url: "/dashboard/admin/payments",
+          icon: Activity,
+          roles: ["Super Admin"],
         },
         {
           title: "ক্যাম্পেইন",
