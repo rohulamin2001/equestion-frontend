@@ -334,14 +334,14 @@ export default function QuestionSelect() {
                 <BookOpen className="size-4" />
               </span>
               <div>
-                <h2 className="text-sm sm:text-base font-bold text-slate-800">
+                <h2 className="text-base sm:text-lg font-medium text-slate-800">
                   প্রশ্নব্যাংক থেকে প্রশ্ন নির্বাচন করুন
                 </h2>
               </div>
             </div>
 
             {isFetchingBank && !loadingBank && (
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#900EB0] bg-purple-50 px-2.5 py-1 rounded-full">
+              <span className="inline-flex items-center gap-1.5 text-xs font-normal text-[#900EB0] bg-purple-50 px-2.5 py-1 rounded-full">
                 <Loader2 className="size-3 animate-spin" />
                 আপডেট হচ্ছে...
               </span>
@@ -352,27 +352,27 @@ export default function QuestionSelect() {
           {loadingBank ? (
             <div className="h-72 flex flex-col items-center justify-center space-y-3">
               <Loader2 className="h-7 w-7 animate-spin text-[#900EB0]" />
-              <p className="text-xs font-semibold text-slate-500">
+              <p className="text-sm font-normal text-slate-500">
                 প্রশ্নসমূহ লোড হচ্ছে...
               </p>
             </div>
           ) : bankQuestions.length === 0 ? (
-            <div className="border border-dashed border-purple-200 bg-purple-50/20 p-10 sm:p-14 rounded-2xl text-center space-y-3">
-              <Info className="h-9 w-9 text-purple-300 mx-auto" />
-              <h3 className="text-sm font-bold text-slate-700">
+            <div className="border border-dashed border-purple-200 bg-purple-50/20 p-10 sm:p-14 rounded-2xl text-center space-y-3.5">
+              <Info className="h-10 w-10 text-purple-400 mx-auto" />
+              <h3 className="text-base sm:text-lg font-normal text-slate-800">
                 এই ফিল্টারের সাথে কোনো প্রশ্ন পাওয়া যায়নি
               </h3>
-              <p className="text-xs text-slate-500 max-w-md mx-auto">
+              <p className="text-sm font-normal text-slate-500 max-w-lg mx-auto leading-relaxed">
                 {selectedChapters.length > 0
                   ? "নির্বাচিত অধ্যায়গুলোতে পর্যাপ্ত প্রশ্ন না থাকলে সব অধ্যায় থেকে খুঁজে দেখতে পারেন।"
                   : "দয়া করে অন্য কীওয়ার্ড, বোর্ড, টপিক বা স্পেশাল সার্চ ফিল্টার পরিবর্তন করুন।"}
               </p>
-              <div className="pt-2 flex flex-wrap items-center justify-center gap-2">
+              <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
                 {selectedChapters.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setSelectedChapters([])}
-                    className="px-4 py-2 rounded-xl bg-[#900EB0] hover:bg-[#720A7B] text-white text-xs font-bold cursor-pointer transition"
+                    className="px-5 py-2.5 rounded-xl bg-[#900EB0] hover:bg-[#720A7B] text-white text-sm font-normal cursor-pointer transition"
                   >
                     সব অধ্যায় থেকে দেখুন
                   </button>
@@ -380,9 +380,9 @@ export default function QuestionSelect() {
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer transition"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-normal cursor-pointer transition"
                 >
-                  <RotateCcw className="size-3.5" />
+                  <RotateCcw className="size-4" />
                   সব ফিল্টার রিসেট
                 </button>
               </div>
