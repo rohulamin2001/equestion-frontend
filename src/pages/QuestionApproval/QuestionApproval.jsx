@@ -154,6 +154,13 @@ export default function QuestionApproval() {
     handleUpdateStatus,
     observerRef,
     handleResetFilters,
+    handleFilterCreatorChange,
+    handleFilterStartDateChange,
+    handleFilterEndDateChange,
+    handleClearDateFilters,
+    canFilterByCreator,
+    canFilterByDate,
+    creatorsList,
     getActiveCategories,
     hasActiveFilters,
     hierarchy,
@@ -192,6 +199,23 @@ export default function QuestionApproval() {
     setShowModalExplanation(true);
     setShowChatHistory(true);
   }
+
+  const formatBnShortDate = (ymd) => {
+    if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return "";
+    const [y, m, d] = ymd.split("-");
+    const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    const conv = (s) => s.replace(/\d/g, (ch) => digits[Number(ch)] ?? ch);
+    return `${conv(d)}/${conv(m)}/${conv(y)}`;
+  };
+
+  const statusChipLabel =
+    filterStatus === "Approved"
+      ? "অনুমোদিত"
+      : filterStatus === "Pending"
+        ? "অপেক্ষমান"
+        : filterStatus === "Rejected"
+          ? "বাতিলকৃত"
+          : "সকল স্ট্যাটাস";
 
   const statCards = [
     {
@@ -603,11 +627,98 @@ export default function QuestionApproval() {
                     <option value="English">ইংরেজি</option>
                   </NativeSelect>
                 </div>
+
+                {/* Creator Filter (Super Admin & Admin only) */}
+                {canFilterByCreator && (
+                  <div className="space-y-1">
+                    <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
+                      প্রশ্ন নির্মাতা
+                    </label>
+                    <NativeSelect
+                      aria-label="প্রশ্ন নির্মাতা ফিল্টার"
+                      value={qm.filterCreatorId || ""}
+                      onChange={(e) =>
+                        handleFilterCreatorChange(e.target.value)
+                      }
+                      className="text-xs font-normal"
+                    >
+                      <option value="">সকল নির্মাতা</option>
+                      {creatorsList.map((creator) => (
+                        <option key={creator._id} value={creator._id}>
+                          {creator.fullName || creator.phoneNumber} (
+                          {creator.role})
+                        </option>
+                      ))}
+                    </NativeSelect>
+                  </div>
+                )}
+
+                {/* Date Range Filters (Super Admin, Admin & Content Manager) */}
+                {canFilterByDate && (
+                  <>
+                    <div className="space-y-1">
+                      <label className="text-xs sm:text-[13px] font-normal text-slate-500">
+                        তারিখ থেকে
+                      </label>
+                      <input
+                        type="date"
+                        aria-label="তারিখ থেকে ফিল্টার"
+                        value={qm.filterStartDate || ""}
+                        max={qm.filterEndDate || undefined}
+                        onChange={(e) =>
+                          handleFilterStartDateChange(e.target.value)
+                        }
+                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700 hover:border-slate-300 focus:border-primary focus:ring-2 focus:ring-purple-100 focus:outline-none"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-xs sm:text-[13px] font-normal text-slate-500">
+                        তারিখ পর্যন্ত
+                      </label>
+                      <input
+                        type="date"
+                        aria-label="তারিখ পর্যন্ত ফিল্টার"
+                        value={qm.filterEndDate || ""}
+                        min={qm.filterStartDate || undefined}
+                        onChange={(e) =>
+                          handleFilterEndDateChange(e.target.value)
+                        }
+                        className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700 hover:border-slate-300 focus:border-primary focus:ring-2 focus:ring-purple-100 focus:outline-none"
+                      />
+                    </div>
+                  </>
+                )}
                 </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
+
+        {canFilterByDate && (qm.filterStartDate || qm.filterEndDate) && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-normal text-slate-600">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 text-primary border border-purple-200/70">
+              <CalendarDays className="size-3.5 shrink-0" />
+              <span>
+                তারিখ ফিল্টার:{" "}
+                {qm.filterStartDate
+                  ? formatBnShortDate(qm.filterStartDate)
+                  : "শুরু থেকে"}{" "}
+                –{" "}
+                {qm.filterEndDate
+                  ? formatBnShortDate(qm.filterEndDate)
+                  : "আজ পর্যন্ত"}{" "}
+                • {statusChipLabel}
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={handleClearDateFilters}
+              className="text-xs font-normal text-slate-500 hover:text-rose-600 underline underline-offset-2 cursor-pointer"
+            >
+              তারিখ সরান
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Main Questions List Container */}

@@ -1,4 +1,5 @@
 import { CATEGORIES_MAP } from "@/constants/categories";
+import { useUserContext } from "@/context/UserContext";
 import { useQuestionManagement } from "@/hooks/useQuestionManagement";
 import apiClient from "@/lib/apiClient";
 import { useQuestionHierarchy } from "@/pages/MyQuestions/hook/useQuestionHierarchy";
@@ -16,8 +17,17 @@ const VALID_STATUSES = ["Pending", "Approved", "Rejected"];
 
 export function useQuestionApproval() {
   const queryClient = useQueryClient();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { userProfile, role } = useUserContext();
+  const currentRole = role || userProfile?.role;
+  const canFilterByCreator = ["Super Admin", "Admin"].includes(currentRole);
+  const canFilterByDate = ["Super Admin", "Admin", "Content Manager"].includes(
+    currentRole,
+  );
   const statusParam = searchParams.get("status");
+  const creatorIdParam = searchParams.get("creatorId") || "";
+  const startDateParam = searchParams.get("startDate") || "";
+  const endDateParam = searchParams.get("endDate") || "";
   const initialStatus = VALID_STATUSES.includes(statusParam)
     ? statusParam
     : "Pending";
@@ -38,6 +48,22 @@ export function useQuestionApproval() {
     skipFetch: true,
   });
 
+  // Fetch staff/creator list strictly for Super Admin & Admin (matches /users/staff guard)
+  const { data: staffData } = useQuery({
+    queryKey: ["questionBankCreators"],
+    queryFn: async () => {
+      const res = await apiClient.get("/users/staff");
+      return res.data?.staff || [];
+    },
+    enabled: canFilterByCreator,
+    staleTime: 60_000,
+  });
+  const creatorsList = (staffData || []).filter((u) =>
+    ["Super Admin", "Admin", "Content Manager", "Question Creator"].includes(
+      u.role,
+    ),
+  );
+
   // Hierarchical Folder Navigation (Unrestricted / All Questions for Approval)
   const hierarchy = useQuestionHierarchy({
     scope: "all",
@@ -57,8 +83,72 @@ export function useQuestionApproval() {
     },
   });
 
-  const [showFilters, setShowFilters] = useState(false);
+  const urlSyncKey = `${creatorIdParam}|${startDateParam}|${endDateParam}`;
+  const [showFilters, setShowFilters] = useState(
+    Boolean(
+      (canFilterByCreator && creatorIdParam) ||
+        (canFilterByDate && (startDateParam || endDateParam)),
+    ),
+  );
+  const [prevUrlSyncKey, setPrevUrlSyncKey] = useState(
+    creatorIdParam || startDateParam || endDateParam ? "" : "||",
+  );
   const [selectedPreviewQuestion, setSelectedPreviewQuestion] = useState(null);
+
+  if (urlSyncKey !== prevUrlSyncKey) {
+    const prevWasEmpty = !prevUrlSyncKey || prevUrlSyncKey === "||";
+    setPrevUrlSyncKey(urlSyncKey);
+    const nextCreator = canFilterByCreator ? creatorIdParam : "";
+    const nextStart = canFilterByDate ? startDateParam : "";
+    const nextEnd = canFilterByDate ? endDateParam : "";
+    qm.setFilterCreatorId(nextCreator);
+    qm.setFilterStartDate(nextStart);
+    qm.setFilterEndDate(nextEnd);
+    if (prevWasEmpty && (nextCreator || nextStart || nextEnd)) {
+      setShowFilters(true);
+    }
+  }
+
+  const updateUrlParam = (key, value) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value) next.set(key, value);
+        else next.delete(key);
+        return next;
+      },
+      { replace: true },
+    );
+  };
+
+  const handleFilterCreatorChange = (value) => {
+    qm.setFilterCreatorId(value);
+    updateUrlParam("creatorId", value);
+  };
+
+  const handleFilterStartDateChange = (value) => {
+    qm.setFilterStartDate(value);
+    updateUrlParam("startDate", value);
+  };
+
+  const handleFilterEndDateChange = (value) => {
+    qm.setFilterEndDate(value);
+    updateUrlParam("endDate", value);
+  };
+
+  const handleClearDateFilters = () => {
+    qm.setFilterStartDate("");
+    qm.setFilterEndDate("");
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("startDate");
+        next.delete("endDate");
+        return next;
+      },
+      { replace: true },
+    );
+  };
 
   // Stats query
   const { data: statsData, refetch: refetchStats } = useQuery({
@@ -98,6 +188,9 @@ export function useQuestionApproval() {
       qm.filterDifficulty,
       qm.filterSearch,
       qm.filterVersion,
+      canFilterByCreator ? qm.filterCreatorId : "",
+      canFilterByDate ? qm.filterStartDate : "",
+      canFilterByDate ? qm.filterEndDate : "",
       pageSize,
       qm.sortOrder,
     ],
@@ -118,6 +211,15 @@ export function useQuestionApproval() {
       if (qm.filterDifficulty) params.difficulty = qm.filterDifficulty;
       if (qm.filterSearch) params.search = qm.filterSearch;
       if (qm.filterVersion) params.version = qm.filterVersion;
+      if (canFilterByCreator && qm.filterCreatorId) {
+        params.creatorId = qm.filterCreatorId;
+      }
+      if (canFilterByDate && qm.filterStartDate) {
+        params.startDate = qm.filterStartDate;
+      }
+      if (canFilterByDate && qm.filterEndDate) {
+        params.endDate = qm.filterEndDate;
+      }
 
       const response = await apiClient.get("/questions", { params });
       return response.data;
@@ -272,6 +374,25 @@ export function useQuestionApproval() {
     qm.setFilterDifficulty("");
     qm.setFilterSearch("");
     qm.setFilterVersion("");
+    qm.setFilterCreatorId("");
+    qm.setFilterStartDate("");
+    qm.setFilterEndDate("");
+    if (
+      searchParams.has("creatorId") ||
+      searchParams.has("startDate") ||
+      searchParams.has("endDate")
+    ) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete("creatorId");
+          next.delete("startDate");
+          next.delete("endDate");
+          return next;
+        },
+        { replace: true },
+      );
+    }
   };
 
   const getActiveCategories = () => {
@@ -345,6 +466,8 @@ export function useQuestionApproval() {
     qm.filterDifficulty ||
     qm.filterSearch ||
     qm.filterVersion ||
+    (canFilterByCreator && qm.filterCreatorId) ||
+    (canFilterByDate && (qm.filterStartDate || qm.filterEndDate)) ||
     hierarchy.currentLevel > 0;
 
   return {
@@ -377,6 +500,13 @@ export function useQuestionApproval() {
     handleUpdateStatus,
     observerRef,
     handleResetFilters,
+    handleFilterCreatorChange,
+    handleFilterStartDateChange,
+    handleFilterEndDateChange,
+    handleClearDateFilters,
+    canFilterByCreator,
+    canFilterByDate,
+    creatorsList,
     getActiveCategories,
     hasActiveFilters,
     hierarchy,

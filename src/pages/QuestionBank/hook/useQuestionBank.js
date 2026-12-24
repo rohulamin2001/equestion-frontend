@@ -36,6 +36,8 @@ export function useQuestionBank() {
   const canFilterByCreator = ["Super Admin", "Admin"].includes(currentRole);
 
   const creatorIdParam = searchParams.get("creatorId") || "";
+  const startDateParam = searchParams.get("startDate") || "";
+  const endDateParam = searchParams.get("endDate") || "";
 
   // Fetch staff/creator list strictly for Super Admin & Admin
   const { data: staffData } = useQuery({
@@ -75,18 +77,65 @@ export function useQuestionBank() {
   // Dialog / Modal States
   const [selectedPreviewQuestion, setSelectedPreviewQuestion] = useState(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
-  const [showFilters, setShowFilters] = useState(Boolean(creatorIdParam));
-  const [prevCreatorParam, setPrevCreatorParam] = useState("");
+  const urlSyncKey = `${creatorIdParam}|${startDateParam}|${endDateParam}`;
+  const [showFilters, setShowFilters] = useState(
+    Boolean(creatorIdParam || startDateParam || endDateParam),
+  );
+  const [prevUrlSyncKey, setPrevUrlSyncKey] = useState(
+    creatorIdParam || startDateParam || endDateParam ? "" : "||",
+  );
 
-  if (
-    canFilterByCreator &&
-    creatorIdParam &&
-    creatorIdParam !== prevCreatorParam
-  ) {
-    setPrevCreatorParam(creatorIdParam);
+  if (canFilterByCreator && urlSyncKey !== prevUrlSyncKey) {
+    const prevWasEmpty = !prevUrlSyncKey || prevUrlSyncKey === "||";
+    setPrevUrlSyncKey(urlSyncKey);
     qm.setFilterCreatorId(creatorIdParam);
-    setShowFilters(true);
+    qm.setFilterStartDate(startDateParam);
+    qm.setFilterEndDate(endDateParam);
+    if (prevWasEmpty && (creatorIdParam || startDateParam || endDateParam)) {
+      setShowFilters(true);
+    }
   }
+
+  const updateUrlParam = (key, value) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value) next.set(key, value);
+        else next.delete(key);
+        return next;
+      },
+      { replace: true },
+    );
+  };
+
+  const handleFilterCreatorChange = (value) => {
+    qm.setFilterCreatorId(value);
+    updateUrlParam("creatorId", value);
+  };
+
+  const handleFilterStartDateChange = (value) => {
+    qm.setFilterStartDate(value);
+    updateUrlParam("startDate", value);
+  };
+
+  const handleFilterEndDateChange = (value) => {
+    qm.setFilterEndDate(value);
+    updateUrlParam("endDate", value);
+  };
+
+  const handleClearDateFilters = () => {
+    qm.setFilterStartDate("");
+    qm.setFilterEndDate("");
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("startDate");
+        next.delete("endDate");
+        return next;
+      },
+      { replace: true },
+    );
+  };
   const [selectedQuestionIds, setSelectedQuestionIds] = useState([]);
 
   const handleToggleSelect = (id) => {
@@ -204,10 +253,23 @@ export function useQuestionBank() {
     qm.setFilterSearch("");
     qm.setFilterVersion("");
     qm.setFilterCreatorId("");
-    if (searchParams.has("creatorId")) {
-      const next = new URLSearchParams(searchParams);
-      next.delete("creatorId");
-      setSearchParams(next, { replace: true });
+    qm.setFilterStartDate("");
+    qm.setFilterEndDate("");
+    if (
+      searchParams.has("creatorId") ||
+      searchParams.has("startDate") ||
+      searchParams.has("endDate")
+    ) {
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete("creatorId");
+          next.delete("startDate");
+          next.delete("endDate");
+          return next;
+        },
+        { replace: true },
+      );
     }
   };
 
@@ -351,6 +413,10 @@ export function useQuestionBank() {
     selectedSyllabusObj,
     filterChapters,
     handleResetFilters,
+    handleFilterCreatorChange,
+    handleFilterStartDateChange,
+    handleFilterEndDateChange,
+    handleClearDateFilters,
     handleEdit,
     handleDeleteConfirm,
     canManageQuestion,

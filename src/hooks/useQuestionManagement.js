@@ -116,6 +116,8 @@ export function useQuestionManagement(options = {}) {
   const [filterStatus, setFilterStatus] = useState("");
   const [filterPersonal, setFilterPersonal] = useState(isPersonalOnly);
   const [filterCreatorId, setFilterCreatorId] = useState("");
+  const [filterStartDate, setFilterStartDate] = useState("");
+  const [filterEndDate, setFilterEndDate] = useState("");
 
   // Form Field States - Derived State Pattern
   const [userFormType, setUserFormType] = useState(null);
@@ -668,6 +670,8 @@ export function useQuestionManagement(options = {}) {
       filterStatus,
       filterPersonal,
       filterCreatorId,
+      filterStartDate,
+      filterEndDate,
       pageSize,
       sortOrder,
     ],
@@ -691,6 +695,12 @@ export function useQuestionManagement(options = {}) {
       if (filterVersion) params.version = filterVersion;
       if (filterCreatorId && !filterPersonal) {
         params.creatorId = filterCreatorId;
+      }
+      if (filterStartDate && !filterPersonal) {
+        params.startDate = filterStartDate;
+      }
+      if (filterEndDate && !filterPersonal) {
+        params.endDate = filterEndDate;
       }
 
       if (filterStatus) {
@@ -1791,6 +1801,10 @@ export function useQuestionManagement(options = {}) {
     setFilterPersonal,
     filterCreatorId,
     setFilterCreatorId,
+    filterStartDate,
+    setFilterStartDate,
+    filterEndDate,
+    setFilterEndDate,
     sortOrder,
     setSortOrder,
     toggleSortOrder,

@@ -9,9 +9,13 @@ import {
 } from "@/components/ui/dialog";
 import apiClient from "@/lib/apiClient";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, BarChart3, Loader2 } from "lucide-react";
+import { ArrowUpRight, BarChart3, Calendar, Info, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+
+const DHAKA_OFFSET_MS = 6 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const MAX_CUSTOM_DAYS = 366;
 
 const RANGE_TABS = [
   { value: "7d", label: "৭ দিন" },
@@ -30,21 +34,126 @@ function toBn(val) {
   return Number(val || 0).toLocaleString("bn-BD");
 }
 
-export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
-  const [range, setRange] = useState("30d");
+function getTodayDhakaYmd() {
+  const shifted = new Date(Date.now() + DHAKA_OFFSET_MS);
+  const y = shifted.getUTCFullYear();
+  const m = String(shifted.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(shifted.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
-  const { data, isLoading, isError, refetch } = useQuery({
-    queryKey: ["creatorQuestionHistory", member?._id, range],
+function shiftYmd(ymd, deltaDays) {
+  const [y, m, d] = ymd.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d) + deltaDays * DAY_MS);
+  return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}-${String(dt.getUTCDate()).padStart(2, "0")}`;
+}
+
+function formatBnDate(ymd) {
+  if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return "";
+  const [y, m, d] = ymd.split("-");
+  const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+  const conv = (s) => s.replace(/\d/g, (ch) => digits[Number(ch)] ?? ch);
+  return `${conv(d)}/${conv(m)}/${conv(y)}`;
+}
+
+function validateCustomDates(startDate, endDate, todayYmd) {
+  if (!startDate || !endDate) {
+    return "শুরুর তারিখ এবং শেষ তারিখ—দুটিই নির্বাচন করুন।";
+  }
+  if (startDate > endDate) {
+    return "শুরুর তারিখ শেষ তারিখের পরে হতে পারবে না।";
+  }
+  if (endDate > todayYmd) {
+    return "ভবিষ্যতের তারিখ নির্বাচন করা যাবে না।";
+  }
+  const [sy, sm, sd] = startDate.split("-").map(Number);
+  const [ey, em, ed] = endDate.split("-").map(Number);
+  const dayCount =
+    Math.round(
+      (Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / DAY_MS,
+    ) + 1;
+  if (dayCount > MAX_CUSTOM_DAYS) {
+    return `সর্বোচ্চ ${toBn(MAX_CUSTOM_DAYS)} দিনের তারিখ সীমা নির্বাচন করা যাবে।`;
+  }
+  return "";
+}
+
+export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
+  const todayYmd = getTodayDhakaYmd();
+  const [range, setRange] = useState("30d");
+  const [customOpen, setCustomOpen] = useState(false);
+  const [draftStart, setDraftStart] = useState(() => shiftYmd(todayYmd, -14));
+  const [draftEnd, setDraftEnd] = useState(todayYmd);
+  const [appliedCustom, setAppliedCustom] = useState({
+    startDate: "",
+    endDate: "",
+  });
+  const [customError, setCustomError] = useState("");
+
+  const isCustomActive =
+    range === "custom" &&
+    Boolean(appliedCustom.startDate && appliedCustom.endDate);
+
+  const { data, isLoading, isError, error, refetch } = useQuery({
+    queryKey: [
+      "creatorQuestionHistory",
+      member?._id,
+      range,
+      isCustomActive ? appliedCustom.startDate : "",
+      isCustomActive ? appliedCustom.endDate : "",
+    ],
     queryFn: async () => {
+      const params = isCustomActive
+        ? {
+            startDate: appliedCustom.startDate,
+            endDate: appliedCustom.endDate,
+          }
+        : { range };
       const res = await apiClient.get(
         `/users/staff/${member._id}/question-history`,
-        { params: { range } },
+        { params },
       );
       return res.data;
     },
-    enabled: Boolean(open && member?._id),
+    enabled: Boolean(
+      open &&
+        member?._id &&
+        (range !== "custom" ||
+          (appliedCustom.startDate && appliedCustom.endDate)),
+    ),
     staleTime: 20_000,
   });
+
+  const handlePresetClick = (value) => {
+    setRange(value);
+    setCustomOpen(false);
+    setCustomError("");
+  };
+
+  const handleToggleCustom = () => {
+    if (!customOpen) {
+      if (appliedCustom.startDate && appliedCustom.endDate) {
+        setDraftStart(appliedCustom.startDate);
+        setDraftEnd(appliedCustom.endDate);
+      } else if (data?.startDate && data?.endDate) {
+        setDraftStart(data.startDate);
+        setDraftEnd(data.endDate);
+      }
+      setCustomError("");
+    }
+    setCustomOpen((prev) => !prev);
+  };
+
+  const handleApplyCustom = () => {
+    const validationMsg = validateCustomDates(draftStart, draftEnd, todayYmd);
+    if (validationMsg) {
+      setCustomError(validationMsg);
+      return;
+    }
+    setCustomError("");
+    setAppliedCustom({ startDate: draftStart, endDate: draftEnd });
+    setRange("custom");
+  };
 
   const summary = data?.summary || {
     total: 0,
@@ -55,8 +164,32 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
   const series = data?.series || [];
   const categoryBreakdown = data?.categoryBreakdown || [];
   const mode = data?.mode || (range === "6m" ? "monthly" : "daily");
-
   const maxBar = Math.max(1, ...series.map((s) => Number(s.total) || 0));
+
+  const dateRangeLabel =
+    data?.startDate && data?.endDate
+      ? `${formatBnDate(data.startDate)} – ${formatBnDate(data.endDate)}`
+      : "";
+
+  const bankLink = (() => {
+    if (!member?._id) return "/dashboard/bank";
+    const params = new URLSearchParams();
+    params.set("creatorId", member._id);
+    if (data?.startDate && data?.endDate) {
+      params.set("startDate", data.startDate);
+      params.set("endDate", data.endDate);
+    }
+    return `/dashboard/bank?${params.toString()}`;
+  })();
+
+  const chartMinWidthClass =
+    series.length <= 7
+      ? "min-w-full"
+      : series.length <= 15
+        ? "min-w-[540px]"
+        : series.length <= 31
+          ? "min-w-[820px]"
+          : "min-w-[1140px]";
 
   return (
     <Dialog open={open} onOpenChange={(val) => !val && onClose?.()}>
@@ -80,14 +213,14 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
             </div>
           </div>
 
-          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 shrink-0">
+          <div className="inline-flex flex-wrap items-center rounded-xl border border-slate-200 bg-slate-50 p-1 shrink-0 gap-0.5">
             {RANGE_TABS.map((tab) => (
               <button
                 key={tab.value}
                 type="button"
-                onClick={() => setRange(tab.value)}
+                onClick={() => handlePresetClick(tab.value)}
                 className={`px-3 py-1 rounded-lg text-xs font-normal cursor-pointer whitespace-nowrap ${
-                  range === tab.value
+                  range === tab.value && !customOpen
                     ? "bg-white text-primary font-medium border border-purple-200/70"
                     : "text-slate-600"
                 }`}
@@ -95,8 +228,68 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
                 {tab.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={handleToggleCustom}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-normal cursor-pointer whitespace-nowrap ${
+                range === "custom" || customOpen
+                  ? "bg-white text-primary font-medium border border-purple-200/70"
+                  : "text-slate-600"
+              }`}
+            >
+              <Calendar className="size-3.5" />
+              <span>কাস্টম</span>
+            </button>
           </div>
         </div>
+
+        {(customOpen || range === "custom") && (
+          <div className="px-6 py-3 border-b border-slate-200 bg-slate-50 font-bengali space-y-2">
+            <div className="flex flex-wrap items-end gap-2.5">
+              <label className="flex flex-col gap-1 text-xs font-normal text-slate-600">
+                <span>শুরুর তারিখ</span>
+                <input
+                  type="date"
+                  value={draftStart}
+                  max={draftEnd && draftEnd < todayYmd ? draftEnd : todayYmd}
+                  onChange={(e) => {
+                    setDraftStart(e.target.value);
+                    if (customError) setCustomError("");
+                  }}
+                  className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-normal text-slate-800"
+                />
+              </label>
+              <label className="flex flex-col gap-1 text-xs font-normal text-slate-600">
+                <span>শেষ তারিখ</span>
+                <input
+                  type="date"
+                  value={draftEnd}
+                  min={draftStart || undefined}
+                  max={todayYmd}
+                  onChange={(e) => {
+                    setDraftEnd(e.target.value);
+                    if (customError) setCustomError("");
+                  }}
+                  className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-normal text-slate-800"
+                />
+              </label>
+              <button
+                type="button"
+                onClick={handleApplyCustom}
+                className="h-9 px-4 rounded-lg bg-primary text-white text-xs font-normal cursor-pointer whitespace-nowrap"
+              >
+                প্রয়োগ করুন
+              </button>
+              <span className="text-[11px] text-slate-500 font-normal pb-2">
+                সর্বোচ্চ ৩৬৬ দিন (৪৫ দিন পর্যন্ত দৈনিক, এর বেশি হলে মাসভিত্তিক
+                চার্ট)
+              </span>
+            </div>
+            {customError && (
+              <p className="text-xs font-normal text-rose-700">{customError}</p>
+            )}
+          </div>
+        )}
 
         <div className="max-h-[70vh] overflow-y-auto p-5 sm:p-6 space-y-5 bg-slate-50/40 font-bengali">
           {isLoading ? (
@@ -107,7 +300,8 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
           ) : isError ? (
             <div className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-center space-y-2">
               <p className="text-sm text-rose-700">
-                ক্রিয়েটরের রিপোর্ট লোড করতে ব্যর্থ হয়েছে।
+                {error?.response?.data?.error ||
+                  "ক্রিয়েটরের রিপোর্ট লোড করতে ব্যর্থ হয়েছে।"}
               </p>
               <button
                 type="button"
@@ -152,8 +346,8 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                   <span className="font-medium text-slate-800">
                     {mode === "monthly"
-                      ? "মাসভিত্তিক প্রশ্ন জমার চিত্র (গত ৬ মাস)"
-                      : "দৈনিক প্রশ্ন জমার চিত্র"}
+                      ? `মাসভিত্তিক প্রশ্ন জমার চিত্র${dateRangeLabel ? ` (${dateRangeLabel})` : ""}`
+                      : `দৈনিক প্রশ্ন জমার চিত্র${dateRangeLabel ? ` (${dateRangeLabel})` : ""}`}
                   </span>
                   <div className="flex items-center gap-3">
                     <span className="inline-flex items-center gap-1">
@@ -178,13 +372,7 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
                 ) : (
                   <div className="overflow-x-auto px-1">
                     <div
-                      className={`grid items-end h-40 pt-3 gap-1.5 ${
-                        series.length <= 7
-                          ? "min-w-full"
-                          : series.length <= 15
-                            ? "min-w-[540px]"
-                            : "min-w-[820px]"
-                      }`}
+                      className={`grid items-end h-40 pt-3 gap-1.5 ${chartMinWidthClass}`}
                       style={{
                         gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))`,
                       }}
@@ -282,24 +470,33 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
           )}
         </div>
 
-        <DialogFooter className="mt-0 px-6 py-3.5 border-t border-slate-200 bg-white flex flex-col-reverse sm:flex-row justify-between items-stretch sm:items-center gap-2">
-          {member?._id ? (
-            <Link
-              to={`/dashboard/bank?creatorId=${member._id}`}
-              onClick={() => onClose?.()}
-              className="inline-flex h-10 items-center justify-center gap-1.5 px-4 rounded-xl bg-primary text-white text-xs sm:text-sm font-normal"
-            >
-              <span>প্রশ্নব্যাংকে সব প্রশ্ন দেখুন</span>
-              <ArrowUpRight className="size-4" />
-            </Link>
-          ) : (
-            <span />
-          )}
-          <DialogClose asChild>
-            <ModalCancelButton className="font-normal font-bengali">
-              বন্ধ করুন
-            </ModalCancelButton>
-          </DialogClose>
+        <DialogFooter className="mt-0 px-5 sm:px-6 py-3.5 border-t border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between sm:space-x-0 gap-3 font-bengali">
+          <p className="flex items-start gap-1.5 text-xs font-normal text-slate-500 leading-relaxed min-w-0">
+            <Info className="size-3.5 text-slate-400 shrink-0 mt-0.5" />
+            <span>
+              {!isLoading && !isError && data
+                ? `প্রশ্নব্যাংকে শুধু অনুমোদিত (${toBn(summary.approved)}টি) প্রশ্ন দেখাবে — পেন্ডিং ও বাতিল বাদে।`
+                : "প্রশ্নব্যাংকে ক্লিক করলে শুধু অনুমোদিত প্রশ্নগুলো দেখাবে।"}
+            </span>
+          </p>
+
+          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+            <DialogClose asChild>
+              <ModalCancelButton className="font-normal font-bengali shrink-0">
+                বন্ধ করুন
+              </ModalCancelButton>
+            </DialogClose>
+            {member?._id && (
+              <Link
+                to={bankLink}
+                onClick={() => onClose?.()}
+                className="inline-flex h-10 items-center justify-center gap-1.5 px-4 rounded-xl bg-primary text-white text-sm font-normal whitespace-nowrap shrink-0"
+              >
+                <span>প্রশ্নব্যাংকে দেখুন (শুধু অনুমোদিত)</span>
+                <ArrowUpRight className="size-4 shrink-0" />
+              </Link>
+            )}
+          </div>
         </DialogFooter>
       </DialogContent>
     </Dialog>
