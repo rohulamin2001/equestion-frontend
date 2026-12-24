@@ -115,6 +115,7 @@ export function useQuestionManagement(options = {}) {
 
   const [filterStatus, setFilterStatus] = useState("");
   const [filterPersonal, setFilterPersonal] = useState(isPersonalOnly);
+  const [filterCreatorId, setFilterCreatorId] = useState("");
 
   // Form Field States - Derived State Pattern
   const [userFormType, setUserFormType] = useState(null);
@@ -666,6 +667,7 @@ export function useQuestionManagement(options = {}) {
       filterVersion,
       filterStatus,
       filterPersonal,
+      filterCreatorId,
       pageSize,
       sortOrder,
     ],
@@ -687,6 +689,9 @@ export function useQuestionManagement(options = {}) {
       if (filterDifficulty) params.difficulty = filterDifficulty;
       if (filterSearch) params.search = filterSearch;
       if (filterVersion) params.version = filterVersion;
+      if (filterCreatorId && !filterPersonal) {
+        params.creatorId = filterCreatorId;
+      }
 
       if (filterStatus) {
         params.status = filterStatus;
@@ -1784,6 +1789,8 @@ export function useQuestionManagement(options = {}) {
     setFilterStatus,
     filterPersonal,
     setFilterPersonal,
+    filterCreatorId,
+    setFilterCreatorId,
     sortOrder,
     setSortOrder,
     toggleSortOrder,

@@ -13,8 +13,9 @@ import { toBanglaDigits } from "../../hook/useAdminDashboard";
 
 const RANGE_OPTIONS = [
   { value: 7, label: "৭ দিন" },
-  { value: 14, label: "১৪ দিন" },
+  { value: 15, label: "১৫ দিন" },
   { value: 30, label: "৩০ দিন" },
+  { value: 180, label: "৬ মাস" },
 ];
 
 /**
@@ -27,6 +28,12 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
     () => (Array.isArray(rawDays) ? rawDays : []),
     [rawDays],
   );
+  const rawMonths6 = data?.months6;
+  const months6 = useMemo(
+    () => (Array.isArray(rawMonths6) ? rawMonths6 : []),
+    [rawMonths6],
+  );
+  const isSixMonths = rangeDays === 180;
   const today = data?.today || {
     total: 0,
     approved: 0,
@@ -41,9 +48,10 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
   const [selectedKey, setSelectedKey] = useState(null);
 
   const visibleDays = useMemo(() => {
+    if (isSixMonths) return months6;
     if (allDays.length <= rangeDays) return allDays;
     return allDays.slice(allDays.length - rangeDays);
-  }, [allDays, rangeDays]);
+  }, [allDays, months6, isSixMonths, rangeDays]);
 
   const last7Days = useMemo(() => {
     if (allDays.length <= 7) return allDays;
@@ -52,8 +60,9 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
 
   const defaultDay =
     visibleDays[visibleDays.length - 1] || allDays[allDays.length - 1] || null;
-  const activeDay =
-    visibleDays.find((d) => d.key === selectedKey) || defaultDay;
+  const activeDay = isSixMonths
+    ? allDays[allDays.length - 1] || null
+    : visibleDays.find((d) => d.key === selectedKey) || defaultDay;
 
   const maxBarValue = useMemo(() => {
     const values = visibleDays.map((d) =>
@@ -240,7 +249,10 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-2 text-slate-700 font-medium">
             <span>
-              গত {toBanglaDigits(rangeDays)} দিনে:{" "}
+              {isSixMonths
+                ? "গত ৬ মাসে"
+                : `গত ${toBanglaDigits(rangeDays)} দিনে`}
+              :{" "}
               <strong className="text-slate-900">
                 {toBanglaDigits(
                   metricMode === "pending"
@@ -327,12 +339,16 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
                     key={day.key}
                     type="button"
                     onClick={() => {
-                      setSelectedKey(day.key);
-                      setCreatorView("day");
+                      if (!isSixMonths) {
+                        setSelectedKey(day.key);
+                        setCreatorView("day");
+                      }
                     }}
-                    title={`${day.label}${day.isToday ? " (আজ)" : ""}: মোট ${toBanglaDigits(total)} টি • অনুমোদিত ${toBanglaDigits(approved)} • পেন্ডিং ${toBanglaDigits(pending)} • বাতিল ${toBanglaDigits(rejected)}`}
-                    className={`flex flex-col items-center justify-end gap-1 h-full rounded-xl px-1 py-1.5 border transition cursor-pointer ${
-                      isSelected
+                    title={`${day.label}${!isSixMonths && day.isToday ? " (আজ)" : ""}: মোট ${toBanglaDigits(total)} টি • অনুমোদিত ${toBanglaDigits(approved)} • পেন্ডিং ${toBanglaDigits(pending)} • বাতিল ${toBanglaDigits(rejected)}`}
+                    className={`flex flex-col items-center justify-end gap-1 h-full rounded-xl px-1 py-1.5 border transition ${
+                      isSixMonths ? "cursor-default" : "cursor-pointer"
+                    } ${
+                      !isSixMonths && isSelected
                         ? "bg-purple-50/90 border-[#900EB0]/40"
                         : "border-transparent hover:bg-white/80"
                     }`}
@@ -382,16 +398,18 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
 
                     <span
                       className={`text-[10px] sm:text-[11px] leading-tight whitespace-nowrap ${
-                        isSelected
+                        !isSixMonths && isSelected
                           ? "font-semibold text-[#720A7B]"
                           : "font-normal text-slate-600"
                       }`}
                     >
-                      {day.isToday
-                        ? "আজ"
-                        : rangeDays === 30
-                          ? day.shortDay
-                          : day.label}
+                      {isSixMonths
+                        ? day.label
+                        : day.isToday
+                          ? "আজ"
+                          : rangeDays === 30
+                            ? day.shortDay
+                            : day.label}
                     </span>
                   </button>
                 );

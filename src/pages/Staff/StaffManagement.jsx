@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/ripple-button";
 import {
   AlertCircle,
+  BarChart3,
   Eye,
   EyeOff,
   Info,
@@ -45,8 +46,12 @@ import {
   UserCheck,
   UserPlus,
 } from "lucide-react";
+import apiClient from "@/lib/apiClient";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { useUserContext } from "@/context/UserContext";
 import { useNavigate } from "react-router-dom";
+import CreatorQuestionHistoryModal from "./components/CreatorQuestionHistoryModal";
 import RoleChangeConfirmDialog from "./components/RoleChangeConfirmDialog";
 import RolePermissionsModal from "./components/RolePermissionsModal";
 import { useStaffManagement } from "./hook/useStaffManagement";
@@ -79,6 +84,17 @@ const STAFF_ROLE_KEYS = [
 export default function StaffManagement() {
   const { startImpersonation } = useUserContext();
   const navigate = useNavigate();
+  const [reportMember, setReportMember] = useState(null);
+
+  const { data: staffStatsData } = useQuery({
+    queryKey: ["staffQuestionStats"],
+    queryFn: async () => {
+      const res = await apiClient.get("/users/staff/question-stats");
+      return res.data?.stats || {};
+    },
+    staleTime: 30_000,
+  });
+  const staffStatsMap = staffStatsData || {};
 
   const {
     userProfile,
@@ -259,6 +275,9 @@ export default function StaffManagement() {
                     রোল (পদবি)
                   </th>
                   <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
+                    প্রশ্ন সংখ্যা
+                  </th>
+                  <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
                     ২FA সিকিউরিটি
                   </th>
                   <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
@@ -285,6 +304,16 @@ export default function StaffManagement() {
                     userProfile?.role === "Super Admin" &&
                     !isSelf &&
                     member.role !== "Super Admin";
+                  const qStats = staffStatsMap[member._id] || {
+                    total: 0,
+                    approved: 0,
+                    pending: 0,
+                    rejected: 0,
+                    last7: 0,
+                    last30: 0,
+                  };
+                  const showStats =
+                    member.role === "Question Creator" || qStats.total > 0;
 
                   return (
                     <tr
@@ -345,6 +374,29 @@ export default function StaffManagement() {
                         )}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
+                        {showStats ? (
+                          <div className="space-y-0.5 font-bengali">
+                            <p className="text-sm font-medium text-slate-800 tabular-nums">
+                              {qStats.total.toLocaleString("bn-BD")} টি
+                            </p>
+                            <p className="text-xs text-slate-500 tabular-nums">
+                              <span className="text-emerald-700">
+                                {qStats.approved.toLocaleString("bn-BD")} অনুমোদিত
+                              </span>
+                              {qStats.pending > 0 && (
+                                <span className="text-amber-700">
+                                  {" "}
+                                  • {qStats.pending.toLocaleString("bn-BD")}{" "}
+                                  পেন্ডিং
+                                </span>
+                              )}
+                            </p>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-slate-400">—</span>
+                        )}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
                         {member.twoFactorEnabled ? (
                           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-normal bg-emerald-50 text-emerald-600 border border-emerald-200/60 font-bengali">
                             <ShieldCheck className="size-3.5" /> ২FA সক্রিয়
@@ -357,6 +409,20 @@ export default function StaffManagement() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-2">
+                          {/* Creator Question Report Button */}
+                          {showStats && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="text-slate-700 hover:text-primary hover:bg-purple-50 border-slate-200 px-2.5 py-1.5 rounded-lg text-xs font-normal font-bengali flex items-center gap-1.5 cursor-pointer shadow-none"
+                              title="প্রশ্ন তৈরির হিস্ট্রি ও রিপোর্ট দেখুন"
+                              onClick={() => setReportMember(member)}
+                            >
+                              <BarChart3 className="size-3.5" />
+                              <span>রিপোর্ট</span>
+                            </Button>
+                          )}
+
                           {/* Read-Only Account Preview Button (Super Admin only, excludes self & other Super Admins) */}
                           {canPreview && (
                             <Button
@@ -721,6 +787,13 @@ export default function StaffManagement() {
         onClose={cancelRoleChange}
         onConfirm={confirmRoleChange}
         isLoading={updateRolePending}
+      />
+
+      {/* Creator Question History & Stats Modal */}
+      <CreatorQuestionHistoryModal
+        member={reportMember}
+        open={Boolean(reportMember)}
+        onClose={() => setReportMember(null)}
       />
     </div>
   );

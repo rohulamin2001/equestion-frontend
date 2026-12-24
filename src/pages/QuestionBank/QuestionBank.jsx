@@ -138,6 +138,8 @@ export default function QuestionBank() {
     filterChapters,
     handleResetFilters,
     handleEdit,
+    canFilterByCreator,
+    creatorsList,
     handleDeleteConfirm,
     canManageQuestion,
     formatBengaliDate,
@@ -191,7 +193,8 @@ export default function QuestionBank() {
     qm.filterCategory ||
     qm.filterDifficulty ||
     qm.filterSearch ||
-    qm.filterVersion;
+    qm.filterVersion ||
+    qm.filterCreatorId;
 
   return (
     <div className="space-y-6 pb-12 w-full font-bengali">
@@ -660,6 +663,29 @@ export default function QuestionBank() {
                     <option value="English">ইংরেজি</option>
                   </NativeSelect>
                 </div>
+
+                {/* Creator Filter (Super Admin & Admin only) */}
+                {canFilterByCreator && (
+                  <div className="space-y-1">
+                    <label className="text-xs sm:text-[13px] font-normal text-slate-500 uppercase tracking-wider font-sans">
+                      প্রশ্ন নির্মাতা
+                    </label>
+                    <NativeSelect
+                      aria-label="প্রশ্ন নির্মাতা ফিল্টার"
+                      value={qm.filterCreatorId || ""}
+                      onChange={(e) => qm.setFilterCreatorId(e.target.value)}
+                      className="text-xs font-normal"
+                    >
+                      <option value="">সকল নির্মাতা</option>
+                      {creatorsList.map((creator) => (
+                        <option key={creator._id} value={creator._id}>
+                          {creator.fullName || creator.phoneNumber} (
+                          {creator.role})
+                        </option>
+                      ))}
+                    </NativeSelect>
+                  </div>
+                )}
                 </div>
               </div>
             </motion.div>

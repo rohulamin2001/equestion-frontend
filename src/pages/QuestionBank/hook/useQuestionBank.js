@@ -5,7 +5,7 @@ import apiClient from "@/lib/apiClient";
 import { useQuestionHierarchy } from "@/pages/MyQuestions/hook/useQuestionHierarchy";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 export function useQuestionBank() {
 
@@ -28,9 +28,30 @@ export function useQuestionBank() {
     madrasah: 0,
   };
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [pageSize, setPageSizeState] = useState(10);
   const qm = useQuestionManagement({ isPersonalOnly: false, pageSize });
   const { userProfile, role } = useUserContext();
+  const currentRole = role || userProfile?.role;
+  const canFilterByCreator = ["Super Admin", "Admin"].includes(currentRole);
+
+  const creatorIdParam = searchParams.get("creatorId") || "";
+
+  // Fetch staff/creator list strictly for Super Admin & Admin
+  const { data: staffData } = useQuery({
+    queryKey: ["questionBankCreators"],
+    queryFn: async () => {
+      const res = await apiClient.get("/users/staff");
+      return res.data?.staff || [];
+    },
+    enabled: canFilterByCreator,
+    staleTime: 60_000,
+  });
+  const creatorsList = (staffData || []).filter((u) =>
+    ["Super Admin", "Admin", "Content Manager", "Question Creator"].includes(
+      u.role,
+    ),
+  );
 
   // Hierarchical Folder Navigation (Global Question Bank)
   const hierarchy = useQuestionHierarchy({
@@ -54,7 +75,18 @@ export function useQuestionBank() {
   // Dialog / Modal States
   const [selectedPreviewQuestion, setSelectedPreviewQuestion] = useState(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState(null);
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(Boolean(creatorIdParam));
+  const [prevCreatorParam, setPrevCreatorParam] = useState("");
+
+  if (
+    canFilterByCreator &&
+    creatorIdParam &&
+    creatorIdParam !== prevCreatorParam
+  ) {
+    setPrevCreatorParam(creatorIdParam);
+    qm.setFilterCreatorId(creatorIdParam);
+    setShowFilters(true);
+  }
   const [selectedQuestionIds, setSelectedQuestionIds] = useState([]);
 
   const handleToggleSelect = (id) => {
@@ -171,6 +203,12 @@ export function useQuestionBank() {
     qm.setFilterDifficulty("");
     qm.setFilterSearch("");
     qm.setFilterVersion("");
+    qm.setFilterCreatorId("");
+    if (searchParams.has("creatorId")) {
+      const next = new URLSearchParams(searchParams);
+      next.delete("creatorId");
+      setSearchParams(next, { replace: true });
+    }
   };
 
   // Trigger edit question
@@ -330,5 +368,7 @@ export function useQuestionBank() {
     hasMore,
     fetchNextPage,
     isFetchingNextPage,
+    canFilterByCreator,
+    creatorsList,
   };
 }
