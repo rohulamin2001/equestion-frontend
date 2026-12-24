@@ -89,6 +89,7 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
     endDate: "",
   });
   const [customError, setCustomError] = useState("");
+  const [activeBucketKey, setActiveBucketKey] = useState(null);
 
   const isCustomActive =
     range === "custom" &&
@@ -128,6 +129,7 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
     setRange(value);
     setCustomOpen(false);
     setCustomError("");
+    setActiveBucketKey(null);
   };
 
   const handleToggleCustom = () => {
@@ -153,6 +155,7 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
     setCustomError("");
     setAppliedCustom({ startDate: draftStart, endDate: draftEnd });
     setRange("custom");
+    setActiveBucketKey(null);
   };
 
   const summary = data?.summary || {
@@ -182,14 +185,35 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
     return `/dashboard/bank?${params.toString()}`;
   })();
 
-  const chartMinWidthClass =
-    series.length <= 7
-      ? "min-w-full"
-      : series.length <= 15
-        ? "min-w-[540px]"
+  const isDenseChart = series.length > 12;
+  const labelStep =
+    series.length <= 12
+      ? 1
+      : series.length <= 16
+        ? 2
         : series.length <= 31
-          ? "min-w-[820px]"
-          : "min-w-[1140px]";
+          ? 5
+          : 7;
+
+  const shouldShowTickLabel = (idx) => {
+    if (labelStep === 1) return true;
+    const lastIdx = series.length - 1;
+    if (idx === 0 || idx === lastIdx) return true;
+    if (idx % labelStep !== 0) return false;
+    // Prevent penultimate tick from crowding the final edge label
+    return lastIdx - idx >= Math.max(2, Math.floor(labelStep * 0.6));
+  };
+
+  const formatBucketDetailTitle = (bucket) => {
+    if (!bucket) return "";
+    if (mode === "daily" && /^\d{4}-\d{2}-\d{2}$/.test(bucket.key)) {
+      return formatBnDate(bucket.key);
+    }
+    return bucket.label;
+  };
+
+  const activeBucket =
+    series.find((b) => b.key === activeBucketKey) || null;
 
   return (
     <Dialog open={open} onOpenChange={(val) => !val && onClose?.()}>
@@ -370,14 +394,23 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
                     কোনো তথ্য পাওয়া যায়নি।
                   </p>
                 ) : (
-                  <div className="overflow-x-auto px-1">
+                  <div className="space-y-3">
                     <div
-                      className={`grid items-end h-40 pt-3 gap-1.5 ${chartMinWidthClass}`}
+                      className={`grid items-end h-40 pt-3 w-full ${
+                        series.length <= 7
+                          ? "gap-2"
+                          : series.length <= 16
+                            ? "gap-1.5"
+                            : series.length <= 31
+                              ? "gap-1"
+                              : "gap-[3px]"
+                      }`}
                       style={{
                         gridTemplateColumns: `repeat(${series.length}, minmax(0, 1fr))`,
                       }}
+                      onMouseLeave={() => setActiveBucketKey(null)}
                     >
-                      {series.map((bucket) => {
+                      {series.map((bucket, idx) => {
                         const total = Number(bucket.total) || 0;
                         const approvedPct =
                           total > 0 ? (bucket.approved / total) * 100 : 0;
@@ -389,24 +422,47 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
                           total > 0
                             ? Math.max(12, Math.round((total / maxBar) * 100))
                             : 4;
+                        const isActive = activeBucket?.key === bucket.key;
+                        const showLabel = shouldShowTickLabel(idx);
+                        const isFirst = idx === 0;
+                        const isLast = idx === series.length - 1;
+                        const detailTitle = formatBucketDetailTitle(bucket);
 
                         return (
-                          <div
+                          <button
                             key={bucket.key}
-                            title={`${bucket.label}: মোট ${toBn(total)} (অনুমোদিত ${toBn(bucket.approved)}, পেন্ডিং ${toBn(bucket.pending)}, বাতিল ${toBn(bucket.rejected)})`}
-                            className="flex flex-col items-center justify-end gap-1 h-full"
+                            type="button"
+                            onMouseEnter={() => setActiveBucketKey(bucket.key)}
+                            onFocus={() => setActiveBucketKey(bucket.key)}
+                            onClick={() =>
+                              setActiveBucketKey((prev) =>
+                                prev === bucket.key ? null : bucket.key,
+                              )
+                            }
+                            aria-label={`${detailTitle}: মোট ${toBn(total)}, অনুমোদিত ${toBn(bucket.approved)}, পেন্ডিং ${toBn(bucket.pending)}, বাতিল ${toBn(bucket.rejected)}`}
+                            className={`flex flex-col items-center justify-end gap-1 h-full rounded-md pt-0.5 cursor-pointer focus:outline-none ${
+                              isActive ? "bg-purple-50/80" : "bg-transparent"
+                            }`}
                           >
-                            <span className="text-[11px] text-slate-500 leading-none tabular-nums">
-                              {toBn(total)}
-                            </span>
-                            <div className="w-full max-w-[34px] flex-1 flex items-end justify-center">
+                            {!isDenseChart && (
+                              <span className="text-[11px] text-slate-500 leading-none tabular-nums">
+                                {toBn(total)}
+                              </span>
+                            )}
+                            <div
+                              className={`w-full flex-1 flex items-end justify-center ${
+                                isDenseChart ? "max-w-[24px]" : "max-w-[34px]"
+                              }`}
+                            >
                               <div
                                 style={{ height: `${heightPct}%` }}
-                                className={`w-full rounded-t-md overflow-hidden flex flex-col justify-end ${
+                                className={`w-full rounded-t-sm sm:rounded-t-md overflow-hidden flex flex-col justify-end ${
                                   total === 0
-                                    ? "bg-slate-200/70"
+                                    ? isActive
+                                      ? "bg-slate-300"
+                                      : "bg-slate-200/70"
                                     : "bg-transparent"
-                                }`}
+                                } ${isActive ? "ring-1 ring-primary/40" : ""}`}
                               >
                                 {total > 0 && bucket.rejected > 0 && (
                                   <div
@@ -428,12 +484,61 @@ export default function CreatorQuestionHistoryModal({ member, open, onClose }) {
                                 )}
                               </div>
                             </div>
-                            <span className="text-[10px] sm:text-[11px] text-slate-600 whitespace-nowrap">
-                              {bucket.label}
-                            </span>
-                          </div>
+                            <div className="relative w-full h-4 shrink-0">
+                              {showLabel && (
+                                <span
+                                  className={`absolute top-0.5 text-[10px] sm:text-[11px] leading-none whitespace-nowrap tabular-nums ${
+                                    isActive
+                                      ? "text-primary font-medium"
+                                      : "text-slate-600 font-normal"
+                                  } ${
+                                    isFirst && isDenseChart
+                                      ? "left-0"
+                                      : isLast && isDenseChart
+                                        ? "right-0"
+                                        : "left-1/2 -translate-x-1/2"
+                                  }`}
+                                >
+                                  {bucket.label}
+                                </span>
+                              )}
+                            </div>
+                          </button>
                         );
                       })}
+                    </div>
+
+                    <div className="min-h-8 rounded-lg border border-slate-200/80 bg-slate-50 px-3 py-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs font-normal">
+                      {activeBucket ? (
+                        <>
+                          <span className="font-medium text-slate-800 tabular-nums">
+                            {formatBucketDetailTitle(activeBucket)}
+                          </span>
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 tabular-nums text-slate-600">
+                            <span>
+                              মোট:{" "}
+                              <span className="text-slate-900 font-medium">
+                                {toBn(activeBucket.total)} টি
+                              </span>
+                            </span>
+                            <span className="text-emerald-700">
+                              অনুমোদিত: {toBn(activeBucket.approved)}
+                            </span>
+                            <span className="text-amber-700">
+                              পেন্ডিং: {toBn(activeBucket.pending)}
+                            </span>
+                            <span className="text-rose-700">
+                              বাতিল: {toBn(activeBucket.rejected)}
+                            </span>
+                          </div>
+                        </>
+                      ) : (
+                        <span className="text-slate-500">
+                          {isDenseChart
+                            ? "কোনো দিনের বিস্তারিত সংখ্যা দেখতে বারটির ওপর মাউস রাখুন বা ক্লিক করুন।"
+                            : "যেকোনো বারের ওপর মাউস রাখুন বা ক্লিক করুন বিস্তারিত দেখার জন্য।"}
+                        </span>
+                      )}
                     </div>
                   </div>
                 )}
