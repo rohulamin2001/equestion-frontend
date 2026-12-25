@@ -26,6 +26,7 @@ import {
   Check,
   CheckCircle,
   CheckCircle2,
+  CheckSquare,
   ChevronDown,
   Clock,
   Database,
@@ -137,6 +138,22 @@ export default function QuestionApproval() {
     setShowFilters,
     selectedPreviewQuestion,
     setSelectedPreviewQuestion,
+    selectedQuestionIds,
+    bulkApproveConfirmOpen,
+    setBulkApproveConfirmOpen,
+    bulkRejectConfirmOpen,
+    setBulkRejectConfirmOpen,
+    bulkRejectionReason,
+    setBulkRejectionReason,
+    bulkStatusMutation,
+    handleToggleSelect,
+    handleToggleGroupSelect,
+    visiblePendingIds,
+    allVisiblePendingSelected,
+    handleToggleSelectAllPending,
+    handleClearSelection,
+    handleBulkApproveConfirm,
+    handleBulkRejectConfirm,
     stats,
     questions,
     isLoading,
@@ -410,6 +427,25 @@ export default function QuestionApproval() {
                 </>
               )}
             </Button>
+            {visiblePendingIds.length > 0 && (
+              <Button
+                type="button"
+                variant="outline"
+                onClick={handleToggleSelectAllPending}
+                className={`border-black/[0.08] rounded-xl h-8 sm:h-11 px-2.5 sm:px-3.5 text-[11px] sm:text-sm flex items-center gap-1 sm:gap-1.5 font-normal shrink-0 whitespace-nowrap cursor-pointer ${
+                  allVisiblePendingSelected
+                    ? "bg-purple-50 border-[#900EB0]/40 text-[#720A7B]"
+                    : "bg-white/[0.45] text-slate-700 hover:bg-purple-50/60"
+                }`}
+              >
+                <CheckSquare className="size-3 sm:size-4 shrink-0" />
+                <span>
+                  {allVisiblePendingSelected
+                    ? "নির্বাচন বাতিল"
+                    : `সব অপেক্ষমান বাছুন (${visiblePendingIds.length.toLocaleString("bn-BD")})`}
+                </span>
+              </Button>
+            )}
             {hasActiveFilters && (
               <Button
                 variant="ghost"
@@ -764,15 +800,41 @@ export default function QuestionApproval() {
                 showAnswers ||
                 item.questions.some((q) => !!expandedAnswerIds[q._id]);
 
+              const groupIds = item.questions.map((gq) => gq._id);
+              const isGroupSelected =
+                groupIds.length > 0 &&
+                groupIds.every((id) => selectedQuestionIds.includes(id));
+
               return (
                 <motion.div
                   key={item.passageGroupId}
                   variants={cardVariants}
-                  className="bg-white/[0.60] hover:bg-white/[0.75] p-3.5 sm:p-6 rounded-2xl border-2 border-[#900EB0]/25 backdrop-blur-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col space-y-3 sm:space-y-4 relative overflow-hidden"
+                  className={`bg-white/[0.60] hover:bg-white/[0.75] p-3.5 sm:p-6 rounded-2xl border-2 backdrop-blur-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col space-y-3 sm:space-y-4 relative overflow-hidden ${
+                    isGroupSelected
+                      ? "border-[#900EB0]/60 ring-1 ring-[#900EB0]/20"
+                      : "border-[#900EB0]/25"
+                  }`}
                 >
                   {/* Header Row */}
                   <div className="flex flex-wrap justify-between items-center gap-1.5 sm:gap-2 border-b border-black/[0.06] pb-2.5 sm:pb-3">
                     <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-[10px] sm:text-[11px] font-sans font-normal text-slate-500">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleToggleGroupSelect(groupIds);
+                        }}
+                        aria-label="প্রশ্নগুচ্ছ নির্বাচন করুন"
+                        className={`size-5 sm:size-6 rounded-lg border flex items-center justify-center shrink-0 cursor-pointer ${
+                          isGroupSelected
+                            ? "bg-[#900EB0] border-[#900EB0] text-white"
+                            : "bg-white border-slate-300 hover:border-[#900EB0]/60"
+                        }`}
+                      >
+                        {isGroupSelected && (
+                          <Check className="size-3.5 stroke-[3]" />
+                        )}
+                      </button>
                       <span className="bg-purple-50 text-[#720A7B] border border-purple-200/80 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg flex items-center gap-1 sm:gap-1.5 font-sans text-[11px] sm:text-xs font-normal">
                         <BookOpen className="size-3 sm:size-3.5" />
                         উদ্দীপকভিত্তিক প্রশ্নগুচ্ছ ({item.questions.length}টি
@@ -1076,16 +1138,38 @@ export default function QuestionApproval() {
               (c) => c.value === q.category,
             );
             const isAnswerVisible = showAnswers || !!expandedAnswerIds[q._id];
+            const isCardSelected = selectedQuestionIds.includes(q._id);
             return (
               <motion.div
                 key={q._id}
                 variants={cardVariants}
-                className="group bg-white/[0.45] hover:bg-white/[0.75] rounded-2xl border border-black/[0.04] hover:border-black/[0.08] p-3.5 sm:p-5 shadow-sm hover:shadow-md transition-all duration-200 backdrop-blur-md flex flex-col gap-3 sm:gap-4 overflow-hidden"
+                className={`group bg-white/[0.45] hover:bg-white/[0.75] rounded-2xl border p-3.5 sm:p-5 shadow-sm hover:shadow-md transition-all duration-200 backdrop-blur-md flex flex-col gap-3 sm:gap-4 overflow-hidden ${
+                  isCardSelected
+                    ? "border-[#900EB0]/55 ring-1 ring-[#900EB0]/15 bg-purple-50/20"
+                    : "border-black/[0.04] hover:border-black/[0.08]"
+                }`}
               >
                 {/* Badge Header Row */}
                 <div className="flex items-center justify-between gap-1 sm:gap-2 flex-nowrap w-full">
                   {/* Left Badges Group */}
                   <div className="flex items-center gap-1 sm:gap-1.5 text-[9px] sm:text-[11px] font-sans font-bold text-slate-500 shrink-0">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleToggleSelect(q._id);
+                      }}
+                      aria-label="প্রশ্ন নির্বাচন করুন"
+                      className={`size-5 sm:size-6 rounded-lg border flex items-center justify-center shrink-0 cursor-pointer ${
+                        isCardSelected
+                          ? "bg-[#900EB0] border-[#900EB0] text-white"
+                          : "bg-white border-slate-300 hover:border-[#900EB0]/60"
+                      }`}
+                    >
+                      {isCardSelected && (
+                        <Check className="size-3.5 stroke-[3]" />
+                      )}
+                    </button>
                     {new Date() - new Date(q.createdAt) <
                       24 * 60 * 60 * 1000 && (
                       <span className="bg-rose-100 text-rose-650 border border-rose-200 px-1 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap">
@@ -2872,6 +2956,188 @@ export default function QuestionApproval() {
               className="bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold cursor-pointer text-xs h-9 px-4"
             >
               বন্ধ করুন
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Floating Bulk Action Bar */}
+      <AnimatePresence>
+        {selectedQuestionIds.length > 0 && (
+          <motion.div
+            initial={{ y: 80, opacity: 0, scale: 0.95 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 80, opacity: 0, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 350, damping: 28 }}
+            className="fixed bottom-3 sm:bottom-6 left-0 right-0 mx-auto z-50 bg-white border border-purple-200 shadow-xl rounded-2xl p-2.5 sm:px-5 sm:py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4 w-[calc(100%-1.5rem)] max-w-2xl font-bengali"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="size-8 rounded-xl bg-purple-50 text-primary border border-purple-200/70 flex items-center justify-center shrink-0">
+                <CheckSquare className="size-4" />
+              </span>
+              <div className="min-w-0">
+                <span className="text-xs sm:text-sm font-normal text-slate-800 block truncate">
+                  {selectedQuestionIds.length.toLocaleString("bn-BD")} টি প্রশ্ন
+                  নির্বাচিত
+                </span>
+                <span className="text-[11px] text-slate-500 font-normal hidden sm:block">
+                  একসাথে অনুমোদন বা বাতিল করুন
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={handleClearSelection}
+                className="h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-xl border-slate-200 text-slate-600 text-xs font-normal cursor-pointer"
+              >
+                বাতিল
+              </Button>
+              <Button
+                type="button"
+                onClick={() => {
+                  setBulkRejectionReason("");
+                  setBulkRejectConfirmOpen(true);
+                }}
+                className="h-8 sm:h-9 px-3 sm:px-4 rounded-xl bg-rose-600 text-white text-xs font-normal flex items-center gap-1 cursor-pointer"
+              >
+                <XCircle className="size-3.5" />
+                <span>
+                  বাতিল করুন ({selectedQuestionIds.length.toLocaleString("bn-BD")})
+                </span>
+              </Button>
+              <Button
+                type="button"
+                onClick={() => setBulkApproveConfirmOpen(true)}
+                className="h-8 sm:h-9 px-3 sm:px-4 rounded-xl bg-emerald-600 text-white text-xs font-normal flex items-center gap-1 cursor-pointer"
+              >
+                <CheckCircle2 className="size-3.5" />
+                <span>
+                  অনুমোদন ({selectedQuestionIds.length.toLocaleString("bn-BD")})
+                </span>
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Bulk Approve Confirmation Modal */}
+      <Dialog
+        open={bulkApproveConfirmOpen}
+        onOpenChange={(open) => !open && setBulkApproveConfirmOpen(false)}
+      >
+        <DialogContent
+          showCloseButton={false}
+          className="max-w-md p-0 rounded-2xl overflow-hidden bg-white border border-slate-200 font-bengali"
+        >
+          <div className="px-6 py-4 border-b border-slate-200 bg-white">
+            <DialogTitle className="text-base sm:text-lg font-medium text-slate-900">
+              একসাথে প্রশ্ন অনুমোদন নিশ্চিত করুন
+            </DialogTitle>
+            <DialogDescription className="text-xs sm:text-sm font-normal text-slate-600 mt-1 leading-relaxed">
+              আপনি মোট{" "}
+              <span className="font-medium text-emerald-700">
+                {selectedQuestionIds.length.toLocaleString("bn-BD")}টি
+              </span>{" "}
+              প্রশ্ন একসাথে অনুমোদন করতে যাচ্ছেন। আপনি কি নিশ্চিত?
+            </DialogDescription>
+          </div>
+          <DialogFooter className="mt-0 px-6 py-3.5 border-t border-slate-200 bg-white flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-0 gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={bulkStatusMutation.isPending}
+              onClick={() => setBulkApproveConfirmOpen(false)}
+              className="h-10 px-4 rounded-xl border-slate-200 text-slate-600 text-sm font-normal cursor-pointer"
+            >
+              ফিরে যান
+            </Button>
+            <Button
+              type="button"
+              disabled={bulkStatusMutation.isPending}
+              onClick={handleBulkApproveConfirm}
+              className="h-10 px-5 rounded-xl bg-emerald-600 text-white text-sm font-normal flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              {bulkStatusMutation.isPending ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  অনুমোদন হচ্ছে...
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="size-4" />
+                  হ্যাঁ, অনুমোদন করুন
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Bulk Reject Confirmation Modal */}
+      <Dialog
+        open={bulkRejectConfirmOpen}
+        onOpenChange={(open) => !open && setBulkRejectConfirmOpen(false)}
+      >
+        <DialogContent
+          showCloseButton={false}
+          className="max-w-md p-0 rounded-2xl overflow-hidden bg-white border border-slate-200 font-bengali"
+        >
+          <div className="px-6 py-4 border-b border-slate-200 bg-white">
+            <DialogTitle className="text-base sm:text-lg font-medium text-slate-900">
+              একসাথে প্রশ্ন বাতিল নিশ্চিত করুন
+            </DialogTitle>
+            <DialogDescription className="text-xs sm:text-sm font-normal text-slate-600 mt-1 leading-relaxed">
+              আপনি মোট{" "}
+              <span className="font-medium text-rose-700">
+                {selectedQuestionIds.length.toLocaleString("bn-BD")}টি
+              </span>{" "}
+              প্রশ্ন একসাথে বাতিল করতে যাচ্ছেন। চাইলে নিচে বাতিলের কারণ উল্লেখ
+              করতে পারেন।
+            </DialogDescription>
+          </div>
+          <div className="p-5 sm:p-6">
+            <label className="text-xs sm:text-sm font-normal text-slate-600 block mb-1.5">
+              বাতিলের কারণ (ঐচ্ছিক, সর্বোচ্চ ৫০০ অক্ষর)
+            </label>
+            <textarea
+              rows={3}
+              maxLength={500}
+              value={bulkRejectionReason}
+              onChange={(e) => setBulkRejectionReason(e.target.value)}
+              placeholder="যেমন: অসম্পূর্ণ তথ্য / বানান ত্রুটি / ভুল উত্তর..."
+              className="w-full p-3 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-normal text-slate-800 focus:border-primary focus:ring-2 focus:ring-purple-100 focus:outline-none"
+            />
+          </div>
+          <DialogFooter className="mt-0 px-6 py-3.5 border-t border-slate-200 bg-white flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-0 gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={bulkStatusMutation.isPending}
+              onClick={() => setBulkRejectConfirmOpen(false)}
+              className="h-10 px-4 rounded-xl border-slate-200 text-slate-600 text-sm font-normal cursor-pointer"
+            >
+              ফিরে যান
+            </Button>
+            <Button
+              type="button"
+              disabled={bulkStatusMutation.isPending}
+              onClick={handleBulkRejectConfirm}
+              className="h-10 px-5 rounded-xl bg-rose-600 text-white text-sm font-normal flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              {bulkStatusMutation.isPending ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  বাতিল হচ্ছে...
+                </>
+              ) : (
+                <>
+                  <XCircle className="size-4" />
+                  হ্যাঁ, বাতিল করুন
+                </>
+              )}
             </Button>
           </DialogFooter>
         </DialogContent>

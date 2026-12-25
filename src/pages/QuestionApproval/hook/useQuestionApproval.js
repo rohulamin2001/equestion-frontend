@@ -94,6 +94,10 @@ export function useQuestionApproval() {
     creatorIdParam || startDateParam || endDateParam ? "" : "||",
   );
   const [selectedPreviewQuestion, setSelectedPreviewQuestion] = useState(null);
+  const [selectedQuestionIds, setSelectedQuestionIds] = useState([]);
+  const [bulkApproveConfirmOpen, setBulkApproveConfirmOpen] = useState(false);
+  const [bulkRejectConfirmOpen, setBulkRejectConfirmOpen] = useState(false);
+  const [bulkRejectionReason, setBulkRejectionReason] = useState("");
 
   if (urlSyncKey !== prevUrlSyncKey) {
     const prevWasEmpty = !prevUrlSyncKey || prevUrlSyncKey === "||";
@@ -346,6 +350,100 @@ export function useQuestionApproval() {
     updateStatusMutation.mutate({ id, status: newStatus, rejectionReason });
   };
 
+  // Bulk selection & status mutation helpers
+  const bulkStatusMutation = useMutation({
+    mutationFn: async ({ questionIds, status, rejectionReason }) => {
+      const response = await apiClient.patch("/questions/bulk-status", {
+        questionIds,
+        status,
+        ...(rejectionReason ? { rejectionReason } : {}),
+      });
+      return response.data;
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["questionStats"] });
+      queryClient.invalidateQueries({ queryKey: ["approvalQuestionsList"] });
+      queryClient.invalidateQueries({ queryKey: ["questionHierarchyStats"] });
+      refetchStats();
+      refetchQuestions();
+      hierarchy.refetch();
+      toast.success(data?.message || "প্রশ্নগুলোর স্ট্যাটাস আপডেট হয়েছে!");
+      setSelectedQuestionIds([]);
+      setBulkApproveConfirmOpen(false);
+      setBulkRejectConfirmOpen(false);
+      setBulkRejectionReason("");
+    },
+    onError: (err) => {
+      toast.error(
+        err.response?.data?.error ||
+          err.message ||
+          "বাল্ক স্ট্যাটাস আপডেট করতে ব্যর্থ হয়েছে",
+      );
+    },
+  });
+
+  const handleToggleSelect = (id) => {
+    setSelectedQuestionIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  };
+
+  const handleToggleGroupSelect = (ids) => {
+    if (!Array.isArray(ids) || ids.length === 0) return;
+    setSelectedQuestionIds((prev) => {
+      const allSelected = ids.every((id) => prev.includes(id));
+      if (allSelected) {
+        const removeSet = new Set(ids);
+        return prev.filter((id) => !removeSet.has(id));
+      }
+      return Array.from(new Set([...prev, ...ids]));
+    });
+  };
+
+  const visiblePendingIds = questions
+    .filter((q) => q.status === "Pending")
+    .map((q) => q._id);
+  const allVisiblePendingSelected =
+    visiblePendingIds.length > 0 &&
+    visiblePendingIds.every((id) => selectedQuestionIds.includes(id));
+
+  const handleToggleSelectAllPending = () => {
+    if (visiblePendingIds.length === 0) return;
+    setSelectedQuestionIds((prev) => {
+      if (allVisiblePendingSelected) {
+        const removeSet = new Set(visiblePendingIds);
+        return prev.filter((id) => !removeSet.has(id));
+      }
+      return Array.from(new Set([...prev, ...visiblePendingIds]));
+    });
+  };
+
+  const handleClearSelection = () => {
+    setSelectedQuestionIds([]);
+  };
+
+  const handleBulkApproveConfirm = () => {
+    if (selectedQuestionIds.length === 0) return;
+    bulkStatusMutation.mutate({
+      questionIds: selectedQuestionIds,
+      status: "Approved",
+    });
+  };
+
+  const handleBulkRejectConfirm = () => {
+    if (selectedQuestionIds.length === 0) return;
+    bulkStatusMutation.mutate({
+      questionIds: selectedQuestionIds,
+      status: "Rejected",
+      rejectionReason: bulkRejectionReason.trim(),
+    });
+  };
+
+  const handleSetFilterStatus = (nextStatus) => {
+    setFilterStatus(nextStatus);
+    setSelectedQuestionIds([]);
+  };
+
   // Intersection Observer for Infinite Scroll
   const observerRef = useRef(null);
   useEffect(() => {
@@ -377,6 +475,7 @@ export function useQuestionApproval() {
     qm.setFilterCreatorId("");
     qm.setFilterStartDate("");
     qm.setFilterEndDate("");
+    setSelectedQuestionIds([]);
     if (
       searchParams.has("creatorId") ||
       searchParams.has("startDate") ||
@@ -472,7 +571,7 @@ export function useQuestionApproval() {
 
   return {
     filterStatus,
-    setFilterStatus,
+    setFilterStatus: handleSetFilterStatus,
     pageSize,
     setPageSize,
     qm,
@@ -480,6 +579,22 @@ export function useQuestionApproval() {
     setShowFilters,
     selectedPreviewQuestion,
     setSelectedPreviewQuestion,
+    selectedQuestionIds,
+    bulkApproveConfirmOpen,
+    setBulkApproveConfirmOpen,
+    bulkRejectConfirmOpen,
+    setBulkRejectConfirmOpen,
+    bulkRejectionReason,
+    setBulkRejectionReason,
+    bulkStatusMutation,
+    handleToggleSelect,
+    handleToggleGroupSelect,
+    visiblePendingIds,
+    allVisiblePendingSelected,
+    handleToggleSelectAllPending,
+    handleClearSelection,
+    handleBulkApproveConfirm,
+    handleBulkRejectConfirm,
     stats,
     questions,
     isLoading,
