@@ -33,6 +33,11 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
     () => (Array.isArray(rawMonths6) ? rawMonths6 : []),
     [rawMonths6],
   );
+  const [rangeDays, setRangeDays] = useState(7);
+  const [metricMode, setMetricMode] = useState("all"); // 'all' | 'pending'
+  const [creatorView, setCreatorView] = useState("day"); // 'day' | 'matrix'
+  const [selectedKey, setSelectedKey] = useState(null);
+
   const isSixMonths = rangeDays === 180;
   const today = data?.today || {
     total: 0,
@@ -41,11 +46,6 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
     rejected: 0,
     activeCreators: 0,
   };
-
-  const [rangeDays, setRangeDays] = useState(7);
-  const [metricMode, setMetricMode] = useState("all"); // 'all' | 'pending'
-  const [creatorView, setCreatorView] = useState("day"); // 'day' | 'matrix'
-  const [selectedKey, setSelectedKey] = useState(null);
 
   const visibleDays = useMemo(() => {
     if (isSixMonths) return months6;
