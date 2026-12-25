@@ -1,4 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { CLASSES_MAP, MADRASAH_CLASSES_MAP } from "@/constants/classes";
 import {
   AlertTriangle,
   Award,
@@ -144,6 +145,47 @@ export default function SubscriberDetailDrawer({
         : `বিষয় (${sub.subjectIds?.length || 0}টি)`;
     }
     return "সাবস্ক্রিপশন";
+  };
+
+  const extraClassLabels = {
+    "Class 9": "৯ম শ্রেণী",
+    "Class 10": "১০ম শ্রেণী",
+    "Class 11": "একাদশ শ্রেণী",
+    "Class 12": "দ্বাদশ শ্রেণী",
+    "Class 11-12": "একাদশ/দ্বাদশ শ্রেণী",
+  };
+
+  const formatClassLabel = (rawClass, version) => {
+    const val = String(rawClass || "").trim();
+    if (!val) return "";
+    const mapList =
+      version === "Madrasah" ? MADRASAH_CLASSES_MAP : CLASSES_MAP;
+    const matched = mapList.find((c) => c.value === val);
+    if (matched) return matched.label;
+    return extraClassLabels[val] || val;
+  };
+
+  const getSubActiveClasses = (sub) => {
+    const collected = [];
+    if (Array.isArray(sub.classNames) && sub.classNames.length > 0) {
+      collected.push(...sub.classNames);
+    } else if (sub.purchaseType === "Package") {
+      const pkgIds = [
+        ...(sub.packageId ? [sub.packageId] : []),
+        ...(Array.isArray(sub.packageIds) ? sub.packageIds : []),
+      ];
+      for (const pid of pkgIds) {
+        const pkgClasses = packageMap[pid]?.classes;
+        if (Array.isArray(pkgClasses) && pkgClasses.length > 0) {
+          collected.push(...pkgClasses);
+        }
+      }
+    }
+    return Array.from(
+      new Set(
+        collected.map((c) => String(c || "").trim()).filter(Boolean),
+      ),
+    );
   };
 
   const handleNoteSubmit = async (e) => {
@@ -525,6 +567,7 @@ export default function SubscriberDetailDrawer({
                           {subscriber.subscriptions.map((sub) => {
                             const isExpired =
                               new Date(sub.endDate).getTime() <= nowTs;
+                            const activeClasses = getSubActiveClasses(sub);
                             return (
                               <div
                                 key={sub._id}
@@ -561,6 +604,27 @@ export default function SubscriberDetailDrawer({
                                       </span>
                                     )}
                                   </div>
+                                  {activeClasses.length > 0 && (
+                                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                      <span className="text-xs font-normal text-slate-500">
+                                        সক্রিয় ক্লাস:
+                                      </span>
+                                      {activeClasses.map((cls) => (
+                                        <span
+                                          key={cls}
+                                          className="px-2 py-0.5 rounded-md bg-purple-50 text-primary border border-purple-200/70 text-xs font-normal"
+                                        >
+                                          {formatClassLabel(cls, sub.version)}
+                                        </span>
+                                      ))}
+                                    </div>
+                                  )}
+                                  {activeClasses.length === 0 &&
+                                    sub.purchaseType === "Package" && (
+                                      <p className="text-xs font-normal text-slate-400">
+                                        সক্রিয় ক্লাস: প্যাকেজ অনুযায়ী নির্ধারিত হয়নি
+                                      </p>
+                                    )}
                                   <p className="text-xs sm:text-sm text-slate-500 font-normal">
                                     শুরু: {formatBengaliDate(sub.startDate)} •
                                     মেয়াদ শেষ:{" "}

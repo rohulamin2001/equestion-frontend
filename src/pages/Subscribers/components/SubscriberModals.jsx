@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   Ban,
   CalendarPlus,
@@ -124,33 +125,35 @@ export function AssignSubscriptionModal({
                 <label className="font-normal text-slate-600 block">
                   সাবস্ক্রিপশন ধরন
                 </label>
-                <select
+                <NativeSelect
+                  aria-label="সাবস্ক্রিপশন ধরন"
                   value={purchaseType}
                   onChange={(e) => setPurchaseType(e.target.value)}
-                  className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm font-normal"
+                  className="text-sm font-normal"
                 >
                   <option value="Package">প্যাকেজ (Package)</option>
                   <option value="Class">নির্দিষ্ট শ্রেণি (Class)</option>
                   <option value="Subject">নির্দিষ্ট বিষয় (Subject)</option>
-                </select>
+                </NativeSelect>
               </div>
               <div className="space-y-1.5">
                 <label className="font-normal text-slate-600 block">ভার্সন</label>
-                <select
+                <NativeSelect
+                  aria-label="ভার্সন"
                   value={version}
                   onChange={(e) => {
                     setVersion(e.target.value);
                     setPackageId("");
                     setClassNames([]);
                   }}
-                  className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm font-normal"
+                  className="text-sm font-normal"
                 >
                   {Object.entries(VERSION_LABELS).map(([id, label]) => (
                     <option key={id} value={id}>
                       {label}
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </div>
             </div>
 
@@ -159,11 +162,12 @@ export function AssignSubscriptionModal({
                 <label className="font-normal text-slate-600 block">
                   প্যাকেজ নির্বাচন করুন
                 </label>
-                <select
+                <NativeSelect
+                  aria-label="প্যাকেজ নির্বাচন করুন"
                   required
                   value={packageId}
                   onChange={(e) => setPackageId(e.target.value)}
-                  className="w-full h-10 px-3 rounded-xl border border-slate-200 bg-white text-sm font-normal"
+                  className="text-sm font-normal"
                 >
                   <option value="">-- একটি প্যাকেজ বেছে নিন --</option>
                   {filteredPackages.map((pkg) => (
@@ -171,7 +175,7 @@ export function AssignSubscriptionModal({
                       {pkg.title} ({formatCurrencyBDT(pkg.basePrice)})
                     </option>
                   ))}
-                </select>
+                </NativeSelect>
               </div>
             )}
 
