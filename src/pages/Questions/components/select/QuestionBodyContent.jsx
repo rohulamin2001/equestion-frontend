@@ -142,16 +142,13 @@ export default function QuestionBodyContent({
       >
         <div className="flex gap-2">
           {serialLabel && (
-            <span className="font-bold shrink-0 text-[15px] text-slate-700">
+            <span className="font-bold shrink-0 text-[15px] leading-relaxed text-slate-700">
               {serialLabel}
             </span>
           )}
           <div className="flex-1 min-w-0 space-y-3">
             {cq.stem && (
-              <div className="p-3.5 bg-slate-50/80 border border-slate-200/70 rounded-xl text-[15px] leading-relaxed text-slate-700">
-                <strong className="block text-sm font-semibold text-slate-800 mb-1">
-                  উদ্দীপক:
-                </strong>
+              <div className="text-[15px] leading-relaxed text-slate-700">
                 <RichTextRender content={cq.stem} />
               </div>
             )}
@@ -164,16 +161,16 @@ export default function QuestionBodyContent({
                     <div key={sub.key} className="space-y-1.5">
                       <div className="flex justify-between items-start gap-3">
                         <div className="flex items-start gap-2 flex-1 min-w-0">
-                          <span className="w-6 shrink-0 font-semibold text-slate-600">
+                          <span className="w-5 sm:w-6 shrink-0 text-sm sm:text-[15px] font-normal text-slate-700 leading-relaxed">
                             {sub.label}.
                           </span>
                           <RichTextRender
                             content={sub.text}
                             inline
-                            className="flex-1 inline-block text-sm sm:text-[15px]"
+                            className="flex-1 min-w-0 inline-block text-sm sm:text-[15px] font-normal text-slate-700 leading-relaxed"
                           />
                         </div>
-                        <span className="text-slate-500 text-[14px] font-bold shrink-0">
+                        <span className="text-sm sm:text-[15px] font-normal text-slate-700 leading-relaxed shrink-0">
                           {toBnNumber(sub.marks || sub.defaultMarks)}
                         </span>
                       </div>

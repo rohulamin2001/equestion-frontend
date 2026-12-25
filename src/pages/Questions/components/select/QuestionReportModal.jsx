@@ -18,7 +18,13 @@ import { useMyRewardsSummary } from "@/pages/Rewards/hook/useMyRewards";
 import { getCreativeSubQuestions } from "@/utils/creativeQuestionUtils";
 import { getStructuredGeneralData } from "@/utils/generalQuestionUtils";
 import { useMutation } from "@tanstack/react-query";
-import { AlertCircle, Award, Loader2, MessageSquare, Send } from "lucide-react";
+import {
+  AlertTriangle,
+  Award,
+  Loader2,
+  MessageSquare,
+  Send,
+} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -52,13 +58,13 @@ function MarkToggleButton({ partKey, markedSet, onToggle, label }) {
       title={isMarked ? `${label} মার্ক সরান` : `${label} ভুল হিসেবে মার্ক করুন`}
       aria-label={`${label} ভুল হিসেবে মার্ক করুন`}
       aria-pressed={isMarked}
-      className={`size-6 rounded-full flex items-center justify-center shrink-0 cursor-pointer border ${
+      className={`size-7 rounded-lg flex items-center justify-center shrink-0 cursor-pointer border transition-colors ${
         isMarked
-          ? "bg-rose-600 text-white border-rose-600"
-          : "bg-slate-900 text-white border-slate-900"
+          ? "bg-rose-600 text-white border-rose-600 hover:bg-rose-700"
+          : "bg-slate-50 text-slate-500 border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-300"
       }`}
     >
-      <AlertCircle className="size-3.5" />
+      <AlertTriangle className="size-3.5" strokeWidth={2} />
     </button>
   );
 }
@@ -180,7 +186,7 @@ export default function QuestionReportModal({
           )}
 
           <div
-            className={`rounded-xl border p-3 flex items-start justify-between gap-2.5 ${
+            className={`rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2.5 ${
               markedSet.has("question")
                 ? "border-rose-300 bg-rose-50/50"
                 : "border-slate-200 bg-white"
@@ -327,18 +333,20 @@ export default function QuestionReportModal({
             return (
               <div
                 key={sub.key}
-                className={`rounded-xl border p-3 flex items-start justify-between gap-2.5 ${
+                className={`rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2.5 ${
                   isMarked
                     ? "border-rose-300 bg-rose-50/50"
                     : "border-slate-200 bg-white"
                 }`}
               >
-                <div className="flex items-start gap-2 flex-1 min-w-0">
-                  <span className="shrink-0 text-slate-600">{sub.label}.</span>
+                <div className="flex items-start gap-2 flex-1 min-w-0 leading-relaxed">
+                  <span className="shrink-0 text-slate-600 leading-relaxed">
+                    {sub.label}.
+                  </span>
                   <RichTextRender
                     content={sub.text}
                     inline
-                    className="flex-1 inline-block"
+                    className="flex-1 min-w-0 inline-block leading-relaxed"
                   />
                 </div>
                 <MarkToggleButton
@@ -381,7 +389,7 @@ export default function QuestionReportModal({
         )}
 
         <div
-          className={`rounded-xl border p-3 flex items-start justify-between gap-2.5 ${
+          className={`rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2.5 ${
             markedSet.has("question")
               ? "border-rose-300 bg-rose-50/50"
               : "border-slate-200 bg-white"
@@ -410,20 +418,20 @@ export default function QuestionReportModal({
             return (
               <div
                 key={key}
-                className={`rounded-xl border p-3 flex items-start justify-between gap-2.5 ${
+                className={`rounded-xl border px-3 py-2.5 flex items-center justify-between gap-2.5 ${
                   markedSet.has(key)
                     ? "border-rose-300 bg-rose-50/50"
                     : "border-slate-200 bg-white"
                 }`}
               >
-                <div className="flex items-start gap-2 flex-1 min-w-0">
-                  <span className="shrink-0 text-slate-600">
+                <div className="flex items-start gap-2 flex-1 min-w-0 leading-relaxed">
+                  <span className="shrink-0 text-slate-600 leading-relaxed">
                     {sq.identifier}
                   </span>
                   <RichTextRender
                     content={sq.text}
                     inline
-                    className="flex-1 inline-block"
+                    className="flex-1 min-w-0 inline-block leading-relaxed"
                   />
                 </div>
                 <MarkToggleButton
@@ -487,8 +495,8 @@ export default function QuestionReportModal({
               )}
               <p className="text-xs text-slate-500 inline-flex items-center justify-center gap-1.5 flex-wrap">
                 <span>ভুল প্রশ্ন/অপশনের পাশে থাকা এই</span>
-                <span className="inline-flex size-5 rounded-full bg-slate-900 text-white items-center justify-center">
-                  <AlertCircle className="size-3" />
+                <span className="inline-flex size-5 rounded-md border border-slate-200 bg-white text-slate-600 items-center justify-center align-middle">
+                  <AlertTriangle className="size-3" strokeWidth={2} />
                 </span>
                 <span>আইকনে ক্লিক করে মার্ক করুন</span>
               </p>
