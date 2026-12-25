@@ -1,3 +1,4 @@
+import SubscriberRewardBanner from "@/pages/Rewards/components/SubscriberRewardBanner";
 import {
   GraduationCap,
   KeyRound,
@@ -35,19 +36,22 @@ export default function Profile() {
   return (
     <div className="space-y-6 w-full max-w-6xl mx-auto pb-10">
       {/* Page Header */}
-      <div className="flex items-center gap-3.5 bg-glass-elevated backdrop-blur-xl p-4 sm:p-5 rounded-2xl border border-slate-200/50 shadow-soft">
-        <div className="p-2.5 sm:p-3 bg-gradient-to-br from-[var(--purple-700)] to-[var(--purple-600)] text-white rounded-xl shadow-md shadow-purple-600/20 shrink-0">
-          <UserCog className="size-5 sm:size-6" />
+      <div className="flex flex-wrap items-center justify-between gap-3.5 bg-glass-elevated backdrop-blur-xl p-4 sm:p-5 rounded-2xl border border-slate-200/50 shadow-soft">
+        <div className="flex items-center gap-3.5">
+          <div className="p-2.5 sm:p-3 bg-gradient-to-br from-[var(--purple-700)] to-[var(--purple-600)] text-white rounded-xl shadow-md shadow-purple-600/20 shrink-0">
+            <UserCog className="size-5 sm:size-6" />
+          </div>
+          <div>
+            <h1 className="text-base sm:text-2xl font-semibold text-slate-900 tracking-tight font-sans">
+              প্রোফাইল সেটিংস
+            </h1>
+            <p className="text-[11px] sm:text-sm text-slate-500 font-bengali mt-0.5 font-normal">
+              আপনার ব্যক্তিগত ও প্রাতিষ্ঠানিক তথ্য এবং অ্যাকাউন্ট নিরাপত্তা
+              পরিচালনা করুন
+            </p>
+          </div>
         </div>
-        <div>
-          <h1 className="text-base sm:text-2xl font-semibold text-slate-900 tracking-tight font-sans">
-            প্রোফাইল সেটিংস
-          </h1>
-          <p className="text-[11px] sm:text-sm text-slate-500 font-bengali mt-0.5 font-normal">
-            আপনার ব্যক্তিগত ও প্রাতিষ্ঠানিক তথ্য এবং অ্যাকাউন্ট নিরাপত্তা
-            পরিচালনা করুন
-          </p>
-        </div>
+        {isSubscriber && <SubscriberRewardBanner compact />}
       </div>
 
       {/* Tab Selector */}

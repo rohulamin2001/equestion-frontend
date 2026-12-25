@@ -47,6 +47,7 @@ import {
   Presentation,
   Printer,
   Activity,
+  Award,
   ScanLine,
   ShieldAlert,
   Sliders,
@@ -234,6 +235,18 @@ const DATA = {
           url: "/dashboard/admin/payments",
           icon: Activity,
           roles: ["Super Admin"],
+        },
+        {
+          title: "রিওয়ার্ড ব্যবস্থাপনা",
+          url: "/dashboard/admin/rewards",
+          icon: Award,
+          roles: ["Super Admin", "Admin"],
+        },
+        {
+          title: "আমার রিওয়ার্ড",
+          url: "/dashboard/rewards",
+          icon: Award,
+          roles: ["Subscriber"],
         },
         {
           title: "ক্যাম্পেইন",

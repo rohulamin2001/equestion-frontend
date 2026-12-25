@@ -1,6 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   AlertTriangle,
+  Award,
   Ban,
   Building2,
   CalendarPlus,
@@ -411,6 +412,31 @@ export default function SubscriberDetailDrawer({
                                 {formatCurrencyBDT(subscriber.totalSpent || 0)}
                               </span>
                             </p>
+                            <div className="pt-1 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100">
+                              <span className="inline-flex items-center gap-1.5 text-slate-600">
+                                <Award className="size-3.5 text-primary shrink-0" />
+                                রিওয়ার্ড পয়েন্ট:{" "}
+                                <span className="font-medium text-primary tabular-nums">
+                                  {Number(
+                                    subscriber.rewardPointsBalance || 0,
+                                  ).toLocaleString("bn-BD")}
+                                </span>
+                                <span className="text-xs text-slate-400">
+                                  (অর্জিত:{" "}
+                                  {Number(
+                                    subscriber.rewardPointsLifetimeEarned || 0,
+                                  ).toLocaleString("bn-BD")}
+                                  )
+                                </span>
+                              </span>
+                              <Link
+                                to={`/dashboard/admin/rewards?tab=ledger&userId=${subscriber._id}`}
+                                onClick={onClose}
+                                className="text-xs text-primary underline underline-offset-2 font-normal whitespace-nowrap"
+                              >
+                                লেজার / সমন্বয়
+                              </Link>
+                            </div>
                           </div>
                         </div>
 

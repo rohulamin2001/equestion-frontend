@@ -47,6 +47,8 @@ const OMRGeneratorPage = lazyWithRetry(() => import("./pages/OMREvaluation/OMRGe
 const OMRTokenPage = lazyWithRetry(() => import("./pages/OMREvaluation/OMRTokenPage"), "omr-token");
 const PaymentMethods = lazyWithRetry(() => import("./pages/Payment/PaymentMethods"), "payment-methods");
 const PaymentMonitoring = lazyWithRetry(() => import("./pages/PaymentMonitoring/PaymentMonitoring"), "payment-monitoring");
+const AdminRewards = lazyWithRetry(() => import("./pages/Rewards/AdminRewards"), "admin-rewards");
+const MyRewards = lazyWithRetry(() => import("./pages/Rewards/MyRewards"), "my-rewards");
 const PaymentStatus = lazyWithRetry(() => import("./pages/Payment/PaymentStatus"), "payment-status");
 const Pricing = lazyWithRetry(() => import("./pages/Pricing/Pricing"), "pricing");
 const PricingManagement = lazyWithRetry(() => import("./pages/PricingManagement/PricingManagement"), "pricing-management");
@@ -462,6 +464,24 @@ export default function App() {
                 allowedRoles={["Super Admin", "Admin", "Support Team"]}
               >
                 <AdminSupportCenter />
+              </RoleRouteGuard>
+            }
+          />
+
+          <Route
+            path="rewards"
+            element={
+              <RoleRouteGuard allowedRoles={["Subscriber"]}>
+                <MyRewards />
+              </RoleRouteGuard>
+            }
+          />
+
+          <Route
+            path="admin/rewards"
+            element={
+              <RoleRouteGuard allowedRoles={["Super Admin", "Admin"]}>
+                <AdminRewards />
               </RoleRouteGuard>
             }
           />

@@ -1,3 +1,4 @@
+import SubscriberRewardBanner from "@/pages/Rewards/components/SubscriberRewardBanner";
 import { AlertTriangle, RotateCcw } from "lucide-react";
 import { useSubscriberDashboard } from "../../hook/useSubscriberDashboard";
 import DashboardSkeleton from "./DashboardSkeleton";
@@ -52,6 +53,8 @@ export default function SubscriberDashboard() {
       />
 
       <SubscriberQuickActions />
+
+      <SubscriberRewardBanner />
 
       <SubscriberKpiGrid
         kpis={dashboard.kpis}
