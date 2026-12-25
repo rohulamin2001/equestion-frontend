@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
+import { CLASSES_MAP, MADRASAH_CLASSES_MAP } from "@/constants/classes";
 import {
   Ban,
   CalendarPlus,
@@ -51,15 +52,46 @@ export function AssignSubscriptionModal({
   const [note, setNote] = useState("");
 
   const filteredPackages = packages.filter((p) => p.version === version);
-  const availableClasses =
-    academicConfig?.versions?.find((v) => v.id === version)?.classes || [
-      "ষষ্ঠ শ্রেণি",
-      "সপ্তম শ্রেণি",
-      "অষ্টম শ্রেণি",
-      "নবম শ্রেণি",
-      "দশম শ্রেণি",
-      "একাদশ-দ্বাদশ শ্রেণি",
-    ];
+  const selectedPackage =
+    purchaseType === "Package" && packageId
+      ? filteredPackages.find((p) => p.packageId === packageId) || null
+      : null;
+
+  const extraClassLabels = {
+    "Class 9": "৯ম শ্রেণী",
+    "Class 10": "১০ম শ্রেণী",
+    "Class 11": "একাদশ শ্রেণী",
+    "Class 12": "দ্বাদশ শ্রেণী",
+    "Class 11-12": "একাদশ/দ্বাদশ শ্রেণী",
+  };
+
+  const mapList = version === "Madrasah" ? MADRASAH_CLASSES_MAP : CLASSES_MAP;
+  const formatClassLabel = (rawClass) => {
+    const val = String(rawClass || "").trim();
+    if (!val) return "";
+    const matched = mapList.find((c) => c.value === val);
+    return matched?.label || extraClassLabels[val] || val;
+  };
+
+  const configClasses =
+    version === "Madrasah"
+      ? [
+          ...(academicConfig?.madrasahEbtedayeeClasses || []),
+          ...(academicConfig?.madrasahDakhilClasses || []),
+          ...(academicConfig?.madrasahAlimClasses || []),
+        ]
+      : [
+          ...(academicConfig?.schoolPrimaryClasses || []),
+          ...(academicConfig?.schoolSecondaryClasses || []),
+          ...(academicConfig?.collegeClasses || []),
+        ];
+  const availableClasses = Array.from(
+    new Set(
+      (configClasses.length > 0 ? configClasses : mapList.map((c) => c.value))
+        .map((c) => String(c || "").trim())
+        .filter(Boolean),
+    ),
+  );
   const filteredSubjects = allSubjects.filter(
     (s) => classNames.length === 0 || classNames.includes(s.className),
   );
@@ -85,10 +117,7 @@ export function AssignSubscriptionModal({
         purchaseType,
         version,
         packageId: purchaseType === "Package" ? packageId : "",
-        classNames:
-          purchaseType === "Class" || purchaseType === "Package"
-            ? classNames
-            : [],
+        classNames: purchaseType === "Class" ? classNames : [],
         subjectIds: purchaseType === "Subject" ? subjectIds : [],
         durationDays: Number(durationDays) || 365,
         paymentReference,
@@ -101,7 +130,10 @@ export function AssignSubscriptionModal({
   return (
     <Dialog open={open} onOpenChange={(val) => !val && !isPending && onClose()}>
       <DialogContent className="max-w-xl p-0 rounded-2xl overflow-hidden bg-white">
-        <form onSubmit={handleFormSubmit} className="flex flex-col max-h-[85vh]">
+        <form
+          onSubmit={handleFormSubmit}
+          className="flex flex-col max-h-[85vh]"
+        >
           <DialogHeader className="px-6 pt-5 pb-4 border-b border-slate-100 text-left">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-xl bg-primary/10 text-primary">
@@ -128,7 +160,13 @@ export function AssignSubscriptionModal({
                 <NativeSelect
                   aria-label="সাবস্ক্রিপশন ধরন"
                   value={purchaseType}
-                  onChange={(e) => setPurchaseType(e.target.value)}
+                  onChange={(e) => {
+                    const nextType = e.target.value;
+                    setPurchaseType(nextType);
+                    setClassNames([]);
+                    setSubjectIds([]);
+                    if (nextType !== "Package") setPackageId("");
+                  }}
                   className="text-sm font-normal"
                 >
                   <option value="Package">প্যাকেজ (Package)</option>
@@ -137,7 +175,9 @@ export function AssignSubscriptionModal({
                 </NativeSelect>
               </div>
               <div className="space-y-1.5">
-                <label className="font-normal text-slate-600 block">ভার্সন</label>
+                <label className="font-normal text-slate-600 block">
+                  ভার্সন
+                </label>
                 <NativeSelect
                   aria-label="ভার্সন"
                   value={version}
@@ -179,32 +219,60 @@ export function AssignSubscriptionModal({
               </div>
             )}
 
-            <div className="space-y-1.5">
-              <label className="font-normal text-slate-600 block">
-                শ্রেণি নির্বাচন করুন{" "}
-                {purchaseType === "Package" &&
-                  "(ঐচ্ছিক — প্যাকেজের ডিফল্ট ক্লাস নিতে ফাঁকা রাখুন)"}
-              </label>
-              <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto p-2.5 rounded-xl border border-slate-200 bg-slate-50/50">
-                {availableClasses.map((cls) => {
-                  const active = classNames.includes(cls);
-                  return (
-                    <button
-                      key={cls}
-                      type="button"
-                      onClick={() => handleToggleClass(cls)}
-                      className={`px-3 py-1 rounded-lg text-xs font-normal border transition cursor-pointer ${
-                        active
-                          ? "bg-primary text-white border-primary"
-                          : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"
-                      }`}
-                    >
-                      {cls}
-                    </button>
-                  );
-                })}
+            {purchaseType === "Package" ? (
+              <div className="space-y-2 rounded-xl border border-purple-200/70 bg-purple-50/40 p-3">
+                <p className="text-xs font-normal text-slate-600">
+                  {selectedPackage
+                    ? "এই প্যাকেজে যে ক্লাসগুলো স্বয়ংক্রিয়ভাবে সক্রিয় হবে:"
+                    : "একটি প্যাকেজ বেছে নিলে তার অন্তর্ভুক্ত ক্লাসগুলো এখানে দেখাবে।"}
+                </p>
+                {selectedPackage &&
+                  (Array.isArray(selectedPackage.classes) &&
+                  selectedPackage.classes.length > 0 ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {selectedPackage.classes.map((cls) => (
+                        <span
+                          key={cls}
+                          className="px-2.5 py-0.5 rounded-md bg-white text-primary border border-purple-200/80 text-xs font-normal"
+                        >
+                          {formatClassLabel(cls)}
+                        </span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="text-xs font-normal text-slate-400">
+                      এই প্যাকেজে এখনো কোনো ক্লাস নির্ধারিত নেই।
+                    </p>
+                  ))}
               </div>
-            </div>
+            ) : (
+              <div className="space-y-1.5">
+                <label className="font-normal text-slate-600 block">
+                  {purchaseType === "Subject"
+                    ? "শ্রেণি দিয়ে বিষয় ফিল্টার করুন (ঐচ্ছিক)"
+                    : "শ্রেণি নির্বাচন করুন"}
+                </label>
+                <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto p-2.5 rounded-xl border border-slate-200 bg-slate-50/50">
+                  {availableClasses.map((cls) => {
+                    const active = classNames.includes(cls);
+                    return (
+                      <button
+                        key={cls}
+                        type="button"
+                        onClick={() => handleToggleClass(cls)}
+                        className={`px-3 py-1 rounded-lg text-xs font-normal border transition cursor-pointer ${
+                          active
+                            ? "bg-primary text-white border-primary"
+                            : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"
+                        }`}
+                      >
+                        {formatClassLabel(cls)}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {purchaseType === "Subject" && (
               <div className="space-y-1.5">
@@ -933,7 +1001,9 @@ export function OrderInvoiceModal({ open, onClose, order, subscriber }) {
 
           <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm bg-slate-50 rounded-xl p-4 border border-slate-100">
             <div>
-              <p className="text-xs font-normal text-slate-500">গ্রাহকের তথ্য</p>
+              <p className="text-xs font-normal text-slate-500">
+                গ্রাহকের তথ্য
+              </p>
               <p className="font-medium text-slate-800 mt-0.5">
                 {subscriber?.institutionName || subscriber?.fullName}
               </p>
@@ -945,7 +1015,9 @@ export function OrderInvoiceModal({ open, onClose, order, subscriber }) {
               <p className="text-xs font-normal text-slate-500">
                 পেমেন্ট স্ট্যাটাস
               </p>
-              <p className="font-normal text-slate-800 mt-0.5">{order.status}</p>
+              <p className="font-normal text-slate-800 mt-0.5">
+                {order.status}
+              </p>
               <p className="text-slate-500 text-xs">
                 গেটওয়ে: {order.paymentGateway || "অনলাইন পেমেন্ট"}
               </p>
