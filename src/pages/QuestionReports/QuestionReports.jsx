@@ -18,14 +18,17 @@ import {
 import {
   AlertTriangle,
   Award,
+  Check,
   CheckCircle2,
+  Copy,
   Eye,
   Flag,
   Loader2,
   RotateCcw,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { toast } from "sonner";
 import { useQuestionReports } from "./hook/useQuestionReports";
 
 const ISSUE_LABEL_MAP = Object.fromEntries(
@@ -123,12 +126,33 @@ export default function QuestionReports() {
   } = useQuestionReports();
 
   const [expandedQuestionIds, setExpandedQuestionIds] = useState({});
+  const [copiedReportId, setCopiedReportId] = useState(null);
+  const copyTimerRef = useRef(null);
   const [reviewTarget, setReviewTarget] = useState(null);
   const [reviewForm, setReviewForm] = useState({
     status: "Resolved",
     adminNote: "",
     isDuplicate: false,
   });
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const handleCopyQuestionUid = async (reportId, uid) => {
+    if (!uid) return;
+    try {
+      await navigator.clipboard.writeText(uid);
+      setCopiedReportId(reportId);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedReportId(null), 1500);
+      toast.success(`প্রশ্ন আইডি #${uid} কপি করা হয়েছে`);
+    } catch {
+      toast.error("প্রশ্ন আইডি কপি করা যায়নি");
+    }
+  };
 
   const openReviewModal = (report, defaultStatus = "Resolved") => {
     setReviewTarget(report);
@@ -348,9 +372,25 @@ export default function QuestionReports() {
                           : ""}
                       </span>
                       {report.questionUid && (
-                        <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 font-sans">
-                          #{report.questionUid}
-                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopyQuestionUid(
+                              report._id,
+                              report.questionUid,
+                            )
+                          }
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 border border-slate-200 font-sans font-normal cursor-pointer transition select-none"
+                          title="প্রশ্ন আইডি কপি করতে ক্লিক করুন"
+                          aria-label={`প্রশ্ন আইডি ${report.questionUid} কপি করুন`}
+                        >
+                          <span>#{report.questionUid}</span>
+                          {copiedReportId === report._id ? (
+                            <Check className="size-3 text-emerald-600 shrink-0" />
+                          ) : (
+                            <Copy className="size-3 text-slate-500 shrink-0" />
+                          )}
+                        </button>
                       )}
                     </div>
                     <p className="text-xs sm:text-sm font-normal text-slate-600">
