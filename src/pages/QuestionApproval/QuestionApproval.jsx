@@ -1908,14 +1908,14 @@ export default function QuestionApproval() {
                 </div>
 
                 {/* Content Preview Container */}
-                <div className="bg-white border border-black/[0.04] p-6 rounded-2xl shadow-inner space-y-4">
-                  <div className="flex items-center justify-between border-b border-black/[0.03] pb-1.5">
-                    <span className="text-sm sm:text-[15px] font-normal text-slate-700 font-sans">
+                <div className="bg-white border border-black/[0.04] p-3.5 sm:p-6 rounded-2xl shadow-inner space-y-4">
+                  <div className="flex items-center justify-between gap-1.5 sm:gap-2 border-b border-black/[0.03] pb-1.5">
+                    <span className="text-[11px] sm:text-[15px] font-normal text-slate-700 font-sans whitespace-nowrap shrink-0">
                       প্রশ্নের কন্টেন্ট প্রিভিউ
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
                       <div
-                        className={`border px-2.5 py-1 rounded-full text-[11px] font-normal flex items-center gap-1.5 shadow-sm ${
+                        className={`border px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-normal flex items-center gap-1 sm:gap-1.5 shadow-sm whitespace-nowrap ${
                           selectedPreviewQuestion.status === "Approved"
                             ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                             : selectedPreviewQuestion.status === "Pending"
@@ -1924,7 +1924,7 @@ export default function QuestionApproval() {
                         }`}
                       >
                         {selectedPreviewQuestion.status === "Pending" ? (
-                          <Loader2 className="size-3 animate-spin text-orange-600 shrink-0" />
+                          <Loader2 className="size-2.5 sm:size-3 animate-spin text-orange-600 shrink-0" />
                         ) : (
                           <span
                             className={`size-1.5 rounded-full ${
@@ -1943,13 +1943,13 @@ export default function QuestionApproval() {
                         </span>
                       </div>
                       {selectedPreviewQuestion.category === "Creative" && (
-                        <div className="ml-2 border-l pl-3 border-black/[0.05]">
+                        <div className="ml-0.5 sm:ml-2 border-l pl-1.5 sm:pl-3 border-black/[0.05]">
                           <button
                             type="button"
                             onClick={() =>
                               setShowModalAnswers(!showModalAnswers)
                             }
-                            className={`border px-2.5 py-1 rounded-full text-[11px] font-normal flex items-center gap-1.5 shadow-sm transition-colors ${
+                            className={`border px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-normal flex items-center gap-1 sm:gap-1.5 shadow-sm transition-colors whitespace-nowrap ${
                               showModalAnswers
                                 ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
                                 : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
@@ -2357,16 +2357,16 @@ export default function QuestionApproval() {
 
                         <div className="pl-4 space-y-3.5 text-[15px] text-slate-700">
                           <div className="flex flex-col gap-2">
-                            <div className="flex justify-between items-center">
-                              <span className="w-6 text-slate-700">ক.</span>
+                            <div className="flex justify-between items-start gap-2">
+                              <span className="w-5 shrink-0 text-slate-700 leading-relaxed">ক.</span>
                               <RichTextRender
                                 content={
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveA?.text
                                 }
-                                className="flex-1 inline-block text-sm text-slate-800"
+                                className="flex-1 min-w-0 inline-block text-sm text-slate-800 leading-relaxed"
                               />
-                              <span className="text-slate-700 text-[15px] font-normal">
+                              <span className="text-slate-700 text-[15px] font-normal shrink-0 leading-relaxed">
                                 {(
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveA?.marks || 1
@@ -2393,16 +2393,16 @@ export default function QuestionApproval() {
                               )}
                           </div>
                           <div className="flex flex-col gap-2">
-                            <div className="flex justify-between items-center">
-                              <span className="w-6 text-slate-700">খ.</span>
+                            <div className="flex justify-between items-start gap-2">
+                              <span className="w-5 shrink-0 text-slate-700 leading-relaxed">খ.</span>
                               <RichTextRender
                                 content={
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveB?.text
                                 }
-                                className="flex-1 inline-block text-sm text-slate-800"
+                                className="flex-1 min-w-0 inline-block text-sm text-slate-800 leading-relaxed"
                               />
-                              <span className="text-slate-700 text-[15px] font-normal">
+                              <span className="text-slate-700 text-[15px] font-normal shrink-0 leading-relaxed">
                                 {(
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveB?.marks || 2
@@ -2429,16 +2429,16 @@ export default function QuestionApproval() {
                               )}
                           </div>
                           <div className="flex flex-col gap-2">
-                            <div className="flex justify-between items-center">
-                              <span className="w-6 text-slate-700">গ.</span>
+                            <div className="flex justify-between items-start gap-2">
+                              <span className="w-5 shrink-0 text-slate-700 leading-relaxed">গ.</span>
                               <RichTextRender
                                 content={
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveC?.text
                                 }
-                                className="flex-1 inline-block text-sm text-slate-800"
+                                className="flex-1 min-w-0 inline-block text-sm text-slate-800 leading-relaxed"
                               />
-                              <span className="text-slate-700 text-[15px] font-normal">
+                              <span className="text-slate-700 text-[15px] font-normal shrink-0 leading-relaxed">
                                 {(
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveC?.marks || 3
@@ -2469,16 +2469,16 @@ export default function QuestionApproval() {
                             selectedPreviewQuestion.creativeData.subQuestions
                               ?.cognitiveD?.text && (
                               <div className="flex flex-col gap-2">
-                                <div className="flex justify-between items-center">
-                                  <span className="w-6 text-slate-700">ঘ.</span>
+                                <div className="flex justify-between items-start gap-2">
+                                  <span className="w-5 shrink-0 text-slate-700 leading-relaxed">ঘ.</span>
                                   <RichTextRender
                                     content={
                                       selectedPreviewQuestion.creativeData
                                         .subQuestions?.cognitiveD?.text
                                     }
-                                    className="flex-1 inline-block text-sm text-slate-800"
+                                    className="flex-1 min-w-0 inline-block text-sm text-slate-800 leading-relaxed"
                                   />
-                                  <span className="text-slate-700 text-[15px] font-normal">
+                                  <span className="text-slate-700 text-[15px] font-normal shrink-0 leading-relaxed">
                                     {(
                                       selectedPreviewQuestion.creativeData
                                         .subQuestions?.cognitiveD?.marks || 4
