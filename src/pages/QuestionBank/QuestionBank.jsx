@@ -2,7 +2,6 @@ import QuestionListSkeleton from "@/components/skeletons/QuestionListSkeleton";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -23,6 +22,7 @@ import {
   ArrowUpNarrowWide,
   BookOpen,
   Calendar,
+  CalendarDays,
   Check,
   CheckSquare,
   ChevronDown,
@@ -78,6 +78,23 @@ const DIFFICULTY_MAP = {
     label: "কঠিন",
     color: "bg-rose-500/10 text-rose-700 border-rose-500/20",
   },
+};
+
+const formatBengaliDateTime = (dateString) => {
+  if (!dateString) return "";
+  const date = new Date(dateString);
+  const datePart = date.toLocaleDateString("bn-BD", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+  const timePart = date.toLocaleTimeString("bn-BD", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  });
+  return `${datePart} (সময়: ${timePart})`;
 };
 
 const getFormattedTagValue = (val) => {
@@ -164,6 +181,7 @@ export default function QuestionBank() {
 
   const [showAnswers, setShowAnswers] = React.useState(false);
   const [showModalAnswers, setShowModalAnswers] = React.useState(false);
+  const [showModalExplanation, setShowModalExplanation] = React.useState(true);
   const [expandedAnswerIds, setExpandedAnswerIds] = React.useState({});
 
   const toggleIndividualAnswer = (id) => {
@@ -1775,205 +1793,139 @@ export default function QuestionBank() {
 
       <Dialog
         open={!!selectedPreviewQuestion}
-        onOpenChange={(open) => !open && setSelectedPreviewQuestion(null)}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSelectedPreviewQuestion(null);
+            setShowModalAnswers(false);
+            setShowModalExplanation(true);
+          }
+        }}
       >
-        <DialogContent
-          showCloseButton={false}
-          className="w-[calc(100%-1.5rem)] sm:w-full max-w-3xl border border-slate-200/50 bg-glass-elevated backdrop-blur-xl rounded-2xl sm:rounded-3xl shadow-2xl max-h-[85vh] flex flex-col p-0 gap-0 overflow-hidden font-sans"
-        >
+        <DialogContent className="w-[calc(100%-1.5rem)] sm:w-full max-w-3xl border border-slate-200/50 bg-glass-elevated backdrop-blur-xl rounded-2xl sm:rounded-3xl shadow-2xl max-h-[85vh] flex flex-col p-0 gap-0 overflow-hidden font-sans">
           {selectedPreviewQuestion && (
             <div className="flex flex-col h-full min-h-0">
               {/* Modal Header */}
               <div className="px-4 sm:px-6 py-3.5 sm:py-5 border-b border-black/[0.05] flex items-center justify-between bg-slate-50/50 shrink-0">
                 <div>
-                  <DialogTitle className="text-slate-800 font-extrabold text-base sm:text-lg tracking-tight font-sans">
+                  <DialogTitle className="text-slate-800 font-medium text-base sm:text-lg tracking-tight font-sans">
                     প্রশ্নপত্র বিস্তারিত বিবরণ
                   </DialogTitle>
-                  <DialogDescription className="text-slate-400 text-xs mt-0.5">
+                  <DialogDescription className="text-slate-600 text-xs mt-0.5">
                     প্রশ্নের মান এবং সকল মেটাডাটা সুচারুভাবে দেখে নিন
                   </DialogDescription>
                 </div>
-                <DialogClose asChild>
-                  <button className="rounded-lg p-1.5 text-slate-400 hover:bg-black/[0.04] hover:text-slate-700 transition-colors focus:outline-none cursor-pointer flex items-center justify-center">
-                    <X className="size-4" />
-                    <span className="sr-only">Close</span>
-                  </button>
-                </DialogClose>
               </div>
 
               {/* Scrollable Modal Body */}
               <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6 min-h-0">
                 {/* Meta details Grid */}
-                <div className="bg-slate-50/60 border border-black/[0.03] rounded-2xl p-4 space-y-3">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                <div className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 space-y-3">
+                  <span className="text-sm sm:text-[15px] font-normal text-slate-700 block border-b border-slate-200/70 pb-2">
                     মেটাডাটা বিবরণসমূহ
                   </span>
-                  <div className="flex flex-wrap gap-2">
-                    {CLASSES_MAP.find(
+                  {(() => {
+                    const clsItem = CLASSES_MAP.find(
                       (c) => c.value === selectedPreviewQuestion.className,
-                    ) && (
-                      <div className="bg-[#900EB0]/8 text-[#900EB0] border border-[#900EB0]/20/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                        <span className="size-1.5 rounded-full bg-[#900EB0]/80" />
-                        <span>
-                          শ্রেণী:{" "}
-                          {
-                            CLASSES_MAP.find(
-                              (c) =>
-                                c.value === selectedPreviewQuestion.className,
-                            ).label
-                          }
-                        </span>
-                      </div>
-                    )}
-                    {selectedPreviewQuestion.subjectId?.subjectName && (
-                      <div className="bg-violet-50 text-violet-700 border border-violet-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                        <span className="size-1.5 rounded-full bg-violet-500" />
-                        <span>
-                          বিষয়: {selectedPreviewQuestion.subjectId.subjectName}
-                        </span>
-                      </div>
-                    )}
-                    {selectedPreviewQuestion.chapterNumber && (
-                      <div className="bg-amber-50 text-amber-700 border border-amber-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                        <span className="size-1.5 rounded-full bg-amber-500" />
-                        <span>
-                          অধ্যায়:{" "}
-                          {selectedPreviewQuestion.chapterNumber.toLocaleString(
-                            "bn-BD",
-                          )}
-                        </span>
-                      </div>
-                    )}
-                    {CATEGORIES_MAP.find(
+                    );
+                    const catItem = CATEGORIES_MAP.find(
                       (c) => c.value === selectedPreviewQuestion.category,
-                    ) && (
-                      <div className="bg-emerald-50 text-emerald-700 border border-emerald-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                        <span className="size-1.5 rounded-full bg-emerald-500" />
-                        <span>
-                          ধরণ:{" "}
-                          {
-                            CATEGORIES_MAP.find(
-                              (c) =>
-                                c.value === selectedPreviewQuestion.category,
-                            ).label
-                          }
-                        </span>
-                      </div>
-                    )}
-                    {selectedPreviewQuestion.subjectId?.version && (
-                      <div className="bg-cyan-50 text-cyan-700 border border-cyan-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                        <span className="size-1.5 rounded-full bg-cyan-500" />
-                        <span>
-                          ভার্সন:{" "}
-                          {selectedPreviewQuestion.subjectId.version ===
-                          "Bangla"
-                            ? "বাংলা"
-                            : "ইংরেজি"}
-                        </span>
-                      </div>
-                    )}
-                    <div
-                      className={`border px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm ${
-                        selectedPreviewQuestion.difficulty === "Easy"
-                          ? "bg-teal-50 text-teal-700 border-teal-100/50"
-                          : selectedPreviewQuestion.difficulty === "Medium"
-                            ? "bg-amber-50 text-amber-700 border-amber-100/50"
-                            : "bg-rose-50 text-rose-700 border-rose-100/50"
-                      }`}
-                    >
-                      <span
-                        className={`size-1.5 rounded-full ${
-                          selectedPreviewQuestion.difficulty === "Easy"
-                            ? "bg-teal-500"
-                            : selectedPreviewQuestion.difficulty === "Medium"
-                              ? "bg-amber-500"
-                              : "bg-rose-500"
-                        }`}
-                      />
-                      <span>
-                        কঠিনতা:{" "}
-                        {selectedPreviewQuestion.difficulty === "Easy"
-                          ? "সহজ"
-                          : selectedPreviewQuestion.difficulty === "Medium"
-                            ? "মধ্যম"
-                            : "কঠিন"}
-                      </span>
-                    </div>
-
-                    {(() => {
-                      const formattedYear = getFormattedTagValue(
-                        selectedPreviewQuestion.year,
-                      );
-                      return formattedYear ? (
-                        <div className="bg-amber-50 text-amber-700 border border-amber-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                          <span className="size-1.5 rounded-full bg-amber-500" />
-                          <span>সাল: {formattedYear}</span>
-                        </div>
-                      ) : null;
-                    })()}
-                    {(() => {
-                      const formattedBoard = getFormattedTagValue(
-                        selectedPreviewQuestion.board,
-                      );
-                      return formattedBoard ? (
-                        <div className="bg-blue-50 text-blue-700 border border-blue-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                          <span className="size-1.5 rounded-full bg-blue-500" />
-                          <span>বোর্ড: {formattedBoard}</span>
-                        </div>
-                      ) : null;
-                    })()}
-                    {(() => {
-                      const formattedSchool = getFormattedTagValue(
-                        selectedPreviewQuestion.school,
-                      );
-                      return formattedSchool ? (
-                        <div className="bg-purple-50 text-purple-700 border border-purple-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                          <span className="size-1.5 rounded-full bg-purple-500" />
-                          <span>শিক্ষা প্রতিষ্ঠান: {formattedSchool}</span>
-                        </div>
-                      ) : null;
-                    })()}
-                    {selectedPreviewQuestion.level &&
-                      String(selectedPreviewQuestion.level).trim() && (
-                        <div className="bg-rose-50 text-rose-700 border border-rose-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                          <span className="size-1.5 rounded-full bg-rose-500" />
-                          <span>
-                            লেভেল:{" "}
-                            {LEVEL_LABELS[selectedPreviewQuestion.level] ||
-                              selectedPreviewQuestion.level}
-                          </span>
-                        </div>
-                      )}
-                    {selectedPreviewQuestion.specialSearch &&
+                    );
+                    const formattedYear = getFormattedTagValue(
+                      selectedPreviewQuestion.year,
+                    );
+                    const formattedBoard = getFormattedTagValue(
+                      selectedPreviewQuestion.board,
+                    );
+                    const formattedSchool = getFormattedTagValue(
+                      selectedPreviewQuestion.school,
+                    );
+                    const formattedKeywords =
+                      selectedPreviewQuestion.specialSearch &&
                       (Array.isArray(selectedPreviewQuestion.specialSearch)
-                        ? selectedPreviewQuestion.specialSearch.length > 0
-                        : String(
-                            selectedPreviewQuestion.specialSearch,
-                          ).trim()) && (
-                        <div className="bg-slate-50 text-slate-700 border border-slate-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                          <span className="size-1.5 rounded-full bg-slate-500" />
-                          <span>
-                            কীওয়ার্ড:{" "}
-                            {Array.isArray(
-                              selectedPreviewQuestion.specialSearch,
-                            )
-                              ? selectedPreviewQuestion.specialSearch.join(", ")
-                              : selectedPreviewQuestion.specialSearch}
-                          </span>
-                        </div>
-                      )}
-                  </div>
+                        ? selectedPreviewQuestion.specialSearch.join(", ")
+                        : String(selectedPreviewQuestion.specialSearch).trim());
+
+                    const metaRows = [
+                      clsItem && { label: "শ্রেণী", value: clsItem.label },
+                      selectedPreviewQuestion.subjectId?.subjectName && {
+                        label: "বিষয়",
+                        value: selectedPreviewQuestion.subjectId.subjectName,
+                      },
+                      selectedPreviewQuestion.chapterNumber && {
+                        label: "অধ্যায়",
+                        value:
+                          selectedPreviewQuestion.chapterNumber.toLocaleString(
+                            "bn-BD",
+                          ),
+                      },
+                      catItem && { label: "ধরণ", value: catItem.label },
+                      selectedPreviewQuestion.subjectId?.version && {
+                        label: "ভার্সন",
+                        value:
+                          selectedPreviewQuestion.subjectId.version === "Bangla"
+                            ? "বাংলা"
+                            : "ইংরেজি",
+                      },
+                      {
+                        label: "কঠিনতা",
+                        value:
+                          selectedPreviewQuestion.difficulty === "Easy"
+                            ? "সহজ"
+                            : selectedPreviewQuestion.difficulty === "Medium"
+                              ? "মধ্যম"
+                              : "কঠিন",
+                      },
+                      formattedYear && { label: "সাল", value: formattedYear },
+                      formattedBoard && {
+                        label: "বোর্ড",
+                        value: formattedBoard,
+                      },
+                      formattedSchool && {
+                        label: "শিক্ষা প্রতিষ্ঠান",
+                        value: formattedSchool,
+                      },
+                      selectedPreviewQuestion.level &&
+                        String(selectedPreviewQuestion.level).trim() && {
+                          label: "লেভেল",
+                          value:
+                            LEVEL_LABELS[selectedPreviewQuestion.level] ||
+                            selectedPreviewQuestion.level,
+                        },
+                      formattedKeywords && {
+                        label: "কীওয়ার্ড",
+                        value: formattedKeywords,
+                      },
+                    ].filter(Boolean);
+
+                    return (
+                      <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+                        {metaRows.map((row) => (
+                          <div
+                            key={row.label}
+                            className="bg-white border border-slate-200/70 rounded-xl px-2.5 sm:px-3.5 py-1.5 sm:py-2 flex items-start justify-between gap-1.5 sm:gap-3 text-[11px] sm:text-sm font-normal min-w-0"
+                          >
+                            <span className="text-slate-500 shrink-0">
+                              {row.label}
+                            </span>
+                            <span className="text-slate-800 text-right break-words min-w-0">
+                              {row.value}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* Content Preview Container */}
-                <div className="bg-white border border-black/[0.04] p-6 rounded-2xl shadow-inner space-y-4">
-                  <div className="flex items-center justify-between border-b border-black/[0.03] pb-1.5">
-                    <span className="text-xs font-bold text-slate-400 uppercase tracking-wider font-sans">
+                <div className="bg-white border border-black/[0.04] p-3.5 sm:p-6 rounded-2xl shadow-inner space-y-4">
+                  <div className="flex items-center justify-between gap-1.5 sm:gap-2 border-b border-black/[0.03] pb-1.5">
+                    <span className="text-[11px] sm:text-[15px] font-normal text-slate-700 font-sans whitespace-nowrap shrink-0">
                       প্রশ্নের কন্টেন্ট প্রিভিউ
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
                       <div
-                        className={`border px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 shadow-sm ${
+                        className={`border px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-normal flex items-center gap-1 sm:gap-1.5 shadow-sm whitespace-nowrap ${
                           selectedPreviewQuestion.status === "Approved"
                             ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                             : selectedPreviewQuestion.status === "Pending"
@@ -1982,7 +1934,7 @@ export default function QuestionBank() {
                         }`}
                       >
                         {selectedPreviewQuestion.status === "Pending" ? (
-                          <Loader2 className="size-3 animate-spin text-orange-600 shrink-0" />
+                          <Loader2 className="size-2.5 sm:size-3 animate-spin text-orange-600 shrink-0" />
                         ) : (
                           <span
                             className={`size-1.5 rounded-full ${
@@ -2001,13 +1953,13 @@ export default function QuestionBank() {
                         </span>
                       </div>
                       {selectedPreviewQuestion.category === "Creative" && (
-                        <div className="ml-2 border-l pl-3 border-black/[0.05]">
+                        <div className="ml-0.5 sm:ml-2 border-l pl-1.5 sm:pl-3 border-black/[0.05]">
                           <button
                             type="button"
                             onClick={() =>
                               setShowModalAnswers(!showModalAnswers)
                             }
-                            className={`border px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 shadow-sm transition-colors ${
+                            className={`border px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-[11px] font-normal flex items-center gap-1 sm:gap-1.5 shadow-sm transition-colors whitespace-nowrap ${
                               showModalAnswers
                                 ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
                                 : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
@@ -2023,13 +1975,13 @@ export default function QuestionBank() {
                   {/* MCQ Mode */}
                   {selectedPreviewQuestion.category === "MCQ" &&
                     selectedPreviewQuestion.mcqData && (
-                      <div className="space-y-4">
+                      <div className="space-y-5">
                         {(selectedPreviewQuestion.passageStem ||
                           (selectedPreviewQuestion.mcqData.mcqType ===
                             "Contextual" &&
                             selectedPreviewQuestion.mcqData.stem)) && (
-                          <div className="p-4 bg-black/[0.02] border border-black/[0.05] rounded-xl text-sm font-serif leading-relaxed backdrop-blur-sm">
-                            <strong>উদ্দীপক:</strong>
+                          <div className="p-4 bg-black/[0.015] border-l-4  border-y border-r border-black/[0.03] rounded-r-xl rounded-l-none text-sm font-serif leading-relaxed text-slate-700">
+                            <strong className="font-medium">উদ্দীপক:</strong>
                             <RichTextRender
                               content={
                                 selectedPreviewQuestion.passageStem ||
@@ -2043,7 +1995,7 @@ export default function QuestionBank() {
                         <div className="space-y-3">
                           <div className="text-[15px] flex justify-between items-start gap-4 w-full">
                             <div className="flex gap-2">
-                              <span className="font-bold shrink-0">১.</span>
+                              <span className="font-normal shrink-0">১.</span>
                               <RichTextRender
                                 content={
                                   selectedPreviewQuestion.mcqData.questionText
@@ -2051,7 +2003,7 @@ export default function QuestionBank() {
                                 className="font-serif inline-block text-slate-800"
                               />
                             </div>
-                            <span className="text-slate-505 text-xs font-bold whitespace-nowrap pt-1">
+                            <span className="text-slate-700 text-xs font-normal whitespace-nowrap pt-1">
                               মান:{" "}
                               {(
                                 selectedPreviewQuestion.mcqData?.marks || 1
@@ -2061,35 +2013,35 @@ export default function QuestionBank() {
                           {selectedPreviewQuestion.mcqData.mcqType ===
                             "MultipleCompletion" &&
                             selectedPreviewQuestion.mcqData.statements && (
-                              <div className="space-y-1.5 pl-6 mt-2 font-normal text-[15px] font-serif text-slate-700">
+                              <div className="space-y-1.5 pl-6 mt-2 font-normal text-sm font-sans text-slate-650">
                                 {selectedPreviewQuestion.mcqData.statements.map(
                                   (st, idx) => (
                                     <div
                                       key={idx}
                                       className="flex gap-2 items-start"
                                     >
-                                      <span className="shrink-0 text-slate-500 font-bold">
+                                      <span className="shrink-0 text-slate-700 font-normal">
                                         {idx === 0
-                                          ? "i. "
+                                          ? "i."
                                           : idx === 1
-                                            ? "ii. "
-                                            : "iii. "}
+                                            ? "ii."
+                                            : "iii."}
                                       </span>
                                       <RichTextRender
                                         content={st}
-                                        className="inline-block font-serif"
+                                        className="inline-block font-sans font-normal"
                                       />
                                     </div>
                                   ),
                                 )}
-                                <div className="mt-2 font-semibold font-serif">
+                                <div className="mt-2 font-normal text-sm font-sans text-slate-700">
                                   নিচের কোনটি সঠিক?
                                 </div>
                               </div>
                             )}
 
                           {/* Options Grid */}
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-4 text-[15px] font-serif mt-4">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-4 text-sm font-sans text-slate-700 mt-4">
                             {selectedPreviewQuestion.mcqData.options &&
                               selectedPreviewQuestion.mcqData.options.map(
                                 (opt, idx) => {
@@ -2099,31 +2051,29 @@ export default function QuestionBank() {
                                   return (
                                     <div
                                       key={idx}
-                                      className={`flex items-center justify-between gap-3 px-4 py-2.5 sm:py-3 min-h-[46px] sm:min-h-[50px] h-auto rounded-xl border transition-all duration-200 ${
+                                      className={`min-h-[46px] sm:min-h-[50px] h-auto flex items-center gap-3 px-4 py-2.5 sm:py-3 rounded-xl border transition-all duration-200 ${
                                         isCorrect
-                                          ? "bg-emerald-500/5 border-emerald-500/20 text-emerald-700 font-semibold"
-                                          : "border-black/[0.04] bg-slate-50/50 hover:bg-slate-50 text-slate-650"
+                                          ? "bg-emerald-500/5 border-emerald-500/20 text-emerald-700 font-normal"
+                                          : "border-black/[0.04] bg-slate-50/50 hover:bg-slate-50 text-slate-600"
                                       }`}
                                     >
-                                      <div className="flex items-center gap-2.5 min-w-0 flex-1 overflow-visible">
-                                        <span
-                                          className={`shrink-0 font-bold ${isCorrect ? "text-emerald-500" : "text-slate-400"}`}
-                                        >
-                                          {idx === 0
-                                            ? "ক)"
-                                            : idx === 1
-                                              ? "খ)"
-                                              : idx === 2
-                                                ? "গ)"
-                                                : "ঘ)"}
-                                        </span>
-                                        <div className="min-w-0 flex-1 overflow-visible mcq-option-render">
-                                          <RichTextRender
-                                            content={opt}
-                                            inline
-                                            className={`inline-block font-serif leading-relaxed overflow-visible ${isCorrect ? "font-semibold text-emerald-800" : "font-normal text-slate-700"}`}
-                                          />
-                                        </div>
+                                      <span
+                                        className={`shrink-0 font-normal ${isCorrect ? "text-emerald-500" : "text-slate-700"}`}
+                                      >
+                                        {idx === 0
+                                          ? "ক)"
+                                          : idx === 1
+                                            ? "খ)"
+                                            : idx === 2
+                                              ? "গ)"
+                                              : "ঘ)"}
+                                      </span>
+                                      <div className="min-w-0 flex-1 overflow-visible mcq-option-render">
+                                        <RichTextRender
+                                          content={opt}
+                                          inline
+                                          className={`leading-relaxed overflow-visible ${isCorrect ? "font-normal text-emerald-800" : "font-normal"}`}
+                                        />
                                       </div>
                                       {isCorrect && (
                                         <Check className="size-4 text-emerald-600 ml-auto shrink-0" />
@@ -2134,23 +2084,55 @@ export default function QuestionBank() {
                               )}
                           </div>
 
-                          {showModalAnswers &&
-                            selectedPreviewQuestion.mcqData.explanation && (
-                              <div className="mt-6 p-4 bg-[#4F46E5]/5 border border-[#4F46E5]/10 rounded-xl flex items-start gap-1.5 text-[15px] text-slate-700 leading-relaxed backdrop-blur-sm">
-                                <span className="font-semibold shrink-0">
-                                  বিশ্লেষণ:
-                                </span>
-                                <div className="flex-1 min-w-0">
-                                  <RichTextRender
-                                    content={
-                                      selectedPreviewQuestion.mcqData
-                                        .explanation
-                                    }
-                                    inline
-                                  />
-                                </div>
+                          {selectedPreviewQuestion.mcqData.explanation && (
+                            <div className="mt-5 p-4 bg-[#4F46E5]/5 border border-[#4F46E5]/10 rounded-xl text-[15px] text-slate-700 leading-relaxed transition-all duration-300">
+                              <div className="flex items-center justify-between border-b border-[#4F46E5]/10 pb-2 mb-2">
+                                <strong className="text-slate-800 font-medium text-[15px]">
+                                  উত্তর বিশ্লেষণ/ব্যাখ্যা:{" "}
+                                </strong>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setShowModalExplanation(
+                                      !showModalExplanation,
+                                    )
+                                  }
+                                  className="flex items-center gap-1.5 text-[11px] font-normal text-indigo-650 hover:text-indigo-850 cursor-pointer transition select-none bg-[#900EB0]/80/10 px-2.5 py-1 rounded-lg border border-indigo-500/15"
+                                >
+                                  {showModalExplanation ? (
+                                    <>
+                                      <EyeOff className="size-3.5" />
+                                      <span>লুকিয়ে রাখুন</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Eye className="size-3.5" />
+                                      <span>বিশ্লেষণ দেখান</span>
+                                    </>
+                                  )}
+                                </button>
                               </div>
-                            )}
+                              <AnimatePresence initial={false}>
+                                {showModalExplanation && (
+                                  <motion.div
+                                    initial={{ height: 0, opacity: 0 }}
+                                    animate={{ height: "auto", opacity: 1 }}
+                                    exit={{ height: 0, opacity: 0 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="overflow-hidden"
+                                  >
+                                    <RichTextRender
+                                      content={
+                                        selectedPreviewQuestion.mcqData
+                                          .explanation
+                                      }
+                                      inline
+                                    />
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
+                            </div>
+                          )}
                         </div>
                       </div>
                     )}
@@ -2162,7 +2144,7 @@ export default function QuestionBank() {
                         {selectedPreviewQuestion.creativeData.stem && (
                           <div className="p-3 bg-slate-50/60 rounded-xl leading-relaxed text-slate-700">
                             <div className="mb-1.5">
-                              <strong className="text-sm font-semibold text-slate-800">
+                              <strong className="text-sm font-medium text-slate-800">
                                 উদ্দীপক:
                               </strong>
                             </div>
@@ -2176,16 +2158,18 @@ export default function QuestionBank() {
 
                         <div className="pl-4 space-y-3.5 text-[15px] text-slate-700">
                           <div className="flex flex-col gap-2">
-                            <div className="flex justify-between items-center">
-                              <span className="w-6 text-slate-400">ক.</span>
+                            <div className="flex justify-between items-start gap-2">
+                              <span className="w-5 shrink-0 text-slate-700 leading-relaxed">
+                                ক.
+                              </span>
                               <RichTextRender
                                 content={
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveA?.text
                                 }
-                                className="flex-1 inline-block text-sm text-slate-800"
+                                className="flex-1 min-w-0 inline-block text-sm text-slate-800 leading-relaxed"
                               />
-                              <span className="text-slate-555 text-[15px] font-bold">
+                              <span className="text-slate-700 text-[15px] font-normal shrink-0 leading-relaxed">
                                 {(
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveA?.marks || 1
@@ -2196,7 +2180,7 @@ export default function QuestionBank() {
                               selectedPreviewQuestion.creativeData.subQuestions
                                 ?.cognitiveA?.answer && (
                                 <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
-                                  <span className="font-bold text-green-700 shrink-0">
+                                  <span className="font-normal text-green-700 shrink-0">
                                     উত্তর:
                                   </span>
                                   <div className="flex-1 min-w-0">
@@ -2212,16 +2196,18 @@ export default function QuestionBank() {
                               )}
                           </div>
                           <div className="flex flex-col gap-2">
-                            <div className="flex justify-between items-center">
-                              <span className="w-6 text-slate-400">খ.</span>
+                            <div className="flex justify-between items-start gap-2">
+                              <span className="w-5 shrink-0 text-slate-700 leading-relaxed">
+                                খ.
+                              </span>
                               <RichTextRender
                                 content={
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveB?.text
                                 }
-                                className="flex-1 inline-block text-sm text-slate-800"
+                                className="flex-1 min-w-0 inline-block text-sm text-slate-800 leading-relaxed"
                               />
-                              <span className="text-slate-555 text-[15px] font-bold">
+                              <span className="text-slate-700 text-[15px] font-normal shrink-0 leading-relaxed">
                                 {(
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveB?.marks || 2
@@ -2232,7 +2218,7 @@ export default function QuestionBank() {
                               selectedPreviewQuestion.creativeData.subQuestions
                                 ?.cognitiveB?.answer && (
                                 <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
-                                  <span className="font-bold text-green-700 shrink-0">
+                                  <span className="font-normal text-green-700 shrink-0">
                                     উত্তর:
                                   </span>
                                   <div className="flex-1 min-w-0">
@@ -2248,16 +2234,18 @@ export default function QuestionBank() {
                               )}
                           </div>
                           <div className="flex flex-col gap-2">
-                            <div className="flex justify-between items-center">
-                              <span className="w-6 text-slate-400">গ.</span>
+                            <div className="flex justify-between items-start gap-2">
+                              <span className="w-5 shrink-0 text-slate-700 leading-relaxed">
+                                গ.
+                              </span>
                               <RichTextRender
                                 content={
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveC?.text
                                 }
-                                className="flex-1 inline-block text-sm text-slate-800"
+                                className="flex-1 min-w-0 inline-block text-sm text-slate-800 leading-relaxed"
                               />
-                              <span className="text-slate-555 text-[15px] font-bold">
+                              <span className="text-slate-700 text-[15px] font-normal shrink-0 leading-relaxed">
                                 {(
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveC?.marks || 3
@@ -2268,7 +2256,7 @@ export default function QuestionBank() {
                               selectedPreviewQuestion.creativeData.subQuestions
                                 ?.cognitiveC?.answer && (
                                 <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
-                                  <span className="font-bold text-green-700 shrink-0">
+                                  <span className="font-normal text-green-700 shrink-0">
                                     উত্তর:
                                   </span>
                                   <div className="flex-1 min-w-0">
@@ -2288,16 +2276,18 @@ export default function QuestionBank() {
                             selectedPreviewQuestion.creativeData.subQuestions
                               ?.cognitiveD?.text && (
                               <div className="flex flex-col gap-2">
-                                <div className="flex justify-between items-center">
-                                  <span className="w-6 text-slate-400">ঘ.</span>
+                                <div className="flex justify-between items-start gap-2">
+                                  <span className="w-5 shrink-0 text-slate-700 leading-relaxed">
+                                    ঘ.
+                                  </span>
                                   <RichTextRender
                                     content={
                                       selectedPreviewQuestion.creativeData
                                         .subQuestions?.cognitiveD?.text
                                     }
-                                    className="flex-1 inline-block text-sm text-slate-800"
+                                    className="flex-1 min-w-0 inline-block text-sm text-slate-800 leading-relaxed"
                                   />
-                                  <span className="text-slate-555 text-[15px] font-bold">
+                                  <span className="text-slate-700 text-[15px] font-normal shrink-0 leading-relaxed">
                                     {(
                                       selectedPreviewQuestion.creativeData
                                         .subQuestions?.cognitiveD?.marks || 4
@@ -2308,7 +2298,7 @@ export default function QuestionBank() {
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveD?.answer && (
                                     <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
-                                      <span className="font-bold text-green-700 shrink-0">
+                                      <span className="font-normal text-green-700 shrink-0">
                                         উত্তর:
                                       </span>
                                       <div className="flex-1 min-w-0">
@@ -2336,7 +2326,7 @@ export default function QuestionBank() {
                       <div className="space-y-4">
                         <div className="text-[15px] flex justify-between items-start gap-4 w-full">
                           <div className="flex gap-2 font-medium text-slate-800">
-                            <span className="font-bold shrink-0">১.</span>
+                            <span className="font-normal shrink-0">১.</span>
                             <RichTextRender
                               content={
                                 selectedPreviewQuestion.generalData.questionText
@@ -2344,7 +2334,7 @@ export default function QuestionBank() {
                               className="font-serif inline-block"
                             />
                           </div>
-                          <span className="text-slate-505 text-xs font-bold whitespace-nowrap pt-1">
+                          <span className="text-slate-700 text-xs font-normal whitespace-nowrap pt-1">
                             মান:{" "}
                             {(
                               selectedPreviewQuestion.generalData.marks || 0
@@ -2362,46 +2352,65 @@ export default function QuestionBank() {
 
                         {selectedPreviewQuestion.generalData
                           .suggestedAnswer && (
-                          <div
-                            className={
-                              selectedPreviewQuestion.category ===
-                              "Amplification"
-                                ? "amplification-solution text-sm text-slate-700 leading-relaxed pt-1 space-y-2 [&_p]:mb-2.5 last:[&_p]:mb-0"
-                                : "text-[15px] font-serif text-slate-700 leading-relaxed pt-1"
-                            }
-                          >
-                            {selectedPreviewQuestion.category !==
-                              "Amplification" &&
-                              !/^\s*(?:<[^>]+>)*\s*(?:উত্তর|সারাংশ|সারমর্ম|মূলভাব|বঙ্গানুবাদ)\s*(?::|ঃ)/i.test(
-                                selectedPreviewQuestion.generalData
-                                  .suggestedAnswer,
-                              ) && (
-                                <span className="font-bold text-slate-800 mr-1.5">
-                                  {selectedPreviewQuestion.category ===
-                                  "Summary"
-                                    ? "সারাংশ: "
-                                    : selectedPreviewQuestion.category ===
-                                        "Substance"
-                                      ? "সারমর্ম: "
-                                      : "উত্তর: "}
-                                </span>
+                          <div className="p-4 bg-[#4F46E5]/5 border border-[#4F46E5]/10 rounded-xl text-[15px] font-serif text-slate-700 transition-all duration-300">
+                            <div className="flex items-center justify-between border-b border-[#4F46E5]/10 pb-2 mb-2">
+                              <span className="text-xs font-normal text-[#4F46E5]">
+                                উত্তর / সমাধান:{" "}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setShowModalExplanation(!showModalExplanation)
+                                }
+                                className="flex items-center gap-1.5 text-[11px] font-normal text-[#4F46E5] hover:text-[#4F46E5]/80 cursor-pointer transition select-none bg-[#4F46E5]/5 px-2.5 py-1 rounded-lg border border-[#4F46E5]/10"
+                              >
+                                {showModalExplanation ? (
+                                  <>
+                                    <EyeOff className="size-3.5" />
+                                    <span>লুকিয়ে রাখুন</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Eye className="size-3.5" />
+                                    <span>উত্তর দেখান</span>
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                            <AnimatePresence initial={false}>
+                              {showModalExplanation && (
+                                <motion.div
+                                  initial={{ height: 0, opacity: 0 }}
+                                  animate={{ height: "auto", opacity: 1 }}
+                                  exit={{ height: 0, opacity: 0 }}
+                                  transition={{ duration: 0.2 }}
+                                  className="overflow-hidden"
+                                >
+                                  <RichTextRender
+                                    content={
+                                      selectedPreviewQuestion.generalData
+                                        .suggestedAnswer
+                                    }
+                                    inline={
+                                      ![
+                                        "LetterWriting",
+                                        "Amplification",
+                                        "Essay",
+                                        "ReportWriting",
+                                      ].includes(
+                                        selectedPreviewQuestion.category,
+                                      ) &&
+                                      (
+                                        selectedPreviewQuestion.generalData.suggestedAnswer.match(
+                                          /<p[\s>]/gi,
+                                        ) || []
+                                      ).length <= 1
+                                    }
+                                    className="block"
+                                  />
+                                </motion.div>
                               )}
-                            <RichTextRender
-                              content={
-                                selectedPreviewQuestion.generalData
-                                  .suggestedAnswer
-                              }
-                              className={
-                                selectedPreviewQuestion.category ===
-                                "Amplification"
-                                  ? "block"
-                                  : "inline-block font-serif"
-                              }
-                              inline={
-                                selectedPreviewQuestion.category !==
-                                "Amplification"
-                              }
-                            />
+                            </AnimatePresence>
                           </div>
                         )}
                       </div>
@@ -2410,7 +2419,7 @@ export default function QuestionBank() {
 
                 {/* Creator & Status Information Panel */}
                 <div className="border border-black/[0.06] bg-slate-50/50 p-4 rounded-2xl backdrop-blur-sm space-y-3">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block border-b border-black/[0.03] pb-1.5 font-sans">
+                  <span className="text-sm sm:text-[15px] font-normal text-slate-700 block border-b border-black/[0.03] pb-1.5 font-sans">
                     তথ্য ও স্ট্যাটাস বিবরণী
                   </span>
                   <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
@@ -2421,20 +2430,20 @@ export default function QuestionBank() {
                       </div>
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-bold text-slate-800">
+                          <span className="text-xs font-normal text-slate-800">
                             {selectedPreviewQuestion.creatorId?.fullName ||
                               "Content Creator"}
                           </span>
-                          <span className="text-[9px] font-extrabold text-[#900EB0] bg-[#900EB0]/80/10 px-1.5 py-0.5 rounded-md border border-indigo-500/20 uppercase font-sans">
+                          <span className="text-[9px] font-normal text-[#900EB0] bg-[#900EB0]/80/10 px-1.5 py-0.5 rounded-md border border-indigo-500/20 uppercase font-sans">
                             {selectedPreviewQuestion.creatorId?.role ||
                               "Creator"}
                           </span>
                         </div>
                         <div className="flex items-center gap-1 text-[10px] text-slate-500 font-sans">
-                          <Calendar className="size-3 text-slate-400" />
+                          <CalendarDays className="size-3 text-slate-600 shrink-0" />
                           <span>
-                            তৈরির তারিখ:{" "}
-                            {formatBengaliDate(
+                            সংরক্ষণকাল:{" "}
+                            {formatBengaliDateTime(
                               selectedPreviewQuestion.createdAt,
                             )}
                           </span>
@@ -2451,16 +2460,16 @@ export default function QuestionBank() {
                           </div>
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-xs  text-slate-700 font-medium">
+                              <span className="text-xs font-normal text-slate-700">
                                 অনুমোদনকারী:{" "}
                                 {selectedPreviewQuestion.approvedBy.fullName}
                               </span>
-                              <span className="text-[9px] font-extrabold text-emerald-600 bg-emerald-500/10 px-1.5 py-0.5 rounded-md border border-emerald-500/20 uppercase font-sans">
+                              <span className="text-[9px] font-normal text-emerald-600 bg-emerald-500/10 px-1.5 py-0.5 rounded-md border border-emerald-500/20 uppercase font-sans">
                                 {selectedPreviewQuestion.approvedBy.role ||
                                   "Approver"}
                               </span>
                             </div>
-                            <div className="text-[10px] text-slate-400">
+                            <div className="text-[10px] text-slate-600">
                               প্রশ্নের স্ট্যাটাস: অনুমোদিত
                             </div>
                           </div>
@@ -2476,16 +2485,16 @@ export default function QuestionBank() {
                           </div>
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-xs text-slate-700 font-medium">
+                              <span className="text-xs font-normal text-slate-700">
                                 বাতিলকারী:{" "}
                                 {selectedPreviewQuestion.rejectedBy.fullName}
                               </span>
-                              <span className="text-[9px] font-extrabold text-rose-600 bg-rose-500/10 px-1.5 py-0.5 rounded-md border border-rose-500/20 uppercase font-sans">
+                              <span className="text-[9px] font-normal text-rose-600 bg-rose-500/10 px-1.5 py-0.5 rounded-md border border-rose-500/20 uppercase font-sans">
                                 {selectedPreviewQuestion.rejectedBy.role ||
                                   "Rejecter"}
                               </span>
                             </div>
-                            <div className="text-[10px] text-slate-400">
+                            <div className="text-[10px] text-slate-600">
                               প্রশ্নের স্ট্যাটাস: বাতিলকৃত
                             </div>
                           </div>
@@ -2505,7 +2514,7 @@ export default function QuestionBank() {
                         handleEdit(selectedPreviewQuestion);
                         setSelectedPreviewQuestion(null);
                       }}
-                      className="border-black/[0.08] text-slate-600 hover:text-[#4F46E5] hover:bg-[#4F46E5]/10 hover:border-[#4F46E5]/20 rounded-xl font-bold text-xs h-9 sm:h-10 px-3 sm:px-4 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition hover:scale-102 w-full sm:w-auto"
+                      className="border-black/[0.08] text-slate-600 hover:text-[#4F46E5] hover:bg-[#4F46E5]/10 hover:border-[#4F46E5]/20 rounded-xl font-normal text-xs h-9 sm:h-10 px-3 sm:px-4 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition hover:scale-102 w-full sm:w-auto"
                     >
                       <Edit3 className="size-3.5" />
                       সম্পাদন করুন
@@ -2513,7 +2522,7 @@ export default function QuestionBank() {
                   )}
                   <Button
                     onClick={() => setSelectedPreviewQuestion(null)}
-                    className={`bg-[#4F46E5] hover:bg-[#4F46E5]/95 text-white rounded-xl font-bold text-xs h-9 sm:h-10 px-4 cursor-pointer shadow-md transition hover:scale-102 w-full sm:w-auto flex items-center justify-center animate-in fade-in duration-200 ${
+                    className={`bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-normal text-xs h-9 sm:h-10 px-4 cursor-pointer shadow-md transition hover:scale-102 w-full sm:w-auto flex items-center justify-center ${
                       !canManageQuestion(selectedPreviewQuestion)
                         ? "col-span-2"
                         : ""
