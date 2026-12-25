@@ -32,6 +32,7 @@ import {
   CreditCard,
   Database,
   FilePlus2,
+  Flag,
   FolderOpen,
   Headphones,
   HelpCircle,
@@ -128,6 +129,12 @@ const DATA = {
           title: "প্রশ্ন অনুমোদন",
           url: "/dashboard/question-approval",
           icon: BadgeCheck,
+          roles: ["Super Admin", "Admin", "Content Manager"],
+        },
+        {
+          title: "প্রশ্ন রিপোর্টসমূহ",
+          url: "/dashboard/question-reports",
+          icon: Flag,
           roles: ["Super Admin", "Admin", "Content Manager"],
         },
         {

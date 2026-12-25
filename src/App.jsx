@@ -57,6 +57,7 @@ const PdfProtect = lazyWithRetry(() => import("./pages/PdfProtect/PdfProtect"), 
 const QuestionApproval = lazyWithRetry(loadQuestionApproval, "question-approval");
 const QuestionBank = lazyWithRetry(loadQuestionBank, "question-bank");
 const QuestionPreview = lazyWithRetry(() => import("./pages/Questions/QuestionPreview"), "question-preview");
+const QuestionReports = lazyWithRetry(() => import("./pages/QuestionReports/QuestionReports"), "question-reports");
 const Questions = lazyWithRetry(() => import("./pages/Questions/Questions"), "questions");
 const QuestionSelect = lazyWithRetry(() => import("./pages/Questions/QuestionSelect"), "question-select");
 const Signup = lazyWithRetry(() => import("./pages/Signup/Signup"), "signup");
@@ -260,6 +261,17 @@ export default function App() {
                 allowedRoles={["Super Admin", "Admin", "Content Manager"]}
               >
                 <QuestionApproval />
+              </RoleRouteGuard>
+            }
+          />
+
+          <Route
+            path="question-reports"
+            element={
+              <RoleRouteGuard
+                allowedRoles={["Super Admin", "Admin", "Content Manager"]}
+              >
+                <QuestionReports />
               </RoleRouteGuard>
             }
           />

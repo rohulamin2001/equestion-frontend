@@ -5,6 +5,7 @@ import {
   Check,
   Eye,
   EyeOff,
+  MessageSquare,
   PanelRightOpen,
 } from "lucide-react";
 import { useState } from "react";
@@ -19,9 +20,11 @@ function QuestionCardMetaBadges({
   isSelected,
   isAnswerVisible,
   isInspected,
+  isReported = false,
   onToggleSelect,
   onToggleAnswer,
   onInspectQuestion,
+  onReportQuestion,
   serialLabel,
 }) {
   return (
@@ -91,6 +94,29 @@ function QuestionCardMetaBadges({
           <PanelRightOpen className="size-3" />
           <span className="hidden sm:inline">মেটাডাটা</span>
         </button>
+
+        {onReportQuestion && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onReportQuestion(question);
+            }}
+            className={`size-6 sm:size-7 rounded-lg border cursor-pointer flex items-center justify-center ${
+              isReported
+                ? "bg-amber-50 text-amber-700 border-amber-300"
+                : "bg-slate-50 text-slate-600 border-slate-200"
+            }`}
+            title={
+              isReported
+                ? "আপনার রিপোর্ট পর্যালোচনার অপেক্ষায় আছে"
+                : "প্রশ্নে ভুল থাকলে রিপোর্ট করুন"
+            }
+            aria-label="প্রশ্নে ভুল থাকলে রিপোর্ট করুন"
+          >
+            <MessageSquare className="size-3.5" />
+          </button>
+        )}
       </div>
     </div>
   );
@@ -124,12 +150,14 @@ export default function QuestionBankCard({
   item,
   indexOffset = 0,
   selectedIdsSet,
+  reportedIdsSet = null,
   globalShowAnswers = false,
   inspectedQuestionId = null,
   availableChapters = [],
   onToggleQuestion,
   onToggleGroup,
   onInspectQuestion,
+  onReportQuestion,
 }) {
   const [expandedAnswerIds, setExpandedAnswerIds] = useState({});
 
@@ -211,11 +239,13 @@ export default function QuestionBankCard({
                   isSelected={isSubSelected}
                   isAnswerVisible={isSubAnsVisible}
                   isInspected={inspectedQuestionId === subQ._id}
+                  isReported={Boolean(reportedIdsSet?.has(subQ._id))}
                   onToggleSelect={() =>
                     onToggleQuestion(subQ, { standalone: true })
                   }
                   onToggleAnswer={() => toggleLocalAnswer(subQ._id)}
                   onInspectQuestion={onInspectQuestion}
+                  onReportQuestion={onReportQuestion}
                   serialLabel={`প্রশ্ন ${toBnNumber(subIdx + 1)}`}
                 />
 
@@ -258,9 +288,11 @@ export default function QuestionBankCard({
         isSelected={isSelected}
         isAnswerVisible={isAnsVisible}
         isInspected={inspectedQuestionId === q._id}
+        isReported={Boolean(reportedIdsSet?.has(q._id))}
         onToggleSelect={() => onToggleQuestion(q)}
         onToggleAnswer={() => toggleLocalAnswer(q._id)}
         onInspectQuestion={onInspectQuestion}
+        onReportQuestion={onReportQuestion}
       />
 
       <QuestionBodyContent

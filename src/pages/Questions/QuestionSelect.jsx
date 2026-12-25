@@ -1,4 +1,6 @@
+import apiClient from "@/lib/apiClient";
 import { groupPassageQuestions } from "@/lib/questionUtils";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BookOpen,
   Info,
@@ -12,6 +14,7 @@ import { toast } from "sonner";
 import QuestionBankCard from "./components/select/QuestionBankCard";
 import QuestionFilterSidebar from "./components/select/QuestionFilterSidebar";
 import QuestionPreviewModal from "./components/select/QuestionPreviewModal";
+import QuestionReportModal from "./components/select/QuestionReportModal";
 import QuestionSelectHeader from "./components/select/QuestionSelectHeader";
 import { useQuestions } from "./hook/useQuestions";
 import { toBnNumber } from "./utils/questionUtils";
@@ -23,8 +26,37 @@ import { toBnNumber } from "./utils/questionUtils";
  */
 export default function QuestionSelect() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
   const targetId = searchParams.get("setId") || "";
+  const [reportingQuestion, setReportingQuestion] = useState(null);
+
+  const { data: pendingReportIds = [] } = useQuery({
+    queryKey: ["myPendingReportIds"],
+    queryFn: async () => {
+      const res = await apiClient.get("/question-reports/my-pending-ids");
+      return res.data?.questionIds || [];
+    },
+    staleTime: 30_000,
+  });
+
+  const reportedIdsSet = useMemo(
+    () => new Set(pendingReportIds),
+    [pendingReportIds],
+  );
+
+  const handleReportQuestion = useCallback(
+    (q) => {
+      if (reportedIdsSet.has(q._id)) {
+        toast.info(
+          "এই প্রশ্নের জন্য আপনার একটি রিপোর্ট ইতিমধ্যে পর্যালোচনার অপেক্ষায় রয়েছে।",
+        );
+        return;
+      }
+      setReportingQuestion(q);
+    },
+    [reportedIdsSet],
+  );
 
   const {
     loadingSets,
@@ -399,12 +431,14 @@ export default function QuestionSelect() {
                   item={item}
                   indexOffset={itemStartSerials[idx]}
                   selectedIdsSet={selectedIdsSet}
+                  reportedIdsSet={reportedIdsSet}
                   globalShowAnswers={globalShowAnswers}
                   inspectedQuestionId={inspectedQuestion?._id || null}
                   availableChapters={availableChapters}
                   onToggleQuestion={handleToggleQuestion}
                   onToggleGroup={handleToggleGroup}
                   onInspectQuestion={handleInspectQuestion}
+                  onReportQuestion={handleReportQuestion}
                 />
               ))}
 
@@ -497,6 +531,19 @@ export default function QuestionSelect() {
         onRemoveSelected={handleRemoveSelected}
         onSave={handleSaveQuestions}
         saving={updateQuestionSet.isPending}
+      />
+
+      {/* Question Error Report Modal */}
+      <QuestionReportModal
+        question={reportingQuestion}
+        open={Boolean(reportingQuestion)}
+        onClose={() => setReportingQuestion(null)}
+        onSubmitted={(qId) => {
+          queryClient.setQueryData(["myPendingReportIds"], (prev = []) =>
+            prev.includes(qId) ? prev : [...prev, qId],
+          );
+          queryClient.invalidateQueries({ queryKey: ["myPendingReportIds"] });
+        }}
       />
     </div>
   );
