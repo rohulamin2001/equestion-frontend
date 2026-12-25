@@ -1797,10 +1797,10 @@ export default function QuestionApproval() {
               {/* Modal Header */}
               <div className="px-4 sm:px-6 py-3.5 sm:py-5 border-b border-black/[0.05] flex items-center justify-between bg-slate-50/50 shrink-0">
                 <div>
-                  <DialogTitle className="text-slate-800 font-extrabold text-base sm:text-lg tracking-tight font-sans">
+                  <DialogTitle className="text-slate-800 font-medium text-base sm:text-lg tracking-tight font-sans">
                     প্রশ্নপত্র বিস্তারিত বিবরণ ও যাচাইকরণ
                   </DialogTitle>
-                  <DialogDescription className="text-slate-400 text-xs mt-0.5">
+                  <DialogDescription className="text-slate-600 text-xs mt-0.5">
                     প্রশ্নের মান এবং সকল মেটাডাটা সুচারুভাবে যাচাই করুন
                   </DialogDescription>
                 </div>
@@ -1810,14 +1810,14 @@ export default function QuestionApproval() {
               <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6 min-h-0">
                 {/* Meta details Grid */}
                 <div className="bg-slate-50/60 border border-black/[0.03] rounded-2xl p-4 space-y-3">
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                  <span className="text-sm sm:text-[15px] font-normal text-slate-700 block">
                     মেটাডাটা বিবরণসমূহ
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {CLASSES_MAP.find(
                       (c) => c.value === selectedPreviewQuestion.className,
                     ) && (
-                      <div className="bg-[#900EB0]/8 text-[#900EB0] border border-[#900EB0]/20/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                      <div className="bg-[#900EB0]/8 text-[#900EB0] border border-[#900EB0]/20/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
                         <span className="size-1.5 rounded-full bg-[#900EB0]/80" />
                         <span>
                           শ্রেণী:{" "}
@@ -1831,7 +1831,7 @@ export default function QuestionApproval() {
                       </div>
                     )}
                     {selectedPreviewQuestion.subjectId?.subjectName && (
-                      <div className="bg-violet-50 text-violet-700 border border-violet-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                      <div className="bg-violet-50 text-violet-700 border border-violet-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
                         <span className="size-1.5 rounded-full bg-violet-500" />
                         <span>
                           বিষয়: {selectedPreviewQuestion.subjectId.subjectName}
@@ -1839,7 +1839,7 @@ export default function QuestionApproval() {
                       </div>
                     )}
                     {selectedPreviewQuestion.chapterNumber && (
-                      <div className="bg-amber-50 text-amber-700 border border-amber-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                      <div className="bg-amber-50 text-amber-700 border border-amber-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
                         <span className="size-1.5 rounded-full bg-amber-500" />
                         <span>
                           অধ্যায়:{" "}
@@ -1852,7 +1852,7 @@ export default function QuestionApproval() {
                     {CATEGORIES_MAP.find(
                       (c) => c.value === selectedPreviewQuestion.category,
                     ) && (
-                      <div className="bg-emerald-50 text-emerald-700 border border-emerald-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                      <div className="bg-emerald-50 text-emerald-700 border border-emerald-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
                         <span className="size-1.5 rounded-full bg-emerald-500" />
                         <span>
                           ধরণ:{" "}
@@ -1866,7 +1866,7 @@ export default function QuestionApproval() {
                       </div>
                     )}
                     {selectedPreviewQuestion.subjectId?.version && (
-                      <div className="bg-cyan-50 text-cyan-700 border border-cyan-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                      <div className="bg-cyan-50 text-cyan-700 border border-cyan-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
                         <span className="size-1.5 rounded-full bg-cyan-500" />
                         <span>
                           ভার্সন:{" "}
@@ -1878,7 +1878,7 @@ export default function QuestionApproval() {
                       </div>
                     )}
                     <div
-                      className={`border px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm ${
+                      className={`border px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm ${
                         selectedPreviewQuestion.difficulty === "Easy"
                           ? "bg-teal-50 text-teal-700 border-teal-100/50"
                           : selectedPreviewQuestion.difficulty === "Medium"
@@ -1910,7 +1910,7 @@ export default function QuestionApproval() {
                         selectedPreviewQuestion.year,
                       );
                       return formattedYear ? (
-                        <div className="bg-amber-50 text-amber-700 border border-amber-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                        <div className="bg-amber-50 text-amber-700 border border-amber-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
                           <span className="size-1.5 rounded-full bg-amber-500" />
                           <span>সাল: {formattedYear}</span>
                         </div>
@@ -1921,7 +1921,7 @@ export default function QuestionApproval() {
                         selectedPreviewQuestion.board,
                       );
                       return formattedBoard ? (
-                        <div className="bg-blue-50 text-blue-700 border border-blue-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                        <div className="bg-blue-50 text-blue-700 border border-blue-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
                           <span className="size-1.5 rounded-full bg-blue-500" />
                           <span>বোর্ড: {formattedBoard}</span>
                         </div>
@@ -1932,7 +1932,7 @@ export default function QuestionApproval() {
                         selectedPreviewQuestion.school,
                       );
                       return formattedSchool ? (
-                        <div className="bg-purple-50 text-purple-700 border border-purple-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                        <div className="bg-purple-50 text-purple-700 border border-purple-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
                           <span className="size-1.5 rounded-full bg-purple-500" />
                           <span>শিক্ষা প্রতিষ্ঠান: {formattedSchool}</span>
                         </div>
@@ -1940,7 +1940,7 @@ export default function QuestionApproval() {
                     })()}
                     {selectedPreviewQuestion.level &&
                       String(selectedPreviewQuestion.level).trim() && (
-                        <div className="bg-rose-50 text-rose-700 border border-rose-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                        <div className="bg-rose-50 text-rose-700 border border-rose-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
                           <span className="size-1.5 rounded-full bg-rose-500" />
                           <span>
                             লেভেল:{" "}
@@ -1955,7 +1955,7 @@ export default function QuestionApproval() {
                         : String(
                             selectedPreviewQuestion.specialSearch,
                           ).trim()) && (
-                        <div className="bg-slate-50 text-slate-700 border border-slate-100/50 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-sm">
+                        <div className="bg-slate-50 text-slate-700 border border-slate-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
                           <span className="size-1.5 rounded-full bg-slate-500" />
                           <span>
                             কীওয়ার্ড:{" "}
@@ -1973,12 +1973,12 @@ export default function QuestionApproval() {
                 {/* Content Preview Container */}
                 <div className="bg-white border border-black/[0.04] p-6 rounded-2xl shadow-inner space-y-4">
                   <div className="flex items-center justify-between border-b border-black/[0.03] pb-1.5">
-                    <span className="text-xs  text-slate-400 uppercase tracking-wider font-sans">
+                    <span className="text-sm sm:text-[15px] font-normal text-slate-700 font-sans">
                       প্রশ্নের কন্টেন্ট প্রিভিউ
                     </span>
                     <div className="flex items-center gap-1.5">
                       <div
-                        className={`border px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 shadow-sm ${
+                        className={`border px-2.5 py-1 rounded-full text-[11px] font-normal flex items-center gap-1.5 shadow-sm ${
                           selectedPreviewQuestion.status === "Approved"
                             ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                             : selectedPreviewQuestion.status === "Pending"
@@ -2012,7 +2012,7 @@ export default function QuestionApproval() {
                             onClick={() =>
                               setShowModalAnswers(!showModalAnswers)
                             }
-                            className={`border px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center gap-1.5 shadow-sm transition-colors ${
+                            className={`border px-2.5 py-1 rounded-full text-[11px] font-normal flex items-center gap-1.5 shadow-sm transition-colors ${
                               showModalAnswers
                                 ? "bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100"
                                 : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"
@@ -2136,14 +2136,14 @@ export default function QuestionApproval() {
                         <div className="flex items-center justify-between gap-2 px-4 py-2 bg-white border-b border-slate-200">
                           <div className="flex items-center gap-2">
                             <MessageSquare className="size-3.5 text-[#4F46E5] shrink-0" />
-                            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider font-sans">
+                            <span className="text-xs font-normal text-slate-700 uppercase tracking-wider font-sans">
                               প্রশ্ন যাচাইকরণ ইতিহাস ও মন্তব্যসমূহ
                             </span>
                           </div>
                           <button
                             type="button"
                             onClick={() => setShowChatHistory(!showChatHistory)}
-                            className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-650 hover:text-indigo-850 cursor-pointer transition select-none bg-[#900EB0]/80/10 px-2.5 py-1 rounded-lg border border-indigo-500/15"
+                            className="flex items-center gap-1.5 text-[11px] font-normal text-indigo-650 hover:text-indigo-850 cursor-pointer transition select-none bg-[#900EB0]/80/10 px-2.5 py-1 rounded-lg border border-indigo-500/15"
                           >
                             {showChatHistory ? (
                               <>
@@ -2184,7 +2184,7 @@ export default function QuestionApproval() {
                                           <X className="size-3.5 text-rose-600" />
                                         </div>
                                         <div className="max-w-[85%]">
-                                          <p className="text-[11px] font-bold text-rose-500 mb-0.5 font-sans">
+                                          <p className="text-[11px] font-normal text-rose-500 mb-0.5 font-sans">
                                             {observerLabel} · বাতিলের কারণ
                                           </p>
                                           <div className="bg-white border border-rose-100 rounded-2xl rounded-tl-sm px-3.5 py-2.5 shadow-sm">
@@ -2193,7 +2193,7 @@ export default function QuestionApproval() {
                                             </p>
                                           </div>
                                           {msg.date && (
-                                            <p className="text-[9px] text-slate-400 mt-1 pl-1 font-sans">
+                                            <p className="text-[9px] text-slate-600 mt-1 pl-1 font-sans">
                                               {formatBengaliDateTime(msg.date)}
                                             </p>
                                           )}
@@ -2207,7 +2207,7 @@ export default function QuestionApproval() {
                                         className="flex items-start gap-2 justify-end"
                                       >
                                         <div className="max-w-[85%]">
-                                          <p className="text-[11px] font-bold text-[#4F46E5] mb-0.5 font-sans text-right">
+                                          <p className="text-[11px] font-normal text-[#4F46E5] mb-0.5 font-sans text-right">
                                             প্রশ্ন প্রণেতা · সংশোধনের বিবরণ
                                           </p>
                                           <div className="bg-[#4F46E5] rounded-2xl rounded-tr-sm px-3.5 py-2.5 shadow-sm">
@@ -2216,7 +2216,7 @@ export default function QuestionApproval() {
                                             </p>
                                           </div>
                                           {msg.date && (
-                                            <p className="text-[9px] text-slate-400 mt-1 pr-1 font-sans text-right">
+                                            <p className="text-[9px] text-slate-600 mt-1 pr-1 font-sans text-right">
                                               {formatBengaliDateTime(msg.date)}
                                             </p>
                                           )}
@@ -2245,7 +2245,7 @@ export default function QuestionApproval() {
                             "Contextual" &&
                             selectedPreviewQuestion.mcqData.stem)) && (
                           <div className="p-4 bg-black/[0.015] border-l-4  border-y border-r border-black/[0.03] rounded-r-xl rounded-l-none text-sm font-serif leading-relaxed text-slate-700">
-                            <strong>উদ্দীপক:</strong>
+                            <strong className="font-medium">উদ্দীপক:</strong>
                             <RichTextRender
                               content={
                                 selectedPreviewQuestion.passageStem ||
@@ -2259,7 +2259,7 @@ export default function QuestionApproval() {
                         <div className="space-y-3">
                           <div className="text-[15px] flex justify-between items-start gap-4 w-full">
                             <div className="flex gap-2">
-                              <span className="font-bold shrink-0">১.</span>
+                              <span className="font-normal shrink-0">১.</span>
                               <RichTextRender
                                 content={
                                   selectedPreviewQuestion.mcqData.questionText
@@ -2267,7 +2267,7 @@ export default function QuestionApproval() {
                                 className="font-serif inline-block text-slate-800"
                               />
                             </div>
-                            <span className="text-slate-505 text-xs font-bold whitespace-nowrap pt-1">
+                            <span className="text-slate-700 text-xs font-normal whitespace-nowrap pt-1">
                               মান:{" "}
                               {(
                                 selectedPreviewQuestion.mcqData?.marks || 1
@@ -2285,7 +2285,7 @@ export default function QuestionApproval() {
                                       key={idx}
                                       className="flex gap-2 items-start"
                                     >
-                                      <span className="shrink-0 text-slate-400 font-bold">
+                                      <span className="shrink-0 text-slate-700 font-normal">
                                         {idx === 0
                                           ? "i."
                                           : idx === 1
@@ -2315,12 +2315,12 @@ export default function QuestionApproval() {
                                       key={idx}
                                       className={`min-h-[46px] sm:min-h-[50px] h-auto flex items-center gap-3 px-4 py-2.5 sm:py-3 rounded-xl border transition-all duration-200 ${
                                         isCorrect
-                                          ? "bg-emerald-500/5 border-emerald-500/20 text-emerald-700 font-semibold"
+                                          ? "bg-emerald-500/5 border-emerald-500/20 text-emerald-700 font-normal"
                                           : "border-black/[0.04] bg-slate-50/50 hover:bg-slate-50 text-slate-600"
                                       }`}
                                     >
                                       <span
-                                        className={`shrink-0 font-bold ${isCorrect ? "text-emerald-500" : "text-slate-400"}`}
+                                        className={`shrink-0 font-normal ${isCorrect ? "text-emerald-500" : "text-slate-700"}`}
                                       >
                                         {idx === 0
                                           ? "ক)"
@@ -2334,7 +2334,7 @@ export default function QuestionApproval() {
                                         <RichTextRender
                                           content={opt}
                                           inline
-                                          className={`leading-relaxed overflow-visible ${isCorrect ? "font-semibold text-emerald-800" : "font-normal"}`}
+                                          className={`leading-relaxed overflow-visible ${isCorrect ? "font-normal text-emerald-800" : "font-normal"}`}
                                         />
                                       </div>
                                       {isCorrect && (
@@ -2349,7 +2349,7 @@ export default function QuestionApproval() {
                           {selectedPreviewQuestion.mcqData.explanation && (
                             <div className="mt-5 p-4 bg-[#4F46E5]/5 border border-[#4F46E5]/10 rounded-xl text-[15px] text-slate-700 leading-relaxed transition-all duration-300">
                               <div className="flex items-center justify-between border-b border-[#4F46E5]/10 pb-2 mb-2">
-                                <strong className="text-slate-800 font-semibold text-[15px]">
+                                <strong className="text-slate-800 font-medium text-[15px]">
                                   উত্তর বিশ্লেষণ/ব্যাখ্যা:{" "}
                                 </strong>
                                 <button
@@ -2359,7 +2359,7 @@ export default function QuestionApproval() {
                                       !showModalExplanation,
                                     )
                                   }
-                                  className="flex items-center gap-1.5 text-[11px] font-bold text-indigo-650 hover:text-indigo-850 cursor-pointer transition select-none bg-[#900EB0]/80/10 px-2.5 py-1 rounded-lg border border-indigo-500/15"
+                                  className="flex items-center gap-1.5 text-[11px] font-normal text-indigo-650 hover:text-indigo-850 cursor-pointer transition select-none bg-[#900EB0]/80/10 px-2.5 py-1 rounded-lg border border-indigo-500/15"
                                 >
                                   {showModalExplanation ? (
                                     <>
@@ -2406,7 +2406,7 @@ export default function QuestionApproval() {
                         {selectedPreviewQuestion.creativeData.stem && (
                           <div className="p-3 bg-slate-50/60 rounded-xl leading-relaxed text-slate-700">
                             <div className="mb-1.5">
-                              <strong className="text-sm font-semibold text-slate-800">
+                              <strong className="text-sm font-medium text-slate-800">
                                 উদ্দীপক:
                               </strong>
                             </div>
@@ -2421,7 +2421,7 @@ export default function QuestionApproval() {
                         <div className="pl-4 space-y-3.5 text-[15px] text-slate-700">
                           <div className="flex flex-col gap-2">
                             <div className="flex justify-between items-center">
-                              <span className="w-6 text-slate-400">ক.</span>
+                              <span className="w-6 text-slate-700">ক.</span>
                               <RichTextRender
                                 content={
                                   selectedPreviewQuestion.creativeData
@@ -2429,7 +2429,7 @@ export default function QuestionApproval() {
                                 }
                                 className="flex-1 inline-block text-sm text-slate-800"
                               />
-                              <span className="text-slate-555 text-[15px] font-bold">
+                              <span className="text-slate-700 text-[15px] font-normal">
                                 {(
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveA?.marks || 1
@@ -2440,7 +2440,7 @@ export default function QuestionApproval() {
                               selectedPreviewQuestion.creativeData.subQuestions
                                 ?.cognitiveA?.answer && (
                                 <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
-                                  <span className="font-bold text-green-700 shrink-0">
+                                  <span className="font-normal text-green-700 shrink-0">
                                     উত্তর:
                                   </span>
                                   <div className="flex-1 min-w-0">
@@ -2457,7 +2457,7 @@ export default function QuestionApproval() {
                           </div>
                           <div className="flex flex-col gap-2">
                             <div className="flex justify-between items-center">
-                              <span className="w-6 text-slate-400">খ.</span>
+                              <span className="w-6 text-slate-700">খ.</span>
                               <RichTextRender
                                 content={
                                   selectedPreviewQuestion.creativeData
@@ -2465,7 +2465,7 @@ export default function QuestionApproval() {
                                 }
                                 className="flex-1 inline-block text-sm text-slate-800"
                               />
-                              <span className="text-slate-555 text-[15px] font-bold">
+                              <span className="text-slate-700 text-[15px] font-normal">
                                 {(
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveB?.marks || 2
@@ -2476,7 +2476,7 @@ export default function QuestionApproval() {
                               selectedPreviewQuestion.creativeData.subQuestions
                                 ?.cognitiveB?.answer && (
                                 <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
-                                  <span className="font-bold text-green-700 shrink-0">
+                                  <span className="font-normal text-green-700 shrink-0">
                                     উত্তর:
                                   </span>
                                   <div className="flex-1 min-w-0">
@@ -2493,7 +2493,7 @@ export default function QuestionApproval() {
                           </div>
                           <div className="flex flex-col gap-2">
                             <div className="flex justify-between items-center">
-                              <span className="w-6 text-slate-400">গ.</span>
+                              <span className="w-6 text-slate-700">গ.</span>
                               <RichTextRender
                                 content={
                                   selectedPreviewQuestion.creativeData
@@ -2501,7 +2501,7 @@ export default function QuestionApproval() {
                                 }
                                 className="flex-1 inline-block text-sm text-slate-800"
                               />
-                              <span className="text-slate-555 text-[15px] font-bold">
+                              <span className="text-slate-700 text-[15px] font-normal">
                                 {(
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveC?.marks || 3
@@ -2512,7 +2512,7 @@ export default function QuestionApproval() {
                               selectedPreviewQuestion.creativeData.subQuestions
                                 ?.cognitiveC?.answer && (
                                 <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
-                                  <span className="font-bold text-green-700 shrink-0">
+                                  <span className="font-normal text-green-700 shrink-0">
                                     উত্তর:
                                   </span>
                                   <div className="flex-1 min-w-0">
@@ -2533,7 +2533,7 @@ export default function QuestionApproval() {
                               ?.cognitiveD?.text && (
                               <div className="flex flex-col gap-2">
                                 <div className="flex justify-between items-center">
-                                  <span className="w-6 text-slate-400">ঘ.</span>
+                                  <span className="w-6 text-slate-700">ঘ.</span>
                                   <RichTextRender
                                     content={
                                       selectedPreviewQuestion.creativeData
@@ -2541,7 +2541,7 @@ export default function QuestionApproval() {
                                     }
                                     className="flex-1 inline-block text-sm text-slate-800"
                                   />
-                                  <span className="text-slate-555 text-[15px] font-bold">
+                                  <span className="text-slate-700 text-[15px] font-normal">
                                     {(
                                       selectedPreviewQuestion.creativeData
                                         .subQuestions?.cognitiveD?.marks || 4
@@ -2552,7 +2552,7 @@ export default function QuestionApproval() {
                                   selectedPreviewQuestion.creativeData
                                     .subQuestions?.cognitiveD?.answer && (
                                     <div className="ml-6 mt-1 flex items-start gap-1.5 text-sm text-green-800 leading-relaxed">
-                                      <span className="font-bold text-green-700 shrink-0">
+                                      <span className="font-normal text-green-700 shrink-0">
                                         উত্তর:
                                       </span>
                                       <div className="flex-1 min-w-0">
@@ -2580,7 +2580,7 @@ export default function QuestionApproval() {
                       <div className="space-y-4">
                         <div className="text-[15px] flex justify-between items-start gap-4 w-full">
                           <div className="flex gap-2 font-medium text-slate-800">
-                            <span className="font-bold shrink-0">১.</span>
+                            <span className="font-normal shrink-0">১.</span>
                             <RichTextRender
                               content={
                                 selectedPreviewQuestion.generalData.questionText
@@ -2588,7 +2588,7 @@ export default function QuestionApproval() {
                               className="font-serif inline-block"
                             />
                           </div>
-                          <span className="text-slate-505 text-xs font-bold whitespace-nowrap pt-1">
+                          <span className="text-slate-700 text-xs font-normal whitespace-nowrap pt-1">
                             মান:{" "}
                             {(
                               selectedPreviewQuestion.generalData.marks || 0
@@ -2608,7 +2608,7 @@ export default function QuestionApproval() {
                           .suggestedAnswer && (
                           <div className="p-4 bg-[#4F46E5]/5 border border-[#4F46E5]/10 rounded-xl text-[15px] font-serif text-slate-700 transition-all duration-300">
                             <div className="flex items-center justify-between border-b border-[#4F46E5]/10 pb-2 mb-2">
-                              <span className="text-xs font-bold text-[#4F46E5]">
+                              <span className="text-xs font-normal text-[#4F46E5]">
                                 উত্তর / সমাধান:{" "}
                               </span>
                               <button
@@ -2616,7 +2616,7 @@ export default function QuestionApproval() {
                                 onClick={() =>
                                   setShowModalExplanation(!showModalExplanation)
                                 }
-                                className="flex items-center gap-1.5 text-[11px] font-bold text-[#4F46E5] hover:text-[#4F46E5]/80 cursor-pointer transition select-none bg-[#4F46E5]/5 px-2.5 py-1 rounded-lg border border-[#4F46E5]/10"
+                                className="flex items-center gap-1.5 text-[11px] font-normal text-[#4F46E5] hover:text-[#4F46E5]/80 cursor-pointer transition select-none bg-[#4F46E5]/5 px-2.5 py-1 rounded-lg border border-[#4F46E5]/10"
                               >
                                 {showModalExplanation ? (
                                   <>
@@ -2673,7 +2673,7 @@ export default function QuestionApproval() {
 
                 {/* Creator & Status Information Panel (Moved out of footer to full-width card above footer) */}
                 <div className="border border-black/[0.06] bg-slate-50/50 p-4 rounded-2xl backdrop-blur-sm space-y-3">
-                  <span className=" text-xs font-bold text-slate-400 uppercase tracking-wider block border-b border-black/[0.03] pb-1.5 font-sans">
+                  <span className="text-sm sm:text-[15px] font-normal text-slate-700 block border-b border-black/[0.03] pb-1.5 font-sans">
                     তথ্য ও স্ট্যাটাস বিবরণী
                   </span>
                   <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
@@ -2684,17 +2684,17 @@ export default function QuestionApproval() {
                       </div>
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-xs font-bold text-slate-800">
+                          <span className="text-xs font-normal text-slate-800">
                             {selectedPreviewQuestion.creatorId?.fullName ||
                               "Content Creator"}
                           </span>
-                          <span className="text-[9px] font-extrabold text-[#900EB0] bg-[#900EB0]/80/10 px-1.5 py-0.5 rounded-md border border-indigo-500/20 uppercase font-sans">
+                          <span className="text-[9px] font-normal text-[#900EB0] bg-[#900EB0]/80/10 px-1.5 py-0.5 rounded-md border border-indigo-500/20 uppercase font-sans">
                             {selectedPreviewQuestion.creatorId?.role ||
                               "Creator"}
                           </span>
                         </div>
                         <div className="flex items-center gap-1 text-[10px] text-slate-500 font-sans">
-                          <CalendarDays className="size-3 text-slate-400 shrink-0" />
+                          <CalendarDays className="size-3 text-slate-600 shrink-0" />
                           <span>
                             সংরক্ষণকাল:{" "}
                             {formatBengaliDateTime(
@@ -2714,16 +2714,16 @@ export default function QuestionApproval() {
                           </div>
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-xs font-bold text-slate-700">
+                              <span className="text-xs font-normal text-slate-700">
                                 অনুমোদনকারী:{" "}
                                 {selectedPreviewQuestion.approvedBy.fullName}
                               </span>
-                              <span className="text-[9px] font-extrabold text-emerald-600 bg-emerald-500/10 px-1.5 py-0.5 rounded-md border border-emerald-500/20 uppercase font-sans">
+                              <span className="text-[9px] font-normal text-emerald-600 bg-emerald-500/10 px-1.5 py-0.5 rounded-md border border-emerald-500/20 uppercase font-sans">
                                 {selectedPreviewQuestion.approvedBy.role ||
                                   "Approver"}
                               </span>
                             </div>
-                            <div className="text-[10px] text-slate-400">
+                            <div className="text-[10px] text-slate-600">
                               প্রশ্নের স্ট্যাটাস: অনুমোদিত
                             </div>
                           </div>
@@ -2743,12 +2743,12 @@ export default function QuestionApproval() {
                                 বাতিলকারী:{" "}
                                 {selectedPreviewQuestion.rejectedBy.fullName}
                               </span>
-                              <span className="text-[9px] font-extrabold text-rose-600 bg-rose-500/10 px-1.5 py-0.5 rounded-md border border-rose-500/20 uppercase font-sans">
+                              <span className="text-[9px] font-normal text-rose-600 bg-rose-500/10 px-1.5 py-0.5 rounded-md border border-rose-500/20 uppercase font-sans">
                                 {selectedPreviewQuestion.rejectedBy.role ||
                                   "Rejecter"}
                               </span>
                             </div>
-                            <div className="text-[10px] text-slate-400">
+                            <div className="text-[10px] text-slate-600">
                               প্রশ্নের স্ট্যাটাস: বাতিলকৃত
                             </div>
                           </div>
@@ -2771,7 +2771,7 @@ export default function QuestionApproval() {
                           )
                         }
                         disabled={updateStatusMutation.isPending}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs h-9 sm:h-10 px-3 sm:px-4 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition hover:scale-102 w-full sm:w-auto"
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-normal text-xs h-9 sm:h-10 px-3 sm:px-4 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition hover:scale-102 w-full sm:w-auto"
                       >
                         <Check className="size-3.5" />
                         অনুমোদন করুন
@@ -2782,7 +2782,7 @@ export default function QuestionApproval() {
                           handleRejectClick(selectedPreviewQuestion._id)
                         }
                         disabled={updateStatusMutation.isPending}
-                        className="border-red-200 text-red-650 hover:bg-red-50 hover:border-red-350 rounded-xl font-bold text-xs h-9 sm:h-10 px-3 sm:px-4 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition hover:scale-102 w-full sm:w-auto"
+                        className="border-red-200 text-red-650 hover:bg-red-50 hover:border-red-350 rounded-xl font-normal text-xs h-9 sm:h-10 px-3 sm:px-4 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition hover:scale-102 w-full sm:w-auto"
                       >
                         <XCircle className="size-3.5" />
                         বাতিল করুন
@@ -2791,7 +2791,7 @@ export default function QuestionApproval() {
 
                     <Button
                       onClick={() => setSelectedPreviewQuestion(null)}
-                      className="bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold text-xs h-9 sm:h-10 px-4 cursor-pointer shadow-md transition hover:scale-102 w-full sm:w-auto flex items-center justify-center"
+                      className="bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-normal text-xs h-9 sm:h-10 px-4 cursor-pointer shadow-md transition hover:scale-102 w-full sm:w-auto flex items-center justify-center"
                     >
                       বন্ধ করুন
                     </Button>
@@ -2805,7 +2805,7 @@ export default function QuestionApproval() {
                           handleRejectClick(selectedPreviewQuestion._id)
                         }
                         disabled={updateStatusMutation.isPending}
-                        className="border-red-200 text-red-650 hover:bg-red-50 hover:border-red-350 rounded-xl font-bold text-xs h-9 sm:h-10 px-3 sm:px-4 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition hover:scale-102 w-full sm:w-auto"
+                        className="border-red-200 text-red-650 hover:bg-red-50 hover:border-red-350 rounded-xl font-normal text-xs h-9 sm:h-10 px-3 sm:px-4 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition hover:scale-102 w-full sm:w-auto"
                       >
                         <XCircle className="size-3.5" />
                         বাতিল করুন
@@ -2821,7 +2821,7 @@ export default function QuestionApproval() {
                           )
                         }
                         disabled={updateStatusMutation.isPending}
-                        className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs h-9 sm:h-10 px-3 sm:px-4 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition hover:scale-102 w-full sm:w-auto"
+                        className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-normal text-xs h-9 sm:h-10 px-3 sm:px-4 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm transition hover:scale-102 w-full sm:w-auto"
                       >
                         <Check className="size-3.5" />
                         অনুমোদন করুন
@@ -2830,7 +2830,7 @@ export default function QuestionApproval() {
 
                     <Button
                       onClick={() => setSelectedPreviewQuestion(null)}
-                      className="bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold text-xs h-9 sm:h-10 px-4 cursor-pointer shadow-md transition hover:scale-102 w-full sm:w-auto flex items-center justify-center"
+                      className="bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-normal text-xs h-9 sm:h-10 px-4 cursor-pointer shadow-md transition hover:scale-102 w-full sm:w-auto flex items-center justify-center"
                     >
                       বন্ধ করুন
                     </Button>
