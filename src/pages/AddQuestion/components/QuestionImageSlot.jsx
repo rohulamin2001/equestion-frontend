@@ -249,7 +249,7 @@ export default function QuestionImageSlot({
           onChange={handleFileChange}
           disabled={disabled || isUploading}
         />
-        <div className="flex items-center justify-between text-xs font-semibold text-purple-900">
+        <div className="flex items-center justify-between text-xs font-normal text-purple-900">
           <span className="flex items-center gap-1.5">
             <ImageIcon className="size-3.5 text-purple-600" />
             <span>সংযুক্ত {label}</span>
@@ -369,7 +369,7 @@ export default function QuestionImageSlot({
             )}
           </div>
           <div className="space-y-0.5">
-            <div className="text-xs font-bold text-slate-800 flex items-center gap-2">
+            <div className="text-xs font-normal text-slate-800 flex items-center gap-2">
               <span>{label} যুক্ত করুন</span>
               <span className="text-[10px] bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded font-mono font-medium">
                 Ctrl+V পেস্ট সাপোর্ট
@@ -385,7 +385,7 @@ export default function QuestionImageSlot({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={disabled || isUploading}
-          className="px-3.5 py-1.5 bg-white hover:bg-purple-600 text-purple-700 hover:text-white border border-purple-300 hover:border-purple-600 rounded-lg text-xs font-semibold shadow-2xs transition flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
+          className="px-3.5 py-1.5 bg-white hover:bg-purple-600 text-purple-700 hover:text-white border border-purple-300 hover:border-purple-600 rounded-lg text-xs font-normal shadow-2xs transition flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50"
         >
           {isUploading ? (
             <>

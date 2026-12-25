@@ -92,15 +92,15 @@ export default function SmartJsonPreviewCards({
               </div>
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-bold text-sm sm:text-base text-slate-800 tracking-tight">
+                  <h3 className="font-medium text-sm sm:text-base text-slate-800 tracking-tight">
                     স্মার্ট প্রশ্ন প্রিভিউ ও ইমেজ কন্ট্রোল প্যানেল
                   </h3>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-700 border border-purple-200/80 uppercase tracking-wider">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-normal bg-purple-100 text-purple-700 border border-purple-200/80 uppercase tracking-wider">
                     {category} লাইভ
                   </span>
                 </div>
                 <p className="text-xs text-slate-600 font-medium leading-relaxed">
-                  নিচের কার্ডগুলোতে সরাসরি উদ্দীপক বা অপশনে ছবি যুক্ত করুন বা স্ক্রিনশট (<kbd className="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px] font-mono text-slate-700 font-bold shadow-2xs">Ctrl+V</kbd>) পেস্ট করুন।
+                  নিচের কার্ডগুলোতে সরাসরি উদ্দীপক বা অপশনে ছবি যুক্ত করুন বা স্ক্রিনশট (<kbd className="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px] font-mono text-slate-700 font-normal shadow-2xs">Ctrl+V</kbd>) পেস্ট করুন।
                 </p>
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function SmartJsonPreviewCards({
             {/* Right Status Badges & Accordion Toggle */}
             <div className="flex flex-wrap items-center gap-2 pl-0 sm:pl-13.5 lg:pl-0 shrink-0">
               {/* Ready Questions Badge */}
-              <div className="px-3 py-1.5 bg-emerald-50 border border-emerald-200/90 rounded-xl text-xs font-bold text-emerald-800 flex items-center gap-1.5 shadow-2xs">
+              <div className="px-3 py-1.5 bg-emerald-50 border border-emerald-200/90 rounded-xl text-xs font-normal text-emerald-800 flex items-center gap-1.5 shadow-2xs">
                 <span className="relative flex size-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full size-2 bg-emerald-500"></span>
@@ -119,7 +119,7 @@ export default function SmartJsonPreviewCards({
 
               {/* Images Attached Badge */}
               <div
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-2xs border ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-2xs border ${
                   imagesCount > 0
                     ? "bg-purple-50 border-purple-200 text-purple-800"
                     : "bg-slate-50 border-slate-200 text-slate-600"
@@ -137,7 +137,7 @@ export default function SmartJsonPreviewCards({
               <button
                 type="button"
                 onClick={() => setIsExpanded(!isExpanded)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all duration-200 cursor-pointer active:scale-95 ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm transition-all duration-200 cursor-pointer active:scale-95 ${
                   isExpanded
                     ? "bg-purple-600 hover:bg-purple-700 text-white shadow-purple-600/20"
                     : "bg-purple-100 hover:bg-purple-200 text-purple-900 border border-purple-200"
@@ -165,15 +165,15 @@ export default function SmartJsonPreviewCards({
               <Lightbulb className="size-3.5 text-purple-700" />
             </div>
             <div className="space-y-0.5 flex-1">
-              <span className="font-bold text-purple-900 mr-1.5 inline-block">
+              <span className="font-normal text-purple-900 mr-1.5 inline-block">
                 প্রো-টিপ:
               </span>
               <span className="text-slate-700 font-medium">
                 Snipping Tool বা Lightshot দিয়ে চিত্র স্ক্রিনশট নিয়ে নিচের কার্ডের যেকোনো ছবি বক্সে ক্লিক করে{" "}
-                <kbd className="px-1.5 py-0.5 bg-white border border-purple-300 rounded font-mono font-bold text-purple-900 shadow-2xs text-[11px]">
+                <kbd className="px-1.5 py-0.5 bg-white border border-purple-300 rounded font-mono font-normal text-purple-900 shadow-2xs text-[11px]">
                   Ctrl+V
                 </kbd>{" "}
-                চাপলেই স্বয়ংক্রিয়ভাবে <span className="font-semibold text-slate-900">Cloudflare R2</span>-তে আপলোড হয়ে যুক্ত হবে। কোনো ফাইল সেভ বা HTML কোড লেখার প্রয়োজন নেই!
+                চাপলেই স্বয়ংক্রিয়ভাবে <span className="font-normal text-slate-900">Cloudflare R2</span>-তে আপলোড হয়ে যুক্ত হবে। কোনো ফাইল সেভ বা HTML কোড লেখার প্রয়োজন নেই!
               </span>
             </div>
           </div>

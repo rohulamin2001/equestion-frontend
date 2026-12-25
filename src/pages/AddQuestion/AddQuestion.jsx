@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
 import {
   RippleButton,
   RippleButtonRipples,
@@ -201,7 +202,7 @@ export default function AddQuestion() {
       {/* Page Header */}
       <div className="bg-glass p-3.5 sm:p-6 rounded-2xl border border-black/[0.05] backdrop-blur-md shadow-sm space-y-1 sm:space-y-1.5">
         <div className="flex items-center justify-between gap-3 w-full">
-          <h1 className="text-base sm:text-2xl font-bold text-slate-800 tracking-tight font-sans">
+          <h1 className="text-base sm:text-2xl font-semibold text-slate-800 tracking-tight font-sans">
             নতুন প্রশ্ন যোগ করুন
           </h1>
           <div className="flex items-center gap-2">
@@ -215,7 +216,7 @@ export default function AddQuestion() {
             <Button
               variant="outline"
               onClick={() => qm.resetForm(true)}
-              className="border-black/[0.08] text-slate-600 hover:bg-black/[0.03] rounded-xl bg-white/[0.45] backdrop-blur-sm shadow-sm h-7 sm:h-9 text-[11px] sm:text-xs font-semibold px-2.5 sm:px-4 shrink-0"
+              className="border-black/[0.08] text-slate-600 hover:bg-black/[0.03] rounded-xl bg-white/[0.45] backdrop-blur-sm shadow-sm h-7 sm:h-9 text-[11px] sm:text-xs font-normal px-2.5 sm:px-4 shrink-0"
             >
               রিসেট ফর্ম
             </Button>
@@ -380,7 +381,7 @@ export default function AddQuestion() {
               {/* Left Column: Syllabus Fields */}
               <div className="md:col-span-2 bg-glass p-3.5 sm:p-6 rounded-2xl border border-black/[0.05] backdrop-blur-md shadow-sm space-y-4 sm:space-y-5 relative z-20">
                 <div className="border-b border-black/[0.05] pb-2 flex items-center justify-between gap-2">
-                  <h3 className="font-bold text-slate-800 text-xs sm:text-[16px] flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <h3 className="font-medium text-slate-800 text-xs sm:text-[16px] flex items-center gap-1.5 sm:gap-2 shrink-0">
                     <BookOpen className="size-3.5 sm:size-4 text-purple-600" />
                     সিলেবাস ও অধ্যায় লিঙ্ক করুন
                   </h3>
@@ -391,12 +392,12 @@ export default function AddQuestion() {
                     if (!selectedSub) return null;
                     return (
                       <div className="flex items-center gap-1 sm:gap-2 flex-wrap justify-end">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-600/10 border border-purple-600/20 text-purple-600 text-[10px] sm:text-xs font-bold">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-600/10 border border-purple-600/20 text-purple-600 text-[10px] sm:text-xs font-normal">
                           <span className="text-purple-600/70">পূর্ণমান:</span>
                           {selectedSub?.subjectId?.totalMarks || "—"}
                         </span>
 
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200/80 text-amber-700 text-[10px] sm:text-xs font-bold">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200/80 text-amber-700 text-[10px] sm:text-xs font-normal">
                           <span className="text-amber-500">সাল:</span>
                           {new Date().getFullYear()}
                         </span>
@@ -408,190 +409,89 @@ export default function AddQuestion() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {/* Type Selection */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                    <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                       প্রতিষ্ঠান এর ধরণ
                     </label>
-                    <div
-                      className={`relative ${activeDropdown === "type" ? "z-30" : "z-10"}`}
+                    <NativeSelect
+                      aria-label="প্রতিষ্ঠান এর ধরণ নির্বাচন"
+                      size="lg"
+                      value={qm.formType || ""}
+                      onChange={(e) => handleFormTypeChange(e.target.value)}
+                      className={`text-sm font-normal ${
+                        qm.formType ? "border-purple-600/50 bg-white" : ""
+                      }`}
                     >
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveDropdown(
-                            activeDropdown === "type" ? null : "type",
-                          )
-                        }
-                        className={`w-full px-4 border rounded-xl text-sm font-semibold text-slate-700 flex justify-between items-center h-11 shadow-sm backdrop-blur-sm transition-all ${
-                          activeDropdown === "type"
-                            ? "border-purple-600 ring-4 ring-purple-600/10 bg-white"
-                            : qm.formType
-                              ? "border-purple-600/50 bg-white hover:bg-white/[0.60]"
-                              : "border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.60] hover:border-purple-600/40"
-                        }`}
-                      >
-                        {TYPE_LABELS[qm.formType] || qm.formType}
-                        <ChevronRight
-                          className={`size-4 transition-transform duration-200 ${activeDropdown === "type" ? "rotate-90 text-purple-600" : "text-slate-400"}`}
-                        />
-                      </button>
-
-                      {activeDropdown === "type" && (
-                        <>
-                          <div
-                            className="fixed inset-0 z-10"
-                            onClick={() => setActiveDropdown(null)}
-                          />
-                          <div className="absolute left-0 right-0 mt-1 bg-white border border-slate-200 shadow-2xl rounded-xl z-40 max-h-56 overflow-y-auto p-1.5 space-y-0.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                            {formActiveTypes.map((type) => (
-                              <button
-                                key={type}
-                                type="button"
-                                onClick={() => {
-                                  handleFormTypeChange(type);
-                                  setActiveDropdown(null);
-                                }}
-                                className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold transition ${
-                                  qm.formType === type
-                                    ? "bg-purple-50 text-purple-700 font-bold"
-                                    : "text-slate-700 hover:bg-slate-50"
-                                }`}
-                              >
-                                {TYPE_LABELS[type] || type}
-                              </button>
-                            ))}
-                          </div>
-                        </>
+                      {!qm.formType && (
+                        <option value="">প্রতিষ্ঠানের ধরণ নির্বাচন করুন</option>
                       )}
-                    </div>
+                      {formActiveTypes.map((type) => (
+                        <option key={type} value={type}>
+                          {TYPE_LABELS[type] || type}
+                        </option>
+                      ))}
+                    </NativeSelect>
                   </div>
 
                   {/* Level Selection */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                    <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                       শিক্ষার স্তর
                     </label>
-                    <div
-                      className={`relative ${activeDropdown === "level" ? "z-30" : "z-10"}`}
+                    <NativeSelect
+                      aria-label="শিক্ষার স্তর নির্বাচন"
+                      size="lg"
+                      value={qm.formLevel || ""}
+                      onChange={(e) => handleFormLevelChange(e.target.value)}
+                      className={`text-sm font-normal ${
+                        qm.formLevel ? "border-purple-600/50 bg-white" : ""
+                      }`}
                     >
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveDropdown(
-                            activeDropdown === "level" ? null : "level",
-                          )
-                        }
-                        className={`w-full px-4 border rounded-xl text-sm font-semibold text-slate-700 flex justify-between items-center h-11 shadow-sm backdrop-blur-sm transition-all ${
-                          activeDropdown === "level"
-                            ? "border-purple-600 ring-4 ring-purple-600/10 bg-white"
-                            : qm.formLevel
-                              ? "border-purple-600/50 bg-white hover:bg-white/[0.60]"
-                              : "border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.60] hover:border-purple-600/40"
-                        }`}
-                      >
-                        {LEVEL_LABELS[qm.formLevel] || qm.formLevel}
-                        <ChevronRight
-                          className={`size-4 transition-transform duration-200 ${activeDropdown === "level" ? "rotate-90 text-purple-600" : "text-slate-400"}`}
-                        />
-                      </button>
-
-                      {activeDropdown === "level" && (
-                        <>
-                          <div
-                            className="fixed inset-0 z-10"
-                            onClick={() => setActiveDropdown(null)}
-                          />
-                          <div className="absolute left-0 right-0 mt-1 bg-white border border-slate-200 shadow-2xl rounded-xl z-40 max-h-56 overflow-y-auto p-1.5 space-y-0.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                            {formActiveLevels.map((level) => (
-                              <button
-                                key={level}
-                                type="button"
-                                onClick={() => {
-                                  handleFormLevelChange(level);
-                                  setActiveDropdown(null);
-                                }}
-                                className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold transition ${
-                                  qm.formLevel === level
-                                    ? "bg-purple-50 text-purple-700 font-bold"
-                                    : "text-slate-700 hover:bg-slate-50"
-                                }`}
-                              >
-                                {LEVEL_LABELS[level] || level}
-                              </button>
-                            ))}
-                          </div>
-                        </>
+                      {!qm.formLevel && (
+                        <option value="">শিক্ষার স্তর নির্বাচন করুন</option>
                       )}
-                    </div>
+                      {formActiveLevels.map((level) => (
+                        <option key={level} value={level}>
+                          {LEVEL_LABELS[level] || level}
+                        </option>
+                      ))}
+                    </NativeSelect>
                   </div>
 
                   {/* Class Selection */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                    <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                       শ্রেণী
                     </label>
-                    <div
-                      className={`relative ${activeDropdown === "class" ? "z-30" : "z-10"}`}
+                    <NativeSelect
+                      aria-label="শ্রেণী নির্বাচন"
+                      size="lg"
+                      value={qm.formClass || ""}
+                      onChange={(e) => {
+                        qm.setFormClass(e.target.value);
+                        qm.setFormGroup("General");
+                        qm.setFormSubjectId("");
+                        qm.setFormChapterNumber("");
+                        qm.setFormTopics([]);
+                      }}
+                      className={`text-sm font-normal ${
+                        qm.formClass ? "border-purple-600/50 bg-white" : ""
+                      }`}
                     >
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveDropdown(
-                            activeDropdown === "class" ? null : "class",
-                          )
-                        }
-                        className={`w-full px-4 border rounded-xl text-sm font-semibold text-slate-700 flex justify-between items-center h-11 shadow-sm backdrop-blur-sm transition-all ${
-                          activeDropdown === "class"
-                            ? "border-purple-600 ring-4 ring-purple-600/10 bg-white"
-                            : qm.formClass
-                              ? "border-purple-600/50 bg-white hover:bg-white/[0.60]"
-                              : "border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.60] hover:border-purple-600/40"
-                        }`}
-                      >
-                        {formActiveClasses.find((c) => c.value === qm.formClass)
-                          ?.label || qm.formClass}
-                        <ChevronRight
-                          className={`size-4 transition-transform duration-200 ${activeDropdown === "class" ? "rotate-90 text-purple-600" : "text-slate-400"}`}
-                        />
-                      </button>
-
-                      {activeDropdown === "class" && (
-                        <>
-                          <div
-                            className="fixed inset-0 z-10"
-                            onClick={() => setActiveDropdown(null)}
-                          />
-                          <div className="absolute left-0 right-0 mt-1 bg-white border border-slate-200 shadow-2xl rounded-xl z-40 max-h-56 overflow-y-auto p-1.5 space-y-0.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                            {formActiveClasses.map((cls) => (
-                              <button
-                                key={cls.value}
-                                type="button"
-                                onClick={() => {
-                                  qm.setFormClass(cls.value);
-                                  qm.setFormGroup("General");
-                                  qm.setFormSubjectId("");
-                                  qm.setFormChapterNumber("");
-                                  qm.setFormTopics([]);
-                                  setActiveDropdown(null);
-                                }}
-                                className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold transition ${
-                                  qm.formClass === cls.value
-                                    ? "bg-purple-50 text-purple-700 font-bold"
-                                    : "text-slate-700 hover:bg-slate-50"
-                                }`}
-                              >
-                                {cls.label}
-                              </button>
-                            ))}
-                          </div>
-                        </>
+                      {!qm.formClass && (
+                        <option value="">শ্রেণী নির্বাচন করুন</option>
                       )}
-                    </div>
+                      {formActiveClasses.map((cls) => (
+                        <option key={cls.value} value={cls.value}>
+                          {cls.label}
+                        </option>
+                      ))}
+                    </NativeSelect>
                   </div>
 
                   {/* Version Selection (Only shown if both Bangla and English versions are active in config) */}
                   {(!qm.config?.versions || qm.config.versions.length > 1) && (
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                      <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                         ভার্সন
                       </label>
                       <div className="grid grid-cols-3 gap-2">
@@ -604,7 +504,7 @@ export default function AddQuestion() {
                           return (
                             <label
                               key={ver.value}
-                              className={`flex items-center justify-center gap-1 py-2 px-1.5 sm:px-2.5 rounded-xl border text-xs font-bold select-none transition-all duration-200 h-11 ${
+                              className={`flex items-center justify-center gap-1 py-2 px-1.5 sm:px-2.5 rounded-xl border text-xs font-normal select-none transition-all duration-200 h-11 ${
                                 qm.formLoading
                                   ? "pointer-events-none"
                                   : "cursor-pointer"
@@ -633,158 +533,66 @@ export default function AddQuestion() {
                   {/* Group Selection (Only for Class 9-12) */}
                   {isGroupEnabledClass(qm.formClass) && (
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                      <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                         গ্রুপ / বিভাগ
                       </label>
-                      <div
-                        className={`relative ${activeDropdown === "group" ? "z-30" : "z-10"}`}
+                      <NativeSelect
+                        aria-label="গ্রুপ / বিভাগ নির্বাচন"
+                        size="lg"
+                        value={qm.formGroup || "General"}
+                        onChange={(e) => {
+                          qm.setFormGroup(e.target.value);
+                          qm.setFormSubjectId("");
+                          qm.setFormChapterNumber("");
+                          qm.setFormTopics([]);
+                        }}
+                        className={`text-sm font-normal ${
+                          qm.formGroup ? "border-purple-600/50 bg-white" : ""
+                        }`}
                       >
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setActiveDropdown(
-                              activeDropdown === "group" ? null : "group",
-                            )
-                          }
-                          className={`w-full px-4 border rounded-xl text-sm font-semibold text-slate-700 flex justify-between items-center h-11 shadow-sm backdrop-blur-sm transition-all ${
-                            activeDropdown === "group"
-                              ? "border-purple-600 ring-4 ring-purple-600/10 bg-white"
-                              : qm.formGroup
-                                ? "border-purple-600/50 bg-white hover:bg-white/[0.60]"
-                                : "border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.60] hover:border-purple-600/40"
-                          }`}
-                        >
-                          {qm.formGroup === "Science"
-                            ? "বিজ্ঞান (Science)"
-                            : qm.formGroup === "Humanities"
-                              ? "মানবিক (Humanities)"
-                              : qm.formGroup === "Commerce"
-                                ? "ব্যবসায় শিক্ষা (Commerce)"
-                                : "সাধারণ (General)"}
-                          <ChevronRight
-                            className={`size-4 transition-transform duration-200 ${activeDropdown === "group" ? "rotate-90 text-purple-600" : "text-slate-400"}`}
-                          />
-                        </button>
-
-                        {activeDropdown === "group" && (
-                          <>
-                            <div
-                              className="fixed inset-0 z-10"
-                              onClick={() => setActiveDropdown(null)}
-                            />
-                            <div className="absolute left-0 right-0 mt-1 bg-white border border-slate-200 shadow-2xl rounded-xl z-40 max-h-56 overflow-y-auto p-1.5 space-y-0.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                              {[
-                                { value: "General", label: "সাধারণ (General)" },
-                                {
-                                  value: "Science",
-                                  label: "বিজ্ঞান (Science)",
-                                },
-                                {
-                                  value: "Humanities",
-                                  label: "মানবিক (Humanities)",
-                                },
-                                {
-                                  value: "Commerce",
-                                  label: "ব্যবসায় শিক্ষা (Commerce)",
-                                },
-                              ].map((grp) => (
-                                <button
-                                  key={grp.value}
-                                  type="button"
-                                  onClick={() => {
-                                    qm.setFormGroup(grp.value);
-                                    qm.setFormSubjectId("");
-                                    qm.setFormChapterNumber("");
-                                    qm.setFormTopics([]);
-                                    setActiveDropdown(null);
-                                  }}
-                                  className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold transition ${
-                                    qm.formGroup === grp.value
-                                      ? "bg-purple-50 text-purple-700 font-bold"
-                                      : "text-slate-700 hover:bg-slate-50"
-                                  }`}
-                                >
-                                  {grp.label}
-                                </button>
-                              ))}
-                            </div>
-                          </>
-                        )}
-                      </div>
+                        <option value="General">সাধারণ (General)</option>
+                        <option value="Science">বিজ্ঞান (Science)</option>
+                        <option value="Humanities">মানবিক (Humanities)</option>
+                        <option value="Commerce">
+                          ব্যবসায় শিক্ষা (Commerce)
+                        </option>
+                      </NativeSelect>
                     </div>
                   )}
 
                   {/* Subject Selection */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                    <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                       বিষয় (Subject)
                     </label>
-                    <div
-                      className={`relative ${activeDropdown === "subject" ? "z-30" : "z-10"}`}
+                    <NativeSelect
+                      aria-label="বিষয় নির্বাচন"
+                      size="lg"
+                      disabled={qm.formSubjects.length === 0}
+                      value={qm.formSubjectId || ""}
+                      onChange={(e) => {
+                        qm.setFormSubjectId(e.target.value);
+                        qm.setFormChapterNumber("");
+                        qm.setFormTopics([]);
+                      }}
+                      className={`text-sm font-normal ${
+                        qm.formSubjectId ? "border-purple-600/50 bg-white" : ""
+                      }`}
                     >
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveDropdown(
-                            activeDropdown === "subject" ? null : "subject",
-                          )
-                        }
-                        className={`w-full px-4 border rounded-xl text-sm font-semibold text-slate-700 flex justify-between items-center h-11 shadow-sm backdrop-blur-sm transition-all disabled:bg-slate-50/50 disabled:text-slate-400 ${
-                          activeDropdown === "subject"
-                            ? "border-purple-600 ring-4 ring-purple-600/10 bg-white"
-                            : qm.formSubjectId
-                              ? "border-purple-600/50 bg-white hover:bg-white/[0.60]"
-                              : "border-black/[0.08] bg-white/[0.45] hover:bg-white/[0.60] hover:border-purple-600/40"
-                        }`}
-                        disabled={qm.formSubjects.length === 0}
-                      >
-                        <span className="truncate pr-2 text-left">
-                          {qm.formSubjects.find(
-                            (s) => s._id === qm.formSubjectId,
-                          )?.subjectName || "বিষয় নির্বাচন করুন"}
-                        </span>
-                        <ChevronRight
-                          className={`size-4 shrink-0 transition-transform duration-200 ${activeDropdown === "subject" ? "rotate-90 text-purple-600" : "text-slate-400"}`}
-                        />
-                      </button>
-
-                      {activeDropdown === "subject" && (
-                        <>
-                          <div
-                            className="fixed inset-0 z-10"
-                            onClick={() => setActiveDropdown(null)}
-                          />
-                          <div className="absolute left-0 right-0 mt-1 bg-white border border-slate-200 shadow-2xl rounded-xl z-40 max-h-56 overflow-y-auto p-1.5 space-y-0.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                            {qm.formSubjects.map((sub) => (
-                              <button
-                                key={sub._id}
-                                type="button"
-                                onClick={() => {
-                                  qm.setFormSubjectId(sub._id);
-                                  qm.setFormChapterNumber("");
-                                  qm.setFormTopics([]);
-                                  setActiveDropdown(null);
-                                }}
-                                className={`w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-semibold transition ${
-                                  qm.formSubjectId === sub._id
-                                    ? "bg-purple-50 text-purple-700 font-bold"
-                                    : "text-slate-700 hover:bg-slate-50"
-                                }`}
-                              >
-                                {sub.subjectName}
-                              </button>
-                            ))}
-                          </div>
-                        </>
-                      )}
-                    </div>
+                      <option value="">বিষয় নির্বাচন করুন</option>
+                      {qm.formSubjects.map((sub) => (
+                        <option key={sub._id} value={sub._id}>
+                          {sub.subjectName}
+                        </option>
+                      ))}
+                    </NativeSelect>
                   </div>
                 </div>
               </div>
 
               {/* Right Column: Question Category Select */}
               <div className="bg-glass p-4 sm:p-6 rounded-2xl border border-black/[0.05] backdrop-blur-md shadow-sm space-y-4 relative z-10">
-                <h3 className="font-bold text-slate-800 text-[16px] border-b border-black/[0.05] pb-2 flex items-center gap-2">
+                <h3 className="font-medium text-slate-800 text-[16px] border-b border-black/[0.05] pb-2 flex items-center gap-2">
                   <FileText className="size-4 text-purple-600" />
                   প্রশ্ন ক্যাটাগরি
                 </h3>
@@ -844,9 +652,9 @@ export default function AddQuestion() {
                           key={cat.value}
                           type="button"
                           onClick={() => qm.setFormCategory(cat.value)}
-                          className={`w-full text-left px-4 py-3 rounded-xl border text-sm font-semibold transition cursor-pointer flex justify-between items-center ${
+                          className={`w-full text-left px-4 py-3 rounded-xl border text-sm font-normal transition cursor-pointer flex justify-between items-center ${
                             isSelected
-                              ? "bg-purple-600/10 border-purple-600/30 text-purple-600 ring-4 ring-purple-600/10 font-bold"
+                              ? "bg-purple-600/10 border-purple-600/30 text-purple-600 ring-4 ring-purple-600/10 font-normal"
                               : "bg-white/[0.45] border-black/[0.06] text-slate-600 hover:bg-white/[0.60] hover:border-black/[0.12] backdrop-blur-sm"
                           }`}
                         >
@@ -864,7 +672,7 @@ export default function AddQuestion() {
                   <RippleButton
                     onClick={handleNextStep}
                     disabled={!isStep1Valid()}
-                    className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-800 hover:to-purple-600 text-white font-semibold h-11 rounded-xl shadow-md shadow-purple-600/20 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-800 hover:to-purple-600 text-white font-normal h-11 rounded-xl shadow-md shadow-purple-600/20 disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
                   >
                     পরবর্তী ধাপ
                     <ChevronRight className="size-4" />
@@ -885,7 +693,7 @@ export default function AddQuestion() {
               className="bg-glass p-3.5 sm:p-8 rounded-2xl border border-black/[0.05] backdrop-blur-md shadow-sm space-y-4 sm:space-y-6"
             >
               <div className="flex flex-col items-start gap-1.5 sm:gap-2 border-b border-black/[0.05] pb-2.5 sm:pb-3.5">
-                <h3 className="font-bold text-slate-800 text-sm sm:text-lg flex items-center gap-1.5 sm:gap-2">
+                <h3 className="font-medium text-slate-800 text-sm sm:text-lg flex items-center gap-1.5 sm:gap-2">
                   <HelpCircle className="size-4 sm:size-5 text-purple-600" />
                   <span>
                     প্রশ্ন এডিটর -{" "}
@@ -904,7 +712,7 @@ export default function AddQuestion() {
                   )?.subjectName;
 
                   return (
-                    <span className="bg-white/80 border border-black/[0.08] backdrop-blur-sm text-slate-700 font-bold text-[11px] sm:text-xs px-3 py-1 rounded-full shrink-0 shadow-2xs">
+                    <span className="bg-white/80 border border-black/[0.08] backdrop-blur-sm text-slate-700 font-normal text-[11px] sm:text-xs px-3 py-1 rounded-full shrink-0 shadow-2xs">
                       {selectedClass} • {selectedSubject}
                     </span>
                   );
@@ -917,90 +725,43 @@ export default function AddQuestion() {
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center h-4">
                     <label
-                      className={`text-xs font-bold uppercase tracking-wider block ${showStep2Error && !qm.formChapterNumber ? "text-red-500 animate-pulse" : "text-slate-500"}`}
+                      className={`text-xs font-normal uppercase tracking-wider block ${showStep2Error && !qm.formChapterNumber ? "text-red-500 animate-pulse" : "text-slate-500"}`}
                     >
                       অধ্যায় (Chapter)
                     </label>
                     {showStep2Error && !qm.formChapterNumber && (
-                      <span className="text-[11px] font-bold text-red-500 animate-pulse font-sans">
+                      <span className="text-[11px] font-normal text-red-500 animate-pulse font-sans">
                         অধ্যায় নির্বাচন করা আবশ্যক
                       </span>
                     )}
                   </div>
-                  <div
-                    className={`relative ${activeDropdown === "chapter" ? "z-30" : "z-10"}`}
+                  <NativeSelect
+                    aria-label="অধ্যায় নির্বাচন"
+                    value={qm.formChapterNumber || ""}
+                    onChange={(e) => handleChapterSelect(e.target.value)}
+                    className={`text-sm font-normal ${
+                      showStep2Error && !qm.formChapterNumber
+                        ? "border-red-500 bg-red-50/10 focus:ring-red-100 focus:border-red-500"
+                        : qm.formChapterNumber
+                          ? "border-purple-600/50 bg-white"
+                          : ""
+                    }`}
                   >
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActiveDropdown(
-                          activeDropdown === "chapter" ? null : "chapter",
-                        )
-                      }
-                      className={`w-full px-4 rounded-xl text-sm font-semibold text-slate-700 flex justify-between items-center h-10 shadow-sm transition-all border ${
-                        showStep2Error && !qm.formChapterNumber
-                          ? "border-red-500 bg-red-50/10 focus:ring-red-500/10 focus:border-red-500 hover:bg-red-50/20"
-                          : activeDropdown === "chapter"
-                            ? "border-purple-600 ring-4 ring-purple-600/10 bg-white"
-                            : qm.formChapterNumber
-                              ? "border-purple-600/50 bg-white hover:bg-slate-50"
-                              : "border-black/[0.08] bg-white hover:bg-slate-50 hover:border-purple-600/40"
-                      }`}
-                    >
-                      <span className="truncate pr-2 text-left">
-                        {qm.formChapters.find(
-                          (c) =>
-                            c.chapterNumber.toString() ===
-                            qm.formChapterNumber,
-                        )
-                          ? `অধ্যায় ${qm.formChapterNumber}: ${qm.formChapters.find((c) => c.chapterNumber.toString() === qm.formChapterNumber).chapterName}`
-                          : "অধ্যায় নির্বাচন করুন"}
-                      </span>
-                      <ChevronRight
-                        className={`size-4 shrink-0 transition-transform duration-200 ${
-                          showStep2Error && !qm.formChapterNumber
-                            ? "text-red-500"
-                            : "text-slate-400"
-                        } ${activeDropdown === "chapter" ? "rotate-90" : ""}`}
-                      />
-                    </button>
-
-                    {activeDropdown === "chapter" && (
-                      <>
-                        <div
-                          className="fixed inset-0 z-10"
-                          onClick={() => setActiveDropdown(null)}
-                        />
-                        <div className="absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-2xl z-40 max-h-56 overflow-y-auto p-1.5 space-y-0.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                          {qm.formChapters.map((chap) => (
-                            <button
-                              key={chap.chapterNumber}
-                              type="button"
-                              onClick={() => {
-                                handleChapterSelect(
-                                  chap.chapterNumber.toString(),
-                                );
-                                setActiveDropdown(null);
-                              }}
-                              className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-semibold transition ${
-                                qm.formChapterNumber ===
-                                chap.chapterNumber.toString()
-                                  ? "bg-purple-50 text-purple-700 font-bold"
-                                  : "text-slate-700 hover:bg-slate-50"
-                              }`}
-                            >
-                              {chap.chapterNumber}. {chap.chapterName}
-                            </button>
-                          ))}
-                        </div>
-                      </>
-                    )}
-                  </div>
+                    <option value="">অধ্যায় নির্বাচন করুন</option>
+                    {qm.formChapters.map((chap) => (
+                      <option
+                        key={chap.chapterNumber}
+                        value={chap.chapterNumber.toString()}
+                      >
+                        {chap.chapterNumber}. {chap.chapterName}
+                      </option>
+                    ))}
+                  </NativeSelect>
                 </div>
 
                 {/* Difficulty Selection */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                  <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                     কাঠিন্যের স্তর (Difficulty)
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -1012,7 +773,7 @@ export default function AddQuestion() {
                           key={diffKey}
                           type="button"
                           onClick={() => qm.setFormDifficulty(diffKey)}
-                          className={`px-3 py-2 rounded-xl border text-sm font-semibold transition cursor-pointer flex justify-center items-center h-10 ${
+                          className={`px-3 py-2 rounded-xl border text-sm font-normal transition cursor-pointer flex justify-center items-center h-10 ${
                             isSelected
                               ? config.color + " ring-4 ring-purple-600/10"
                               : "bg-white border-black/[0.08] text-slate-600 hover:bg-slate-50"
@@ -1029,7 +790,7 @@ export default function AddQuestion() {
                 {qm.formChapterNumber && (
                   <div className="md:col-span-2 space-y-2 pt-2 border-t border-black/[0.03] animate-in fade-in duration-300">
                     <div className="flex justify-between items-center">
-                      <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                      <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                         নির্দিষ্ট টপিক সিলেক্ট করুন (ঐচ্ছিক)
                       </label>
                       {(
@@ -1081,9 +842,9 @@ export default function AddQuestion() {
                             key={index}
                             type="button"
                             onClick={() => handleTopicToggle(topic)}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                            className={`px-3 py-1.5 rounded-xl text-xs font-normal border transition cursor-pointer ${
                               isSelected
-                                ? "bg-purple-600/10 border-purple-600/30 text-purple-600 font-bold"
+                                ? "bg-purple-600/10 border-purple-600/30 text-purple-600 font-normal"
                                 : "bg-white border-black/[0.06] text-slate-600 hover:bg-slate-50"
                             }`}
                           >
@@ -1113,7 +874,7 @@ export default function AddQuestion() {
                 <button
                   type="button"
                   onClick={() => qm.setStep2EditorMode("form")}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-normal transition-all cursor-pointer ${
                     qm.step2EditorMode === "form"
                       ? "bg-white text-purple-700 shadow-sm border border-purple-200/60"
                       : "text-slate-600 hover:text-slate-900 hover:bg-white/40"
@@ -1125,7 +886,7 @@ export default function AddQuestion() {
                 <button
                   type="button"
                   onClick={() => qm.setStep2EditorMode("json")}
-                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-normal transition-all cursor-pointer ${
                     qm.step2EditorMode === "json"
                       ? "bg-white text-purple-700 shadow-sm border border-purple-200/60"
                       : "text-slate-600 hover:text-slate-900 hover:bg-white/40"
@@ -1143,20 +904,20 @@ export default function AddQuestion() {
                   <div className="p-3.5 sm:p-4 bg-purple-50/80 border border-purple-200/80 rounded-2xl flex items-start gap-3">
                     <AlertCircle className="size-5 text-purple-600 shrink-0 mt-0.5" />
                     <div className="space-y-1 text-xs text-purple-900 leading-relaxed">
-                      <p className="font-bold text-sm text-purple-950">
+                      <p className="font-normal text-sm text-purple-950">
                         স্মার্ট JSON পেস্ট নির্দেশিকা:
                       </p>
                       <p>
                         আপনাকে বারবার{" "}
-                        <span className="font-bold">
+                        <span className="font-normal">
                           শ্রেণী, বিষয়, ক্যাটাগরি, প্রতিষ্ঠানের ধরন, একাডেমিক
                           লেভেল
                         </span>{" "}
-                        (Step 1) এবং <span className="font-bold">অধ্যায়</span>{" "}
+                        (Step 1) এবং <span className="font-normal">অধ্যায়</span>{" "}
                         (Step 2) মেটাডাটা লিখতে হবে না। সিস্টেম এগুলো ফর্ম থেকে
                         স্বয়ংক্রিয়ভাবে ইনজেক্ট করে নেবে।
                       </p>
-                      <p className="text-purple-700 font-semibold">
+                      <p className="text-purple-700 font-normal">
                         শুধু প্রশ্নভিত্তিক তথ্য (যেমন: difficulty, topics,
                         mcqData / creativeData / generalData, examHistory) পেস্ট
                         করুন।
@@ -1166,7 +927,7 @@ export default function AddQuestion() {
 
                   {/* Header & Action Buttons */}
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pt-1">
-                    <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
+                    <label className="text-xs font-normal text-slate-700 uppercase tracking-wider block">
                       {getCategoryDisplayName(
                         qm.formCategory,
                         qm.selectedSyllabusObj?.subjectId || qm.selectedSyllabusObj,
@@ -1178,7 +939,7 @@ export default function AddQuestion() {
                       onClick={() =>
                         qm.handleInsertSampleCategoryJson(jsonMcqSubType)
                       }
-                      className="text-xs font-bold text-purple-700 hover:text-purple-900 flex items-center gap-1.5 bg-purple-100/70 hover:bg-purple-100 px-3 py-1.5 rounded-xl border border-purple-200 transition cursor-pointer shadow-sm"
+                      className="text-xs font-normal text-purple-700 hover:text-purple-900 flex items-center gap-1.5 bg-purple-100/70 hover:bg-purple-100 px-3 py-1.5 rounded-xl border border-purple-200 transition cursor-pointer shadow-sm"
                     >
                       <FileText className="size-3.5" />
                       <span>নমুনা JSON ইনসার্ট করুন</span>
@@ -1189,11 +950,11 @@ export default function AddQuestion() {
                   {qm.formCategory === "MCQ" && (
                     <div className="space-y-2 p-2 bg-gradient-to-r from-purple-50/80 via-slate-50 to-indigo-50/80 rounded-2xl border border-purple-200/60 shadow-sm animate-in fade-in duration-200">
                       <div className="flex items-center justify-between px-1">
-                        <span className="text-xs font-bold text-purple-950 flex items-center gap-1.5">
+                        <span className="text-xs font-normal text-purple-950 flex items-center gap-1.5">
                           <Sparkles className="size-3.5 text-purple-600 animate-pulse" />
                           <span>নমুনা MCQ টাইপ ফিল্টার ও স্ট্রাকচার:</span>
                         </span>
-                        <span className="hidden lg:inline-block text-[10px] font-bold text-purple-700 bg-purple-100/90 px-2 py-0.5 rounded-full border border-purple-200/80">
+                        <span className="hidden lg:inline-block text-[10px] font-normal text-purple-700 bg-purple-100/90 px-2 py-0.5 rounded-full border border-purple-200/80">
                           5-Type Grid
                         </span>
                       </div>
@@ -1238,7 +999,7 @@ export default function AddQuestion() {
                               key={tab.value}
                               type="button"
                               onClick={() => setJsonMcqSubType(tab.value)}
-                              className={`flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-3 py-1.5 sm:py-2.5 rounded-xl text-[10px] sm:text-xs font-bold transition-all duration-200 cursor-pointer border ${
+                              className={`flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-3 py-1.5 sm:py-2.5 rounded-xl text-[10px] sm:text-xs font-normal transition-all duration-200 cursor-pointer border ${
                                 tab.value === "All"
                                   ? "col-span-2 sm:col-span-1 lg:col-span-1"
                                   : ""
@@ -1256,7 +1017,7 @@ export default function AddQuestion() {
                                   {tab.label}
                                 </span>
                                 <span
-                                  className={`text-[8px] sm:text-[9px] md:text-[10px] font-semibold opacity-80 ${
+                                  className={`text-[8px] sm:text-[9px] md:text-[10px] font-normal opacity-80 ${
                                     isActive
                                       ? "text-purple-100"
                                       : "text-slate-500"
@@ -1276,13 +1037,13 @@ export default function AddQuestion() {
                   {clientDuplicates.length > 0 &&
                     serverDuplicates.length > 0 && (
                       <div className="flex flex-wrap items-center justify-between gap-2 bg-rose-50/90 border border-rose-200 rounded-2xl px-3.5 py-2.5 font-bengali">
-                        <span className="text-xs font-semibold text-rose-800">
+                        <span className="text-xs font-normal text-rose-800">
                           অভ্যন্তরীণ ও ডাটাবেজ ডুপ্লিকেট একসাথে রিমুভ করতে পারেন
                         </span>
                         <button
                           type="button"
                           onClick={handleRemoveAllDuplicates}
-                          className="text-[11px] font-bold text-white bg-rose-600 hover:bg-rose-700 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm cursor-pointer shrink-0"
+                          className="text-[11px] font-normal text-white bg-rose-600 hover:bg-rose-700 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm cursor-pointer shrink-0"
                         >
                           <Trash2 className="size-3.5" />
                           <span>সব ডুপ্লিকেট একসাথে রিমুভ করুন</span>
@@ -1294,7 +1055,7 @@ export default function AddQuestion() {
                   {clientDuplicates.length > 0 && (
                     <div className="bg-amber-500/10 backdrop-blur-md border border-amber-500/30 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2 font-bengali">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <div className="flex items-center gap-2 text-amber-800 font-bold text-[11px] sm:text-sm">
+                        <div className="flex items-center gap-2 text-amber-800 font-normal text-[11px] sm:text-sm">
                           <AlertCircle className="size-4 text-amber-600 shrink-0" />
                           <span>
                             পেস্টকৃত টেক্সটের অভ্যন্তরীণ ডুপ্লিকেট প্রশ্ন (
@@ -1304,7 +1065,7 @@ export default function AddQuestion() {
                         <button
                           type="button"
                           onClick={handleRemoveAllClientDuplicates}
-                          className="text-[11px] font-bold text-rose-600 hover:text-white bg-white/90 hover:bg-rose-600 px-2.5 py-1 rounded-lg border border-rose-200 hover:border-rose-600 transition shrink-0 flex items-center gap-1 cursor-pointer shadow-2xs"
+                          className="text-[11px] font-normal text-rose-600 hover:text-white bg-white/90 hover:bg-rose-600 px-2.5 py-1 rounded-lg border border-rose-200 hover:border-rose-600 transition shrink-0 flex items-center gap-1 cursor-pointer shadow-2xs"
                         >
                           <Trash2 className="size-3" />
                           <span>সবগুলো রিমুভ করুন</span>
@@ -1317,7 +1078,7 @@ export default function AddQuestion() {
                             className="flex items-center justify-between gap-3 bg-white/80 border border-amber-200/60 p-2.5 rounded-xl text-xs text-slate-700 shadow-2xs"
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">
+                              <span className="bg-amber-100 text-amber-800 text-[10px] font-normal px-2 py-0.5 rounded-full shrink-0">
                                 প্রশ্ন #{dup.index}
                               </span>
                               <span className="truncate text-slate-600 italic">
@@ -1330,7 +1091,7 @@ export default function AddQuestion() {
                               onClick={() =>
                                 handleRemoveDuplicateItem(dup.index)
                               }
-                              className="text-[11px] font-bold text-rose-600 hover:text-white bg-rose-50 hover:bg-rose-600 px-2.5 py-1 rounded-lg border border-rose-200 hover:border-rose-600 transition shrink-0 flex items-center gap-1 cursor-pointer"
+                              className="text-[11px] font-normal text-rose-600 hover:text-white bg-rose-50 hover:bg-rose-600 px-2.5 py-1 rounded-lg border border-rose-200 hover:border-rose-600 transition shrink-0 flex items-center gap-1 cursor-pointer"
                             >
                               <Trash2 className="size-3" />
                               <span>রিমুভ করুন</span>
@@ -1345,7 +1106,7 @@ export default function AddQuestion() {
                   {serverDuplicates.length > 0 && (
                     <div className="bg-rose-500/10 backdrop-blur-md border border-rose-500/30 rounded-2xl p-3.5 sm:p-4 shadow-sm space-y-2 font-bengali">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <div className="flex items-center gap-2 text-rose-800 font-bold text-[11px] sm:text-sm">
+                        <div className="flex items-center gap-2 text-rose-800 font-normal text-[11px] sm:text-sm">
                           <AlertCircle className="size-4 text-rose-600 shrink-0" />
                           <span>
                             ডাটাবেজে ইতিমধ্যে বিদ্যমান ডুপ্লিকেট প্রশ্ন (
@@ -1355,7 +1116,7 @@ export default function AddQuestion() {
                         <button
                           type="button"
                           onClick={handleRemoveAllServerDuplicates}
-                          className="text-[11px] font-bold text-rose-600 hover:text-white bg-white/90 hover:bg-rose-600 px-2.5 py-1 rounded-lg border border-rose-200 hover:border-rose-600 transition shrink-0 flex items-center gap-1 cursor-pointer shadow-2xs"
+                          className="text-[11px] font-normal text-rose-600 hover:text-white bg-white/90 hover:bg-rose-600 px-2.5 py-1 rounded-lg border border-rose-200 hover:border-rose-600 transition shrink-0 flex items-center gap-1 cursor-pointer shadow-2xs"
                         >
                           <Trash2 className="size-3" />
                           <span>সবগুলো রিমুভ করুন</span>
@@ -1368,7 +1129,7 @@ export default function AddQuestion() {
                             className="flex items-center justify-between gap-3 bg-white/80 border border-rose-200/60 p-2.5 rounded-xl text-xs text-slate-700 shadow-2xs"
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">
+                              <span className="bg-rose-100 text-rose-800 text-[10px] font-normal px-2 py-0.5 rounded-full shrink-0">
                                 প্রশ্ন #{dup.index}
                               </span>
                               <span className="truncate text-slate-600 italic">
@@ -1380,7 +1141,7 @@ export default function AddQuestion() {
                               onClick={() =>
                                 handleRemoveDuplicateItem(dup.index)
                               }
-                              className="text-[11px] font-bold text-rose-600 hover:text-white bg-rose-50 hover:bg-rose-600 px-2.5 py-1 rounded-lg border border-rose-200 hover:border-rose-600 transition shrink-0 flex items-center gap-1 cursor-pointer"
+                              className="text-[11px] font-normal text-rose-600 hover:text-white bg-rose-50 hover:bg-rose-600 px-2.5 py-1 rounded-lg border border-rose-200 hover:border-rose-600 transition shrink-0 flex items-center gap-1 cursor-pointer"
                             >
                               <Trash2 className="size-3" />
                               <span>রিমুভ করুন</span>
@@ -1404,7 +1165,7 @@ export default function AddQuestion() {
                     headerActions={
                       <>
                         {isCheckingServerDuplicates && (
-                          <span className="text-[11px] font-semibold text-amber-300 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700 flex items-center gap-1.5 shadow-md">
+                          <span className="text-[11px] font-normal text-amber-300 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700 flex items-center gap-1.5 shadow-md">
                             <Loader2 className="size-3 animate-spin text-amber-400" />
                             <span>ডুপ্লিকেট চেকিং...</span>
                           </span>
@@ -1412,7 +1173,7 @@ export default function AddQuestion() {
                         <button
                           type="button"
                           onClick={handlePasteFromClipboard}
-                          className="text-[11px] font-bold text-emerald-300 hover:text-white bg-slate-800 hover:bg-emerald-700 px-2.5 py-1 rounded-lg border border-slate-700 hover:border-emerald-500 transition shadow-md flex items-center gap-1.5 cursor-pointer"
+                          className="text-[11px] font-normal text-emerald-300 hover:text-white bg-slate-800 hover:bg-emerald-700 px-2.5 py-1 rounded-lg border border-slate-700 hover:border-emerald-500 transition shadow-md flex items-center gap-1.5 cursor-pointer"
                           title="ক্লিপবোর্ড থেকে অটো-পেস্ট করুন"
                         >
                           <ClipboardPaste className="size-3.5 text-emerald-400" />
@@ -1422,7 +1183,7 @@ export default function AddQuestion() {
                           <button
                             type="button"
                             onClick={() => qm.setRawPastedJsonText("")}
-                            className="text-[11px] font-bold text-rose-300 hover:text-white bg-slate-800 hover:bg-rose-700 px-2.5 py-1 rounded-lg border border-slate-700 hover:border-rose-500 transition shadow-md flex items-center gap-1.5 cursor-pointer"
+                            className="text-[11px] font-normal text-rose-300 hover:text-white bg-slate-800 hover:bg-rose-700 px-2.5 py-1 rounded-lg border border-slate-700 hover:border-rose-500 transition shadow-md flex items-center gap-1.5 cursor-pointer"
                             title="লেখা ক্লিয়ার করুন"
                           >
                             <Trash2 className="size-3.5 text-rose-400" />
@@ -1441,7 +1202,7 @@ export default function AddQuestion() {
                     );
                     if (!qm.rawPastedJsonText.trim()) {
                       return (
-                        <div className="p-2.5 sm:p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[10px] sm:text-xs text-slate-500 font-semibold flex  gap-2">
+                        <div className="p-2.5 sm:p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-[10px] sm:text-xs text-slate-500 font-normal flex  gap-2">
                           <HelpCircle className="size-3.5 sm:size-4 text-slate-400 shrink-0" />
                           <span>
                             উপরে আপনার JSON টেক্সট পেস্ট করুন। সিনট্যাক্স ও
@@ -1452,8 +1213,8 @@ export default function AddQuestion() {
                     }
                     if (val.isValid && val.validCount > 0) {
                       return (
-                        <div className="p-3 sm:p-4 bg-emerald-50 border border-emerald-200/80 rounded-2xl text-[11px] sm:text-xs font-semibold text-emerald-800 space-y-1 animate-in fade-in duration-150">
-                          <div className="flex items-center gap-2 font-bold text-xs sm:text-sm text-emerald-900">
+                        <div className="p-3 sm:p-4 bg-emerald-50 border border-emerald-200/80 rounded-2xl text-[11px] sm:text-xs font-normal text-emerald-800 space-y-1 animate-in fade-in duration-150">
+                          <div className="flex items-center gap-2 font-normal text-xs sm:text-sm text-emerald-900">
                             <CheckCircle2 className="size-4 sm:size-5 text-emerald-600 shrink-0" />
                             <span>
                               {val.validCount} টি সম্পূর্ণ সঠিক{" "}
@@ -1468,8 +1229,8 @@ export default function AddQuestion() {
                       );
                     }
                     return (
-                      <div className="p-3 sm:p-4 bg-rose-50 border border-rose-200/80 rounded-2xl text-[11px] sm:text-xs font-semibold text-rose-800 space-y-2 animate-in fade-in duration-150">
-                        <div className="flex items-center gap-2 font-bold text-xs sm:text-sm text-rose-900">
+                      <div className="p-3 sm:p-4 bg-rose-50 border border-rose-200/80 rounded-2xl text-[11px] sm:text-xs font-normal text-rose-800 space-y-2 animate-in fade-in duration-150">
+                        <div className="flex items-center gap-2 font-normal text-xs sm:text-sm text-rose-900">
                           <AlertCircle className="size-4 sm:size-5 text-rose-600 shrink-0" />
                           <span>JSON ভ্যালিডেশন ত্রুটি পাওয়া গেছে:</span>
                         </div>
@@ -1528,7 +1289,7 @@ export default function AddQuestion() {
                     <div className="space-y-6">
                       {/* MCQ Group Toggle */}
                       <div className="flex items-center gap-4 mb-2 p-4 bg-slate-50/80 rounded-xl border border-slate-200/60">
-                        <label className="flex items-center gap-2 cursor-pointer text-sm font-semibold text-slate-700">
+                        <label className="flex items-center gap-2 cursor-pointer text-sm font-normal text-slate-700">
                           <input
                             type="radio"
                             checked={!qm.isGroupedMcq}
@@ -1537,7 +1298,7 @@ export default function AddQuestion() {
                           />
                           <span>একক MCQ</span>
                         </label>
-                        <label className="flex items-center gap-2 cursor-pointer text-sm font-semibold text-slate-700">
+                        <label className="flex items-center gap-2 cursor-pointer text-sm font-normal text-slate-700">
                           <input
                             type="radio"
                             checked={qm.isGroupedMcq}
@@ -1552,7 +1313,7 @@ export default function AddQuestion() {
                         <>
                           {/* MCQ Type Selector */}
                           <div className="space-y-2">
-                            <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                            <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                               MCQ ধরণ
                             </label>
                             <div className="flex flex-col lg:flex-row gap-2.5 lg:gap-6">
@@ -1572,7 +1333,7 @@ export default function AddQuestion() {
                               ].map((item) => (
                                 <label
                                   key={item.value}
-                                  className="flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#900EB0] transition-colors w-fit"
+                                  className="flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm font-normal text-slate-700 hover:text-[#900EB0] transition-colors w-fit"
                                 >
                                   <input
                                     type="radio"
@@ -1596,7 +1357,7 @@ export default function AddQuestion() {
                           showStemEditor ? (
                             <div className="space-y-2 animate-in fade-in duration-200 p-4 bg-purple-50/40 rounded-2xl border border-purple-200/70 shadow-2xs">
                               <div className="flex items-center justify-between">
-                                <label className="text-xs font-bold text-purple-900 uppercase tracking-wider block">
+                                <label className="text-xs font-normal text-purple-900 uppercase tracking-wider block">
                                   উদ্দীপক / অনুচ্ছেদ / দৃশ্যপট (চিত্র ১, চিত্র ২
                                   ও বর্ণনা থাকলে এখানে সাজান)
                                 </label>
@@ -1607,7 +1368,7 @@ export default function AddQuestion() {
                                       qm.setMcqStem("");
                                       setShowStemEditor(false);
                                     }}
-                                    className="text-[11px] text-rose-500 hover:text-rose-700 font-semibold cursor-pointer"
+                                    className="text-[11px] text-rose-500 hover:text-rose-700 font-normal cursor-pointer"
                                     title="উদ্দীপক বাদ দিন"
                                   >
                                     উদ্দীপক বাদ দিন ✕
@@ -1632,7 +1393,7 @@ export default function AddQuestion() {
                               <button
                                 type="button"
                                 onClick={() => setShowStemEditor(true)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl transition cursor-pointer shadow-2xs"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-normal text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-xl transition cursor-pointer shadow-2xs"
                               >
                                 <span>
                                   + উদ্দীপক / দৃশ্যপটের চিত্র যোগ করুন
@@ -1643,7 +1404,7 @@ export default function AddQuestion() {
 
                           {/* Question Text */}
                           <div className="space-y-1.5">
-                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+                            <label className="text-[10px] font-normal text-slate-500 uppercase tracking-wider block">
                               প্রশ্ন বিবরণ (Question){" "}
                               <span className="normal-case tracking-normal">
                                 (নরমাল ফন্ট সাইজ ১৬ পিক্সেল রাখতে হবে)
@@ -1661,7 +1422,7 @@ export default function AddQuestion() {
                           {/* Statements inputs (only for Multiple Completion) */}
                           {qm.mcqType === "MultipleCompletion" && (
                             <div className="space-y-3 p-5 bg-black/[0.02] border border-black/[0.05] rounded-2xl animate-in fade-in duration-200">
-                              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                              <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                                 বিবৃতিসমূহ (Statements)
                               </label>
                               {qm.mcqStatements.map((statement, idx) => (
@@ -1669,7 +1430,7 @@ export default function AddQuestion() {
                                   key={idx}
                                   className="flex items-center gap-2"
                                 >
-                                  <span className="font-bold text-slate-400 text-sm w-6 text-center">
+                                  <span className="font-normal text-slate-400 text-sm w-6 text-center">
                                     {idx === 0
                                       ? "i."
                                       : idx === 1
@@ -1694,7 +1455,7 @@ export default function AddQuestion() {
                           {/* Options Input with Rich Inline Text + 1-Click Clear + Image Slot */}
                           <div className="space-y-3">
                             <div className="flex items-center justify-between">
-                              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                              <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                                 অপশনসমূহ ও সঠিক উত্তর নির্বাচন
                               </label>
                               <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">
@@ -1752,7 +1513,7 @@ export default function AddQuestion() {
                                         onClick={() =>
                                           qm.setMcqCorrectAnswer(idx)
                                         }
-                                        className={`size-6 rounded-full border flex items-center justify-center shrink-0 transition-all font-bold text-xs cursor-pointer ${
+                                        className={`size-6 rounded-full border flex items-center justify-center shrink-0 transition-all font-normal text-xs cursor-pointer ${
                                           isCorrect
                                             ? "bg-emerald-500 border-emerald-500 text-white shadow-2xs"
                                             : "border-black/[0.2] hover:border-purple-600 text-transparent"
@@ -1765,7 +1526,7 @@ export default function AddQuestion() {
                                       >
                                         ✓
                                       </button>
-                                      <span className="font-bold text-slate-600 text-sm shrink-0">
+                                      <span className="font-normal text-slate-600 text-sm shrink-0">
                                         {letter})
                                       </span>
 
@@ -1784,7 +1545,7 @@ export default function AddQuestion() {
                                               e.target.value,
                                             )
                                           }
-                                          className={`w-full text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition outline-none pr-6 ${
+                                          className={`w-full text-xs font-normal px-2.5 py-1.5 rounded-lg border transition outline-none pr-6 ${
                                             optText
                                               ? "bg-white/90 text-slate-800 border-slate-200 focus:border-purple-500 focus:ring-1 focus:ring-purple-200"
                                               : optImage
@@ -1821,7 +1582,7 @@ export default function AddQuestion() {
 
                           {/* Explanation Input */}
                           <div className="space-y-1.5">
-                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+                            <label className="text-[10px] font-normal text-slate-500 uppercase tracking-wider block">
                               উত্তর বিশ্লেষণ / ব্যাখ্যা (ঐচ্ছিক){" "}
                               <span className="normal-case tracking-normal">
                                 (নরমাল ফন্ট সাইজ ১৬ পিক্সেল রাখতে হবে)
@@ -1838,7 +1599,7 @@ export default function AddQuestion() {
                       ) : (
                         <div className="space-y-8 animate-in fade-in duration-300">
                           <div className="space-y-2">
-                            <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+                            <label className="text-[10px] font-normal text-slate-500 uppercase tracking-wider block">
                               উদ্দীপক / অনুচ্ছেদ (নরমাল ফন্ট সাইজ ১৬ পিক্সেল
                               রাখতে হবে)
                             </label>
@@ -1857,7 +1618,7 @@ export default function AddQuestion() {
                                 className="p-5 bg-white border border-slate-200/80 rounded-2xl shadow-sm space-y-5"
                               >
                                 <div className="flex justify-between items-center">
-                                  <h4 className="font-bold text-slate-700">
+                                  <h4 className="font-medium text-slate-700">
                                     প্রশ্ন {qIndex + 1}
                                   </h4>
                                   {qm.mcqGroupQuestions.length > 2 && (
@@ -1868,7 +1629,7 @@ export default function AddQuestion() {
                                         next.splice(qIndex, 1);
                                         qm.setMcqGroupQuestions(next);
                                       }}
-                                      className="text-red-500 hover:text-red-600 text-sm font-semibold transition-colors"
+                                      className="text-red-500 hover:text-red-600 text-sm font-normal transition-colors"
                                     >
                                       মুছে ফেলুন
                                     </button>
@@ -1889,7 +1650,7 @@ export default function AddQuestion() {
                                   ].map((item) => (
                                     <label
                                       key={item.value}
-                                      className="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer"
+                                      className="flex items-center gap-2 text-sm font-normal text-slate-700 cursor-pointer"
                                     >
                                       <input
                                         type="radio"
@@ -1915,7 +1676,7 @@ export default function AddQuestion() {
 
                                 {/* Question Text */}
                                 <div className="space-y-1.5">
-                                  <label className="text-[10px] font-bold text-slate-500 uppercase block">
+                                  <label className="text-[10px] font-normal text-slate-500 uppercase block">
                                     প্রশ্ন
                                   </label>
                                   <Editor
@@ -1935,7 +1696,7 @@ export default function AddQuestion() {
                                 {/* Statements */}
                                 {q.mcqType === "MultipleCompletion" && (
                                   <div className="space-y-3 p-4 bg-slate-50 border border-slate-100 rounded-xl">
-                                    <label className="text-xs font-bold text-slate-500 uppercase block">
+                                    <label className="text-xs font-normal text-slate-500 uppercase block">
                                       বিবৃতিসমূহ (Statements)
                                     </label>
                                     {q.mcqStatements.map((stmt, sIdx) => (
@@ -1943,7 +1704,7 @@ export default function AddQuestion() {
                                         key={sIdx}
                                         className="flex items-center gap-2"
                                       >
-                                        <span className="font-bold text-slate-400 text-sm w-6 text-center">
+                                        <span className="font-normal text-slate-400 text-sm w-6 text-center">
                                           {sIdx === 0
                                             ? "i."
                                             : sIdx === 1
@@ -1976,7 +1737,7 @@ export default function AddQuestion() {
                                 {/* Options Input with Rich Inline Text + 1-Click Clear + Image Slot */}
                                 <div className="space-y-3">
                                   <div className="flex items-center justify-between">
-                                    <label className="text-xs font-bold text-slate-500 uppercase block">
+                                    <label className="text-xs font-normal text-slate-500 uppercase block">
                                       অপশনসমূহ ও সঠিক উত্তর নির্বাচন
                                     </label>
                                     <span className="text-[11px] text-slate-400 font-medium hidden sm:inline">
@@ -2085,7 +1846,7 @@ export default function AddQuestion() {
                                                 };
                                                 qm.setMcqGroupQuestions(next);
                                               }}
-                                              className={`size-6 rounded-full border flex items-center justify-center shrink-0 font-bold text-xs transition-colors cursor-pointer ${isCorrect ? "bg-emerald-500 text-white border-emerald-500 shadow-2xs" : "border-slate-300 text-transparent hover:border-purple-600"}`}
+                                              className={`size-6 rounded-full border flex items-center justify-center shrink-0 font-normal text-xs transition-colors cursor-pointer ${isCorrect ? "bg-emerald-500 text-white border-emerald-500 shadow-2xs" : "border-slate-300 text-transparent hover:border-purple-600"}`}
                                               title={
                                                 isCorrect
                                                   ? "সঠিক উত্তর হিসেবে নির্বাচিত"
@@ -2094,7 +1855,7 @@ export default function AddQuestion() {
                                             >
                                               ✓
                                             </button>
-                                            <span className="font-bold text-slate-600 text-sm shrink-0">
+                                            <span className="font-normal text-slate-600 text-sm shrink-0">
                                               {letter})
                                             </span>
 
@@ -2112,7 +1873,7 @@ export default function AddQuestion() {
                                                     e.target.value,
                                                   )
                                                 }
-                                                className={`w-full text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition outline-none pr-6 ${
+                                                className={`w-full text-xs font-normal px-2.5 py-1.5 rounded-lg border transition outline-none pr-6 ${
                                                   optText
                                                     ? "bg-white text-slate-800 border-slate-200 focus:border-purple-500 focus:ring-1 focus:ring-purple-200"
                                                     : optImage
@@ -2154,7 +1915,7 @@ export default function AddQuestion() {
 
                                 {/* Explanation Input */}
                                 <div className="space-y-1.5">
-                                  <label className="text-[10px] font-bold text-slate-500 uppercase block">
+                                  <label className="text-[10px] font-normal text-slate-500 uppercase block">
                                     ব্যাখ্যা (ঐচ্ছিক)
                                   </label>
                                   <Editor
@@ -2189,7 +1950,7 @@ export default function AddQuestion() {
                                 },
                               ]);
                             }}
-                            className="w-full py-3.5 border-2 border-dashed border-purple-600/40 text-purple-600 hover:bg-purple-600/5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2"
+                            className="w-full py-3.5 border-2 border-dashed border-purple-600/40 text-purple-600 hover:bg-purple-600/5 rounded-xl font-normal text-sm transition-all flex items-center justify-center gap-2"
                           >
                             <Plus className="size-4" />
                             <span>নতুন উপ-প্রশ্ন যোগ করুন</span>
@@ -2203,7 +1964,7 @@ export default function AddQuestion() {
                     <div className="space-y-6">
                       {/* Stem input */}
                       <div className="space-y-2">
-                        <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+                        <label className="text-[10px] font-normal text-slate-500 uppercase tracking-wider block">
                           উদ্দীপক (নরমাল ফন্ট সাইজ ১৬ পিক্সেল রাখতে হবে)
                         </label>
                         <Editor
@@ -2358,7 +2119,7 @@ export default function AddQuestion() {
                               />
                             </div>
                             <div className="space-y-1.5">
-                              <label className="text-[10px] font-bold text-slate-600 block">
+                              <label className="text-[10px] font-normal text-slate-600 block">
                                 {item.id === "A"
                                   ? "ক"
                                   : item.id === "B"
@@ -2388,7 +2149,7 @@ export default function AddQuestion() {
                     <div className="space-y-5">
                       {/* Main Question Text */}
                       <div className="space-y-1.5">
-                        <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+                        <label className="text-[10px] font-normal text-slate-500 uppercase tracking-wider block">
                           প্রশ্ন (Question){" "}
                           <span className="normal-case tracking-normal">
                             (নরমাল ফন্ট সাইজ ১৬ পিক্সেল রাখতে হবে)
@@ -2404,7 +2165,7 @@ export default function AddQuestion() {
 
                       {/* Suggested Answer */}
                       <div className="space-y-1.5">
-                        <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+                        <label className="text-[10px] font-normal text-slate-500 uppercase tracking-wider block">
                           উত্তর (Answer) - ঐচ্ছিক{" "}
                           <span className="normal-case tracking-normal">
                             (নরমাল ফন্ট সাইজ ১৬ পিক্সেল রাখতে হবে)
@@ -2421,7 +2182,7 @@ export default function AddQuestion() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         {/* Marks weight */}
                         <div className="space-y-1.5">
-                          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                          <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                             প্রশ্ন নম্বর (Marks)
                           </label>
                           <Input
@@ -2441,7 +2202,7 @@ export default function AddQuestion() {
 
                   {/* Question Metadata Link Section (School, Board, Year, Level, Special Search) */}
                   <div className="p-5 bg-black/[0.01] border border-black/[0.04] rounded-2xl space-y-4 pt-4">
-                    <h4 className="font-bold text-slate-800 text-sm flex items-center gap-1.5 border-b border-black/[0.04] pb-2">
+                    <h4 className="font-medium text-slate-800 text-sm flex items-center gap-1.5 border-b border-black/[0.04] pb-2">
                       <Database className="size-4 text-purple-600" />
                       <span>প্রশ্ন মেটাডাটা লিঙ্ক করুন (ঐচ্ছিক)</span>
                     </h4>
@@ -2450,13 +2211,13 @@ export default function AddQuestion() {
                       {/* Dynamic Exam History Builder (Board & Year Pairs) */}
                       <div className="col-span-1 sm:col-span-2 lg:col-span-4 bg-white/70 p-4 border border-black/[0.06] rounded-xl space-y-3">
                         <div className="flex justify-between items-center">
-                          <label className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
+                          <label className="text-xs font-normal text-slate-700 uppercase tracking-wider block">
                             পরীক্ষার বোর্ড ও সাল
                           </label>
                           <button
                             type="button"
                             onClick={qm.addExamHistoryRow}
-                            className="text-xs font-bold text-purple-600 hover:text-purple-800 flex items-center gap-1 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200/60 transition cursor-pointer"
+                            className="text-xs font-normal text-purple-600 hover:text-purple-800 flex items-center gap-1 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200/60 transition cursor-pointer"
                           >
                             <Plus className="size-3.5" />
                             <span>যোগ করুন</span>
@@ -2471,62 +2232,29 @@ export default function AddQuestion() {
                             >
                               <div className="flex items-center justify-between gap-2">
                                 {/* Board Dropdown Selector */}
-                                <div className="w-full sm:w-1/2 relative">
-                                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                                <div className="w-full sm:w-1/2">
+                                  <label className="text-[11px] font-normal text-slate-500 uppercase tracking-wider block mb-1">
                                     বোর্ড #{idx + 1}
                                   </label>
-                                  <div className="relative">
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        setActiveDropdown(
-                                          activeDropdown === `eh-board-${idx}`
-                                            ? null
-                                            : `eh-board-${idx}`,
-                                        )
-                                      }
-                                      className="w-full px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 flex justify-between items-center shadow-xs hover:border-purple-600/40 transition cursor-pointer"
-                                    >
-                                      <span className="truncate">
-                                        {item.board || "বোর্ড নির্বাচন করুন"}
-                                      </span>
-                                      <ChevronRight
-                                        className={`size-3.5 text-slate-400 shrink-0 transition-transform ${activeDropdown === `eh-board-${idx}` ? "rotate-90 text-purple-600" : ""}`}
-                                      />
-                                    </button>
-                                    {activeDropdown === `eh-board-${idx}` && (
-                                      <>
-                                        <div
-                                          className="fixed inset-0 z-10"
-                                          onClick={() =>
-                                            setActiveDropdown(null)
-                                          }
-                                        />
-                                        <div className="absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-xl z-30 max-h-48 overflow-y-auto p-1 space-y-0.5 animate-in fade-in duration-150">
-                                          {activeBoards.map((bd) => (
-                                            <button
-                                              key={bd._id}
-                                              type="button"
-                                              onClick={() => {
-                                                qm.updateExamHistoryBoard(
-                                                  idx,
-                                                  bd.name,
-                                                );
-                                                setActiveDropdown(null);
-                                              }}
-                                              className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                                                item.board === bd.name
-                                                  ? "bg-purple-50 text-purple-700 font-bold"
-                                                  : "text-slate-700 hover:bg-slate-50"
-                                              }`}
-                                            >
-                                              {bd.name}
-                                            </button>
-                                          ))}
-                                        </div>
-                                      </>
-                                    )}
-                                  </div>
+                                  <NativeSelect
+                                    aria-label={`বোর্ড #${idx + 1} নির্বাচন`}
+                                    size="sm"
+                                    value={item.board || ""}
+                                    onChange={(e) =>
+                                      qm.updateExamHistoryBoard(
+                                        idx,
+                                        e.target.value,
+                                      )
+                                    }
+                                    className="text-xs font-normal"
+                                  >
+                                    <option value="">বোর্ড নির্বাচন করুন</option>
+                                    {activeBoards.map((bd) => (
+                                      <option key={bd._id} value={bd.name}>
+                                        {bd.name}
+                                      </option>
+                                    ))}
+                                  </NativeSelect>
                                 </div>
 
                                 {/* Delete Row Button */}
@@ -2544,7 +2272,7 @@ export default function AddQuestion() {
 
                               {/* Year Chips / Badges */}
                               <div>
-                                <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block mb-1.5">
+                                <label className="text-[10px] font-normal text-slate-500 uppercase tracking-wider block mb-1.5">
                                   পরীক্ষার সালসমূহ (
                                   {item.years && item.years.length
                                     ? item.years.join(", ")
@@ -2563,9 +2291,9 @@ export default function AddQuestion() {
                                         onClick={() =>
                                           qm.toggleExamHistoryYear(idx, yr.name)
                                         }
-                                        className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+                                        className={`px-2.5 py-1 rounded-lg text-xs font-normal border transition cursor-pointer ${
                                           isSelected
-                                            ? "bg-purple-600 text-white border-purple-600 font-bold shadow-xs"
+                                            ? "bg-purple-600 text-white border-purple-600 font-normal shadow-xs"
                                             : "bg-white border-slate-200 text-slate-600 hover:bg-slate-100 hover:border-purple-600/30"
                                         }`}
                                       >
@@ -2582,7 +2310,7 @@ export default function AddQuestion() {
 
                       {/* School Selection */}
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                        <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                           শীর্ষস্থানীয় স্কুল
                         </label>
                         <div className="relative">
@@ -2593,7 +2321,7 @@ export default function AddQuestion() {
                                 activeDropdown === "school" ? null : "school",
                               )
                             }
-                            className={`w-full px-4 border rounded-xl text-sm font-semibold text-slate-700 flex justify-between items-center h-10 shadow-sm truncate pr-8 relative transition-all ${
+                            className={`w-full px-4 border rounded-xl text-sm font-normal text-slate-700 flex justify-between items-center h-10 shadow-sm truncate pr-8 relative transition-all ${
                               activeDropdown === "school"
                                 ? "border-purple-600 ring-4 ring-purple-600/10 bg-white"
                                 : qm.formSchool && qm.formSchool.length > 0
@@ -2643,7 +2371,7 @@ export default function AddQuestion() {
                                           e.stopPropagation();
                                           setSchoolSearchQuery("");
                                         }}
-                                        className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold transition p-0.5"
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-normal transition p-0.5"
                                         title="ক্লিয়ার করুন"
                                       >
                                         ✕
@@ -2657,7 +2385,7 @@ export default function AddQuestion() {
                                   onClick={() => {
                                     qm.setFormSchool([]);
                                   }}
-                                  className="w-full text-left px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-50"
+                                  className="w-full text-left px-3.5 py-1.5 rounded-lg text-xs font-normal text-slate-500 hover:bg-slate-50"
                                 >
                                   রিসেট / খালি করুন
                                 </button>
@@ -2709,9 +2437,9 @@ export default function AddQuestion() {
                                                 ];
                                             qm.setFormSchool(nextSchools);
                                           }}
-                                          className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-semibold transition flex justify-between items-center ${
+                                          className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-normal transition flex justify-between items-center ${
                                             isSelected
-                                              ? "bg-purple-50 text-purple-700 font-bold"
+                                              ? "bg-purple-50 text-purple-700 font-normal"
                                               : "text-slate-700 hover:bg-slate-50"
                                           }`}
                                         >
@@ -2731,78 +2459,31 @@ export default function AddQuestion() {
 
                       {/* Level Tag Selection */}
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                        <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                           লেভেল (Level)
                         </label>
-                        <div className="relative">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setActiveDropdown(
-                                activeDropdown === "levelTag"
-                                  ? null
-                                  : "levelTag",
-                              )
-                            }
-                            className={`w-full px-4 border rounded-xl text-sm font-semibold text-slate-700 flex justify-between items-center h-10 shadow-sm transition-all ${
-                              activeDropdown === "levelTag"
-                                ? "border-purple-600 ring-4 ring-purple-600/10 bg-white"
-                                : qm.formLevelTag
-                                  ? "border-purple-600/50 bg-white hover:bg-slate-50"
-                                  : "border-black/[0.08] bg-white hover:bg-slate-50 hover:border-purple-600/40"
-                            }`}
-                          >
-                            {qm.formLevelTag || "লেভেল নির্বাচন করুন"}
-                            <ChevronRight
-                              className={`size-4 text-slate-400 transition-transform duration-200 ${activeDropdown === "levelTag" ? "rotate-90" : ""}`}
-                            />
-                          </button>
-
-                          {activeDropdown === "levelTag" && (
-                            <>
-                              <div
-                                className="fixed inset-0 z-10"
-                                onClick={() => setActiveDropdown(null)}
-                              />
-                              <div className="absolute left-0 right-0 mt-1 bg-white border border-black/[0.08] rounded-xl shadow-xl z-20 max-h-52 overflow-y-auto p-1.5 space-y-0.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                                <button
-                                  type="button"
-                                  onClick={() => {
-                                    qm.setFormLevelTag("");
-                                    setActiveDropdown(null);
-                                  }}
-                                  className="w-full text-left px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-500 hover:bg-slate-50"
-                                >
-                                  রিসেট / খালি করুন
-                                </button>
-                                {activeLevels.map((lvl) => (
-                                  <button
-                                    key={lvl._id}
-                                    type="button"
-                                    onClick={() => {
-                                      qm.setFormLevelTag(lvl.name);
-                                      setActiveDropdown(null);
-                                    }}
-                                    className={`w-full text-left px-3.5 py-2 rounded-lg text-sm font-semibold transition ${
-                                      qm.formLevelTag === lvl.name
-                                        ? "bg-purple-50 text-purple-700 font-bold"
-                                        : "text-slate-700 hover:bg-slate-50"
-                                    }`}
-                                  >
-                                    {lvl.name}
-                                  </button>
-                                ))}
-                              </div>
-                            </>
-                          )}
-                        </div>
+                        <NativeSelect
+                          aria-label="লেভেল নির্বাচন"
+                          value={qm.formLevelTag || ""}
+                          onChange={(e) => qm.setFormLevelTag(e.target.value)}
+                          className={`text-sm font-normal ${
+                            qm.formLevelTag ? "border-purple-600/50 bg-white" : ""
+                          }`}
+                        >
+                          <option value="">লেভেল নির্বাচন করুন</option>
+                          {activeLevels.map((lvl) => (
+                            <option key={lvl._id} value={lvl.name}>
+                              {lvl.name}
+                            </option>
+                          ))}
+                        </NativeSelect>
                       </div>
                     </div>
 
                     {/* Special Search Keywords Multi-Select Tags */}
                     {activeSpecialSearches.length > 0 && (
                       <div className="space-y-2 pt-2 border-t border-black/[0.03] animate-in fade-in duration-300">
-                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                        <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                           স্পেশাল সার্চ কিওয়ার্ড লিঙ্ক করুন (ঐচ্ছিক)
                         </label>
                         <div className="flex flex-wrap gap-2">
@@ -2821,9 +2502,9 @@ export default function AddQuestion() {
                                       : [...prev, ss.name],
                                   );
                                 }}
-                                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                                className={`px-3 py-1.5 rounded-xl text-xs font-normal border transition cursor-pointer ${
                                   isSelected
-                                    ? "bg-purple-600/10 border-purple-600/30 text-purple-600 font-bold"
+                                    ? "bg-purple-600/10 border-purple-600/30 text-purple-600 font-normal"
                                     : "bg-white border-black/[0.06] text-slate-600 hover:bg-slate-50"
                                 }`}
                               >
@@ -2839,7 +2520,7 @@ export default function AddQuestion() {
                   {/* Draft Questions list inside Step 2 */}
                   {!qm.editingQuestion && qm.questionsList.length > 0 && (
                     <div className="space-y-3 pt-5 border-t border-black/[0.05] animate-in fade-in duration-200">
-                      <h4 className="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                      <h4 className="font-medium text-slate-800 text-sm flex items-center gap-1.5">
                         <Database className="size-4 text-purple-600" />
                         <span>
                           যুক্ত করা প্রশ্নসমূহ ({qm.questionsList.length})
@@ -2857,18 +2538,18 @@ export default function AddQuestion() {
                           return (
                             <div
                               key={q.id || idx}
-                              className={`flex items-center justify-between p-3.5 border rounded-xl text-xs font-semibold text-slate-700 transition-all duration-200 ${
+                              className={`flex items-center justify-between p-3.5 border rounded-xl text-xs font-normal text-slate-700 transition-all duration-200 ${
                                 isEditingThis
                                   ? "bg-purple-600/5 border-purple-600/30 ring-1 ring-purple-600/20 shadow-sm"
                                   : "bg-white/[0.30] border-black/[0.05]"
                               }`}
                             >
                               <div className="flex items-center gap-3 min-w-0">
-                                <span className="bg-purple-600/10 text-purple-600 font-bold size-5 rounded-full flex items-center justify-center shrink-0">
+                                <span className="bg-purple-600/10 text-purple-600 font-normal size-5 rounded-full flex items-center justify-center shrink-0">
                                   {idx + 1}
                                 </span>
                                 <div className="min-w-0">
-                                  <span className="font-bold text-purple-600 mr-2 uppercase text-[9px] bg-purple-600/10 px-1.5 py-0.5 rounded">
+                                  <span className="font-normal text-purple-600 mr-2 uppercase text-[9px] bg-purple-600/10 px-1.5 py-0.5 rounded">
                                     {catLabel}
                                   </span>
                                   <span className="truncate block mt-1 font-serif">
@@ -2917,7 +2598,7 @@ export default function AddQuestion() {
                       type="button"
                       variant="outline"
                       onClick={handlePrevStep}
-                      className="border-black/[0.10] text-slate-600 hover:bg-black/[0.02] rounded-xl h-8 sm:h-10 px-2.5 sm:px-5 flex items-center gap-1 font-semibold cursor-pointer text-xs sm:text-sm shrink-0"
+                      className="border-black/[0.10] text-slate-600 hover:bg-black/[0.02] rounded-xl h-8 sm:h-10 px-2.5 sm:px-5 flex items-center gap-1 font-normal cursor-pointer text-xs sm:text-sm shrink-0"
                     >
                       <ChevronLeft className="size-3.5 sm:size-4" />
                       পেছনে
@@ -2930,7 +2611,7 @@ export default function AddQuestion() {
                             type="button"
                             variant="outline"
                             onClick={qm.cancelEditDraft}
-                            className="border-rose-200 text-rose-650 hover:bg-rose-50 hover:border-rose-300 rounded-xl h-8 sm:h-10 px-2.5 sm:px-5 flex items-center gap-1 font-semibold cursor-pointer bg-white/[0.45] backdrop-blur-sm text-xs sm:text-sm shrink-0"
+                            className="border-rose-200 text-rose-650 hover:bg-rose-50 hover:border-rose-300 rounded-xl h-8 sm:h-10 px-2.5 sm:px-5 flex items-center gap-1 font-normal cursor-pointer bg-white/[0.45] backdrop-blur-sm text-xs sm:text-sm shrink-0"
                           >
                             বাতিল
                           </Button>
@@ -2938,7 +2619,7 @@ export default function AddQuestion() {
                             type="button"
                             variant="outline"
                             onClick={qm.updateDraftQuestion}
-                            className="border-emerald-200 text-emerald-650 hover:bg-emerald-50 hover:border-emerald-300 rounded-xl h-8 sm:h-10 px-2.5 sm:px-5 flex items-center gap-1 font-semibold cursor-pointer bg-white/[0.45] backdrop-blur-sm text-xs sm:text-sm shrink-0"
+                            className="border-emerald-200 text-emerald-650 hover:bg-emerald-50 hover:border-emerald-300 rounded-xl h-8 sm:h-10 px-2.5 sm:px-5 flex items-center gap-1 font-normal cursor-pointer bg-white/[0.45] backdrop-blur-sm text-xs sm:text-sm shrink-0"
                           >
                             <Save className="size-3.5 sm:size-4" />
                             আপডেট
@@ -2949,7 +2630,7 @@ export default function AddQuestion() {
                           <Button
                             type="button"
                             onClick={qm.addQuestionToList}
-                            className="border-[#900EB0]/20 text-[#900EB0] hover:bg-[#900EB0]/10 hover:border-[#900EB0]/40 rounded-xl h-8 sm:h-10 px-2.5 sm:px-5 flex items-center gap-1 font-semibold cursor-pointer bg-white/[0.45] backdrop-blur-sm text-xs sm:text-sm shrink-0"
+                            className="border-[#900EB0]/20 text-[#900EB0] hover:bg-[#900EB0]/10 hover:border-[#900EB0]/40 rounded-xl h-8 sm:h-10 px-2.5 sm:px-5 flex items-center gap-1 font-normal cursor-pointer bg-white/[0.45] backdrop-blur-sm text-xs sm:text-sm shrink-0"
                           >
                             <Plus className="size-3.5 sm:size-4" />
                             যোগ করুন
@@ -2959,7 +2640,7 @@ export default function AddQuestion() {
                       <Button
                         type="button"
                         onClick={handleNextStep}
-                        className="bg-[#900EB0] hover:bg-[#720A7B] text-white rounded-xl h-8 sm:h-10 px-3 sm:px-6 flex items-center gap-1 font-semibold cursor-pointer shadow-md shadow-[#900EB0]/20 text-xs sm:text-sm shrink-0"
+                        className="bg-[#900EB0] hover:bg-[#720A7B] text-white rounded-xl h-8 sm:h-10 px-3 sm:px-6 flex items-center gap-1 font-normal cursor-pointer shadow-md shadow-[#900EB0]/20 text-xs sm:text-sm shrink-0"
                       >
                         প্রিভিউ
                         <ChevronRight className="size-3.5 sm:size-4" />
@@ -2983,10 +2664,10 @@ export default function AddQuestion() {
               {/* Live Preview Paper Card (Left 2 cols) */}
               <div className="lg:col-span-2 bg-white/[0.80] backdrop-blur-md rounded-2xl border border-black/[0.08] shadow-xl overflow-hidden flex flex-col">
                 <div className="border-b border-black/[0.05] bg-white/[0.5] backdrop-blur-md px-3.5 sm:px-6 py-2.5 sm:py-4 flex justify-between items-center gap-2">
-                  <h4 className="font-bold text-[10px] sm:text-sm text-slate-800 tracking-wide uppercase font-sans">
+                  <h4 className="font-medium text-[10px] sm:text-sm text-slate-800 tracking-wide uppercase font-sans">
                     NCTB Live Exam Preview Sheet
                   </h4>
-                  <span className="bg-purple-600/10 text-purple-600 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-purple-600/20 whitespace-nowrap">
+                  <span className="bg-purple-600/10 text-purple-600 text-[10px] sm:text-[11px] font-normal px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-purple-600/20 whitespace-nowrap">
                     শ্রেণী:{" "}
                     {CLASSES_MAP.find((c) => c.value === qm.formClass)?.label}
                   </span>
@@ -2997,7 +2678,7 @@ export default function AddQuestion() {
                   {/* Header details */}
                   {qm.hasValidQuestions && (
                     <div className="text-center space-y-1.5 border-b border-black/[0.05] pb-4">
-                      <div className="text-xs text-slate-500 flex justify-center gap-4 font-sans font-semibold">
+                      <div className="text-xs text-slate-500 flex justify-center gap-4 font-sans font-normal">
                         <span>
                           বিষয়:{" "}
                           {qm.formSubjects.find(
@@ -3014,7 +2695,7 @@ export default function AddQuestion() {
                       <div className="size-16 sm:size-20 rounded-3xl bg-purple-50 border border-purple-100 flex items-center justify-center text-[#900EB0] mb-4 shadow-sm">
                         <FileText className="size-8 sm:size-10 stroke-[1.5]" />
                       </div>
-                      <h3 className="text-base sm:text-lg font-bold text-slate-800 font-sans">
+                      <h3 className="text-base sm:text-lg font-medium text-slate-800 font-sans">
                         কোনো প্রশ্ন প্রিভিউ নেই
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-500 max-w-md mt-1.5 leading-relaxed font-sans">
@@ -3027,7 +2708,7 @@ export default function AddQuestion() {
                         <Button
                           type="button"
                           onClick={() => navigate("/dashboard/my-questions")}
-                          className="bg-gradient-to-r from-[#900EB0] to-[#B010CA] hover:from-[#720A7B] hover:to-[#900EB0] text-white font-semibold h-10 px-5 rounded-xl shadow-md shadow-[#900EB0]/20 text-xs sm:text-sm flex items-center gap-2 cursor-pointer transition-all"
+                          className="bg-gradient-to-r from-[#900EB0] to-[#B010CA] hover:from-[#720A7B] hover:to-[#900EB0] text-white font-normal h-10 px-5 rounded-xl shadow-md shadow-[#900EB0]/20 text-xs sm:text-sm flex items-center gap-2 cursor-pointer transition-all"
                         >
                           <BookOpen className="size-4" />
                           <span>আমার তৈরি প্রশ্ন পেজে যান</span>
@@ -3062,7 +2743,7 @@ export default function AddQuestion() {
                             className={`space-y-4 ${idx > 0 ? "pt-6" : ""}`}
                           >
                             {/* Header tags for this item if multiple */}
-                            <div className="flex flex-wrap gap-2 items-center text-[10px] font-sans font-bold text-slate-400 mb-2">
+                            <div className="flex flex-wrap gap-2 items-center text-[10px] font-sans font-normal text-slate-400 mb-2">
                               <span>
                                 প্রশ্ন {(idx + 1).toLocaleString("bn-BD")}
                               </span>
@@ -3140,7 +2821,7 @@ export default function AddQuestion() {
                                 {q.mcqData.mcqType === "Contextual" &&
                                   q.mcqData.stem && (
                                     <div className="text-[14px] leading-relaxed font-serif text-slate-800">
-                                      <strong className="font-bold text-slate-900 mr-1.5">
+                                      <strong className="font-medium text-slate-900 mr-1.5">
                                         উদ্দীপক:
                                       </strong>
                                       <RichTextRender
@@ -3164,7 +2845,7 @@ export default function AddQuestion() {
                                       className="font-normal"
                                     />
                                   </div>
-                                  <span className="text-slate-700 text-xs font-sans font-bold whitespace-nowrap pt-1">
+                                  <span className="text-slate-700 text-xs font-sans font-normal whitespace-nowrap pt-1">
                                     {(q.mcqData?.marks || 1).toLocaleString(
                                       "bn-BD",
                                     )}
@@ -3194,7 +2875,7 @@ export default function AddQuestion() {
                                             </div>
                                           ),
                                       )}
-                                      <div className="mt-2 font-semibold">
+                                      <div className="mt-2 font-normal">
                                         নিচের কোনটি সঠিক?
                                       </div>
                                     </div>
@@ -3229,7 +2910,7 @@ export default function AddQuestion() {
                                 <div className="mt-4 text-xs font-sans text-emerald-600 bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100 flex items-center gap-2 w-fit">
                                   <CheckCircle2 className="size-4 shrink-0" />
                                   <span>
-                                    <strong>সঠিক উত্তর:</strong>{" "}
+                                    <strong className="font-medium">সঠিক উত্তর:</strong>{" "}
                                     {q.mcqData.correctAnswer === 0
                                       ? "ক"
                                       : q.mcqData.correctAnswer === 1
@@ -3247,7 +2928,7 @@ export default function AddQuestion() {
                               <div className="space-y-5">
                                 {q.creativeData.stem && (
                                   <div className="flex items-start gap-1.5 text-[14px] leading-relaxed font-serif text-slate-800">
-                                    <strong className="font-bold text-slate-900 shrink-0">
+                                    <strong className="font-medium text-slate-900 shrink-0">
                                       উদ্দীপক:
                                     </strong>
                                     <div className="flex-1 min-w-0">
@@ -3316,7 +2997,7 @@ export default function AddQuestion() {
                                         className="font-serif font-normal inline-block"
                                       />
                                     </div>
-                                    <span className="text-slate-700 text-xs font-sans font-bold whitespace-nowrap pt-1">
+                                    <span className="text-slate-700 text-xs font-sans font-normal whitespace-nowrap pt-1">
                                       {(
                                         q.generalData.marks || 0
                                       ).toLocaleString("bn-BD")}
@@ -3348,7 +3029,7 @@ export default function AddQuestion() {
                                       >
                                         {isBlockFormatted ? (
                                           ["Summary", "Substance"].includes(q.category) && (
-                                            <span className="font-bold text-slate-800 block text-xs uppercase tracking-wider">
+                                            <span className="font-normal text-slate-800 block text-xs uppercase tracking-wider">
                                               {q.category === "Summary"
                                                 ? "সারাংশ:"
                                                 : "সারমর্ম:"}
@@ -3393,7 +3074,7 @@ export default function AddQuestion() {
                         qm.formSchool.length > 0 ||
                         qm.formLevel ||
                         qm.formSpecialSearch.length > 0) && (
-                        <div className="flex flex-wrap gap-2 items-center text-[10px] font-sans font-bold text-slate-400 mb-2 border-b border-black/[0.03] pb-2">
+                        <div className="flex flex-wrap gap-2 items-center text-[10px] font-sans font-normal text-slate-400 mb-2 border-b border-black/[0.03] pb-2">
                           <span className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded uppercase">
                             {getCategoryDisplayName(
                               qm.formCategory,
@@ -3489,7 +3170,7 @@ export default function AddQuestion() {
                                       }
                                     />
                                   </div>
-                                  <span className="text-slate-700 text-xs font-sans font-bold whitespace-nowrap pt-1">
+                                  <span className="text-slate-700 text-xs font-sans font-normal whitespace-nowrap pt-1">
                                     ১
                                   </span>
                                 </div>
@@ -3517,7 +3198,7 @@ export default function AddQuestion() {
                                             </div>
                                           ),
                                       )}
-                                      <div className="mt-2 font-semibold">
+                                      <div className="mt-2 font-normal">
                                         নিচের কোনটি সঠিক?
                                       </div>
                                     </div>
@@ -3550,7 +3231,7 @@ export default function AddQuestion() {
                                 <div className="mt-4 pt-3 border-t border-black/[0.02] text-xs font-sans flex items-center gap-2 text-emerald-600 bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100">
                                   <CheckCircle2 className="size-4 shrink-0" />
                                   <span>
-                                    <strong>সঠিক উত্তর:</strong>{" "}
+                                    <strong className="font-medium">সঠিক উত্তর:</strong>{" "}
                                     {q.mcqCorrectAnswer === 0
                                       ? "ক"
                                       : q.mcqCorrectAnswer === 1
@@ -3570,7 +3251,7 @@ export default function AddQuestion() {
                         <div className="space-y-4">
                           {qm.mcqType === "Contextual" && qm.mcqStem && (
                             <div className="flex items-start gap-1.5 text-[14px] leading-relaxed font-serif text-slate-800">
-                              <strong className="font-bold text-slate-900 shrink-0">
+                              <strong className="font-medium text-slate-900 shrink-0">
                                 উদ্দীপক:
                               </strong>
                               <div className="flex-1 min-w-0">
@@ -3593,7 +3274,7 @@ export default function AddQuestion() {
                                   content={qm.mcqQuestionText || "প্রশ্ন বিবরণ"}
                                 />
                               </div>
-                              <span className="text-slate-700 text-xs font-sans font-bold whitespace-nowrap pt-1 ">
+                              <span className="text-slate-700 text-xs font-sans font-normal whitespace-nowrap pt-1 ">
                                 ১
                               </span>
                             </div>
@@ -3620,7 +3301,7 @@ export default function AddQuestion() {
                                       </div>
                                     ),
                                 )}
-                                <div className="mt-2 font-semibold">
+                                <div className="mt-2 font-normal">
                                   নিচের কোনটি সঠিক?
                                 </div>
                               </div>
@@ -3655,7 +3336,7 @@ export default function AddQuestion() {
                             <div className="mt-6 pt-4 border-t border-black/[0.05] text-xs font-sans flex items-center gap-2 text-emerald-600 bg-emerald-50/50 p-2.5 rounded-xl border border-emerald-100">
                               <CheckCircle2 className="size-4 shrink-0" />
                               <span>
-                                <strong>সঠিক উত্তর:</strong>{" "}
+                                <strong className="font-medium">সঠিক উত্তর:</strong>{" "}
                                 {qm.mcqCorrectAnswer === 0
                                   ? "ক"
                                   : qm.mcqCorrectAnswer === 1
@@ -3673,7 +3354,7 @@ export default function AddQuestion() {
                         <div className="space-y-4">
                           {qm.creativeStem && (
                             <div className="flex items-start gap-1.5 text-[14px] leading-relaxed font-serif text-slate-800">
-                              <strong className="font-bold text-slate-900 shrink-0">
+                              <strong className="font-medium text-slate-900 shrink-0">
                                 উদ্দীপক:
                               </strong>
                               <div className="flex-1 min-w-0">
@@ -3696,13 +3377,13 @@ export default function AddQuestion() {
                                   {qm.creativeCognitiveA ||
                                     "জ্ঞানমূলক প্রশ্ন..."}
                                 </span>
-                                <span className="text-slate-700 text-xs font-serif font-bold">
+                                <span className="text-slate-700 text-xs font-serif font-normal">
                                   ১
                                 </span>
                               </div>
                               {qm.creativeCognitiveA_Answer && (
                                 <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
-                                  <span className="font-bold text-green-700 shrink-0 text-[14px]">
+                                  <span className="font-normal text-green-700 shrink-0 text-[14px]">
                                     উত্তর:
                                   </span>
                                   <div className="flex-1 min-w-0">
@@ -3724,13 +3405,13 @@ export default function AddQuestion() {
                                   {qm.creativeCognitiveB ||
                                     "অনুধাবনমূলক প্রশ্ন..."}
                                 </span>
-                                <span className="text-slate-700 text-xs font-serif font-bold">
+                                <span className="text-slate-700 text-xs font-serif font-normal">
                                   ২
                                 </span>
                               </div>
                               {qm.creativeCognitiveB_Answer && (
                                 <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
-                                  <span className="font-bold text-green-700 shrink-0 text-[14px]">
+                                  <span className="font-normal text-green-700 shrink-0 text-[14px]">
                                     উত্তর:
                                   </span>
                                   <div className="flex-1 min-w-0">
@@ -3752,13 +3433,13 @@ export default function AddQuestion() {
                                   {qm.creativeCognitiveC ||
                                     "প্রয়োগমূলক প্রশ্ন..."}
                                 </span>
-                                <span className="text-slate-700 text-xs font-serif font-bold">
+                                <span className="text-slate-700 text-xs font-serif font-normal">
                                   ৩
                                 </span>
                               </div>
                               {qm.creativeCognitiveC_Answer && (
                                 <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
-                                  <span className="font-bold text-green-700 shrink-0 text-[14px]">
+                                  <span className="font-normal text-green-700 shrink-0 text-[14px]">
                                     উত্তর:
                                   </span>
                                   <div className="flex-1 min-w-0">
@@ -3780,13 +3461,13 @@ export default function AddQuestion() {
                                   {qm.creativeCognitiveD ||
                                     "উচ্চতর চিন্তাদক্ষতা প্রশ্ন..."}
                                 </span>
-                                <span className="text-slate-700 text-xs font-serif font-bold">
+                                <span className="text-slate-700 text-xs font-serif font-normal">
                                   ৪
                                 </span>
                               </div>
                               {qm.creativeCognitiveD_Answer && (
                                 <div className="ml-8 mt-1 p-3 bg-green-50/50 border border-green-100 rounded-lg flex items-start gap-1.5 text-[14px] text-green-800 font-serif">
-                                  <span className="font-bold text-green-700 shrink-0 text-[14px]">
+                                  <span className="font-normal text-green-700 shrink-0 text-[14px]">
                                     উত্তর:
                                   </span>
                                   <div className="flex-1 min-w-0">
@@ -3814,7 +3495,7 @@ export default function AddQuestion() {
 
                             <div className="text-[15px] flex justify-between items-start gap-4 w-full text-slate-800">
                               <div className="flex gap-2">
-                                <span className="font-bold shrink-0">১.</span>
+                                <span className="font-normal shrink-0">১.</span>
                                 <RichTextRender
                                   content={
                                     qm.generalQuestionText || "প্রশ্ন বিবরণ"
@@ -3822,7 +3503,7 @@ export default function AddQuestion() {
                                   className="font-serif font-normal inline-block"
                                 />
                               </div>
-                              <span className="text-slate-700 text-xs font-sans font-bold whitespace-nowrap pt-1 ">
+                              <span className="text-slate-700 text-xs font-sans font-normal whitespace-nowrap pt-1 ">
                                 {qm.generalMarks}
                               </span>
                             </div>
@@ -3855,7 +3536,7 @@ export default function AddQuestion() {
 
               {/* Action Sidebar (Right 1 col) */}
               <div className="bg-glass p-3.5 sm:p-6 rounded-2xl border border-black/[0.05] backdrop-blur-md shadow-sm space-y-3 sm:space-y-4 h-fit">
-                <h4 className="font-bold text-slate-800 text-sm sm:text-[16px] border-b border-black/[0.05] pb-2 flex items-center gap-1.5 sm:gap-2">
+                <h4 className="font-medium text-slate-800 text-sm sm:text-[16px] border-b border-black/[0.05] pb-2 flex items-center gap-1.5 sm:gap-2">
                   <Database className="size-3.5 sm:size-4 text-[#900EB0]" />
                   সংরক্ষণ করুন
                 </h4>
@@ -3870,7 +3551,7 @@ export default function AddQuestion() {
                   <RippleButton
                     onClick={qm.handleSaveQuestion}
                     disabled={!qm.hasValidQuestions || qm.formLoading}
-                    className={`w-full flex items-center justify-center gap-2 text-white font-semibold h-9 sm:h-11 rounded-xl shadow-md shadow-[#900EB0]/20 text-xs sm:text-base ${
+                    className={`w-full flex items-center justify-center gap-2 text-white font-normal h-9 sm:h-11 rounded-xl shadow-md shadow-[#900EB0]/20 text-xs sm:text-base ${
                       !qm.hasValidQuestions || qm.formLoading
                         ? "opacity-40 cursor-not-allowed bg-slate-400 shadow-none pointer-events-none"
                         : "bg-gradient-to-r from-[#900EB0] to-[#B010CA] hover:from-[#720A7B] hover:to-[#900EB0] cursor-pointer"
@@ -3888,7 +3569,7 @@ export default function AddQuestion() {
                     variant="outline"
                     onClick={handlePrevStep}
                     disabled={qm.formLoading}
-                    className="w-full border-black/[0.10] text-slate-600 hover:bg-black/[0.02] rounded-xl h-8 sm:h-10 px-3 sm:px-5 flex items-center justify-center gap-1 font-semibold bg-white/[0.45] backdrop-blur-sm shadow-sm text-xs sm:text-sm"
+                    className="w-full border-black/[0.10] text-slate-600 hover:bg-black/[0.02] rounded-xl h-8 sm:h-10 px-3 sm:px-5 flex items-center justify-center gap-1 font-normal bg-white/[0.45] backdrop-blur-sm shadow-sm text-xs sm:text-sm"
                   >
                     <ChevronLeft className="size-3.5 sm:size-4" />
                     পেছনে
@@ -3914,7 +3595,7 @@ export default function AddQuestion() {
                   strokeWidth={2.5}
                 />
               </div>
-              <DialogTitle className="text-lg font-bold text-slate-900 tracking-tight">
+              <DialogTitle className="text-lg font-medium text-slate-900 tracking-tight">
                 প্রশ্নটি কি মুছে ফেলতে চান?
               </DialogTitle>
               <DialogDescription className="text-xs text-slate-600 leading-relaxed font-medium">
@@ -3928,7 +3609,7 @@ export default function AddQuestion() {
                 type="button"
                 variant="outline"
                 onClick={() => setDeleteConfirmId(null)}
-                className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 bg-white hover:bg-slate-50 font-semibold text-xs transition cursor-pointer shadow-sm h-10"
+                className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 bg-white hover:bg-slate-50 font-normal text-xs transition cursor-pointer shadow-sm h-10"
               >
                 বাতিল করুন
               </Button>
@@ -3938,7 +3619,7 @@ export default function AddQuestion() {
                   qm.removeQuestionFromList(deleteConfirmId);
                   setDeleteConfirmId(null);
                 }}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-bold text-xs shadow-md shadow-red-500/20 transition flex items-center gap-2 cursor-pointer h-10"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-normal text-xs shadow-md shadow-red-500/20 transition flex items-center gap-2 cursor-pointer h-10"
               >
                 <Trash2 className="size-4 text-white" />
                 হ্যাঁ, মুছে ফেলুন

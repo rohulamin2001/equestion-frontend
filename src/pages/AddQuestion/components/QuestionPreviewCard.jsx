@@ -211,19 +211,19 @@ export default function QuestionPreviewCard({
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 bg-purple-600 text-white rounded-lg text-xs font-bold shadow-2xs">
+            <span className="px-2.5 py-0.5 bg-purple-600 text-white rounded-lg text-xs font-normal shadow-2xs">
               প্রশ্ন #{index}
             </span>
-            <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-[11px] font-semibold border border-slate-200">
+            <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-[11px] font-normal border border-slate-200">
               {mcq.mcqType || "MCQ"}
             </span>
             <span
-              className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${difficultyBadge.bg}`}
+              className={`px-2 py-0.5 rounded-md text-[11px] font-normal border ${difficultyBadge.bg}`}
             >
               {difficultyBadge.text}
             </span>
             {question.level && (
-              <span className="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded-md text-[11px] font-semibold border border-indigo-200">
+              <span className="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded-md text-[11px] font-normal border border-indigo-200">
                 {question.level}
               </span>
             )}
@@ -249,12 +249,12 @@ export default function QuestionPreviewCard({
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+              <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                 প্রশ্নের বিবরণ / উদ্দীপক
               </label>
               {(countImagesInHtml(stemHtml) > 1 ||
                 /<table/i.test(stemHtml)) && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700 border border-purple-200">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-normal bg-purple-100 text-purple-700 border border-purple-200">
                   রিচ কন্টেন্ট{" "}
                   {countImagesInHtml(stemHtml) > 1
                     ? `(${countImagesInHtml(stemHtml)}টি চিত্র)`
@@ -266,7 +266,7 @@ export default function QuestionPreviewCard({
             <button
               type="button"
               onClick={() => setIsEditingStem(!isEditingStem)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-normal rounded-lg transition cursor-pointer border ${
                 isEditingStem
                   ? "bg-purple-600 text-white border-purple-600 shadow-2xs"
                   : "bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200"
@@ -291,14 +291,14 @@ export default function QuestionPreviewCard({
           {isEditingStem && (
             <div className="space-y-2 p-3 sm:p-4 rounded-xl bg-purple-50/50 border border-purple-200/80 animate-in fade-in duration-200">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-purple-200/60 pb-2">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-purple-900">
+                <div className="flex items-center gap-1.5 text-xs font-normal text-purple-900">
                   <Sparkles className="size-3.5 text-purple-600" />
                   <span>উদ্দীপক রিচ এডিটর (ইনলাইন)</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsEditingStem(false)}
-                  className="px-2.5 py-1 text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition shadow-2xs flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-normal bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition shadow-2xs flex items-center gap-1 cursor-pointer"
                 >
                   <Check className="size-3.5" />
                   <span>সম্পন্ন</span>
@@ -332,7 +332,7 @@ export default function QuestionPreviewCard({
           )}
 
           {/* Preview Box */}
-          <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 leading-relaxed overflow-x-auto">
+          <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-200 text-sm font-normal text-slate-800 leading-relaxed overflow-x-auto">
             <RichTextRender
               html={
                 getStimulusPreviewHtml(stemHtml, stemImage) ||
@@ -357,7 +357,7 @@ export default function QuestionPreviewCard({
           <div className="space-y-1 pl-2 border-l-2 border-purple-200">
             {mcq.statements.map((stm, i) => (
               <div key={i} className="text-xs text-slate-700 font-medium">
-                <span className="font-bold text-purple-700">
+                <span className="font-normal text-purple-700">
                   {i === 0 ? "i. " : i === 1 ? "ii. " : "iii. "}
                 </span>
                 <span>{stm}</span>
@@ -368,7 +368,7 @@ export default function QuestionPreviewCard({
 
         {/* Options Grid */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+          <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
             অপশনসমূহ (টেক্সট এডিট করতে পারেন বা [✕] চেপে শুধু ছবির অপশন করতে
             পারেন)
           </label>
@@ -390,7 +390,7 @@ export default function QuestionPreviewCard({
                 >
                   <div className="flex items-center gap-2 min-w-0 flex-1">
                     <span
-                      className={`size-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                      className={`size-6 rounded-full flex items-center justify-center text-xs font-normal shrink-0 ${
                         isCorrect
                           ? "bg-emerald-600 text-white"
                           : "bg-slate-100 text-slate-700 border border-slate-200"
@@ -462,7 +462,7 @@ export default function QuestionPreviewCard({
             <button
               type="button"
               onClick={() => setShowExplanation(!showExplanation)}
-              className="text-xs font-bold text-purple-700 hover:text-purple-900 flex items-center gap-1.5 cursor-pointer"
+              className="text-xs font-normal text-purple-700 hover:text-purple-900 flex items-center gap-1.5 cursor-pointer"
             >
               <Lightbulb className="size-3.5 text-amber-500" />
               <span>
@@ -513,14 +513,14 @@ export default function QuestionPreviewCard({
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 bg-purple-600 text-white rounded-lg text-xs font-bold shadow-2xs">
+            <span className="px-2.5 py-0.5 bg-purple-600 text-white rounded-lg text-xs font-normal shadow-2xs">
               প্রশ্ন #{index}
             </span>
-            <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-[11px] font-semibold border border-slate-200">
+            <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-[11px] font-normal border border-slate-200">
               সৃজনশীল প্রশ্ন
             </span>
             <span
-              className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${difficultyBadge.bg}`}
+              className={`px-2 py-0.5 rounded-md text-[11px] font-normal border ${difficultyBadge.bg}`}
             >
               {difficultyBadge.text}
             </span>
@@ -546,12 +546,12 @@ export default function QuestionPreviewCard({
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+              <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                 উদ্দীপক
               </label>
               {(countImagesInHtml(stemHtml) > 1 ||
                 /<table/i.test(stemHtml)) && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700 border border-purple-200">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-normal bg-purple-100 text-purple-700 border border-purple-200">
                   রিচ কন্টেন্ট{" "}
                   {countImagesInHtml(stemHtml) > 1
                     ? `(${countImagesInHtml(stemHtml)}টি চিত্র)`
@@ -563,7 +563,7 @@ export default function QuestionPreviewCard({
             <button
               type="button"
               onClick={() => setIsEditingStem(!isEditingStem)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer border ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-normal rounded-lg transition cursor-pointer border ${
                 isEditingStem
                   ? "bg-purple-600 text-white border-purple-600 shadow-2xs"
                   : "bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200"
@@ -588,14 +588,14 @@ export default function QuestionPreviewCard({
           {isEditingStem && (
             <div className="space-y-2 p-3 sm:p-4 rounded-xl bg-purple-50/50 border border-purple-200/80 animate-in fade-in duration-200">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-purple-200/60 pb-2">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-purple-900">
+                <div className="flex items-center gap-1.5 text-xs font-normal text-purple-900">
                   <Sparkles className="size-3.5 text-purple-600" />
                   <span>সৃজনশীল উদ্দীপক রিচ এডিটর (ইনলাইন)</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsEditingStem(false)}
-                  className="px-2.5 py-1 text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition shadow-2xs flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 text-xs font-normal bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition shadow-2xs flex items-center gap-1 cursor-pointer"
                 >
                   <Check className="size-3.5" />
                   <span>সম্পন্ন</span>
@@ -629,7 +629,7 @@ export default function QuestionPreviewCard({
           )}
 
           {/* Preview Box */}
-          <div className="p-3.5 bg-slate-50/80 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 leading-relaxed overflow-x-auto">
+          <div className="p-3.5 bg-slate-50/80 rounded-xl border border-slate-200 text-sm font-normal text-slate-800 leading-relaxed overflow-x-auto">
             <RichTextRender
               html={
                 getStimulusPreviewHtml(stemHtml, stemImage) ||
@@ -651,7 +651,7 @@ export default function QuestionPreviewCard({
 
         {/* Sub-questions (ক, খ, গ, ঘ) */}
         <div className="space-y-2">
-          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+          <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
             উপ-প্রশ্নসমূহ
           </label>
           <div className="space-y-2">
@@ -721,14 +721,14 @@ export default function QuestionPreviewCard({
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-2.5 py-0.5 bg-purple-600 text-white rounded-lg text-xs font-bold shadow-2xs">
+          <span className="px-2.5 py-0.5 bg-purple-600 text-white rounded-lg text-xs font-normal shadow-2xs">
             প্রশ্ন #{index}
           </span>
-          <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-[11px] font-semibold border border-slate-200">
+          <span className="px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-[11px] font-normal border border-slate-200">
             {category}
           </span>
           <span
-            className={`px-2 py-0.5 rounded-md text-[11px] font-semibold border ${difficultyBadge.bg}`}
+            className={`px-2 py-0.5 rounded-md text-[11px] font-normal border ${difficultyBadge.bg}`}
           >
             {difficultyBadge.text}
           </span>
@@ -757,12 +757,12 @@ export default function QuestionPreviewCard({
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                  <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                     উদ্দীপক / অনুচ্ছেদ
                   </label>
                   {(countImagesInHtml(stemHtml) > 1 ||
                     /<table/i.test(stemHtml)) && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700 border border-purple-200">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-normal bg-purple-100 text-purple-700 border border-purple-200">
                       রিচ কন্টেন্ট{" "}
                       {countImagesInHtml(stemHtml) > 1
                         ? `(${countImagesInHtml(stemHtml)}টি চিত্র)`
@@ -774,7 +774,7 @@ export default function QuestionPreviewCard({
                 <button
                   type="button"
                   onClick={() => setIsEditingStem(!isEditingStem)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer border ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-normal rounded-lg transition cursor-pointer border ${
                     isEditingStem
                       ? "bg-purple-600 text-white border-purple-600 shadow-2xs"
                       : "bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200"
@@ -797,14 +797,14 @@ export default function QuestionPreviewCard({
               {isEditingStem && (
                 <div className="space-y-2 p-3 sm:p-4 rounded-xl bg-purple-50/50 border border-purple-200/80 animate-in fade-in duration-200">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-purple-200/60 pb-2">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-purple-900">
+                    <div className="flex items-center gap-1.5 text-xs font-normal text-purple-900">
                       <Sparkles className="size-3.5 text-purple-600" />
                       <span>উদ্দীপক / অনুচ্ছেদ রিচ এডিটর (ইনলাইন)</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setIsEditingStem(false)}
-                      className="px-2.5 py-1 text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition shadow-2xs flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 text-xs font-normal bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition shadow-2xs flex items-center gap-1 cursor-pointer"
                     >
                       <Check className="size-3.5" />
                       <span>সম্পন্ন</span>
@@ -846,7 +846,7 @@ export default function QuestionPreviewCard({
               {parsed.instruction && (
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                    <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                       নির্দেশনা / ভূমিকা
                     </label>
                     <button
@@ -854,7 +854,7 @@ export default function QuestionPreviewCard({
                       onClick={() =>
                         setIsEditingQuestionText(!isEditingQuestionText)
                       }
-                      className="text-xs font-semibold text-purple-700 hover:text-purple-900 flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-normal text-purple-700 hover:text-purple-900 flex items-center gap-1 cursor-pointer"
                     >
                       <Pencil className="size-3" />
                       <span>
@@ -884,7 +884,7 @@ export default function QuestionPreviewCard({
                     </div>
                   )}
 
-                  <div className="text-sm font-semibold text-slate-800 leading-relaxed">
+                  <div className="text-sm font-normal text-slate-800 leading-relaxed">
                     <RichTextRender html={parsed.instruction} />
                   </div>
                 </div>
@@ -895,7 +895,7 @@ export default function QuestionPreviewCard({
 
               {/* Sub-questions formatted identical to Creative */}
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                   উপ-প্রশ্নসমূহ
                 </label>
                 <div className="space-y-2">
@@ -905,19 +905,19 @@ export default function QuestionPreviewCard({
                       className="p-2.5 rounded-xl border border-slate-200/80 bg-slate-50/40 space-y-1.5"
                     >
                       <div className="flex items-start gap-2.5">
-                        <span className="size-6 rounded-full bg-purple-100 text-purple-700 text-xs font-bold flex items-center justify-center shrink-0">
+                        <span className="size-6 rounded-full bg-purple-100 text-purple-700 text-xs font-normal flex items-center justify-center shrink-0">
                           {subQ.identifier}
                         </span>
-                        <div className="flex-1 text-xs font-semibold text-slate-800 leading-relaxed">
+                        <div className="flex-1 text-xs font-normal text-slate-800 leading-relaxed">
                           <RichTextRender html={subQ.text} />
                         </div>
-                        <span className="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono font-bold shrink-0">
+                        <span className="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono font-normal shrink-0">
                           মান: {subQ.marks || 2}
                         </span>
                       </div>
                       {subQ.answer && (
                         <div className="ml-8 flex items-start gap-1.5 text-xs text-green-800 leading-relaxed">
-                          <span className="font-bold text-green-700 shrink-0">
+                          <span className="font-normal text-green-700 shrink-0">
                             উত্তর:
                           </span>
                           <div className="flex-1 min-w-0">
@@ -940,12 +940,12 @@ export default function QuestionPreviewCard({
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+                  <label className="text-xs font-normal text-slate-500 uppercase tracking-wider block">
                     {stemHtml ? "প্রশ্নসমূহ / নির্দেশনা" : "প্রশ্ন বিবরণ"}
                   </label>
                   {(countImagesInHtml(questionTextHtml) > 1 ||
                     /<table/i.test(questionTextHtml)) && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700 border border-purple-200">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-normal bg-purple-100 text-purple-700 border border-purple-200">
                       রিচ কন্টেন্ট{" "}
                       {countImagesInHtml(questionTextHtml) > 1
                         ? `(${countImagesInHtml(questionTextHtml)}টি চিত্র)`
@@ -957,7 +957,7 @@ export default function QuestionPreviewCard({
                 <button
                   type="button"
                   onClick={() => setIsEditingQuestionText(!isEditingQuestionText)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-lg transition cursor-pointer border ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-normal rounded-lg transition cursor-pointer border ${
                     isEditingQuestionText
                       ? "bg-purple-600 text-white border-purple-600 shadow-2xs"
                       : "bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200"
@@ -982,14 +982,14 @@ export default function QuestionPreviewCard({
               {isEditingQuestionText && (
                 <div className="space-y-2 p-3 sm:p-4 rounded-xl bg-purple-50/50 border border-purple-200/80 animate-in fade-in duration-200">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-purple-200/60 pb-2">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-purple-900">
+                    <div className="flex items-center gap-1.5 text-xs font-normal text-purple-900">
                       <Sparkles className="size-3.5 text-purple-600" />
                       <span>প্রশ্ন বিবরণ রিচ এডিটর (ইনলাইন)</span>
                     </div>
                     <button
                       type="button"
                       onClick={() => setIsEditingQuestionText(false)}
-                      className="px-2.5 py-1 text-xs font-semibold bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition shadow-2xs flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 text-xs font-normal bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition shadow-2xs flex items-center gap-1 cursor-pointer"
                     >
                       <Check className="size-3.5" />
                       <span>সম্পন্ন</span>
@@ -1024,7 +1024,7 @@ export default function QuestionPreviewCard({
               )}
 
               {/* Preview Box */}
-              <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 leading-relaxed overflow-x-auto">
+              <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-200 text-sm font-normal text-slate-800 leading-relaxed overflow-x-auto">
                 <RichTextRender
                   html={
                     getStimulusPreviewHtml(questionTextHtml, questionImage) ||

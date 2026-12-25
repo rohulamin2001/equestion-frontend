@@ -129,7 +129,7 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
       >
         <DialogHeader className="space-y-1 mb-1 sm:mb-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.05] pb-2">
-            <DialogTitle className="flex items-center gap-1.5 sm:gap-2 text-[#900EB0] text-sm sm:text-lg font-bold font-sans">
+            <DialogTitle className="flex items-center gap-1.5 sm:gap-2 text-[#900EB0] text-sm sm:text-lg font-medium font-sans">
               <UploadCloud className="size-4 sm:size-6 shrink-0" />
               <span>বাল্ক ইমপোর্ট (JSON)</span>
             </DialogTitle>
@@ -138,7 +138,7 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
               type="button"
               variant="outline"
               onClick={downloadSampleJsonFile}
-              className="border-[#900EB0]/20 text-[#900EB0] hover:bg-[#900EB0]/10 rounded-lg sm:rounded-xl h-6 sm:h-8 px-2 sm:px-3 text-[10px] sm:text-xs font-semibold flex items-center gap-1 shrink-0 cursor-pointer"
+              className="border-[#900EB0]/20 text-[#900EB0] hover:bg-[#900EB0]/10 rounded-lg sm:rounded-xl h-6 sm:h-8 px-2 sm:px-3 text-[10px] sm:text-xs font-normal flex items-center gap-1 shrink-0 cursor-pointer"
               title="টেমপ্লেট JSON ডাউনলোড করুন"
             >
               <Download className="size-3 sm:size-3.5" />
@@ -155,7 +155,7 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
           <button
             type="button"
             onClick={() => setActiveTab("file")}
-            className={`px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold transition flex items-center gap-1 sm:gap-1.5 cursor-pointer ${
+            className={`px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-normal transition flex items-center gap-1 sm:gap-1.5 cursor-pointer ${
               activeTab === "file"
                 ? "bg-[#900EB0] text-white shadow-md shadow-[#900EB0]/20"
                 : "bg-slate-100/70 text-slate-600 hover:bg-slate-200/60"
@@ -167,7 +167,7 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
           <button
             type="button"
             onClick={() => setActiveTab("text")}
-            className={`px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-bold transition flex items-center gap-1 sm:gap-1.5 cursor-pointer ${
+            className={`px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-normal transition flex items-center gap-1 sm:gap-1.5 cursor-pointer ${
               activeTab === "text"
                 ? "bg-[#900EB0] text-white shadow-md shadow-[#900EB0]/20"
                 : "bg-slate-100/70 text-slate-600 hover:bg-slate-200/60"
@@ -183,12 +183,12 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
           <div className="space-y-3 py-2">
             <label className="border-2 border-dashed border-[#900EB0]/30 hover:border-[#900EB0] bg-[#900EB0]/5 hover:bg-[#900EB0]/10 transition-all rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center cursor-pointer text-center group">
               <UploadCloud className="size-8 sm:size-10 text-[#900EB0] group-hover:scale-110 transition-transform duration-200 mb-2" />
-              <span className="text-xs sm:text-sm font-bold text-slate-700 font-sans">
+              <span className="text-xs sm:text-sm font-normal text-slate-700 font-sans">
                 {fileName
                   ? fileName
                   : "এখানে ক্লিক করে .json ফাইল নির্বাচন করুন"}
               </span>
-              <span className="text-[10px] sm:text-xs font-semibold text-slate-400 mt-1 font-sans">
+              <span className="text-[10px] sm:text-xs font-normal text-slate-400 mt-1 font-sans">
                 অথবা ড্র্যাগ করে ফাইলটি ছেড়ে দিন
               </span>
               <input
@@ -201,7 +201,7 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
           </div>
         ) : (
           <div className="space-y-1.5 py-2">
-            <label className="text-[10px] sm:text-xs font-bold text-slate-600 font-sans block">
+            <label className="text-[10px] sm:text-xs font-normal text-slate-600 font-sans block">
               JSON কোড পেস্ট করুন:
             </label>
             <textarea
@@ -219,13 +219,13 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
           <div className="space-y-3 pt-2">
             {validationResult.isValid ? (
               <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 sm:p-4 text-emerald-800 space-y-2">
-                <div className="flex items-center gap-2 font-bold text-xs sm:text-sm font-sans">
+                <div className="flex items-center gap-2 font-normal text-xs sm:text-sm font-sans">
                   <CheckCircle2 className="size-4 sm:size-5 text-emerald-600 shrink-0" />
                   <span>
                     ডিজিটাল ভ্যালিডেশন সফল! সকল ডেটা ইমপোর্টের জন্য প্রস্তুত।
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold pt-1">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-normal pt-1">
                   <span className="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-lg border border-emerald-200 flex items-center gap-1 font-sans">
                     <FileText className="size-3 sm:size-3.5" />
                     মোট প্রশ্ন:{" "}
@@ -248,14 +248,14 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
               </div>
             ) : (
               <div className="bg-rose-50 border border-rose-200 rounded-xl p-3 sm:p-4 text-rose-800 space-y-2">
-                <div className="flex items-center gap-2 font-bold text-xs sm:text-sm font-sans text-rose-700">
+                <div className="flex items-center gap-2 font-normal text-xs sm:text-sm font-sans text-rose-700">
                   <AlertCircle className="size-4 sm:size-5 text-rose-600 shrink-0" />
                   <span>
                     ভ্যালিডেশন ব্যর্থ হয়েছে ({validationResult.errors.length}টি
                     এরর পাওয়া গেছে)
                   </span>
                 </div>
-                <p className="text-[10px] sm:text-xs text-rose-600 font-semibold font-sans">
+                <p className="text-[10px] sm:text-xs text-rose-600 font-normal font-sans">
                   দয়া করে JSON ফাইলটির নিম্নলিখিত ত্রুটিগুলো সংশোধন করুন:
                 </p>
                 <div className="max-h-40 overflow-y-auto space-y-1.5 pr-2 pt-1">
@@ -264,7 +264,7 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
                       key={idx}
                       className="bg-white/80 border border-rose-200 text-rose-700 text-[10px] sm:text-xs px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg font-mono font-medium flex items-start gap-1.5"
                     >
-                      <span className="font-bold shrink-0">•</span>
+                      <span className="font-normal shrink-0">•</span>
                       <span>{err}</span>
                     </div>
                   ))}
@@ -281,7 +281,7 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
             variant="ghost"
             onClick={resetState}
             disabled={bulkMutation.isPending}
-            className="text-slate-500 hover:text-slate-700 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold h-7 sm:h-9 px-2 sm:px-3 flex items-center gap-1 cursor-pointer shrink-0"
+            className="text-slate-500 hover:text-slate-700 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-normal h-7 sm:h-9 px-2 sm:px-3 flex items-center gap-1 cursor-pointer shrink-0"
           >
             <RotateCcw className="size-3 sm:size-3.5" />
             <span>রিসেট</span>
@@ -293,7 +293,7 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
               variant="outline"
               onClick={() => handleClose(false)}
               disabled={bulkMutation.isPending}
-              className="border-black/[0.08] text-slate-600 hover:bg-black/[0.02] rounded-lg sm:rounded-xl font-semibold text-[10px] sm:text-xs h-7 sm:h-9 px-2.5 sm:px-4 cursor-pointer"
+              className="border-black/[0.08] text-slate-600 hover:bg-black/[0.02] rounded-lg sm:rounded-xl font-normal text-[10px] sm:text-xs h-7 sm:h-9 px-2.5 sm:px-4 cursor-pointer"
             >
               বাতিল
             </Button>
@@ -305,7 +305,7 @@ export default function BulkImportModal({ open, onOpenChange, onSuccess }) {
                 !validationResult.isValid ||
                 bulkMutation.isPending
               }
-              className="bg-[#900EB0] hover:bg-[#720A7B] text-white rounded-lg sm:rounded-xl font-bold text-[10px] sm:text-xs h-7 sm:h-9 px-3 sm:px-5 flex items-center gap-1 sm:gap-1.5 shadow-md shadow-[#900EB0]/20 cursor-pointer disabled:opacity-50"
+              className="bg-[#900EB0] hover:bg-[#720A7B] text-white rounded-lg sm:rounded-xl font-normal text-[10px] sm:text-xs h-7 sm:h-9 px-3 sm:px-5 flex items-center gap-1 sm:gap-1.5 shadow-md shadow-[#900EB0]/20 cursor-pointer disabled:opacity-50"
             >
               {bulkMutation.isPending ? (
                 <>
