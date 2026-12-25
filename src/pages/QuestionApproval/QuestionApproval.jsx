@@ -1809,165 +1809,102 @@ export default function QuestionApproval() {
               {/* Scrollable Modal Body */}
               <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6 min-h-0">
                 {/* Meta details Grid */}
-                <div className="bg-slate-50/60 border border-black/[0.03] rounded-2xl p-4 space-y-3">
-                  <span className="text-sm sm:text-[15px] font-normal text-slate-700 block">
+                <div className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 space-y-3">
+                  <span className="text-sm sm:text-[15px] font-normal text-slate-700 block border-b border-slate-200/70 pb-2">
                     মেটাডাটা বিবরণসমূহ
                   </span>
-                  <div className="flex flex-wrap gap-2">
-                    {CLASSES_MAP.find(
+                  {(() => {
+                    const clsItem = CLASSES_MAP.find(
                       (c) => c.value === selectedPreviewQuestion.className,
-                    ) && (
-                      <div className="bg-[#900EB0]/8 text-[#900EB0] border border-[#900EB0]/20/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
-                        <span className="size-1.5 rounded-full bg-[#900EB0]/80" />
-                        <span>
-                          শ্রেণী:{" "}
-                          {
-                            CLASSES_MAP.find(
-                              (c) =>
-                                c.value === selectedPreviewQuestion.className,
-                            ).label
-                          }
-                        </span>
-                      </div>
-                    )}
-                    {selectedPreviewQuestion.subjectId?.subjectName && (
-                      <div className="bg-violet-50 text-violet-700 border border-violet-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
-                        <span className="size-1.5 rounded-full bg-violet-500" />
-                        <span>
-                          বিষয়: {selectedPreviewQuestion.subjectId.subjectName}
-                        </span>
-                      </div>
-                    )}
-                    {selectedPreviewQuestion.chapterNumber && (
-                      <div className="bg-amber-50 text-amber-700 border border-amber-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
-                        <span className="size-1.5 rounded-full bg-amber-500" />
-                        <span>
-                          অধ্যায়:{" "}
-                          {selectedPreviewQuestion.chapterNumber.toLocaleString(
-                            "bn-BD",
-                          )}
-                        </span>
-                      </div>
-                    )}
-                    {CATEGORIES_MAP.find(
+                    );
+                    const catItem = CATEGORIES_MAP.find(
                       (c) => c.value === selectedPreviewQuestion.category,
-                    ) && (
-                      <div className="bg-emerald-50 text-emerald-700 border border-emerald-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
-                        <span className="size-1.5 rounded-full bg-emerald-500" />
-                        <span>
-                          ধরণ:{" "}
-                          {
-                            CATEGORIES_MAP.find(
-                              (c) =>
-                                c.value === selectedPreviewQuestion.category,
-                            ).label
-                          }
-                        </span>
-                      </div>
-                    )}
-                    {selectedPreviewQuestion.subjectId?.version && (
-                      <div className="bg-cyan-50 text-cyan-700 border border-cyan-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
-                        <span className="size-1.5 rounded-full bg-cyan-500" />
-                        <span>
-                          ভার্সন:{" "}
-                          {selectedPreviewQuestion.subjectId.version ===
-                          "Bangla"
-                            ? "বাংলা"
-                            : "ইংরেজি"}
-                        </span>
-                      </div>
-                    )}
-                    <div
-                      className={`border px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm ${
-                        selectedPreviewQuestion.difficulty === "Easy"
-                          ? "bg-teal-50 text-teal-700 border-teal-100/50"
-                          : selectedPreviewQuestion.difficulty === "Medium"
-                            ? "bg-amber-50 text-amber-700 border-amber-100/50"
-                            : "bg-rose-50 text-rose-700 border-rose-100/50"
-                      }`}
-                    >
-                      <span
-                        className={`size-1.5 rounded-full ${
-                          selectedPreviewQuestion.difficulty === "Easy"
-                            ? "bg-teal-500"
-                            : selectedPreviewQuestion.difficulty === "Medium"
-                              ? "bg-amber-500"
-                              : "bg-rose-500"
-                        }`}
-                      />
-                      <span>
-                        কঠিনতা:{" "}
-                        {selectedPreviewQuestion.difficulty === "Easy"
-                          ? "সহজ"
-                          : selectedPreviewQuestion.difficulty === "Medium"
-                            ? "মধ্যম"
-                            : "কঠিন"}
-                      </span>
-                    </div>
-
-                    {(() => {
-                      const formattedYear = getFormattedTagValue(
-                        selectedPreviewQuestion.year,
-                      );
-                      return formattedYear ? (
-                        <div className="bg-amber-50 text-amber-700 border border-amber-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
-                          <span className="size-1.5 rounded-full bg-amber-500" />
-                          <span>সাল: {formattedYear}</span>
-                        </div>
-                      ) : null;
-                    })()}
-                    {(() => {
-                      const formattedBoard = getFormattedTagValue(
-                        selectedPreviewQuestion.board,
-                      );
-                      return formattedBoard ? (
-                        <div className="bg-blue-50 text-blue-700 border border-blue-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
-                          <span className="size-1.5 rounded-full bg-blue-500" />
-                          <span>বোর্ড: {formattedBoard}</span>
-                        </div>
-                      ) : null;
-                    })()}
-                    {(() => {
-                      const formattedSchool = getFormattedTagValue(
-                        selectedPreviewQuestion.school,
-                      );
-                      return formattedSchool ? (
-                        <div className="bg-purple-50 text-purple-700 border border-purple-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
-                          <span className="size-1.5 rounded-full bg-purple-500" />
-                          <span>শিক্ষা প্রতিষ্ঠান: {formattedSchool}</span>
-                        </div>
-                      ) : null;
-                    })()}
-                    {selectedPreviewQuestion.level &&
-                      String(selectedPreviewQuestion.level).trim() && (
-                        <div className="bg-rose-50 text-rose-700 border border-rose-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
-                          <span className="size-1.5 rounded-full bg-rose-500" />
-                          <span>
-                            লেভেল:{" "}
-                            {LEVEL_LABELS[selectedPreviewQuestion.level] ||
-                              selectedPreviewQuestion.level}
-                          </span>
-                        </div>
-                      )}
-                    {selectedPreviewQuestion.specialSearch &&
+                    );
+                    const formattedYear = getFormattedTagValue(
+                      selectedPreviewQuestion.year,
+                    );
+                    const formattedBoard = getFormattedTagValue(
+                      selectedPreviewQuestion.board,
+                    );
+                    const formattedSchool = getFormattedTagValue(
+                      selectedPreviewQuestion.school,
+                    );
+                    const formattedKeywords =
+                      selectedPreviewQuestion.specialSearch &&
                       (Array.isArray(selectedPreviewQuestion.specialSearch)
-                        ? selectedPreviewQuestion.specialSearch.length > 0
-                        : String(
-                            selectedPreviewQuestion.specialSearch,
-                          ).trim()) && (
-                        <div className="bg-slate-50 text-slate-700 border border-slate-100/50 px-3 py-1.5 rounded-xl text-xs font-normal flex items-center gap-1.5 shadow-sm">
-                          <span className="size-1.5 rounded-full bg-slate-500" />
-                          <span>
-                            কীওয়ার্ড:{" "}
-                            {Array.isArray(
-                              selectedPreviewQuestion.specialSearch,
-                            )
-                              ? selectedPreviewQuestion.specialSearch.join(", ")
-                              : selectedPreviewQuestion.specialSearch}
-                          </span>
-                        </div>
-                      )}
-                  </div>
+                        ? selectedPreviewQuestion.specialSearch.join(", ")
+                        : String(selectedPreviewQuestion.specialSearch).trim());
+
+                    const metaRows = [
+                      clsItem && { label: "শ্রেণী", value: clsItem.label },
+                      selectedPreviewQuestion.subjectId?.subjectName && {
+                        label: "বিষয়",
+                        value: selectedPreviewQuestion.subjectId.subjectName,
+                      },
+                      selectedPreviewQuestion.chapterNumber && {
+                        label: "অধ্যায়",
+                        value:
+                          selectedPreviewQuestion.chapterNumber.toLocaleString(
+                            "bn-BD",
+                          ),
+                      },
+                      catItem && { label: "ধরণ", value: catItem.label },
+                      selectedPreviewQuestion.subjectId?.version && {
+                        label: "ভার্সন",
+                        value:
+                          selectedPreviewQuestion.subjectId.version === "Bangla"
+                            ? "বাংলা"
+                            : "ইংরেজি",
+                      },
+                      {
+                        label: "কঠিনতা",
+                        value:
+                          selectedPreviewQuestion.difficulty === "Easy"
+                            ? "সহজ"
+                            : selectedPreviewQuestion.difficulty === "Medium"
+                              ? "মধ্যম"
+                              : "কঠিন",
+                      },
+                      formattedYear && { label: "সাল", value: formattedYear },
+                      formattedBoard && {
+                        label: "বোর্ড",
+                        value: formattedBoard,
+                      },
+                      formattedSchool && {
+                        label: "শিক্ষা প্রতিষ্ঠান",
+                        value: formattedSchool,
+                      },
+                      selectedPreviewQuestion.level &&
+                        String(selectedPreviewQuestion.level).trim() && {
+                          label: "লেভেল",
+                          value:
+                            LEVEL_LABELS[selectedPreviewQuestion.level] ||
+                            selectedPreviewQuestion.level,
+                        },
+                      formattedKeywords && {
+                        label: "কীওয়ার্ড",
+                        value: formattedKeywords,
+                      },
+                    ].filter(Boolean);
+
+                    return (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {metaRows.map((row) => (
+                          <div
+                            key={row.label}
+                            className="bg-white border border-slate-200/70 rounded-xl px-3.5 py-2 flex items-start justify-between gap-3 text-xs sm:text-sm font-normal min-w-0"
+                          >
+                            <span className="text-slate-500 shrink-0">
+                              {row.label}
+                            </span>
+                            <span className="text-slate-800 text-right break-words min-w-0">
+                              {row.value}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    );
+                  })()}
                 </div>
 
                 {/* Content Preview Container */}
