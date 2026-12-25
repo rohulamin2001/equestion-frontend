@@ -27,7 +27,6 @@ export default function QuestionBodyContent({
       >
         {mcq.mcqType === "Contextual" && mcq.stem && (
           <div className="p-3.5 sm:p-4 bg-black/[0.02] border-l-4 border-l-[#900EB0]/60 border-y border-r border-black/[0.05] rounded-r-xl text-sm leading-relaxed text-slate-700">
-            <strong className="block mb-1 text-slate-800">উদ্দীপক:</strong>
             <RichTextRender content={mcq.stem} />
           </div>
         )}
@@ -106,7 +105,9 @@ export default function QuestionBodyContent({
                         content={opt}
                         inline
                         className={`inline-block leading-relaxed overflow-visible ${
-                          isCorrect ? "text-emerald-900 font-medium" : "font-normal"
+                          isCorrect
+                            ? "text-emerald-900 font-medium"
+                            : "font-normal"
                         }`}
                       />
                     </div>

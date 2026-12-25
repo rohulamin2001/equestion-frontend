@@ -55,7 +55,9 @@ function MarkToggleButton({ partKey, markedSet, onToggle, label }) {
     <button
       type="button"
       onClick={() => onToggle(partKey)}
-      title={isMarked ? `${label} মার্ক সরান` : `${label} ভুল হিসেবে মার্ক করুন`}
+      title={
+        isMarked ? `${label} মার্ক সরান` : `${label} ভুল হিসেবে মার্ক করুন`
+      }
       aria-label={`${label} ভুল হিসেবে মার্ক করুন`}
       aria-pressed={isMarked}
       className={`size-7 rounded-lg flex items-center justify-center shrink-0 cursor-pointer border transition-colors ${
@@ -116,9 +118,7 @@ export default function QuestionReportModal({
       return res.data;
     },
     onSuccess: (data) => {
-      toast.success(
-        data?.message || "আপনার রিপোর্ট সফলভাবে জমা দেওয়া হয়েছে।",
-      );
+      toast.success(data?.message || "আপনার রিপোর্ট সফলভাবে জমা দেওয়া হয়েছে।");
       onSubmitted?.(question._id);
       onClose?.();
     },
@@ -171,9 +171,6 @@ export default function QuestionReportModal({
               }`}
             >
               <div className="flex-1 min-w-0 leading-relaxed">
-                <span className="text-xs text-slate-500 block mb-1">
-                  উদ্দীপক:
-                </span>
                 <RichTextRender content={mcq.stem} />
               </div>
               <MarkToggleButton
@@ -306,9 +303,6 @@ export default function QuestionReportModal({
               }`}
             >
               <div className="flex-1 min-w-0 leading-relaxed">
-                <span className="text-xs text-slate-500 block mb-1">
-                  উদ্দীপক:
-                </span>
                 <RichTextRender content={cq.stem} />
               </div>
               <MarkToggleButton
