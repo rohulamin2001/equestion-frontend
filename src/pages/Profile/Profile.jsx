@@ -28,12 +28,16 @@ export default function Profile() {
       shortLabel: "নিরাপত্তা",
       icon: KeyRound,
     },
-    {
-      id: "subscriptions",
-      label: "সাবস্ক্রিপশন",
-      shortLabel: "সাবস্ক্রিপশন",
-      icon: ShieldCheck,
-    },
+    ...(isSubscriber
+      ? [
+          {
+            id: "subscriptions",
+            label: "সাবস্ক্রিপশন",
+            shortLabel: "সাবস্ক্রিপশন",
+            icon: ShieldCheck,
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -61,7 +65,9 @@ export default function Profile() {
       <div
         role="tablist"
         aria-label="প্রোফাইল সেটিংস ট্যাব"
-        className="bg-white px-1.5 sm:px-4 pt-1.5 sm:pt-2 rounded-2xl grid grid-cols-3 gap-1 sm:gap-2 border border-slate-200"
+        className={`bg-white px-1.5 sm:px-4 pt-1.5 sm:pt-2 rounded-2xl grid gap-1 sm:gap-2 border border-slate-200 ${
+          tabs.length === 3 ? "grid-cols-3" : "grid-cols-2"
+        }`}
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -107,7 +113,7 @@ export default function Profile() {
 
       {activeTab === "security" && <ProfileSecurityTab profile={profile} />}
 
-      {activeTab === "subscriptions" && (
+      {isSubscriber && activeTab === "subscriptions" && (
         <ProfileSubscriptionsTab profile={profile} />
       )}
     </div>

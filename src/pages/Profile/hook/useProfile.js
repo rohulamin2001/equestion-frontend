@@ -38,28 +38,33 @@ export function useProfile() {
     }
   })();
 
+  const isSubscriber = role === "Subscriber";
   const [searchParams] = useSearchParams();
   const initialTabParam = searchParams.get("tab");
-  const initialTab = ["info", "security", "subscriptions"].includes(
-    initialTabParam,
-  )
+  const allowedInitialTabs = isSubscriber
+    ? ["info", "security", "subscriptions"]
+    : ["info", "security"];
+  const initialTab = allowedInitialTabs.includes(initialTabParam)
     ? initialTabParam
     : "info";
 
   const [activeTab, setActiveTab] = useState(initialTab); // 'info', 'security', 'subscriptions'
+  const resolvedActiveTab =
+    !isSubscriber && activeTab === "subscriptions" ? "info" : activeTab;
   const [loading, setLoading] = useState(false);
   const fileInputRef = useRef(null);
 
-  // Fetch active subscriptions
+  // Fetch active subscriptions (subscribers only)
   const { data: mySubs = [], isLoading: mySubsLoading } = useQuery({
     queryKey: ["mySubscriptions"],
     queryFn: async () => {
       const res = await apiClient.get("/subscriptions/my-subscriptions");
       return res.data.subscriptions || [];
     },
+    enabled: isSubscriber,
   });
 
-  // Fetch packages for titles fallback (same shape as shared ["packages"] cache)
+  // Fetch packages for titles fallback (subscribers only; same shape as shared ["packages"] cache)
   const { data: packagesData } = useQuery({
     queryKey: ["packages"],
     queryFn: async () => {
@@ -70,6 +75,7 @@ export function useProfile() {
         activeVersions: res.data.activeVersions || [],
       };
     },
+    enabled: isSubscriber,
   });
   const packagesList = Array.isArray(packagesData?.packages)
     ? packagesData.packages
@@ -293,7 +299,6 @@ export function useProfile() {
     }
   };
 
-  const isSubscriber = role === "Subscriber";
   const isTeacher = userProfile?.userType === "Teacher";
 
   // Custom Profile Save
@@ -646,7 +651,7 @@ export function useProfile() {
   return {
     userProfile,
     role,
-    activeTab,
+    activeTab: resolvedActiveTab,
     setActiveTab,
     loading,
     fileInputRef,
