@@ -40,10 +40,10 @@ export default function ContentManagerBottomRow({
                 <Users className="size-4" />
               </span>
               <div>
-                <h2 className="text-sm sm:text-[15px] font-semibold text-slate-800">
+                <h2 className="text-sm sm:text-[15px] lg:text-lg font-semibold text-slate-800">
                   প্রশ্ন নির্মাতাদের কাজের অবস্থা
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs lg:text-sm text-slate-500">
                   অপেক্ষমাণ, অনুমোদিত ও পুনর্বিবেচনার সারসংক্ষেপ
                 </p>
               </div>
@@ -51,7 +51,7 @@ export default function ContentManagerBottomRow({
 
             <Link
               to="/dashboard/question-approval"
-              className="text-xs text-indigo-600 hover:underline inline-flex items-center gap-0.5"
+              className="text-xs lg:text-sm text-indigo-600 hover:underline inline-flex items-center gap-0.5 whitespace-nowrap"
             >
               রিভিউ <ArrowUpRight className="size-3.5" />
             </Link>
@@ -69,23 +69,23 @@ export default function ContentManagerBottomRow({
                   className="p-3 rounded-2xl border border-slate-200/80 bg-white flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs sm:text-[13px] font-medium text-slate-800 truncate">
+                    <p className="text-xs sm:text-[13px] lg:text-sm font-medium text-slate-800 truncate">
                       {creator.fullName}
                     </p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] lg:text-xs text-slate-500">
                       মোট {toBanglaDigits(creator.total)} টি • অনুমোদিত{" "}
                       {toBanglaDigits(creator.approved)} টি
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex flex-col sm:flex-row items-end sm:items-center gap-1 sm:gap-1.5 shrink-0">
                     {creator.pending > 0 && (
-                      <span className="px-2 py-0.5 rounded-full text-[11px] bg-amber-50 text-amber-800 border border-amber-200">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] lg:text-xs bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap">
                         {toBanglaDigits(creator.pending)} পেন্ডিং
                       </span>
                     )}
                     {creator.reviewRequested > 0 && (
-                      <span className="px-2 py-0.5 rounded-full text-[11px] bg-rose-50 text-rose-700 border border-rose-200">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] lg:text-xs bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">
                         {toBanglaDigits(creator.reviewRequested)} রিভিউ
                       </span>
                     )}
@@ -105,10 +105,10 @@ export default function ContentManagerBottomRow({
                   <Sliders className="size-4" />
                 </span>
                 <div>
-                  <h2 className="text-sm sm:text-[15px] font-semibold text-slate-800">
+                  <h2 className="text-sm sm:text-[15px] lg:text-lg font-semibold text-slate-800">
                     মেটাডাটা ও ট্যাগ সেটআপ
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs lg:text-sm text-slate-500">
                     মোট {toBanglaDigits(metadata?.totalActive ?? 0)} টি সক্রিয় মেটাডাটা
                   </p>
                 </div>
@@ -116,7 +116,7 @@ export default function ContentManagerBottomRow({
 
               <Link
                 to="/dashboard/metadata-setup"
-                className="text-xs text-sky-700 hover:underline inline-flex items-center gap-0.5"
+                className="text-xs lg:text-sm text-sky-700 hover:underline inline-flex items-center gap-0.5 whitespace-nowrap"
               >
                 সেটআপ <ArrowUpRight className="size-3.5" />
               </Link>
@@ -126,10 +126,12 @@ export default function ContentManagerBottomRow({
               {METADATA_LABELS.map((item) => (
                 <div
                   key={item.key}
-                  className="p-3 rounded-2xl bg-slate-50 border border-slate-200/70"
+                  className="p-3 rounded-2xl bg-slate-50 border border-slate-200/70 last:odd:col-span-2 sm:last:odd:col-span-1"
                 >
-                  <p className="text-[11px] text-slate-500">{item.label}</p>
-                  <p className="text-lg font-semibold text-slate-800 mt-0.5">
+                  <p className="text-[11px] lg:text-xs text-slate-500">
+                    {item.label}
+                  </p>
+                  <p className="text-lg lg:text-xl font-semibold text-slate-800 mt-0.5">
                     {toBanglaDigits(metadata?.[item.key] ?? 0)}
                   </p>
                 </div>
@@ -140,17 +142,17 @@ export default function ContentManagerBottomRow({
           <div className="grid grid-cols-2 gap-2.5 pt-1">
             <Link
               to="/dashboard/syllabus"
-              className="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-purple-50 text-xs text-slate-700 hover:text-[#720A7B] border border-slate-200/80 flex items-center justify-between transition"
+              className="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-purple-50 text-xs lg:text-sm text-slate-700 hover:text-[#720A7B] border border-slate-200/80 flex items-center justify-between transition"
             >
               <span>সিলেবাস ব্যবস্থাপনা</span>
-              <ArrowUpRight className="size-3.5" />
+              <ArrowUpRight className="size-3.5 shrink-0" />
             </Link>
             <Link
               to="/dashboard/bank"
-              className="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-purple-50 text-xs text-slate-700 hover:text-[#720A7B] border border-slate-200/80 flex items-center justify-between transition"
+              className="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-purple-50 text-xs lg:text-sm text-slate-700 hover:text-[#720A7B] border border-slate-200/80 flex items-center justify-between transition"
             >
               <span>প্রশ্নব্যাংক দেখুন</span>
-              <ArrowUpRight className="size-3.5" />
+              <ArrowUpRight className="size-3.5 shrink-0" />
             </Link>
           </div>
         </div>
@@ -164,20 +166,20 @@ export default function ContentManagerBottomRow({
           </span>
           <div className="min-w-0 space-y-0.5">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-sm font-semibold text-slate-800">
+              <p className="text-sm lg:text-base font-semibold text-slate-800">
                 টিম ও সাপোর্ট সহায়তা
               </p>
               {openTicketsCount > 0 ? (
-                <span className="px-2 py-0.5 rounded-full text-[11px] bg-amber-50 text-amber-800 border border-amber-200">
+                <span className="px-2 py-0.5 rounded-full text-[11px] lg:text-xs bg-amber-50 text-amber-800 border border-amber-200">
                   {toBanglaDigits(openTicketsCount)} টি চলমান টিকিট
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-600">
+                <span className="px-2 py-0.5 rounded-full text-[11px] lg:text-xs bg-slate-100 text-slate-600">
                   সব সমাধানকৃত
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500 truncate">
+            <p className="text-xs lg:text-sm text-slate-500 truncate">
               {latestTicket
                 ? `সর্বশেষ টিকিট (#${latestTicket.ticketId}): ${latestTicket.subject}`
                 : "সিলেবাস, প্রশ্ন অনুমোদন বা সিস্টেম সহায়তার জন্য সাপোর্ট টিমের সাথে যোগাযোগ করুন।"}
@@ -185,19 +187,19 @@ export default function ContentManagerBottomRow({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto shrink-0">
           <Link
             to="/dashboard/live-chat"
-            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs inline-flex items-center gap-1.5 transition"
+            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs lg:text-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition"
           >
-            <MessageSquare className="size-3.5" />
+            <MessageSquare className="size-3.5 lg:size-4" />
             লাইভ চ্যাট
           </Link>
           <Link
             to="/dashboard/support"
-            className="px-3.5 py-2 rounded-xl bg-[#900EB0] hover:bg-[#720A7B] text-white text-xs inline-flex items-center gap-1.5 shadow-sm transition"
+            className="px-3.5 py-2 rounded-xl bg-[#900EB0] hover:bg-[#720A7B] text-white text-xs lg:text-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm transition"
           >
-            <HelpCircle className="size-3.5" />
+            <HelpCircle className="size-3.5 lg:size-4" />
             সাপোর্ট সেন্টার
           </Link>
         </div>

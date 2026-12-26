@@ -37,13 +37,13 @@ export default function SyllabusCoverageAndGapsCard({
           <span className="size-8 rounded-xl bg-amber-50 text-amber-600 border border-amber-200/70 flex items-center justify-center">
             <AlertCircle className="size-4" />
           </span>
-          <h2 className="text-sm sm:text-base font-semibold text-slate-800">
+          <h2 className="text-sm sm:text-base lg:text-lg font-semibold text-slate-800">
             সিলেবাস গ্যাপ ও কভারেজ
           </h2>
         </div>
         <Link
           to="/dashboard/syllabus"
-          className="text-xs font-normal text-[#720A7B] hover:underline"
+          className="text-xs lg:text-sm font-normal text-[#720A7B] hover:underline whitespace-nowrap"
         >
           সিলেবাস দেখুন
         </Link>
@@ -51,13 +51,13 @@ export default function SyllabusCoverageAndGapsCard({
 
       {/* Lowest Covered Syllabuses */}
       <div className="space-y-2.5">
-        <p className="text-xs font-normal text-slate-500 flex items-center gap-1.5">
-          <BookOpen className="size-3.5 text-[#900EB0]" />
+        <p className="text-xs sm:text-sm font-normal text-slate-500 flex items-center gap-1.5">
+          <BookOpen className="size-3.5 lg:size-4 text-[#900EB0]" />
           সবচেয়ে কম অনুমোদিত প্রশ্ন থাকা বিষয়সমূহ
         </p>
 
         {syllabusGaps.length === 0 ? (
-          <p className="text-xs text-slate-400 bg-slate-50 rounded-xl p-3 border border-slate-100">
+          <p className="text-xs lg:text-sm text-slate-400 bg-slate-50 rounded-xl p-3 border border-slate-100">
             এখনো কোনো সিলেবাস তৈরি করা হয়নি।
           </p>
         ) : (
@@ -65,13 +65,13 @@ export default function SyllabusCoverageAndGapsCard({
             {syllabusGaps.map((syl) => (
               <div
                 key={syl._id}
-                className="p-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-between gap-2.5"
+                className="p-2.5 sm:p-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-between gap-2.5"
               >
                 <div className="min-w-0">
-                  <p className="text-xs font-medium text-slate-800 truncate">
+                  <p className="text-xs lg:text-sm font-medium text-slate-800 truncate">
                     {syl.subjectName}
                   </p>
-                  <p className="text-[11px] text-slate-500 truncate">
+                  <p className="text-[11px] lg:text-xs text-slate-500 truncate">
                     {translateSubscriptionKey(syl.className)} •{" "}
                     {VERSION_LABELS[syl.version] || syl.version} •{" "}
                     {toBanglaDigits(syl.chapterCount)} অধ্যায়
@@ -80,7 +80,7 @@ export default function SyllabusCoverageAndGapsCard({
 
                 <div className="text-right shrink-0">
                   <span
-                    className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
+                    className={`inline-block px-2 py-0.5 rounded-full text-[11px] lg:text-xs font-semibold border whitespace-nowrap ${
                       syl.approvedCount === 0
                         ? "bg-rose-50 text-rose-700 border-rose-200"
                         : "bg-amber-50 text-amber-800 border-amber-200"
@@ -89,7 +89,7 @@ export default function SyllabusCoverageAndGapsCard({
                     {toBanglaDigits(syl.approvedCount)} অনুমোদিত
                   </span>
                   {syl.pendingCount > 0 && (
-                    <span className="block text-[10px] text-slate-500 mt-0.5">
+                    <span className="block text-[10px] lg:text-xs text-slate-500 mt-0.5">
                       {toBanglaDigits(syl.pendingCount)} পেন্ডিং
                     </span>
                   )}
@@ -102,8 +102,8 @@ export default function SyllabusCoverageAndGapsCard({
 
       {/* Category Distribution */}
       <div className="pt-3 border-t border-slate-100 space-y-2.5">
-        <p className="text-xs font-normal text-slate-500 flex items-center gap-1.5">
-          <Layers className="size-3.5 text-[#900EB0]" />
+        <p className="text-xs sm:text-sm font-normal text-slate-500 flex items-center gap-1.5">
+          <Layers className="size-3.5 lg:size-4 text-[#900EB0]" />
           ক্যাটাগরিভিত্তিক প্রশ্নব্যাংক
         </p>
 
@@ -112,11 +112,11 @@ export default function SyllabusCoverageAndGapsCard({
             const pct = Math.round((item.total / totalInCategories) * 100);
             return (
               <div key={item.category} className="space-y-1">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-xs sm:text-sm gap-2">
                   <span className="text-slate-700">
                     {CATEGORY_LABELS[item.category] || item.category}
                   </span>
-                  <span className="text-slate-500 text-[11px]">
+                  <span className="text-slate-500 text-[11px] lg:text-[13px] whitespace-nowrap">
                     {toBanglaDigits(item.approved)} অনুমোদিত •{" "}
                     {toBanglaDigits(item.pending)} পেন্ডিং
                   </span>
@@ -136,18 +136,20 @@ export default function SyllabusCoverageAndGapsCard({
       {/* Top Classes */}
       {classBreakdown.length > 0 && (
         <div className="pt-3 border-t border-slate-100 space-y-2">
-          <p className="text-xs font-normal text-slate-500 flex items-center gap-1.5">
-            <GraduationCap className="size-3.5 text-indigo-600" />
+          <p className="text-xs sm:text-sm font-normal text-slate-500 flex items-center gap-1.5">
+            <GraduationCap className="size-3.5 lg:size-4 text-indigo-600" />
             শীর্ষ শ্রেণিসমূহ
           </p>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
             {classBreakdown.map((cls) => (
               <span
                 key={cls.className}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-purple-50 text-[#720A7B] border border-purple-200/70 text-xs"
+                className="inline-flex items-center justify-between sm:justify-start gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-purple-50 text-[#720A7B] border border-purple-200/70 text-xs lg:text-sm last:odd:col-span-2 sm:last:odd:col-span-1 min-w-0"
               >
-                <span>{translateSubscriptionKey(cls.className)}</span>
-                <span className="font-semibold">
+                <span className="truncate">
+                  {translateSubscriptionKey(cls.className)}
+                </span>
+                <span className="font-semibold shrink-0 tabular-nums">
                   {toBanglaDigits(cls.approved)}/{toBanglaDigits(cls.total)}
                 </span>
               </span>

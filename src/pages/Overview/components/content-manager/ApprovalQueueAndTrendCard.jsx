@@ -36,10 +36,10 @@ export default function ApprovalQueueAndTrendCard({
             <BadgeCheck className="size-4" />
           </span>
           <div>
-            <h2 className="text-sm sm:text-base font-semibold text-slate-800">
+            <h2 className="text-sm sm:text-base lg:text-lg font-semibold text-slate-800">
               অগ্রাধিকার রিভিউ কিউ ও অনুমোদনের ধারা
             </h2>
-            <p className="text-xs font-normal text-slate-500">
+            <p className="text-xs sm:text-sm font-normal text-slate-500">
               সংশোধিত রিভিউ অনুরোধ ও দীর্ঘদিন অপেক্ষমাণ প্রশ্নগুলোর দ্রুত যাচাই
             </p>
           </div>
@@ -47,7 +47,7 @@ export default function ApprovalQueueAndTrendCard({
 
         <Link
           to="/dashboard/question-approval"
-          className="text-xs font-normal text-[#720A7B] hover:text-[#900EB0] bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-xl border border-purple-200/70 transition"
+          className="text-xs lg:text-sm font-normal text-[#720A7B] hover:text-[#900EB0] bg-purple-50 hover:bg-purple-100 px-3 py-1.5 rounded-xl border border-purple-200/70 transition whitespace-nowrap"
         >
           সবগুলো দেখুন →
         </Link>
@@ -55,12 +55,12 @@ export default function ApprovalQueueAndTrendCard({
 
       {/* 6-Month Submitted vs Approved Bar Chart */}
       <div className="rounded-2xl border border-slate-200/75 bg-slate-50/70 p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs lg:text-sm">
           <span className="inline-flex items-center gap-1.5 font-medium text-slate-700">
-            <BarChart3 className="size-3.5 text-[#900EB0]" />
+            <BarChart3 className="size-3.5 lg:size-4 text-[#900EB0]" />
             মাসিক জমাকৃত বনাম অনুমোদিত প্রশ্ন
           </span>
-          <div className="flex items-center gap-3 text-[11px] text-slate-500">
+          <div className="flex items-center gap-3 text-[11px] lg:text-xs text-slate-500">
             <span className="inline-flex items-center gap-1">
               <span className="size-2 rounded-full bg-purple-300" /> মোট জমা
             </span>
@@ -86,7 +86,7 @@ export default function ApprovalQueueAndTrendCard({
                 key={m.key}
                 className="flex flex-col items-center gap-1.5 h-full justify-end"
               >
-                <span className="text-[10px] font-medium text-slate-500">
+                <span className="text-[10px] lg:text-xs font-medium text-slate-500">
                   {toBanglaDigits(total)}
                 </span>
                 <div className="w-full max-w-[32px] flex-1 flex items-end">
@@ -105,7 +105,7 @@ export default function ApprovalQueueAndTrendCard({
                     )}
                   </div>
                 </div>
-                <span className="text-[11px] font-medium text-slate-600">
+                <span className="text-[11px] lg:text-xs font-medium text-slate-600">
                   {m.label}
                 </span>
               </div>
@@ -193,7 +193,7 @@ export default function ApprovalQueueAndTrendCard({
 
                 <Link
                   to={targetUrl}
-                  className="px-3.5 py-2 rounded-xl bg-[#900EB0] hover:bg-[#720A7B] text-white text-xs font-medium inline-flex items-center gap-1 shadow-sm transition shrink-0 self-start sm:self-center"
+                  className="px-3.5 py-2 rounded-xl bg-[#900EB0] hover:bg-[#720A7B] text-white text-xs lg:text-sm font-medium inline-flex items-center justify-center gap-1 shadow-sm transition shrink-0 w-full sm:w-auto self-stretch sm:self-center"
                 >
                   <span>যাচাই করুন</span>
                   <ArrowUpRight className="size-3.5" />
