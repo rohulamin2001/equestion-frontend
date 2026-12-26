@@ -13,7 +13,13 @@ import { useProfile } from "./hook/useProfile";
 
 export default function Profile() {
   const profile = useProfile();
-  const { activeTab, setActiveTab, isSubscriber, isTeacher } = profile;
+  const {
+    activeTab,
+    setActiveTab,
+    isSubscriber,
+    canViewSubscriptionsTab,
+    isTeacher,
+  } = profile;
 
   const tabs = [
     {
@@ -28,7 +34,7 @@ export default function Profile() {
       shortLabel: "নিরাপত্তা",
       icon: KeyRound,
     },
-    ...(isSubscriber
+    ...(canViewSubscriptionsTab
       ? [
           {
             id: "subscriptions",
@@ -113,7 +119,7 @@ export default function Profile() {
 
       {activeTab === "security" && <ProfileSecurityTab profile={profile} />}
 
-      {isSubscriber && activeTab === "subscriptions" && (
+      {canViewSubscriptionsTab && activeTab === "subscriptions" && (
         <ProfileSubscriptionsTab profile={profile} />
       )}
     </div>

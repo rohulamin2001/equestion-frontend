@@ -39,9 +39,10 @@ export function useProfile() {
   })();
 
   const isSubscriber = role === "Subscriber";
+  const canViewSubscriptionsTab = isSubscriber || role === "Super Admin";
   const [searchParams] = useSearchParams();
   const initialTabParam = searchParams.get("tab");
-  const allowedInitialTabs = isSubscriber
+  const allowedInitialTabs = canViewSubscriptionsTab
     ? ["info", "security", "subscriptions"]
     : ["info", "security"];
   const initialTab = allowedInitialTabs.includes(initialTabParam)
@@ -50,21 +51,23 @@ export function useProfile() {
 
   const [activeTab, setActiveTab] = useState(initialTab); // 'info', 'security', 'subscriptions'
   const resolvedActiveTab =
-    !isSubscriber && activeTab === "subscriptions" ? "info" : activeTab;
+    !canViewSubscriptionsTab && activeTab === "subscriptions"
+      ? "info"
+      : activeTab;
   const [loading, setLoading] = useState(false);
   const fileInputRef = useRef(null);
 
-  // Fetch active subscriptions (subscribers only)
+  // Fetch active subscriptions (subscribers & super admins)
   const { data: mySubs = [], isLoading: mySubsLoading } = useQuery({
     queryKey: ["mySubscriptions"],
     queryFn: async () => {
       const res = await apiClient.get("/subscriptions/my-subscriptions");
       return res.data.subscriptions || [];
     },
-    enabled: isSubscriber,
+    enabled: canViewSubscriptionsTab,
   });
 
-  // Fetch packages for titles fallback (subscribers only; same shape as shared ["packages"] cache)
+  // Fetch packages for titles fallback (subscribers & super admins; same shape as shared ["packages"] cache)
   const { data: packagesData } = useQuery({
     queryKey: ["packages"],
     queryFn: async () => {
@@ -75,7 +78,7 @@ export function useProfile() {
         activeVersions: res.data.activeVersions || [],
       };
     },
-    enabled: isSubscriber,
+    enabled: canViewSubscriptionsTab,
   });
   const packagesList = Array.isArray(packagesData?.packages)
     ? packagesData.packages
@@ -735,6 +738,7 @@ export function useProfile() {
     sessionsLoading,
     currentSessionId,
     isSubscriber,
+    canViewSubscriptionsTab,
     isTeacher,
     refreshProfile,
     // Handlers
