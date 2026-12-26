@@ -127,22 +127,22 @@ export default function CreatorDailySubmissionsCard({ data = {} }) {
             <CalendarDays className="size-4" />
           </span>
           <div className="min-w-0">
-            <h2 className="text-sm sm:text-base font-semibold text-slate-800 truncate">
+            <h2 className="text-sm sm:text-base lg:text-lg font-semibold text-slate-800 truncate">
               দৈনিক ও পিরিয়ডভিত্তিক প্রশ্ন সাবমিশন
             </h2>
-            <p className="text-xs font-normal text-slate-500">
+            <p className="text-xs sm:text-sm font-normal text-slate-500">
               বাংলাদেশ সময় (UTC+6) অনুযায়ী আপনার প্রতিদিনের তৈরি ও জমাকৃত প্রশ্নের হিসাব
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-2 w-full lg:w-auto shrink-0">
           {/* Metric Mode Toggle */}
-          <div className="inline-flex rounded-xl border border-slate-200/80 bg-slate-50 p-0.5">
+          <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-xl border border-slate-200/80 bg-slate-50 p-0.5">
             <button
               type="button"
               onClick={() => setMetricMode("all")}
-              className={`px-2.5 py-1 rounded-lg text-xs font-normal transition cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg text-xs lg:text-[13px] font-normal text-center whitespace-nowrap transition cursor-pointer ${
                 metricMode === "all"
                   ? "bg-[#720A7B] text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
@@ -153,7 +153,7 @@ export default function CreatorDailySubmissionsCard({ data = {} }) {
             <button
               type="button"
               onClick={() => setMetricMode("pending")}
-              className={`px-2.5 py-1 rounded-lg text-xs font-normal transition cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg text-xs lg:text-[13px] font-normal text-center whitespace-nowrap transition cursor-pointer ${
                 metricMode === "pending"
                   ? "bg-amber-500 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
@@ -164,13 +164,13 @@ export default function CreatorDailySubmissionsCard({ data = {} }) {
           </div>
 
           {/* Range Switcher */}
-          <div className="inline-flex rounded-xl border border-slate-200/80 bg-slate-50 p-0.5">
+          <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-xl border border-slate-200/80 bg-slate-50 p-0.5">
             {RANGE_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 type="button"
                 onClick={() => setRangeDays(opt.value)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-normal transition cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg text-xs lg:text-[13px] font-normal text-center whitespace-nowrap transition cursor-pointer ${
                   rangeDays === opt.value
                     ? "bg-white text-[#720A7B] shadow-xs border border-purple-200/70"
                     : "text-slate-600 hover:text-slate-900"
@@ -204,16 +204,16 @@ export default function CreatorDailySubmissionsCard({ data = {} }) {
               }`}
             >
               <div className="min-w-0 space-y-0.5">
-                <p className="text-xs font-normal opacity-90 truncate">
+                <p className="text-xs lg:text-sm font-normal opacity-90 truncate">
                   {chip.label}
                 </p>
                 <p
-                  className={`text-xl sm:text-2xl font-semibold leading-tight ${chip.valClass}`}
+                  className={`text-xl sm:text-2xl lg:text-[26px] font-semibold leading-tight ${chip.valClass}`}
                 >
                   {toBanglaDigits(total)}{" "}
-                  <span className="text-xs font-normal opacity-80">টি</span>
+                  <span className="text-xs lg:text-sm font-normal opacity-80">টি</span>
                 </p>
-                <p className="text-[11px] font-normal opacity-80 truncate">
+                <p className="text-[11px] lg:text-xs font-normal opacity-80 truncate">
                   {toBanglaDigits(approved)} অনুমোদিত •{" "}
                   {toBanglaDigits(pending)} পেন্ডিং
                 </p>
@@ -226,7 +226,7 @@ export default function CreatorDailySubmissionsCard({ data = {} }) {
 
       {/* Interactive Stacked Bar Chart */}
       <div className="rounded-2xl border border-slate-200/75 bg-slate-50/70 p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs lg:text-sm">
           <div className="flex flex-wrap items-center gap-2 text-slate-700 font-normal">
             <span>
               গত {toBanglaDigits(rangeDays)} দিনে:{" "}
@@ -240,7 +240,7 @@ export default function CreatorDailySubmissionsCard({ data = {} }) {
               </span>
             </span>
             {metricMode === "all" && (
-              <span className="text-[11px] font-normal text-slate-500">
+              <span className="text-[11px] lg:text-xs font-normal text-slate-500">
                 ({toBanglaDigits(rangeTotals.approved)} অনুমোদিত •{" "}
                 {toBanglaDigits(rangeTotals.pending)} পেন্ডিং •{" "}
                 {toBanglaDigits(rangeTotals.rejected)} বাতিল)
@@ -248,7 +248,7 @@ export default function CreatorDailySubmissionsCard({ data = {} }) {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-[11px] font-normal text-slate-500">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] lg:text-xs font-normal text-slate-500">
             {metricMode === "all" ? (
               <>
                 <span className="inline-flex items-center gap-1">
@@ -323,7 +323,7 @@ export default function CreatorDailySubmissionsCard({ data = {} }) {
                     }`}
                   >
                     <span
-                      className={`text-[10px] leading-none font-normal ${
+                      className={`text-[10px] lg:text-xs leading-none font-normal ${
                         isSelected ? "text-[#720A7B]" : "text-slate-500"
                       }`}
                     >
@@ -366,7 +366,7 @@ export default function CreatorDailySubmissionsCard({ data = {} }) {
                     </div>
 
                     <span
-                      className={`text-[10px] sm:text-[11px] leading-tight whitespace-nowrap font-normal ${
+                      className={`text-[10px] sm:text-[11px] lg:text-xs leading-tight whitespace-nowrap font-normal ${
                         isSelected ? "text-[#720A7B]" : "text-slate-600"
                       }`}
                     >
@@ -386,35 +386,46 @@ export default function CreatorDailySubmissionsCard({ data = {} }) {
 
       {/* Selected Day Detail Strip */}
       {activeDay && (
-        <div className="rounded-2xl border border-slate-200/75 bg-white/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-normal">
-            <span className="inline-flex items-center gap-1.5 text-slate-700">
-              <CheckCircle2 className="size-3.5 text-[#900EB0] shrink-0" />
-              <span>
-                {activeDay.label}
-                {activeDay.isToday ? " (আজ)" : ""}:
+        <div className="rounded-2xl border border-slate-200/75 bg-white/80 px-3.5 sm:px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 text-xs lg:text-sm font-normal">
+            <div className="flex items-center justify-between sm:justify-start gap-2">
+              <span className="inline-flex items-center gap-1.5 text-slate-700">
+                <CheckCircle2 className="size-3.5 lg:size-4 text-[#900EB0] shrink-0" />
+                <span>
+                  {activeDay.label}
+                  {activeDay.isToday ? " (আজ)" : ""}:
+                </span>
               </span>
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-purple-50 text-[#720A7B] border border-purple-200/70">
-              মোট {toBanglaDigits(activeDay.total)} টি
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-              অনুমোদিত {toBanglaDigits(activeDay.approved)}
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">
-              অপেক্ষমাণ {toBanglaDigits(activeDay.pending)}
-            </span>
-            <span className="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/70">
-              বাতিল {toBanglaDigits(activeDay.rejected)}
-            </span>
+              <Link
+                to="/dashboard/my-questions"
+                className="inline-flex sm:hidden items-center gap-1 text-xs font-normal text-[#720A7B] hover:text-[#900EB0] hover:underline shrink-0 whitespace-nowrap"
+              >
+                <span>আমার প্রশ্ন দেখুন</span>
+                <ArrowUpRight className="size-3.5" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="px-2.5 py-1 sm:py-0.5 rounded-full bg-purple-50 text-[#720A7B] border border-purple-200/70 text-center whitespace-nowrap">
+                মোট {toBanglaDigits(activeDay.total)} টি
+              </span>
+              <span className="px-2.5 py-1 sm:py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-center whitespace-nowrap">
+                অনুমোদিত {toBanglaDigits(activeDay.approved)}
+              </span>
+              <span className="px-2.5 py-1 sm:py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70 text-center whitespace-nowrap">
+                অপেক্ষমাণ {toBanglaDigits(activeDay.pending)}
+              </span>
+              <span className="px-2.5 py-1 sm:py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/70 text-center whitespace-nowrap">
+                বাতিল {toBanglaDigits(activeDay.rejected)}
+              </span>
+            </div>
           </div>
 
           <Link
             to="/dashboard/my-questions"
-            className="inline-flex items-center gap-1 text-xs font-normal text-[#720A7B] hover:text-[#900EB0] hover:underline shrink-0 self-start sm:self-auto"
+            className="hidden sm:inline-flex items-center gap-1 text-xs lg:text-sm font-normal text-[#720A7B] hover:text-[#900EB0] hover:underline shrink-0 whitespace-nowrap"
           >
             <span>আমার প্রশ্ন দেখুন</span>
-            <ArrowUpRight className="size-3.5" />
+            <ArrowUpRight className="size-3.5 lg:size-4" />
           </Link>
         </div>
       )}

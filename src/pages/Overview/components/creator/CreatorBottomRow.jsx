@@ -43,10 +43,10 @@ export default function CreatorBottomRow({
                 <Clock3 className="size-4" />
               </span>
               <div>
-                <h2 className="text-sm sm:text-[15px] font-semibold text-slate-800">
+                <h2 className="text-sm sm:text-[15px] lg:text-lg font-semibold text-slate-800">
                   অনুমোদনের অপেক্ষায় থাকা প্রশ্ন
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs lg:text-sm text-slate-500">
                   কনটেন্ট ম্যানেজার যাচাইয়ের পর প্রশ্নব্যাংকে যুক্ত হবে
                 </p>
               </div>
@@ -54,7 +54,7 @@ export default function CreatorBottomRow({
 
             <Link
               to="/dashboard/my-questions?status=Pending"
-              className="text-xs text-amber-700 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-xl transition"
+              className="text-xs lg:text-sm text-amber-700 hover:text-amber-800 bg-amber-50 hover:bg-amber-100 px-3 py-1.5 rounded-xl transition whitespace-nowrap"
             >
               সব দেখুন
             </Link>
@@ -130,10 +130,10 @@ export default function CreatorBottomRow({
                 <Sparkles className="size-4" />
               </span>
               <div>
-                <h2 className="text-sm sm:text-[15px] font-semibold text-slate-800">
+                <h2 className="text-sm sm:text-[15px] lg:text-lg font-semibold text-slate-800">
                   দ্রুত অনুমোদনের নির্দেশিকা
                 </h2>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs lg:text-sm text-slate-500">
                   মানসম্মত প্রশ্ন তৈরির ৪টি গুরুত্বপূর্ণ ধাপ
                 </p>
               </div>
@@ -144,7 +144,7 @@ export default function CreatorBottomRow({
             {QUALITY_TIPS.map((tip, idx) => (
               <div
                 key={idx}
-                className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/70 text-xs text-slate-700 leading-relaxed"
+                className="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/70 text-xs lg:text-sm text-slate-700 leading-relaxed"
               >
                 <span className="size-5 rounded-full bg-purple-100 text-[#720A7B] font-semibold text-[11px] flex items-center justify-center shrink-0 mt-0.5">
                   {toBanglaDigits(idx + 1)}
@@ -164,20 +164,20 @@ export default function CreatorBottomRow({
           </span>
           <div className="min-w-0 space-y-0.5">
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-sm font-semibold text-slate-800">
+              <p className="text-sm lg:text-base font-semibold text-slate-800">
                 সাপোর্ট ও এডিটোরিয়াল সহায়তা
               </p>
               {openTicketsCount > 0 ? (
-                <span className="px-2 py-0.5 rounded-full text-[11px] bg-amber-50 text-amber-800 border border-amber-200">
+                <span className="px-2 py-0.5 rounded-full text-[11px] lg:text-xs bg-amber-50 text-amber-800 border border-amber-200">
                   {toBanglaDigits(openTicketsCount)} টি চলমান টিকিট
                 </span>
               ) : (
-                <span className="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 text-slate-600">
+                <span className="px-2 py-0.5 rounded-full text-[11px] lg:text-xs bg-slate-100 text-slate-600">
                   সব সমাধানকৃত
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500 truncate">
+            <p className="text-xs lg:text-sm text-slate-500 truncate">
               {latestTicket
                 ? `সর্বশেষ টিকিট (#${latestTicket.ticketId}): ${latestTicket.subject}`
                 : "সিলেবাস, প্রশ্ন ফরম্যাটিং বা টেকনিক্যাল যেকোনো প্রয়োজনে সাপোর্ট টিমের সাথে যোগাযোগ করুন।"}
@@ -185,19 +185,19 @@ export default function CreatorBottomRow({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto shrink-0">
           <Link
             to="/dashboard/live-chat"
-            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs inline-flex items-center gap-1.5 transition"
+            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200/70 text-slate-700 text-xs lg:text-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition"
           >
-            <MessageSquare className="size-3.5" />
+            <MessageSquare className="size-3.5 lg:size-4" />
             লাইভ চ্যাট
           </Link>
           <Link
             to="/dashboard/support"
-            className="px-3.5 py-2 rounded-xl bg-[#900EB0] hover:bg-[#720A7B] text-white text-xs inline-flex items-center gap-1.5 shadow-sm transition"
+            className="px-3.5 py-2 rounded-xl bg-[#900EB0] hover:bg-[#720A7B] text-white text-xs lg:text-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm transition"
           >
-            <HelpCircle className="size-3.5" />
+            <HelpCircle className="size-3.5 lg:size-4" />
             সাপোর্ট সেন্টার
           </Link>
         </div>
