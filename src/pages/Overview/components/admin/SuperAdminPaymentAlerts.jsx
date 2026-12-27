@@ -53,16 +53,16 @@ export default function SuperAdminPaymentAlerts({ alerts }) {
 
   return (
     <section className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 space-y-3.5 font-bengali">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <span className="size-8 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center shrink-0">
             <ShieldAlert className="size-4" />
           </span>
-          <div>
-            <h2 className="text-sm font-semibold text-slate-800 leading-tight">
+          <div className="min-w-0">
+            <h2 className="text-sm lg:text-base font-semibold text-slate-800 leading-tight">
               পেমেন্ট মনিটরিং ও নিরাপত্তা অ্যালার্ট
             </h2>
-            <p className="text-xs font-normal text-slate-500 mt-0.5">
+            <p className="text-xs lg:text-sm font-normal text-slate-500 mt-0.5">
               কেবল সুপার অ্যাডমিন দৃশ্যমান •{" "}
               {totalAlerts > 0
                 ? `${toBanglaDigits(totalAlerts)}টি বিষয় পর্যালোচনা প্রয়োজন`
@@ -73,14 +73,14 @@ export default function SuperAdminPaymentAlerts({ alerts }) {
 
         <Link
           to="/dashboard/admin/payments"
-          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-normal text-slate-700"
+          className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs lg:text-sm font-normal text-slate-700 w-full sm:w-auto shrink-0 whitespace-nowrap"
         >
           <span>সব মনিটর করুন</span>
-          <ArrowUpRight className="size-3.5" />
+          <ArrowUpRight className="size-3.5 lg:size-4" />
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
         {items.map((item) => {
           const IconComp = item.icon;
           const hasAlert = item.count > 0;
@@ -88,15 +88,17 @@ export default function SuperAdminPaymentAlerts({ alerts }) {
             <Link
               key={item.to}
               to={item.to}
-              className={`rounded-xl p-3.5 border flex items-center justify-between gap-3 ${
+              className={`rounded-xl p-3 sm:p-3.5 border flex items-center justify-between gap-2 sm:gap-3 ${
                 hasAlert
                   ? item.alertCls
                   : "bg-slate-50/70 border-slate-200 text-slate-700"
               }`}
             >
               <div className="min-w-0">
-                <p className="text-xs font-normal truncate">{item.label}</p>
-                <p className="text-lg font-semibold tabular-nums mt-0.5">
+                <p className="text-[11px] sm:text-xs lg:text-sm font-normal leading-snug line-clamp-2 sm:truncate">
+                  {item.label}
+                </p>
+                <p className="text-lg lg:text-xl font-semibold tabular-nums mt-0.5">
                   {toBanglaDigits(item.count)}
                 </p>
               </div>

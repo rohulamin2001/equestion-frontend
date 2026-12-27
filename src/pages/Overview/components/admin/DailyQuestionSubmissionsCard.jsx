@@ -154,7 +154,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
   const activeDayCreators = activeDay?.creators || [];
 
   return (
-    <section className="bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-3xl p-5 sm:p-6 shadow-sm space-y-5 font-bengali">
+    <section className="bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-3xl p-4 sm:p-6 shadow-sm space-y-5 font-bengali">
       {/* Header & Controls */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -162,22 +162,22 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
             <CalendarDays className="size-4" />
           </span>
           <div className="min-w-0">
-            <h2 className="text-sm sm:text-base font-semibold text-slate-800 truncate">
+            <h2 className="text-sm sm:text-base lg:text-lg font-semibold text-slate-800 truncate">
               দৈনিক প্রশ্ন সাবমিশন ও ক্রিয়েটর কার্যক্রম
             </h2>
-            <p className="text-xs font-normal text-slate-500">
+            <p className="text-xs sm:text-sm font-normal text-slate-500">
               বাংলাদেশ সময় (UTC+6) অনুযায়ী প্রতিদিনের মোট জমা ও অপেক্ষমাণ প্রশ্নের হিসাব
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-2 w-full lg:w-auto shrink-0">
           {/* Metric Mode Toggle */}
-          <div className="inline-flex rounded-xl border border-slate-200/80 bg-slate-50 p-0.5">
+          <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-xl border border-slate-200/80 bg-slate-50 p-0.5">
             <button
               type="button"
               onClick={() => setMetricMode("all")}
-              className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium transition cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg text-[11px] sm:text-xs lg:text-[13px] font-medium text-center whitespace-nowrap transition cursor-pointer ${
                 metricMode === "all"
                   ? "bg-[#720A7B] text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
@@ -188,7 +188,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
             <button
               type="button"
               onClick={() => setMetricMode("pending")}
-              className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium transition cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg text-[11px] sm:text-xs lg:text-[13px] font-medium text-center whitespace-nowrap transition cursor-pointer ${
                 metricMode === "pending"
                   ? "bg-amber-500 text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
@@ -199,13 +199,13 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
           </div>
 
           {/* Range Switcher */}
-          <div className="inline-flex rounded-xl border border-slate-200/80 bg-slate-50 p-0.5">
+          <div className="grid grid-cols-4 sm:inline-flex w-full sm:w-auto rounded-xl border border-slate-200/80 bg-slate-50 p-0.5">
             {RANGE_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
                 type="button"
                 onClick={() => setRangeDays(opt.value)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-medium transition cursor-pointer ${
+                className={`px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-[11px] sm:text-xs lg:text-[13px] font-medium text-center whitespace-nowrap transition cursor-pointer ${
                   rangeDays === opt.value
                     ? "bg-white text-[#720A7B] shadow-xs border border-purple-200/70"
                     : "text-slate-600 hover:text-slate-900"
@@ -219,34 +219,34 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
       </div>
 
       {/* Today Summary Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {summaryChips.map((chip) => {
           const IconComp = chip.icon;
           return (
             <div
               key={chip.label}
-              className={`rounded-2xl border p-3.5 flex items-center justify-between gap-2 ${chip.boxClass}`}
+              className={`rounded-2xl border p-3 sm:p-3.5 flex items-center justify-between gap-2 ${chip.boxClass}`}
             >
               <div className="min-w-0">
-                <p className="text-[11px] font-medium opacity-85 truncate">
+                <p className="text-[11px] lg:text-xs font-medium opacity-85 truncate">
                   {chip.label}
                 </p>
-                <p className={`text-xl sm:text-2xl font-semibold mt-0.5 ${chip.valClass}`}>
+                <p className={`text-xl sm:text-2xl lg:text-[26px] font-semibold mt-0.5 ${chip.valClass}`}>
                   {toBanglaDigits(chip.value)}{" "}
-                  <span className="text-xs font-normal opacity-80">
+                  <span className="text-xs lg:text-sm font-normal opacity-80">
                     {chip.unit}
                   </span>
                 </p>
               </div>
-              <IconComp className="size-5 shrink-0 opacity-75" />
+              <IconComp className="size-4.5 sm:size-5 shrink-0 opacity-75" />
             </div>
           );
         })}
       </div>
 
       {/* Interactive Stacked Bar Chart */}
-      <div className="rounded-2xl border border-slate-200/75 bg-slate-50/70 p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="rounded-2xl border border-slate-200/75 bg-slate-50/70 p-3.5 sm:p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs lg:text-sm">
           <div className="flex flex-wrap items-center gap-2 text-slate-700 font-medium">
             <span>
               {isSixMonths
@@ -263,7 +263,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
               </strong>
             </span>
             {metricMode === "all" && (
-              <span className="text-[11px] font-normal text-slate-500">
+              <span className="text-[11px] lg:text-xs font-normal text-slate-500">
                 ({toBanglaDigits(rangeTotals.approved)} অনুমোদিত •{" "}
                 {toBanglaDigits(rangeTotals.pending)} পেন্ডিং •{" "}
                 {toBanglaDigits(rangeTotals.rejected)} বাতিল)
@@ -271,7 +271,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] lg:text-xs text-slate-500">
             {metricMode === "all" && (
               <>
                 <span className="inline-flex items-center gap-1">
@@ -354,7 +354,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
                     }`}
                   >
                     <span
-                      className={`text-[10px] leading-none font-medium ${
+                      className={`text-[10px] lg:text-xs leading-none font-medium ${
                         isSelected ? "text-[#720A7B]" : "text-slate-500"
                       }`}
                     >
@@ -397,7 +397,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
                     </div>
 
                     <span
-                      className={`text-[10px] sm:text-[11px] leading-tight whitespace-nowrap ${
+                      className={`text-[10px] sm:text-[11px] lg:text-xs leading-tight whitespace-nowrap ${
                         !isSixMonths && isSelected
                           ? "font-semibold text-[#720A7B]"
                           : "font-normal text-slate-600"
@@ -421,22 +421,30 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
 
       {/* Creator Breakdown Section */}
       <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <Users className="size-4 text-[#900EB0] shrink-0" />
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-800 truncate">
-              {creatorView === "day"
-                ? `ক্রিয়েটরভিত্তিক জমা: ${activeDay?.label || ""}${activeDay?.isToday ? " (আজ)" : ""}`
-                : "গত ৭ দিনের ক্রিয়েটর × তারিখ টেবিল"}
-            </h3>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center justify-between sm:justify-start gap-2 min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <Users className="size-4 text-[#900EB0] shrink-0" />
+              <h3 className="text-xs sm:text-sm lg:text-base font-semibold text-slate-800 truncate">
+                {creatorView === "day"
+                  ? `ক্রিয়েটরভিত্তিক জমা: ${activeDay?.label || ""}${activeDay?.isToday ? " (আজ)" : ""}`
+                  : "গত ৭ দিনের ক্রিয়েটর × তারিখ টেবিল"}
+              </h3>
+            </div>
+            <Link
+              to="/dashboard/question-approval"
+              className="inline-flex sm:hidden items-center gap-0.5 text-xs font-medium text-[#720A7B] hover:text-[#900EB0] hover:underline shrink-0 whitespace-nowrap"
+            >
+              রিভিউ কিউ <ArrowUpRight className="size-3.5" />
+            </Link>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-xl border border-slate-200/80 bg-slate-50 p-0.5">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-xl border border-slate-200/80 bg-slate-50 p-0.5">
               <button
                 type="button"
                 onClick={() => setCreatorView("day")}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg text-[11px] lg:text-xs font-medium text-center whitespace-nowrap transition cursor-pointer ${
                   creatorView === "day"
                     ? "bg-white text-[#720A7B] shadow-xs border border-purple-200/70"
                     : "text-slate-600 hover:text-slate-900"
@@ -447,34 +455,34 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
               <button
                 type="button"
                 onClick={() => setCreatorView("matrix")}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 sm:py-1 rounded-lg text-[11px] lg:text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                   creatorView === "matrix"
                     ? "bg-white text-[#720A7B] shadow-xs border border-purple-200/70"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                <Table2 className="size-3" />
+                <Table2 className="size-3 lg:size-3.5" />
                 ৭ দিনের টেবিল
               </button>
             </div>
 
             <Link
               to="/dashboard/question-approval"
-              className="inline-flex items-center gap-0.5 text-xs font-medium text-[#720A7B] hover:text-[#900EB0] hover:underline"
+              className="hidden sm:inline-flex items-center gap-0.5 text-xs lg:text-sm font-medium text-[#720A7B] hover:text-[#900EB0] hover:underline shrink-0 whitespace-nowrap"
             >
-              রিভিউ কিউ <ArrowUpRight className="size-3.5" />
+              রিভিউ কিউ <ArrowUpRight className="size-3.5 lg:size-4" />
             </Link>
           </div>
         </div>
 
         {creatorView === "day" ? (
           activeDayCreators.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs text-slate-500">
+            <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs lg:text-sm text-slate-500">
               এই দিনে ({activeDay?.label || "নির্বাচিত"}) কোনো প্রশ্ন সাবমিট হয়নি। অন্য দিনের বারে ক্লিক করে দেখতে পারেন।
             </div>
           ) : (
             <div className="overflow-x-auto rounded-2xl border border-slate-200/75">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full text-left border-collapse text-xs lg:text-sm">
                 <thead>
                   <tr className="bg-slate-50 text-slate-500 border-b border-slate-200/75">
                     <th className="py-2.5 px-3 font-medium">ক্রিয়েটর</th>
@@ -490,7 +498,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
                     <th className="py-2.5 px-3 font-medium text-right">
                       অপেক্ষমাণ
                     </th>
-                    <th className="py-2.5 px-3 font-medium text-right hidden xs:table-cell">
+                    <th className="py-2.5 px-3 font-medium text-right hidden sm:table-cell">
                       বাতিল
                     </th>
                   </tr>
@@ -511,7 +519,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
                       </td>
                       <td className="py-2.5 px-3 hidden sm:table-cell">
                         <span
-                          className={`inline-flex px-2 py-0.5 rounded-full text-[10px] border ${
+                          className={`inline-flex px-2 py-0.5 rounded-full text-[10px] lg:text-xs border ${
                             creator.role === "Question Creator"
                               ? "bg-purple-50 text-[#720A7B] border-purple-200/80"
                               : "bg-slate-50 text-slate-600 border-slate-200"
@@ -520,7 +528,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
                           {creator.role}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 text-right font-semibold text-slate-800">
+                      <td className="py-2.5 px-3 text-right font-semibold text-slate-800 whitespace-nowrap">
                         {toBanglaDigits(creator.total)} টি
                       </td>
                       <td className="py-2.5 px-3 text-right text-emerald-700 font-medium">
@@ -528,7 +536,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
                       </td>
                       <td className="py-2.5 px-3 text-right">
                         <span
-                          className={`inline-flex items-center justify-end px-2 py-0.5 rounded-full text-[11px] font-medium ${
+                          className={`inline-flex items-center justify-end px-2 py-0.5 rounded-full text-[11px] lg:text-xs font-medium ${
                             creator.pending > 0
                               ? "bg-amber-50 text-amber-800 border border-amber-200/80"
                               : "text-slate-400"
@@ -537,7 +545,7 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
                           {toBanglaDigits(creator.pending)}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 text-right text-rose-600 hidden xs:table-cell">
+                      <td className="py-2.5 px-3 text-right text-rose-600 hidden sm:table-cell">
                         {toBanglaDigits(creator.rejected)}
                       </td>
                     </tr>
@@ -547,12 +555,12 @@ export default function DailyQuestionSubmissionsCard({ data = {} }) {
             </div>
           )
         ) : creatorMatrix.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs text-slate-500">
+          <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs lg:text-sm text-slate-500">
             গত ৭ দিনে কোনো প্রশ্ন সাবমিট হয়নি।
           </div>
         ) : (
           <div className="overflow-x-auto rounded-2xl border border-slate-200/75">
-            <table className="w-full min-w-[660px] text-left border-collapse text-xs">
+            <table className="w-full min-w-[660px] text-left border-collapse text-xs lg:text-sm">
               <thead>
                 <tr className="bg-slate-50 text-slate-500 border-b border-slate-200/75">
                   <th className="py-2.5 px-3 font-medium">ক্রিয়েটর</th>

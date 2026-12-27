@@ -67,14 +67,14 @@ export default function AdminKpiGrid({ kpis }) {
           <Link
             key={card.label}
             to={card.to}
-            className={`group bg-white/85 hover:bg-white border border-slate-200/75 border-t-[3px] ${card.borderTop} p-5 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-start gap-3.5`}
+            className={`group bg-white/85 hover:bg-white border border-slate-200/75 border-t-[3px] ${card.borderTop} p-4 sm:p-5 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-start gap-3 sm:gap-3.5`}
           >
-            <div className={`p-3 rounded-xl border shrink-0 ${card.iconClass}`}>
+            <div className={`p-2.5 sm:p-3 rounded-xl border shrink-0 ${card.iconClass}`}>
               <IconComp className="size-5" />
             </div>
 
             <div className="min-w-0 flex-1 space-y-1">
-              <p className="text-xs font-normal text-slate-500 leading-relaxed py-0.5 truncate">
+              <p className="text-xs lg:text-sm font-normal text-slate-500 leading-relaxed py-0.5 truncate">
                 {card.label}
               </p>
               <div className="flex items-baseline gap-1">
@@ -82,12 +82,12 @@ export default function AdminKpiGrid({ kpis }) {
                   {card.value}
                 </span>
                 {card.unit && (
-                  <span className="text-xs font-normal text-slate-500 shrink-0">
+                  <span className="text-xs lg:text-sm font-normal text-slate-500 shrink-0">
                     {card.unit}
                   </span>
                 )}
               </div>
-              <p className="text-xs font-normal text-slate-500 leading-relaxed py-0.5 truncate">
+              <p className="text-xs lg:text-[13px] font-normal text-slate-500 leading-relaxed py-0.5 truncate">
                 {card.subtext}
               </p>
             </div>

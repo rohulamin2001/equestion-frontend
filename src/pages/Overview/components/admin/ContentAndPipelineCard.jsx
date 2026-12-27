@@ -22,20 +22,20 @@ export default function ContentAndPipelineCard({
   const creators = creatorLeaderboard?.creators || [];
 
   return (
-    <div className="lg:col-span-5 bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-3xl p-5 sm:p-6 shadow-sm space-y-5 font-bengali">
+    <div className="lg:col-span-5 bg-white/85 backdrop-blur-md border border-slate-200/80 rounded-3xl p-4 sm:p-6 shadow-sm space-y-5 font-bengali">
       {/* Header */}
       <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-        <div className="flex items-center gap-2">
-          <span className="size-8 rounded-xl bg-purple-100 text-[#720A7B] flex items-center justify-center">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="size-8 rounded-xl bg-purple-100 text-[#720A7B] flex items-center justify-center shrink-0">
             <BadgeCheck className="size-4" />
           </span>
-          <h2 className="text-sm sm:text-base font-semibold text-slate-800">
+          <h2 className="text-sm sm:text-base lg:text-lg font-semibold text-slate-800 truncate">
             প্রশ্নব্যাংক ও কনটেন্ট পাইপলাইন
           </h2>
         </div>
         <Link
           to="/dashboard/question-approval"
-          className="text-xs font-normal text-[#720A7B] hover:underline"
+          className="text-xs lg:text-sm font-normal text-[#720A7B] hover:underline whitespace-nowrap shrink-0"
         >
           রিভিউ কিউ
         </Link>
@@ -44,20 +44,20 @@ export default function ContentAndPipelineCard({
       {/* Status Pills */}
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="p-2.5 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
-          <p className="text-[11px] text-emerald-700">অনুমোদিত</p>
-          <p className="text-base sm:text-lg font-semibold text-emerald-800 mt-0.5">
+          <p className="text-[11px] lg:text-xs text-emerald-700">অনুমোদিত</p>
+          <p className="text-base sm:text-lg lg:text-xl font-semibold text-emerald-800 mt-0.5 tabular-nums">
             {toBanglaDigits(questions?.approvedCount ?? 0)}
           </p>
         </div>
         <div className="p-2.5 rounded-2xl bg-amber-50/70 border border-amber-200/70">
-          <p className="text-[11px] text-amber-700">অপেক্ষমাণ</p>
-          <p className="text-base sm:text-lg font-semibold text-amber-800 mt-0.5">
+          <p className="text-[11px] lg:text-xs text-amber-700">অপেক্ষমাণ</p>
+          <p className="text-base sm:text-lg lg:text-xl font-semibold text-amber-800 mt-0.5 tabular-nums">
             {toBanglaDigits(questions?.pendingCount ?? 0)}
           </p>
         </div>
         <div className="p-2.5 rounded-2xl bg-rose-50/70 border border-rose-200/70">
-          <p className="text-[11px] text-rose-700">বাতিল</p>
-          <p className="text-base sm:text-lg font-semibold text-rose-800 mt-0.5">
+          <p className="text-[11px] lg:text-xs text-rose-700">বাতিল</p>
+          <p className="text-base sm:text-lg lg:text-xl font-semibold text-rose-800 mt-0.5 tabular-nums">
             {toBanglaDigits(questions?.rejectedCount ?? 0)}
           </p>
         </div>
@@ -65,8 +65,8 @@ export default function ContentAndPipelineCard({
 
       {/* Category Breakdown */}
       <div className="space-y-2.5 pt-1">
-        <p className="text-xs font-normal text-slate-500 flex items-center gap-1.5">
-          <Layers className="size-3.5 text-[#900EB0]" />
+        <p className="text-xs sm:text-sm font-normal text-slate-500 flex items-center gap-1.5">
+          <Layers className="size-3.5 lg:size-4 text-[#900EB0]" />
           ক্যাটাগরিভিত্তিক প্রশ্ন সংগ্রহ
         </p>
 
@@ -78,11 +78,11 @@ export default function ContentAndPipelineCard({
                 : 0;
             return (
               <div key={item.category} className="space-y-1">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-xs sm:text-sm gap-2">
                   <span className="text-slate-700">
                     {CATEGORY_LABELS[item.category] || item.category}
                   </span>
-                  <span className="text-slate-500 text-[11px]">
+                  <span className="text-slate-500 text-[11px] lg:text-[13px] whitespace-nowrap">
                     {toBanglaDigits(item.approved)} অনুমোদিত •{" "}
                     {toBanglaDigits(item.pending)} পেন্ডিং
                   </span>
@@ -102,18 +102,20 @@ export default function ContentAndPipelineCard({
       {/* Top Classes */}
       {classBreakdown.length > 0 && (
         <div className="pt-3 border-t border-slate-100 space-y-2">
-          <p className="text-xs font-normal text-slate-500 flex items-center gap-1.5">
-            <GraduationCap className="size-3.5 text-indigo-600" />
+          <p className="text-xs sm:text-sm font-normal text-slate-500 flex items-center gap-1.5">
+            <GraduationCap className="size-3.5 lg:size-4 text-indigo-600" />
             শীর্ষ শ্রেণি (প্রশ্ন সংখ্যা)
           </p>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 sm:gap-2">
             {classBreakdown.map((cls) => (
               <span
                 key={cls.className}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200/80 text-xs text-slate-700"
+                className="inline-flex items-center justify-between sm:justify-start gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs lg:text-sm text-slate-700 last:odd:col-span-2 sm:last:odd:col-span-1 min-w-0"
               >
-                <span>{translateSubscriptionKey(cls.className)}</span>
-                <span className="font-semibold text-[#720A7B]">
+                <span className="truncate">
+                  {translateSubscriptionKey(cls.className)}
+                </span>
+                <span className="font-semibold text-[#720A7B] shrink-0 tabular-nums">
                   {toBanglaDigits(cls.total)}
                 </span>
               </span>
@@ -124,23 +126,25 @@ export default function ContentAndPipelineCard({
 
       {/* Top Creators */}
       <div className="pt-3 border-t border-slate-100 space-y-2.5">
-        <div className="flex items-center justify-between">
-          <p className="text-xs font-normal text-slate-500 flex items-center gap-1.5">
-            <Award className="size-3.5 text-amber-500" />
-            {creatorLeaderboard?.isMonthly
-              ? "চলতি মাসের শীর্ষ প্রশ্ন নির্মাতা"
-              : "শীর্ষ প্রশ্ন নির্মাতা"}
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs sm:text-sm font-normal text-slate-500 flex items-center gap-1.5 min-w-0">
+            <Award className="size-3.5 lg:size-4 text-amber-500 shrink-0" />
+            <span className="truncate">
+              {creatorLeaderboard?.isMonthly
+                ? "চলতি মাসের শীর্ষ প্রশ্ন নির্মাতা"
+                : "শীর্ষ প্রশ্ন নির্মাতা"}
+            </span>
           </p>
           <Link
             to="/dashboard/bank"
-            className="text-[11px] text-indigo-600 hover:underline"
+            className="text-[11px] lg:text-xs text-indigo-600 hover:underline whitespace-nowrap shrink-0"
           >
             প্রশ্নব্যাংক দেখুন
           </Link>
         </div>
 
         {creators.length === 0 ? (
-          <p className="text-xs text-slate-400">কোনো তথ্য পাওয়া যায়নি।</p>
+          <p className="text-xs lg:text-sm text-slate-400">কোনো তথ্য পাওয়া যায়নি।</p>
         ) : (
           <div className="space-y-2">
             {creators.map((creator, idx) => (
@@ -153,19 +157,19 @@ export default function ContentAndPipelineCard({
                     {toBanglaDigits(idx + 1)}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-slate-800 truncate">
+                    <p className="text-xs lg:text-sm font-medium text-slate-800 truncate">
                       {creator.fullName}
                     </p>
-                    <p className="text-[10px] text-slate-500 truncate">
+                    <p className="text-[10px] lg:text-xs text-slate-500 truncate">
                       {creator.role}
                     </p>
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <span className="text-xs font-semibold text-slate-800">
+                  <span className="text-xs lg:text-sm font-semibold text-slate-800">
                     {toBanglaDigits(creator.total)} টি
                   </span>
-                  <span className="block text-[10px] text-emerald-700">
+                  <span className="block text-[10px] lg:text-xs text-emerald-700">
                     {toBanglaDigits(creator.approved)} অনুমোদিত
                     {Number(creator.pending) > 0 && (
                       <span className="text-amber-700">
