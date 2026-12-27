@@ -49,7 +49,7 @@ const DEFAULT_SETTINGS = {
   metadata: {
     className: true,
     subjectName: true,
-    chapterName: true,
+    chapterName: false,
     setCode: false,
     programName: false,
     instructions: true,
