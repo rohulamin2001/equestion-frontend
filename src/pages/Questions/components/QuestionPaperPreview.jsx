@@ -12,7 +12,7 @@ import {
   RefreshCw,
   Settings,
 } from "lucide-react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import InlineEditable from "../../../components/InlineEditable.jsx";
 import RichTextRender from "../../../components/RichTextRender.jsx";
 import { translateSubscriptionKey } from "../../../constants/subscriptions.js";
@@ -1790,6 +1790,170 @@ export default function QuestionPaperPreview({
             </button>
           </div>
         )}
+
+        {/* MCQ Answer Key Table (shown at bottom when Answer Sheet attachment is ON) */}
+        {layoutSettings.attachments.answerSheet &&
+          (() => {
+            if (!Array.isArray(groupedQuestions) || groupedQuestions.length === 0) {
+              return null;
+            }
+            const bnDigits = [
+              "০",
+              "১",
+              "২",
+              "৩",
+              "৪",
+              "৫",
+              "৬",
+              "৭",
+              "৮",
+              "৯",
+            ];
+            const toBnSerial = (num) =>
+              String(num)
+                .split("")
+                .map((c) => (c >= "0" && c <= "9" ? bnDigits[Number(c)] : c))
+                .join("");
+            const optionLetters = ["ক", "খ", "গ", "ঘ"];
+            const entries = [];
+
+            groupedQuestions.forEach((group) => {
+              const isOrGroup =
+                group.type === "orGroup" || group.type === "orPair";
+              const list = isOrGroup
+                ? [
+                    ...(Array.isArray(group.items)
+                      ? group.items.map((it) => ({
+                          q: it.question,
+                          orLabel: it.optionLabel ? `(${it.optionLabel})` : "",
+                        }))
+                      : [
+                          group.primaryQuestion && {
+                            q: group.primaryQuestion,
+                            orLabel: "(ক)",
+                          },
+                          group.orQuestion && {
+                            q: group.orQuestion,
+                            orLabel: "(খ)",
+                          },
+                        ].filter(Boolean)),
+                    ...(group.extraQuestions || []).map((eq) => ({
+                      q: eq,
+                      orLabel: "",
+                    })),
+                  ]
+                : (group.questions || []).map((q) => ({ q, orLabel: "" }));
+
+              list.forEach(({ q, orLabel }) => {
+                if (!q || q.category !== "MCQ" || !q.mcqData) return;
+                const rawCustom = customSerials[q._id];
+                const serialText =
+                  rawCustom !== undefined && String(rawCustom).trim() !== ""
+                    ? String(rawCustom).trim().replace(/\.$/, "")
+                    : orLabel
+                      ? `${toBnSerial(q.serialNumber || 1)} ${orLabel}`
+                      : toBnSerial(q.serialNumber || entries.length + 1);
+                const rawAns = q.mcqData.correctAnswer;
+                const ansIdx = Number(rawAns);
+                const hasValidIdx =
+                  rawAns !== undefined &&
+                  rawAns !== null &&
+                  rawAns !== "" &&
+                  Number.isInteger(ansIdx) &&
+                  ansIdx >= 0 &&
+                  ansIdx < optionLetters.length;
+                entries.push({
+                  id: q._id,
+                  serialText,
+                  answerLetter: hasValidIdx ? optionLetters[ansIdx] : "—",
+                });
+              });
+            });
+
+            if (entries.length === 0) return null;
+
+            const pairsPerRow = Math.min(5, entries.length);
+            const rowCount = Math.ceil(entries.length / pairsPerRow);
+            const rows = Array.from({ length: rowCount }, (_, rIdx) =>
+              Array.from(
+                { length: pairsPerRow },
+                (_, cIdx) => entries[rIdx * pairsPerRow + cIdx] || null,
+              ),
+            );
+            const tableFontSize = Math.max(12, baseFontSize - 1);
+
+            return (
+              <div
+                className="mt-6 pt-3 border-t border-dashed border-slate-400 text-black font-bengali"
+                style={{
+                  breakInside: "avoid",
+                  pageBreakInside: "avoid",
+                }}
+              >
+                <div
+                  className="text-center font-bold text-black mb-2"
+                  style={{ fontSize: `${baseFontSize}px` }}
+                >
+                  উত্তরমালা (বহুনির্বাচনি প্রশ্ন)
+                </div>
+                <table
+                  className="w-full border-collapse text-center text-black"
+                  style={{
+                    fontSize: `${tableFontSize}px`,
+                    tableLayout: "fixed",
+                  }}
+                >
+                  <thead>
+                    <tr
+                      className="bg-slate-100 print:bg-slate-100"
+                      style={{
+                        WebkitPrintColorAdjust: "exact",
+                        printColorAdjust: "exact",
+                      }}
+                    >
+                      {Array.from({ length: pairsPerRow }).map((_, idx) => (
+                        <th
+                          key={`h-q-${idx}`}
+                          colSpan={1}
+                          className="border border-black px-1.5 py-1 font-bold text-black"
+                        >
+                          প্রশ্ন
+                        </th>
+                      )).reduce((acc, qTh, idx) => {
+                        acc.push(qTh);
+                        acc.push(
+                          <th
+                            key={`h-a-${idx}`}
+                            colSpan={1}
+                            className="border border-black px-1.5 py-1 font-bold text-black"
+                          >
+                            উত্তর
+                          </th>,
+                        );
+                        return acc;
+                      }, [])}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((row, rIdx) => (
+                      <tr key={`row-${rIdx}`}>
+                        {row.map((cell, cIdx) => (
+                          <Fragment key={cell ? cell.id : `empty-${rIdx}-${cIdx}`}>
+                            <td className="border border-black px-1.5 py-1 font-normal">
+                              {cell ? cell.serialText : ""}
+                            </td>
+                            <td className="border border-black px-1.5 py-1 font-bold">
+                              {cell ? cell.answerLetter : ""}
+                            </td>
+                          </Fragment>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          })()}
 
         {/* Footer Banner */}
         {layoutSettings.branding.footer && (

@@ -1099,7 +1099,7 @@ export default function SettingsSidebar({
                     isDownloadingPdf ||
                     (protectWithPassword && !pdfPasswordValidation.valid)
                   }
-                  className="w-full py-3 text-white rounded-xl text-sm font-black flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-65 disabled:cursor-not-allowed"
+                  className="w-full py-3 text-white rounded-xl text-sm font-black flex items-center justify-center gap-2 cursor-pointer transition-all hover:brightness-105 disabled:opacity-65 disabled:cursor-not-allowed"
                   style={{
                     background: "var(--q-header-gradient)",
                     boxShadow: "var(--q-print-btn-shadow)",

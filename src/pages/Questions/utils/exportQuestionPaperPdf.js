@@ -1,4 +1,4 @@
-import { toCanvas } from "html-to-image";
+import { getFontEmbedCSS, toCanvas } from "html-to-image";
 import { jsPDF } from "jspdf";
 import { resolveImageUrl } from "../../../lib/imageUtils.js";
 import { encryptPdfWithWorker } from "../../PdfProtect/services/pdfEncryption.service.js";
@@ -15,6 +15,61 @@ const PAPER_DIMENSIONS = {
 };
 
 const PIXEL_RATIO = 2;
+const SKIP_FONTS_SENTINEL = "__SKIP_FONTS__";
+const fontEmbedCssCache = new Map();
+
+function yieldToMain() {
+  return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
+function canvasToPngBytes(canvas) {
+  return new Promise((resolve, reject) => {
+    if (typeof canvas.toBlob === "function") {
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          reject(new Error("PNG তৈরি করা যায়নি।"));
+          return;
+        }
+        blob
+          .arrayBuffer()
+          .then((buf) => resolve(new Uint8Array(buf)))
+          .catch(reject);
+      }, "image/png");
+      return;
+    }
+    try {
+      const dataUrl = canvas.toDataURL("image/png");
+      const base64 = dataUrl.split(",")[1] || "";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      resolve(bytes);
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
+async function resolveCachedFontEmbedCss(clone, activeFont) {
+  const hasKatex = Boolean(clone.querySelector(".katex"));
+  const cacheKey = `${activeFont}:${hasKatex ? 1 : 0}`;
+  if (fontEmbedCssCache.has(cacheKey)) {
+    return fontEmbedCssCache.get(cacheKey);
+  }
+  try {
+    const css = await getFontEmbedCSS(clone);
+    if (css) {
+      fontEmbedCssCache.set(cacheKey, css);
+      return css;
+    }
+  } catch {
+    fontEmbedCssCache.set(cacheKey, SKIP_FONTS_SENTINEL);
+    return SKIP_FONTS_SENTINEL;
+  }
+  return "";
+}
 
 function loadImageElement(src) {
   return new Promise((resolve, reject) => {
@@ -151,34 +206,59 @@ function findBestPageEndY({
     }
   }
 
-  // 2. Scan upward from maxEndY to find a pure whitespace row (never slice a glyph)
-  const scanHeight = maxEndY - minEndY + 1;
-  const imgData = ctx.getImageData(0, minEndY, width, scanHeight).data;
-
-  let bestLocalY = scanHeight - 1;
+  // 2. Scan upward from maxEndY in small strips to find a pure whitespace row
+  //    without copying the entire scan window upfront (never slice a glyph)
+  const stripHeight = Math.max(40, 80 * pixelRatio);
+  let bestGlobalY = maxEndY;
   let minInk = Infinity;
 
-  for (let localY = scanHeight - 1; localY >= 0; localY -= 1) {
-    const ink = countRowInk(imgData, width, localY, dividerBands);
-    if (ink === 0) {
-      return minEndY + localY;
-    }
-    if (ink < minInk) {
-      minInk = ink;
-      bestLocalY = localY;
+  for (let stripEnd = maxEndY; stripEnd >= minEndY; stripEnd -= stripHeight) {
+    const stripStart = Math.max(minEndY, stripEnd - stripHeight + 1);
+    const currentHeight = stripEnd - stripStart + 1;
+    const imgData = ctx.getImageData(
+      0,
+      stripStart,
+      width,
+      currentHeight,
+    ).data;
+
+    for (let localY = currentHeight - 1; localY >= 0; localY -= 1) {
+      const ink = countRowInk(imgData, width, localY, dividerBands);
+      if (ink === 0) {
+        return stripStart + localY;
+      }
+      if (ink < minInk) {
+        minInk = ink;
+        bestGlobalY = stripStart + localY;
+      }
     }
   }
 
-  return minEndY + bestLocalY;
+  return bestGlobalY;
 }
 
-async function drawPageWatermark(
+async function prepareWatermarkImage(layoutSettings) {
+  const wm = layoutSettings?.watermarkSettings || {};
+  if (!layoutSettings?.branding?.watermark || wm.type !== "image" || !wm.imageUrl) {
+    return null;
+  }
+  try {
+    const resolvedUrl = resolveImageUrl(wm.imageUrl);
+    const dataUrl = await fetchAsDataUrl(resolvedUrl);
+    return await loadImageElement(dataUrl);
+  } catch {
+    return null;
+  }
+}
+
+function drawPageWatermark(
   pageCtx,
   pageWidth,
   pageHeight,
   layoutSettings,
   activeFont,
   pixelRatio,
+  watermarkImg = null,
 ) {
   if (!layoutSettings?.branding?.watermark) return;
   const wm = layoutSettings.watermarkSettings || {};
@@ -190,19 +270,14 @@ async function drawPageWatermark(
   pageCtx.translate(pageWidth / 2, pageHeight / 2);
   pageCtx.rotate((rotationDeg * Math.PI) / 180);
 
-  if (wm.type === "image" && wm.imageUrl) {
-    try {
-      const resolvedUrl = resolveImageUrl(wm.imageUrl);
-      const dataUrl = await fetchAsDataUrl(resolvedUrl);
-      const img = await loadImageElement(dataUrl);
-      const drawW = (wm.imageWidth || 200) * pixelRatio;
-      const ratio = img.naturalWidth ? img.naturalHeight / img.naturalWidth : 1;
-      const drawH = drawW * ratio;
-      pageCtx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
-    } catch {
-      // Ignore unreachable watermark image without failing PDF export
-    }
-  } else {
+  if (wm.type === "image" && watermarkImg) {
+    const drawW = (wm.imageWidth || 200) * pixelRatio;
+    const ratio = watermarkImg.naturalWidth
+      ? watermarkImg.naturalHeight / watermarkImg.naturalWidth
+      : 1;
+    const drawH = drawW * ratio;
+    pageCtx.drawImage(watermarkImg, -drawW / 2, -drawH / 2, drawW, drawH);
+  } else if (wm.type !== "image") {
     const wmText = wm.text || "গভর্নমেন্ট হাই স্কুল";
     const fontSize = (wm.fontSize || 48) * pixelRatio;
     const fontFamily =
@@ -318,8 +393,15 @@ export async function exportQuestionPaperPdf({
   host.appendChild(clone);
   document.body.appendChild(host);
 
+  let masterCanvas = null;
+  let pageCanvas = null;
+
   try {
-    await prepareImagesForCapture(clone);
+    const [, watermarkImg, fontEmbedCss] = await Promise.all([
+      prepareImagesForCapture(clone),
+      prepareWatermarkImage(layoutSettings),
+      resolveCachedFontEmbedCss(clone, activeFont),
+    ]);
 
     const cloneRect = clone.getBoundingClientRect();
     const domBreakYs = Array.from(
@@ -335,25 +417,41 @@ export async function exportQuestionPaperPdf({
 
     const captureHeight = Math.max(clone.scrollHeight, Math.ceil(cloneRect.height));
 
-    let masterCanvas;
-    try {
+    await yieldToMain();
+
+    const baseCaptureOptions = {
+      pixelRatio: PIXEL_RATIO,
+      backgroundColor: "#ffffff",
+      width: pxWidth,
+      height: captureHeight,
+      cacheBust: false,
+    };
+
+    if (fontEmbedCss === SKIP_FONTS_SENTINEL) {
       masterCanvas = await toCanvas(clone, {
-        pixelRatio: PIXEL_RATIO,
-        backgroundColor: "#ffffff",
-        width: pxWidth,
-        height: captureHeight,
-        cacheBust: false,
-      });
-    } catch {
-      // Fallback if an external stylesheet blocks font rule introspection
-      masterCanvas = await toCanvas(clone, {
-        pixelRatio: PIXEL_RATIO,
-        backgroundColor: "#ffffff",
-        width: pxWidth,
-        height: captureHeight,
+        ...baseCaptureOptions,
         skipFonts: true,
-        cacheBust: false,
       });
+    } else {
+      try {
+        masterCanvas = await toCanvas(
+          clone,
+          fontEmbedCss
+            ? { ...baseCaptureOptions, fontEmbedCSS: fontEmbedCss }
+            : baseCaptureOptions,
+        );
+      } catch {
+        // Fallback if an external stylesheet blocks font rule introspection
+        const hasKatex = Boolean(clone.querySelector(".katex"));
+        fontEmbedCssCache.set(
+          `${activeFont}:${hasKatex ? 1 : 0}`,
+          SKIP_FONTS_SENTINEL,
+        );
+        masterCanvas = await toCanvas(clone, {
+          ...baseCaptureOptions,
+          skipFonts: true,
+        });
+      }
     }
 
     const masterCtx = masterCanvas.getContext("2d", {
@@ -378,6 +476,12 @@ export async function exportQuestionPaperPdf({
       compress: true,
     });
 
+    // Reuse a single scratch canvas across pages to cut memory allocation overhead
+    pageCanvas = document.createElement("canvas");
+    pageCanvas.width = fullPageCanvasWidth;
+    pageCanvas.height = fullPageCanvasHeight;
+    const pageCtx = pageCanvas.getContext("2d");
+
     const columns = Number(layoutSettings?.columns || 1);
     let startY = 0;
     let pageIndex = 0;
@@ -396,21 +500,17 @@ export async function exportQuestionPaperPdf({
 
       const sliceHeight = Math.max(1, endY - startY);
 
-      const pageCanvas = document.createElement("canvas");
-      pageCanvas.width = fullPageCanvasWidth;
-      pageCanvas.height = fullPageCanvasHeight;
-      const pageCtx = pageCanvas.getContext("2d");
-
       pageCtx.fillStyle = "#ffffff";
       pageCtx.fillRect(0, 0, fullPageCanvasWidth, fullPageCanvasHeight);
 
-      await drawPageWatermark(
+      drawPageWatermark(
         pageCtx,
         fullPageCanvasWidth,
         fullPageCanvasHeight,
         layoutSettings,
         activeFont,
         PIXEL_RATIO,
+        watermarkImg,
       );
 
       pageCtx.drawImage(
@@ -429,9 +529,10 @@ export async function exportQuestionPaperPdf({
         pdf.addPage(paperKey.toLowerCase(), "portrait");
       }
 
-      const pageDataUrl = pageCanvas.toDataURL("image/png");
+      // Lossless PNG encoded off the main thread via toBlob -> Uint8Array (no base64)
+      const pngBytes = await canvasToPngBytes(pageCanvas);
       pdf.addImage(
-        pageDataUrl,
+        pngBytes,
         "PNG",
         0,
         0,
@@ -443,6 +544,10 @@ export async function exportQuestionPaperPdf({
 
       startY = endY;
       pageIndex += 1;
+
+      if (startY < totalHeight) {
+        await yieldToMain();
+      }
     }
 
     const outputFilename = buildPdfFilename(activeSet);
@@ -460,6 +565,14 @@ export async function exportQuestionPaperPdf({
       pdf.save(outputFilename);
     }
   } finally {
+    if (masterCanvas) {
+      masterCanvas.width = 0;
+      masterCanvas.height = 0;
+    }
+    if (pageCanvas) {
+      pageCanvas.width = 0;
+      pageCanvas.height = 0;
+    }
     if (host.parentNode) {
       host.parentNode.removeChild(host);
     }

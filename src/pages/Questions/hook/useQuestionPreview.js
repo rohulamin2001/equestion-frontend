@@ -450,6 +450,18 @@ export function useQuestionPreview() {
         ? "AES-256 পাসওয়ার্ডসহ সুরক্ষিত PDF তৈরি হচ্ছে..."
         : "PDF তৈরি হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...",
     );
+    // Let React paint the disabled spinner button and toast before heavy capture begins
+    await new Promise((resolve) => {
+      if (
+        typeof document !== "undefined" &&
+        document.visibilityState === "visible" &&
+        typeof requestAnimationFrame === "function"
+      ) {
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      } else {
+        setTimeout(resolve, 0);
+      }
+    });
     try {
       await exportQuestionPaperPdf({
         paperElement,
