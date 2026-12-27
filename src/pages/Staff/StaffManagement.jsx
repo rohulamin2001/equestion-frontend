@@ -35,6 +35,7 @@ import {
   Eye,
   EyeOff,
   Info,
+  Laptop,
   Loader2,
   Lock,
   RotateCcw,
@@ -51,6 +52,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useUserContext } from "@/context/UserContext";
 import { useNavigate } from "react-router-dom";
+import { formatRelativeTime } from "../Subscribers/constants/subscriberConstants";
 import CreatorQuestionHistoryModal from "./components/CreatorQuestionHistoryModal";
 import RoleChangeConfirmDialog from "./components/RoleChangeConfirmDialog";
 import RolePermissionsModal from "./components/RolePermissionsModal";
@@ -281,6 +283,9 @@ export default function StaffManagement() {
                     ২FA সিকিউরিটি
                   </th>
                   <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
+                    অ্যাক্টিভিটি ও ডিভাইস
+                  </th>
+                  <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
                     অ্যাকশন
                   </th>
                 </tr>
@@ -314,6 +319,54 @@ export default function StaffManagement() {
                   };
                   const showStats =
                     member.role === "Question Creator" || qStats.total > 0;
+                  const sessions = Array.isArray(member.deviceSessions)
+                    ? member.deviceSessions
+                    : [];
+                  const activeDevicesCount =
+                    member.activeDevicesCount ?? sessions.length;
+                  const lastSessionAt = member.lastSessionActiveAt || null;
+                  const fallbackUpdatedAt =
+                    member.updatedAt || member.createdAt || null;
+                  const latestSession = sessions.reduce((latest, curr) => {
+                    const currTime = new Date(
+                      curr?.lastActiveAt || curr?.createdAt || 0,
+                    ).getTime();
+                    const latestTime = latest
+                      ? new Date(
+                          latest?.lastActiveAt || latest?.createdAt || 0,
+                        ).getTime()
+                      : -1;
+                    return currTime > latestTime ? curr : latest;
+                  }, null);
+                  const deviceLabel =
+                    latestSession &&
+                    (latestSession.os || latestSession.browser)
+                      ? [latestSession.os, latestSession.browser]
+                          .filter((v) => v && v !== "Unknown")
+                          .join(" • ")
+                      : "";
+                  const activityTooltip = lastSessionAt
+                    ? `সর্বশেষ সক্রিয়: ${new Date(lastSessionAt).toLocaleString(
+                        "bn-BD",
+                        {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                          hour: "numeric",
+                          minute: "2-digit",
+                        },
+                      )}`
+                    : fallbackUpdatedAt
+                      ? `সক্রিয় সেশন নেই • সর্বশেষ আপডেট: ${new Date(
+                          fallbackUpdatedAt,
+                        ).toLocaleString("bn-BD", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                          hour: "numeric",
+                          minute: "2-digit",
+                        })}`
+                      : "সক্রিয় সেশন নেই";
 
                   return (
                     <tr
@@ -406,6 +459,41 @@ export default function StaffManagement() {
                             <ShieldOff className="size-3.5" /> ২FA নিষ্ক্রিয়
                           </span>
                         )}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div
+                          className="space-y-0.5 font-bengali"
+                          title={activityTooltip}
+                        >
+                          <p
+                            className={`text-sm font-normal ${
+                              lastSessionAt
+                                ? "text-slate-800"
+                                : "text-slate-400"
+                            }`}
+                          >
+                            {lastSessionAt
+                              ? formatRelativeTime(lastSessionAt)
+                              : "সক্রিয় সেশন নেই"}
+                          </p>
+                          <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                            <Laptop className="size-3.5 shrink-0 text-slate-400" />
+                            <span>
+                              {activeDevicesCount.toLocaleString("bn-BD")} ডিভাইস
+                            </span>
+                            {deviceLabel && (
+                              <>
+                                <span>•</span>
+                                <span
+                                  className="truncate max-w-[140px]"
+                                  title={deviceLabel}
+                                >
+                                  {deviceLabel}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-2">
