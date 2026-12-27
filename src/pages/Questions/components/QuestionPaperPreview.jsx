@@ -1136,6 +1136,73 @@ export default function QuestionPaperPreview({
                                       onDeactivate={handleEditorDeactivate}
                                     />
                                   </div>
+                                  {Array.isArray(q.mcqData.statements) &&
+                                    q.mcqData.statements.some((st) =>
+                                      Boolean(String(st || "").trim()),
+                                    ) && (
+                                      <div className="space-y-0.5 text-black text-inherit">
+                                        {q.mcqData.statements.map(
+                                          (st, sIdx) => {
+                                            if (!String(st || "").trim())
+                                              return null;
+                                            const roman =
+                                              [
+                                                "i.",
+                                                "ii.",
+                                                "iii.",
+                                                "iv.",
+                                                "v.",
+                                              ][sIdx] || `${sIdx + 1}.`;
+                                            return (
+                                              <div
+                                                key={sIdx}
+                                                className="flex items-start gap-2 font-normal"
+                                              >
+                                                <span className="shrink-0 min-w-[1.25em] font-normal">
+                                                  {roman}
+                                                </span>
+                                                <div className="flex-1 min-w-0">
+                                                  <InlineEditable
+                                                    value={st}
+                                                    inline={false}
+                                                    onSave={(val) => {
+                                                      const nextStatements = [
+                                                        ...q.mcqData.statements,
+                                                      ];
+                                                      nextStatements[sIdx] =
+                                                        val;
+                                                      handleSaveQuestionEdit(
+                                                        q,
+                                                        {
+                                                          mcqData: {
+                                                            ...q.mcqData,
+                                                            statements:
+                                                              nextStatements,
+                                                          },
+                                                        },
+                                                      );
+                                                    }}
+                                                    onActivate={
+                                                      handleEditorActivate
+                                                    }
+                                                    onDeactivate={
+                                                      handleEditorDeactivate
+                                                    }
+                                                  />
+                                                </div>
+                                              </div>
+                                            );
+                                          },
+                                        )}
+                                        {!String(
+                                          q.mcqData.questionText || "",
+                                        ).includes("নিচের কোনটি সঠিক") && (
+                                          <div className="font-normal text-black pt-0.5">
+                                            নিচের কোনটি সঠিক?
+                                          </div>
+                                        )}
+                                      </div>
+                                    )}
                                   {q.mcqData.options && (
                                     <div className="grid grid-cols-2 text-black text-inherit !mt-0.5">
                                       {q.mcqData.options.map((opt, oIdx) => {
