@@ -11,6 +11,11 @@ import {
 import { CLASSES_MAP } from "../../../constants/classes";
 import { useUserContext } from "../../../context/UserContext.jsx";
 import apiClient from "../../../lib/apiClient";
+import {
+  buildOrderedQuestionGroups,
+  reorderOptionsInSlot,
+  swapOrPairInSlots,
+} from "../../../utils/categorySequenceUtils";
 import { validatePasswordPair } from "../../PdfProtect/utils/validatePassword.js";
 import { exportQuestionPaperPdf } from "../utils/exportQuestionPaperPdf";
 import { useQuestions } from "./useQuestions";
@@ -191,72 +196,34 @@ export function useQuestionPreview() {
   };
 
   const questions = activeSet?.questions;
+  const questionSlots = activeSet?.questionSlots;
   const groupedQuestions = useMemo(() => {
     if (!questions) return [];
-
-    const groups = {};
-    questions.forEach((q) => {
-      const cat = q.category || "General";
-      if (!groups[cat]) groups[cat] = [];
-      groups[cat].push(q);
-    });
 
     const isCombinedMode = activeSet?.category === "Combined";
     const targetClasses = CLASSES_MAP.map((c) => c.value);
     const isTargetClass = targetClasses.includes(activeSet?.className);
-
-    let finalOrder = CATEGORY_ORDER;
-    if (isCombinedMode && isTargetClass) {
-      finalOrder = [
-        "MCQ",
-        "ShortAnswer",
-        "Creative",
-        ...CATEGORY_ORDER.filter(
-          (cat) => cat !== "MCQ" && cat !== "ShortAnswer" && cat !== "Creative",
-        ),
-      ];
-    }
-
-    const orderedGroups = [];
     const isEnglish = isEnglishSubject(activeSet?.subjectName);
 
-    finalOrder.forEach((cat) => {
-      if (groups[cat] && groups[cat].length > 0) {
-        let groupSerial = 1;
-        const qsWithSerial = groups[cat].map((q) => ({
-          ...q,
-          serialNumber: groupSerial++,
-        }));
-        orderedGroups.push({
-          category: cat,
-          label:
-            getCategoryDisplayName(cat, isEnglish) ||
-            CATEGORY_LABELS[cat] ||
-            "সাধারণ প্রশ্ন",
-          questions: qsWithSerial,
-        });
-        delete groups[cat];
-      }
+    return buildOrderedQuestionGroups({
+      questions,
+      questionSlots,
+      subject: activeSet?.subjectId,
+      isCombinedMode,
+      isTargetClass,
+      isEnglish,
+      fallbackOrder: CATEGORY_ORDER,
+      fallbackLabels: CATEGORY_LABELS,
+      getDisplayName: getCategoryDisplayName,
     });
-
-    Object.keys(groups).forEach((cat) => {
-      let groupSerial = 1;
-      const qsWithSerial = groups[cat].map((q) => ({
-        ...q,
-        serialNumber: groupSerial++,
-      }));
-      orderedGroups.push({
-        category: cat,
-        label:
-          getCategoryDisplayName(cat, isEnglish) ||
-          CATEGORY_LABELS[cat] ||
-          cat,
-        questions: qsWithSerial,
-      });
-    });
-
-    return orderedGroups;
-  }, [questions, activeSet?.category, activeSet?.className, activeSet?.subjectName]);
+  }, [
+    questions,
+    questionSlots,
+    activeSet?.subjectId,
+    activeSet?.category,
+    activeSet?.className,
+    activeSet?.subjectName,
+  ]);
 
   const handleSaveSetField = (field, value) => {
     if (!activeSet) return;
@@ -378,6 +345,82 @@ export function useQuestionPreview() {
     swapQuestionMutation.mutate(questionId);
   };
 
+  const handleSwapOrPair = async (
+    slotIndex,
+    primaryQuestionId,
+    orQuestionId,
+  ) => {
+    if (!activeSet?._id) return;
+    const nextSlots = swapOrPairInSlots(
+      activeSet.questionSlots || [],
+      slotIndex,
+      primaryQuestionId,
+      orQuestionId,
+    );
+    const prevSlots = activeSet.questionSlots || [];
+    setActiveSet((prev) => ({
+      ...prev,
+      questionSlots: nextSlots,
+    }));
+    try {
+      const res = await apiClient.put(`/question-sets/${activeSet._id}`, {
+        questionSlots: nextSlots,
+      });
+      if (res.data?.questionSet) {
+        setActiveSet(res.data.questionSet);
+      }
+      queryClient.invalidateQueries({ queryKey: ["questionSets"] });
+      toast.success("(ক) ও (খ) সফলভাবে অদল-বদল করা হয়েছে!");
+    } catch (err) {
+      setActiveSet((prev) => ({
+        ...prev,
+        questionSlots: prevSlots,
+      }));
+      toast.error(
+        err.response?.data?.error || "অদল-বদল সংরক্ষণ করতে ব্যর্থ হয়েছে",
+      );
+    }
+  };
+
+  const handleReorderOrOptions = async (
+    slotIndex,
+    orderedIds,
+    fromIdx,
+    toIdx,
+  ) => {
+    if (!activeSet?._id) return;
+    const nextSlots = reorderOptionsInSlot(
+      activeSet.questionSlots || [],
+      slotIndex,
+      orderedIds,
+      fromIdx,
+      toIdx,
+    );
+    const prevSlots = activeSet.questionSlots || [];
+    setActiveSet((prev) => ({
+      ...prev,
+      questionSlots: nextSlots,
+    }));
+    try {
+      const res = await apiClient.put(`/question-sets/${activeSet._id}`, {
+        questionSlots: nextSlots,
+      });
+      if (res.data?.questionSet) {
+        setActiveSet(res.data.questionSet);
+      }
+      queryClient.invalidateQueries({ queryKey: ["questionSets"] });
+      toast.success("অথবা ক্রম সফলভাবে আপডেট করা হয়েছে!");
+    } catch (err) {
+      setActiveSet((prev) => ({
+        ...prev,
+        questionSlots: prevSlots,
+      }));
+      toast.error(
+        err.response?.data?.error || "ক্রম সংরক্ষণ করতে ব্যর্থ হয়েছে",
+      );
+    }
+  };
+
   const handlePrint = () => {
     window.print();
   };
@@ -459,6 +502,8 @@ export function useQuestionPreview() {
     updateSettingField,
     handleRemoveQuestion,
     handleSwapQuestion,
+    handleSwapOrPair,
+    handleReorderOrOptions,
     swappingQuestionId,
     generationSummary,
     handlePrint,

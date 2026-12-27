@@ -1,6 +1,10 @@
 import { getCategoryDisplayName } from "@/constants/categories";
 import { CLASSES_MAP } from "@/constants/classes";
 import {
+  getOptionLetter,
+  getSlotAllCategories,
+} from "@/utils/categorySequenceUtils";
+import {
   ArrowDown,
   ArrowDownWideNarrow,
   ArrowUp,
@@ -187,6 +191,10 @@ export default function QuestionFilterSidebar({
   availableChapters,
   availableTopics,
   allowedSubjectCategories,
+  subjectCategorySequence = [],
+  activeSlotTarget = null,
+  onSelectSlotTarget = null,
+  questionSlots = [],
   totalBankCount,
   selectedQuestions,
   inspectedQuestion,
@@ -637,23 +645,135 @@ export default function QuestionFilterSidebar({
                   {isCombinedSet && allowedSubjectCategories.length > 0 && (
                     <div className="space-y-1.5">
                       <span className="text-sm font-medium text-slate-600 block">
-                        ক্যাটাগরি নির্বাচন
+                        ক্যাটাগরি নির্বাচন (সিরিয়াল অনুযায়ী)
                       </span>
-                      <div className="space-y-1.5">
-                        {allowedSubjectCategories.map((cat) => (
-                          <CheckboxFilterOption
-                            key={cat}
-                            label={getCategoryDisplayName(
-                              cat,
-                              activeSet?.subjectName,
-                            )}
-                            checked={selectedCategories.includes(cat)}
-                            onToggle={() =>
-                              toggleArrayItem(setSelectedCategories, cat)
-                            }
-                          />
-                        ))}
-                      </div>
+                      {subjectCategorySequence.length > 0 &&
+                      onSelectSlotTarget ? (
+                        <div className="space-y-1.5">
+                          {subjectCategorySequence.map((slot, slotIdx) => {
+                            const allCats = getSlotAllCategories(slot);
+                            const hasOr = allCats.length > 1;
+                            const hasDuplicateCats =
+                              new Set(allCats).size < allCats.length;
+                            const qIdSet = new Set(
+                              selectedQuestions.map((sq) =>
+                                String(sq?._id || sq),
+                              ),
+                            );
+
+                            const countForOption = (optIdx, cat) => {
+                              const explicit = questionSlots.filter((qs) => {
+                                const qsOptIdx =
+                                  qs.optionIndex !== undefined &&
+                                  qs.optionIndex !== null
+                                    ? Number(qs.optionIndex)
+                                    : qs.slotRole === "or"
+                                      ? 1
+                                      : 0;
+                                return (
+                                  Number(qs.slotIndex) === slotIdx &&
+                                  qsOptIdx === optIdx &&
+                                  qIdSet.has(String(qs.questionId))
+                                );
+                              }).length;
+                              if (explicit > 0 || hasDuplicateCats) {
+                                return explicit;
+                              }
+                              return selectedQuestions.filter(
+                                (sq) => (sq?.category || "") === cat,
+                              ).length;
+                            };
+
+                            return (
+                              <div
+                                key={`${slot.primary}-${allCats.join("-")}-${slotIdx}`}
+                                className="rounded-xl border border-slate-200/80 bg-slate-50/50 p-2 space-y-1.5"
+                              >
+                                {allCats.map((optCat, optIdx) => {
+                                  const isOptActive = activeSlotTarget
+                                    ? activeSlotTarget.slotIndex === slotIdx &&
+                                      Number(activeSlotTarget.optionIndex ?? 0) ===
+                                        optIdx
+                                    : !hasOr &&
+                                      selectedCategories.includes(optCat);
+                                  const optCount = countForOption(
+                                    optIdx,
+                                    optCat,
+                                  );
+                                  const optRole =
+                                    optIdx === 0 ? "primary" : "or";
+
+                                  return (
+                                    <div
+                                      key={`${optCat}-${optIdx}`}
+                                      className={`flex items-center gap-1.5 ${
+                                        optIdx > 0 ? "pl-5" : ""
+                                      }`}
+                                    >
+                                      {optIdx === 0 ? (
+                                        <span className="text-xs font-normal text-slate-500 tabular-nums shrink-0 w-5">
+                                          {toBnNumber(slotIdx + 1)}।
+                                        </span>
+                                      ) : (
+                                        <span className="text-[11px] font-normal text-amber-700 bg-amber-50 border border-amber-200/80 px-1.5 py-0.5 rounded shrink-0">
+                                          অথবা
+                                        </span>
+                                      )}
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          onSelectSlotTarget({
+                                            slotIndex: slotIdx,
+                                            slotRole: optRole,
+                                            optionIndex: optIdx,
+                                            category: optCat,
+                                          })
+                                        }
+                                        className={`flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border text-left text-xs sm:text-sm font-normal flex items-center justify-between gap-2 cursor-pointer transition ${
+                                          isOptActive
+                                            ? "bg-[#900EB0]/10 border-[#900EB0]/40 text-[#720A7B]"
+                                            : "bg-white border-slate-200/80 text-slate-700 hover:bg-purple-50/40 hover:border-purple-200"
+                                        }`}
+                                      >
+                                        <span className="truncate">
+                                          {hasOr
+                                            ? `(${getOptionLetter(optIdx)}) `
+                                            : ""}
+                                          {getCategoryDisplayName(
+                                            optCat,
+                                            activeSet?.subjectName,
+                                          )}
+                                        </span>
+                                        {optCount > 0 && (
+                                          <span className="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] shrink-0 tabular-nums">
+                                            {toBnNumber(optCount)}
+                                          </span>
+                                        )}
+                                      </button>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="space-y-1.5">
+                          {allowedSubjectCategories.map((cat) => (
+                            <CheckboxFilterOption
+                              key={cat}
+                              label={getCategoryDisplayName(
+                                cat,
+                                activeSet?.subjectName,
+                              )}
+                              checked={selectedCategories.includes(cat)}
+                              onToggle={() =>
+                                toggleArrayItem(setSelectedCategories, cat)
+                              }
+                            />
+                          ))}
+                        </div>
+                      )}
                     </div>
                   )}
 

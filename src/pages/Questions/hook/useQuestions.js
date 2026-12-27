@@ -7,6 +7,10 @@ import {
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import apiClient from "../../../lib/apiClient";
+import {
+  deriveCategoriesFromSequence,
+  resolveSubjectSequence,
+} from "../../../utils/categorySequenceUtils";
 
 const PAGE_LIMIT = 20;
 
@@ -214,10 +218,16 @@ export function useQuestions() {
     return Array.from(topicSet);
   }, [availableChapters, selectedChapters]);
 
-  const allowedSubjectCategories = useMemo(
-    () => activeSet?.subjectId?.categories || [],
+  const subjectCategorySequence = useMemo(
+    () => resolveSubjectSequence(activeSet?.subjectId),
     [activeSet?.subjectId],
   );
+
+  const allowedSubjectCategories = useMemo(() => {
+    const derived = deriveCategoriesFromSequence(subjectCategorySequence);
+    if (derived.length > 0) return derived;
+    return activeSet?.subjectId?.categories || [];
+  }, [subjectCategorySequence, activeSet?.subjectId]);
 
   const resetAllFilters = useCallback(() => {
     setSearchKeyword("");
@@ -437,6 +447,7 @@ export function useQuestions() {
     availableChapters,
     availableTopics,
     allowedSubjectCategories,
+    subjectCategorySequence,
     syllabusList,
 
     // Mutations

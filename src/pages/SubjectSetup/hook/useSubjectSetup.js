@@ -3,6 +3,12 @@ import { isGroupEnabledClass } from "@/constants/classes";
 import { useAcademicConfig } from "@/hooks/useAcademicConfig";
 import apiClient from "@/lib/apiClient";
 import {
+  addCategoryToSequence,
+  deriveCategoriesFromSequence,
+  removeCategoryFromSequence,
+  resolveSubjectSequence,
+} from "@/utils/categorySequenceUtils";
+import {
   keepPreviousData,
   useMutation,
   useQuery,
@@ -131,7 +137,13 @@ export function useSubjectSetup() {
   const [subjectYears, setSubjectYears] = useState(() => [
     new Date().getFullYear(),
   ]);
-  const [subjectCategories, setSubjectCategories] = useState(DEFAULT_CATEGORIES);
+  const [subjectCategorySequence, setSubjectCategorySequence] = useState(() =>
+    DEFAULT_CATEGORIES.map((cat) => ({ primary: cat, orWith: null })),
+  );
+  const subjectCategories = useMemo(
+    () => deriveCategoriesFromSequence(subjectCategorySequence),
+    [subjectCategorySequence],
+  );
 
   // Version Field
   const activeVersions =
@@ -220,7 +232,9 @@ export function useSubjectSetup() {
     setSubjectTotalMarks("");
     setSubjectGroup("General");
     setSubjectYears([new Date().getFullYear()]);
-    setSubjectCategories(DEFAULT_CATEGORIES);
+    setSubjectCategorySequence(
+      DEFAULT_CATEGORIES.map((cat) => ({ primary: cat, orWith: null })),
+    );
     setUserSelectedVersion("Bangla");
   }, []);
 
@@ -314,22 +328,47 @@ export function useSubjectSetup() {
     }
   }, []);
 
+  const handleCreateSequenceChange = useCallback((nextSeq) => {
+    setSubjectCategorySequence(nextSeq);
+  }, []);
+
+  const handleEditSequenceChange = useCallback((nextSeq) => {
+    setEditingSubject((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        categorySequence: nextSeq,
+        categories: deriveCategoriesFromSequence(nextSeq),
+      };
+    });
+  }, []);
+
   const handleToggleCreateCategory = useCallback((catVal) => {
-    setSubjectCategories((prev) =>
-      prev.includes(catVal)
-        ? prev.filter((c) => c !== catVal)
-        : [...prev, catVal],
-    );
+    setSubjectCategorySequence((prevSeq) => {
+      const exists = prevSeq.some(
+        (s) => s.primary === catVal || s.orWith === catVal,
+      );
+      return exists
+        ? removeCategoryFromSequence(prevSeq, catVal)
+        : addCategoryToSequence(prevSeq, catVal);
+    });
   }, []);
 
   const handleToggleEditCategory = useCallback((catVal) => {
     setEditingSubject((prev) => {
       if (!prev) return prev;
-      const currentCats = prev.categories || [];
-      const updated = currentCats.includes(catVal)
-        ? currentCats.filter((c) => c !== catVal)
-        : [...currentCats, catVal];
-      return { ...prev, categories: updated };
+      const currentSeq = resolveSubjectSequence(prev);
+      const exists = currentSeq.some(
+        (s) => s.primary === catVal || s.orWith === catVal,
+      );
+      const nextSeq = exists
+        ? removeCategoryFromSequence(currentSeq, catVal)
+        : addCategoryToSequence(currentSeq, catVal);
+      return {
+        ...prev,
+        categorySequence: nextSeq,
+        categories: deriveCategoriesFromSequence(nextSeq),
+      };
     });
   }, []);
 
@@ -357,7 +396,8 @@ export function useSubjectSetup() {
         subjectTotalMarks.trim() !== "" ? subjectTotalMarks.trim() : null,
       group: isClass9to12 ? subjectGroup : "General",
       years: subjectYears,
-      categories: subjectCategories,
+      categories: deriveCategoriesFromSequence(subjectCategorySequence),
+      categorySequence: subjectCategorySequence,
       institutionType: selectedType,
       academicLevel: selectedLevel,
       version: subjectVersion,
@@ -381,7 +421,15 @@ export function useSubjectSetup() {
             : null,
         group: isClass9to12 ? editingSubject.group : "General",
         years: editingSubject.years,
-        categories: editingSubject.categories || DEFAULT_CATEGORIES,
+        categories:
+          deriveCategoriesFromSequence(
+            resolveSubjectSequence(editingSubject),
+          ).length > 0
+            ? deriveCategoriesFromSequence(
+                resolveSubjectSequence(editingSubject),
+              )
+            : editingSubject.categories || DEFAULT_CATEGORIES,
+        categorySequence: resolveSubjectSequence(editingSubject),
         institutionType: editingSubject.institutionType,
         academicLevel: editingSubject.academicLevel,
         version: editingSubject.version || "Bangla",
@@ -391,12 +439,15 @@ export function useSubjectSetup() {
 
   const handleOpenEditModal = useCallback(
     (sub) => {
+      const resolvedSeq = resolveSubjectSequence(sub);
+      const nextSeq =
+        resolvedSeq.length > 0
+          ? resolvedSeq
+          : DEFAULT_CATEGORIES.map((cat) => ({ primary: cat, orWith: null }));
       setEditingSubject({
         ...sub,
-        categories:
-          sub.categories && sub.categories.length > 0
-            ? sub.categories
-            : DEFAULT_CATEGORIES,
+        categories: deriveCategoriesFromSequence(nextSeq),
+        categorySequence: nextSeq,
         version: sub.version || defaultVersion,
       });
       setIsEditModalOpen(true);
@@ -465,6 +516,7 @@ export function useSubjectSetup() {
     setSubjectGroup,
     subjectYears,
     subjectCategories,
+    subjectCategorySequence,
     subjectVersion,
     setSubjectVersion,
     config,
@@ -493,6 +545,8 @@ export function useSubjectSetup() {
     handleToggleCategory,
     handleToggleCreateCategory,
     handleToggleEditCategory,
+    handleCreateSequenceChange,
+    handleEditSequenceChange,
     resetForm,
     handleCreateSubjectSubmit,
     handleEditSubjectSubmit,

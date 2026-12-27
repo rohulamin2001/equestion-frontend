@@ -3,6 +3,7 @@ import { getCreativeSubQuestions } from "@/utils/creativeQuestionUtils";
 import { getStructuredGeneralData } from "@/utils/generalQuestionUtils";
 import {
   AlertTriangle,
+  ArrowUpDown,
   Info,
   Loader2,
   Monitor,
@@ -53,6 +54,8 @@ export default function QuestionPaperPreview({
   handleSaveSubjectCodeDigit,
   handleSaveQuestionEdit,
   handleSwapQuestion,
+  handleSwapOrPair,
+  handleReorderOrOptions,
   swappingQuestionId,
   generationSummary,
   handleEditorActivate,
@@ -742,18 +745,59 @@ export default function QuestionPaperPreview({
                 columnRule: "none",
               }}
             >
-              {groupedQuestions.map((group) => (
-                <div key={group.category} className=" break-inside-auto">
+              {groupedQuestions.map((group) => {
+                const isOrGroup =
+                  group.type === "orGroup" || group.type === "orPair";
+                const gKey = group.key || group.category;
+                const orItems =
+                  isOrGroup && Array.isArray(group.items)
+                    ? group.items
+                    : isOrGroup
+                      ? [
+                          {
+                            optionIndex: 0,
+                            optionLabel: "ক",
+                            showOrDivider: false,
+                            question: group.primaryQuestion,
+                          },
+                          {
+                            optionIndex: 1,
+                            optionLabel: "খ",
+                            showOrDivider: true,
+                            question: group.orQuestion,
+                          },
+                        ].filter((it) => Boolean(it.question))
+                      : [];
+                const orOrderedIds = orItems.map((it) => it.question._id);
+                const renderQuestions = isOrGroup
+                  ? [
+                      ...orItems.map((it) => ({
+                        ...it.question,
+                        _orLabel: `(${it.optionLabel})`,
+                        _orOptIdx: it.optionIndex,
+                        _showOrDivider: it.showOrDivider,
+                      })),
+                      ...(group.extraQuestions || []).map((eq) => ({
+                        ...eq,
+                        _orLabel: "•",
+                        _orOptIdx: -1,
+                        _showOrDivider: false,
+                      })),
+                    ]
+                  : group.questions;
+
+                return (
+                <div key={gKey} className=" break-inside-auto">
                   {/* Section Header */}
                   <div
                     className="flex justify-between items-baseline font-bold text-black  print:pt-0 font-bengali select-text print:select-text"
                     style={{ fontSize: `${baseFontSize}px` }}
                   >
-                    <span>
+                    <span className="inline-flex items-center gap-2 flex-wrap">
                       <InlineEditable
                         value={
-                          customGroupLabels[group.category] !== undefined
-                            ? customGroupLabels[group.category]
+                          customGroupLabels[gKey] !== undefined
+                            ? customGroupLabels[gKey]
                             : group.label === "সৃজনশীল প্রশ্ন"
                               ? "সৃজনশীল অংশ:"
                               : group.label === "বহু নির্বাচনী প্রশ্ন"
@@ -765,7 +809,7 @@ export default function QuestionPaperPreview({
                         onSave={(val) => {
                           setCustomGroupLabels((prev) => ({
                             ...prev,
-                            [group.category]: val,
+                            [gKey]: val,
                           }));
                         }}
                         onActivate={handleEditorActivate}
@@ -776,43 +820,84 @@ export default function QuestionPaperPreview({
                         inline={true}
                         placeholder="শিরোনাম"
                       />
-                    </span>
-                    {getCategoryMarkLabel(
-                      group.category,
-                      group.questions.length,
-                      group.questions,
-                    ) && (
-                      <span>
-                        <InlineEditable
-                          value={
-                            customGroupMarks[group.category] !== undefined
-                              ? customGroupMarks[group.category]
-                              : getCategoryMarkLabel(
-                                  group.category,
-                                  group.questions.length,
-                                  group.questions,
-                                )
-                          }
-                          onSave={(val) => {
-                            setCustomGroupMarks((prev) => ({
-                              ...prev,
-                              [group.category]: val,
-                            }));
+                      {isOrGroup && orItems.length === 2 && handleSwapOrPair && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleSwapOrPair(
+                              group.slotIndex,
+                              orItems[0].question._id,
+                              orItems[1].question._id,
+                            );
                           }}
-                          onActivate={handleEditorActivate}
-                          onDeactivate={handleEditorDeactivate}
-                          renderRichText={false}
-                          className="font-normal text-black font-sans print:font-sans"
-                          style={{ fontSize: `${baseFontSize}px` }}
-                          inline={true}
-                          placeholder="মান বণ্টন"
-                        />
-                      </span>
-                    )}
+                          title="(ক) এবং (খ) অদল-বদল করুন"
+                          className="print:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-normal cursor-pointer transition"
+                        >
+                          <ArrowUpDown className="size-3" />
+                          <span>ক ↔ খ</span>
+                        </button>
+                      )}
+                      {isOrGroup && orItems.length > 2 && handleReorderOrOptions && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleReorderOrOptions(
+                              group.slotIndex,
+                              orOrderedIds,
+                              0,
+                              orOrderedIds.length - 1,
+                            );
+                          }}
+                          title="অথবা প্রশ্নগুলোর ক্রম ঘোরান"
+                          className="print:hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-normal cursor-pointer transition"
+                        >
+                          <ArrowUpDown className="size-3" />
+                          <span>ক্রম ঘোরান</span>
+                        </button>
+                      )}
+                    </span>
+                    {(() => {
+                      const markLabel = isOrGroup
+                        ? getCategoryMarkLabel(group.primaryCategory, 1, [
+                            group.primaryQuestion,
+                          ])
+                        : getCategoryMarkLabel(
+                            group.category,
+                            group.questions.length,
+                            group.questions,
+                          );
+                      if (!markLabel) return null;
+                      return (
+                        <span>
+                          <InlineEditable
+                            value={
+                              customGroupMarks[gKey] !== undefined
+                                ? customGroupMarks[gKey]
+                                : markLabel
+                            }
+                            onSave={(val) => {
+                              setCustomGroupMarks((prev) => ({
+                                ...prev,
+                                [gKey]: val,
+                              }));
+                            }}
+                            onActivate={handleEditorActivate}
+                            onDeactivate={handleEditorDeactivate}
+                            renderRichText={false}
+                            className="font-normal text-black font-sans print:font-sans"
+                            style={{ fontSize: `${baseFontSize}px` }}
+                            inline={true}
+                            placeholder="মান বণ্টন"
+                          />
+                        </span>
+                      );
+                    })()}
                   </div>
 
                   <div className="block">
-                    {group.questions.map((q, qIndex) => {
+                    {renderQuestions.map((q, qIndex) => {
                       const serialNum = (() => {
                         const num = q.serialNumber || 1;
                         const padded = num < 10 ? `0${num}` : String(num);
@@ -841,11 +926,11 @@ export default function QuestionPaperPreview({
                       const isFirstInGroup =
                         q.passageGroupId &&
                         (qIndex === 0 ||
-                          group.questions[qIndex - 1].passageGroupId !==
+                          renderQuestions[qIndex - 1].passageGroupId !==
                             q.passageGroupId);
                       let groupHeader = null;
                       if (isFirstInGroup) {
-                        const groupQs = group.questions.filter(
+                        const groupQs = renderQuestions.filter(
                           (x) => x.passageGroupId === q.passageGroupId,
                         );
                         if (groupQs.length > 1) {
@@ -1003,11 +1088,18 @@ export default function QuestionPaperPreview({
 
                           {groupHeader}
                           <div className="flex items-start gap-2 text-inherit text-black">
+                            {isOrGroup && q._showOrDivider && (
+                              <span className="font-normal text-black shrink-0">
+                                অথবা,
+                              </span>
+                            )}
                             <InlineEditable
                               value={
                                 customSerials[q._id] !== undefined
                                   ? customSerials[q._id]
-                                  : `${serialNum}.`
+                                  : isOrGroup && q._orLabel
+                                    ? q._orLabel
+                                    : `${serialNum}.`
                               }
                               onSave={(val) =>
                                 setCustomSerials((prev) => ({
@@ -1587,7 +1679,8 @@ export default function QuestionPaperPreview({
                     })}
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Custom Height-Controlled Column Divider Lines */}

@@ -1,5 +1,9 @@
 import apiClient from "@/lib/apiClient";
 import { groupPassageQuestions } from "@/lib/questionUtils";
+import {
+  reorderOptionsInSlot,
+  swapOrPairInSlots,
+} from "@/utils/categorySequenceUtils";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BookOpen,
@@ -108,6 +112,7 @@ export default function QuestionSelect() {
     availableChapters,
     availableTopics,
     allowedSubjectCategories,
+    subjectCategorySequence,
     updateQuestionSet,
   } = useQuestions();
 
@@ -115,6 +120,11 @@ export default function QuestionSelect() {
     setId: null,
     questions: null,
   });
+  const [slotsOverride, setSlotsOverride] = useState({
+    setId: null,
+    slots: null,
+  });
+  const [activeSlotTarget, setActiveSlotTarget] = useState(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
   const [globalShowAnswers, setGlobalShowAnswers] = useState(false);
   const [sidebarTab, setSidebarTab] = useState("filters");
@@ -137,6 +147,69 @@ export default function QuestionSelect() {
     }
     return activeSet?.questions || [];
   }, [selectionOverride, activeSet]);
+
+  const questionSlots = useMemo(() => {
+    if (
+      slotsOverride.setId === activeSet?._id &&
+      Array.isArray(slotsOverride.slots)
+    ) {
+      return slotsOverride.slots;
+    }
+    return activeSet?.questionSlots || [];
+  }, [slotsOverride, activeSet]);
+
+  const setQuestionSlots = useCallback(
+    (updater) => {
+      const next =
+        typeof updater === "function" ? updater(questionSlots) : updater;
+      setSlotsOverride({
+        setId: activeSet?._id || null,
+        slots: next,
+      });
+    },
+    [activeSet?._id, questionSlots],
+  );
+
+  const handleSelectSlotTarget = useCallback(
+    (target) => {
+      const targetOptIdx = Number(target.optionIndex ?? 0);
+      const activeOptIdx = Number(activeSlotTarget?.optionIndex ?? 0);
+      if (
+        activeSlotTarget &&
+        activeSlotTarget.slotIndex === target.slotIndex &&
+        activeOptIdx === targetOptIdx
+      ) {
+        setActiveSlotTarget(null);
+        setSelectedCategories([]);
+        return;
+      }
+      setActiveSlotTarget({
+        ...target,
+        optionIndex: targetOptIdx,
+        slotRole: targetOptIdx === 0 ? "primary" : "or",
+      });
+      setSelectedCategories([target.category]);
+    },
+    [activeSlotTarget, setSelectedCategories],
+  );
+
+  const handleSwapOrPair = useCallback(
+    (slotIndex, primaryQuestionId, orQuestionId) => {
+      setQuestionSlots((prev) =>
+        swapOrPairInSlots(prev, slotIndex, primaryQuestionId, orQuestionId),
+      );
+    },
+    [setQuestionSlots],
+  );
+
+  const handleReorderOrOptions = useCallback(
+    (slotIndex, orderedIds, fromIdx, toIdx) => {
+      setQuestionSlots((prev) =>
+        reorderOptionsInSlot(prev, slotIndex, orderedIds, fromIdx, toIdx),
+      );
+    },
+    [setQuestionSlots],
+  );
 
   const setSelectedQuestions = useCallback(
     (updater) => {
@@ -180,9 +253,13 @@ export default function QuestionSelect() {
     if (!activeSetId) return;
     try {
       const qIds = selectedQuestions.map((q) => q._id || q);
+      const validSet = new Set(qIds.map(String));
+      const cleanSlots = questionSlots.filter((s) =>
+        validSet.has(String(s.questionId)),
+      );
       await updateQuestionSet.mutateAsync({
         id: activeSetId,
-        payload: { questions: qIds },
+        payload: { questions: qIds, questionSlots: cleanSlots },
       });
       toast.success("প্রশ্নমালা সফলভাবে সংরক্ষণ করা হয়েছে!");
       navigate(`/dashboard/questions?setId=${returnSetsParam}`);
@@ -205,6 +282,9 @@ export default function QuestionSelect() {
         setSelectedQuestions((prev) =>
           prev.filter((sq) => (sq._id || sq) !== q._id),
         );
+        setQuestionSlots((prev) =>
+          prev.filter((s) => String(s.questionId) !== String(q._id)),
+        );
       } else if (!standalone && q.passageGroupId) {
         const related = bankQuestions.filter(
           (bq) => bq.passageGroupId === q.passageGroupId,
@@ -214,11 +294,42 @@ export default function QuestionSelect() {
           const toAdd = related.filter((rq) => !existing.has(rq._id));
           return [...prev, ...toAdd];
         });
+        if (activeSlotTarget && activeSlotTarget.category === q.category) {
+          setQuestionSlots((prev) => {
+            const existing = new Set(prev.map((s) => String(s.questionId)));
+            const toAdd = related
+              .filter((rq) => !existing.has(String(rq._id)))
+              .map((rq) => ({
+                slotIndex: activeSlotTarget.slotIndex,
+                slotRole: activeSlotTarget.slotRole,
+                optionIndex: Number(activeSlotTarget.optionIndex ?? 0),
+                questionId: rq._id,
+              }));
+            return [...prev, ...toAdd];
+          });
+        }
       } else {
         setSelectedQuestions((prev) => [...prev, q]);
+        if (activeSlotTarget && activeSlotTarget.category === q.category) {
+          setQuestionSlots((prev) => [
+            ...prev.filter((s) => String(s.questionId) !== String(q._id)),
+            {
+              slotIndex: activeSlotTarget.slotIndex,
+              slotRole: activeSlotTarget.slotRole,
+              optionIndex: Number(activeSlotTarget.optionIndex ?? 0),
+              questionId: q._id,
+            },
+          ]);
+        }
       }
     },
-    [bankQuestions, selectedQuestions, setSelectedQuestions],
+    [
+      activeSlotTarget,
+      bankQuestions,
+      selectedQuestions,
+      setQuestionSlots,
+      setSelectedQuestions,
+    ],
   );
 
   const handleToggleGroup = useCallback(
@@ -283,8 +394,11 @@ export default function QuestionSelect() {
       setSelectedQuestions((prev) =>
         prev.filter((sq) => (sq._id || sq) !== qId),
       );
+      setQuestionSlots((prev) =>
+        prev.filter((s) => String(s.questionId) !== String(qId)),
+      );
     },
-    [setSelectedQuestions],
+    [setQuestionSlots, setSelectedQuestions],
   );
 
   const handleInspectQuestion = useCallback((question) => {
@@ -505,17 +619,27 @@ export default function QuestionSelect() {
         setSelectedCategories={setSelectedCategories}
         hasImageOnly={hasImageOnly}
         setHasImageOnly={setHasImageOnly}
-        resetAllFilters={resetAllFilters}
+        resetAllFilters={() => {
+          setActiveSlotTarget(null);
+          resetAllFilters();
+        }}
         metadataOptions={metadataOptions}
         availableChapters={availableChapters}
         availableTopics={availableTopics}
         allowedSubjectCategories={allowedSubjectCategories}
+        subjectCategorySequence={subjectCategorySequence}
+        activeSlotTarget={activeSlotTarget}
+        onSelectSlotTarget={handleSelectSlotTarget}
+        questionSlots={questionSlots}
         totalBankCount={totalBankCount}
         selectedQuestions={selectedQuestions}
         inspectedQuestion={inspectedQuestion}
         onReorderSelected={handleReorderSelected}
         onRemoveSelected={handleRemoveSelected}
-        onClearSelected={() => setSelectedQuestions([])}
+        onClearSelected={() => {
+          setSelectedQuestions([]);
+          setQuestionSlots([]);
+        }}
         onInspectQuestion={handleInspectQuestion}
         onQuickTagFilter={handleQuickTagFilter}
       />
@@ -526,9 +650,12 @@ export default function QuestionSelect() {
         onOpenChange={setIsPreviewOpen}
         activeSet={activeSet}
         selectedQuestions={selectedQuestions}
+        questionSlots={questionSlots}
         availableChapters={availableChapters}
         onReorderSelected={handleReorderSelected}
         onRemoveSelected={handleRemoveSelected}
+        onSwapOrPair={handleSwapOrPair}
+        onReorderOrOptions={handleReorderOrOptions}
         onSave={handleSaveQuestions}
         saving={updateQuestionSet.isPending}
       />

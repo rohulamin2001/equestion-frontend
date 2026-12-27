@@ -1,5 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { getSubjectCategoryMode } from "@/constants/categories";
+import {
+  getSlotOrOptions,
+  resolveSubjectSequence,
+} from "@/utils/categorySequenceUtils";
 import { Code, Edit, Trash2 } from "lucide-react";
 import { memo } from "react";
 import { CATEGORY_BY_VALUE, getGroupLabel } from "../hook/useSubjectSetup";
@@ -105,33 +109,48 @@ function SubjectCardComponent({
           ))}
       </div>
 
-      {/* Configured Categories badges */}
+      {/* Configured Categories badges (ordered by categorySequence with OR pairs) */}
       <div className="flex flex-wrap gap-1 items-center">
         <span className="text-[11px] font-semibold text-slate-400 mr-1 uppercase">
           ক্যাটাগরি:
         </span>
-        {subject.categories && subject.categories.length > 0 ? (
-          subject.categories.map((cat) => {
-            const matched = CATEGORY_BY_VALUE.get(cat);
-            const badgeText = matched
+        {(() => {
+          const seq = resolveSubjectSequence(subject);
+          if (seq.length === 0) {
+            return (
+              <span className="text-[10px] text-slate-400 italic">
+                কোনোটি নয় (ডিফল্ট)
+              </span>
+            );
+          }
+          const getCatLabel = (catKey) => {
+            const matched = CATEGORY_BY_VALUE.get(catKey);
+            return matched
               ? isEnglishRow
                 ? matched.englishLabel || matched.label
                 : matched.label
-              : cat;
+              : catKey;
+          };
+          return seq.map((slot, idx) => {
+            const orList = getSlotOrOptions(slot);
+            const fullText = [
+              getCatLabel(slot.primary),
+              ...orList.map((alt) => getCatLabel(alt)),
+            ].join(" অথবা ");
             return (
               <span
-                key={cat}
-                className="bg-purple-50 border border-purple-100 text-purple-700 font-semibold text-[11px] px-2 py-0.5 rounded-md"
+                key={`${slot.primary}-${orList.join("-")}-${idx}`}
+                className={`border font-normal text-[11px] px-2 py-0.5 rounded-md ${
+                  orList.length > 0
+                    ? "bg-amber-50 border-amber-200/80 text-amber-800"
+                    : "bg-purple-50 border-purple-100 text-purple-700"
+                }`}
               >
-                {badgeText}
+                {fullText}
               </span>
             );
-          })
-        ) : (
-          <span className="text-[10px] text-slate-400 italic">
-            কোনোটি নয় (ডিফল্ট)
-          </span>
-        )}
+          });
+        })()}
       </div>
     </div>
   );

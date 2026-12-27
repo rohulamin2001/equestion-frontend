@@ -39,6 +39,8 @@ export default function QuestionPreview() {
     handleSaveQuestionEdit,
     updateSettingField,
     handleSwapQuestion,
+    handleSwapOrPair,
+    handleReorderOrOptions,
     swappingQuestionId,
     generationSummary,
     handlePrint,
@@ -165,6 +167,8 @@ export default function QuestionPreview() {
           handleSaveSubjectCodeDigit={handleSaveSubjectCodeDigit}
           handleSaveQuestionEdit={handleSaveQuestionEdit}
           handleSwapQuestion={handleSwapQuestion}
+          handleSwapOrPair={handleSwapOrPair}
+          handleReorderOrOptions={handleReorderOrOptions}
           swappingQuestionId={swappingQuestionId}
           generationSummary={generationSummary}
           handleEditorActivate={handleEditorActivate}

@@ -46,6 +46,7 @@ import {
 } from "lucide-react";
 import { useRef } from "react";
 import CategoryPickerGrid from "./components/CategoryPickerGrid";
+import CategorySequenceEditor from "./components/CategorySequenceEditor";
 import SubjectCard from "./components/SubjectCard";
 import {
   LEVEL_LABELS,
@@ -102,6 +103,7 @@ export default function SubjectSetup() {
     setSubjectGroup,
     subjectYears,
     subjectCategories,
+    subjectCategorySequence,
     subjectVersion,
     setSubjectVersion,
     config,
@@ -123,6 +125,8 @@ export default function SubjectSetup() {
     handleRemoveYear,
     handleToggleCreateCategory,
     handleToggleEditCategory,
+    handleCreateSequenceChange,
+    handleEditSequenceChange,
     handleCreateSubjectSubmit,
     handleEditSubjectSubmit,
     handleOpenEditModal,
@@ -473,6 +477,14 @@ export default function SubjectSetup() {
                 hideBanglaOnly={newCategoryMode.hideBanglaOnly}
                 disabled={addSubjectMutation.isPending}
                 onToggle={handleToggleCreateCategory}
+              />
+              <CategorySequenceEditor
+                sequence={subjectCategorySequence}
+                onChange={handleCreateSequenceChange}
+                isEnglish={newCategoryMode.useEnglishLabels}
+                isEnglishCourse={newCategoryMode.isEnglishCourse}
+                hideBanglaOnly={newCategoryMode.hideBanglaOnly}
+                disabled={addSubjectMutation.isPending}
               />
             </div>
 
@@ -841,6 +853,14 @@ export default function SubjectSetup() {
                     disabled={updateSubjectMutation.isPending}
                     onToggle={handleToggleEditCategory}
                     compact
+                  />
+                  <CategorySequenceEditor
+                    sequence={editingSubject.categorySequence || []}
+                    onChange={handleEditSequenceChange}
+                    isEnglish={editCategoryMode.useEnglishLabels}
+                    isEnglishCourse={editCategoryMode.isEnglishCourse}
+                    hideBanglaOnly={editCategoryMode.hideBanglaOnly}
+                    disabled={updateSubjectMutation.isPending}
                   />
                 </div>
               </div>
