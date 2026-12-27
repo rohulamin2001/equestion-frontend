@@ -202,7 +202,7 @@ export default function Generator({ mode = "manual" }) {
                 iconClassName="text-purple-500/80"
                 value={selectedClass || ""}
                 onChange={(e) => setSelectedClass(e.target.value)}
-                className="h-10 sm:h-11 pr-9 text-xs sm:text-sm"
+                className="h-10 sm:h-11 pr-9 text-sm sm:text-base [&>option]:text-sm sm:[&>option]:text-base"
               >
                 <option value="">শ্রেণি সিলেক্ট করুন</option>
                 {classes.map((cls) => (

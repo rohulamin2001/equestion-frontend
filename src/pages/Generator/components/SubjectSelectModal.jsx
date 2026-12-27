@@ -95,10 +95,10 @@ export function SubjectSelectModal({
               <BookOpenCheck className="size-5" />
             </div>
             <div className="min-w-0 pr-6">
-              <DialogTitle className="text-base font-bold text-slate-900 leading-tight">
+              <DialogTitle className="text-lg font-semibold text-slate-900 leading-tight">
                 বিষয় সিলেক্ট করুন
               </DialogTitle>
-              <DialogDescription className="text-xs text-slate-500 mt-0.5">
+              <DialogDescription className="text-sm text-slate-500 mt-0.5">
                 একাধিক বিষয় নির্বাচন করতে পারবেন
               </DialogDescription>
             </div>
@@ -114,7 +114,7 @@ export function SubjectSelectModal({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="বিষয়ের নাম লিখে খুঁজুন..."
-                className="w-full h-9 pl-9 pr-8 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/15 transition"
+                className="w-full h-10 pl-9 pr-8 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/15 transition"
               />
               {searchQuery && (
                 <button
@@ -137,7 +137,7 @@ export function SubjectSelectModal({
                     key={f.id}
                     type="button"
                     onClick={() => setSubjectFilter(f.id)}
-                    className={`py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-medium transition-all cursor-pointer select-none truncate ${
+                    className={`py-1.5 px-2 rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer select-none truncate ${
                       isActive
                         ? "bg-white text-purple-700 shadow-sm font-semibold"
                         : "text-slate-600 hover:text-slate-900"
@@ -153,14 +153,13 @@ export function SubjectSelectModal({
           {/* Selected count bar */}
           {tempSelectedSubjects.length > 0 && (
             <div className="px-5 pt-3 pb-0.5 flex items-center justify-between bg-white">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-purple-700 bg-purple-50 border border-purple-200/70 px-2.5 py-0.5 rounded-full">
-                <span className="size-1.5 rounded-full bg-purple-600" />
+              <span className="text-xs sm:text-[13px] font-normal text-purple-700">
                 {tempSelectedSubjects.length} টি বিষয় নির্বাচিত
               </span>
               <button
                 type="button"
                 onClick={() => setTempSelectedSubjects([])}
-                className="text-[11px] font-medium text-rose-500 hover:text-rose-700 transition cursor-pointer"
+                className="text-xs sm:text-[13px] font-medium text-rose-500 hover:text-rose-700 transition cursor-pointer"
               >
                 সব সরান
               </button>
@@ -172,16 +171,16 @@ export function SubjectSelectModal({
             {fetchingSyllabus ? (
               <div className="flex flex-col items-center justify-center py-10 gap-2">
                 <Loader2 className="size-6 animate-spin text-purple-600" />
-                <span className="text-xs text-slate-400">
+                <span className="text-sm text-slate-400">
                   বিষয় তালিকা লোড হচ্ছে...
                 </span>
               </div>
             ) : visibleSubjects.length === 0 ? (
               <div className="text-center py-10 space-y-1">
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-sm font-medium text-slate-500">
                   কোনো বিষয় পাওয়া যায়নি
                 </p>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-xs sm:text-sm text-slate-400">
                   অন্য ভার্সন বা কীওয়ার্ড দিয়ে খুঁজে দেখুন
                 </p>
               </div>
@@ -237,13 +236,13 @@ export function SubjectSelectModal({
                         )}
                       </span>
 
-                      <span className="text-[13px] font-medium text-slate-800 truncate">
+                      <span className="text-sm sm:text-[15px] font-normal text-slate-800 truncate">
                         {item.subjectName}
                       </span>
                     </div>
 
                     <span
-                      className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full border shrink-0 ${badge.className}`}
+                      className={`text-xs font-medium px-2.5 py-0.5 rounded-full border shrink-0 ${badge.className}`}
                     >
                       {badge.label}
                     </span>
@@ -258,7 +257,7 @@ export function SubjectSelectModal({
             <button
               type="button"
               onClick={() => setShowSubjectModal(false)}
-              className="flex-1 h-10 bg-white border border-slate-200 hover:bg-slate-100 transition rounded-xl text-xs font-semibold text-slate-600 cursor-pointer"
+              className="flex-1 h-10 bg-white border border-slate-200 hover:bg-slate-100 transition rounded-xl text-sm font-medium text-slate-600 cursor-pointer"
             >
               বন্ধ করুন
             </button>
@@ -274,7 +273,7 @@ export function SubjectSelectModal({
                 );
                 setShowSubjectModal(false);
               }}
-              className="flex-[1.4] h-10 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 transition rounded-xl text-xs font-semibold text-white shadow-md shadow-purple-500/20 cursor-pointer flex items-center justify-center gap-1.5"
+              className="flex-[1.4] h-10 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 transition rounded-xl text-sm font-medium text-white shadow-md shadow-purple-500/20 cursor-pointer flex items-center justify-center gap-1.5"
             >
               <Check className="size-3.5 stroke-[2.5]" />
               <span>
