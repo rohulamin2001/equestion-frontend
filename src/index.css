@@ -1093,6 +1093,12 @@ img[class*="question-image"],
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
+  .question-paper-columns {
+    column-rule: var(--print-column-rule, none) !important;
+  }
+  .pdf-keep-divider {
+    display: none !important;
+  }
 
   /* Scoped isolation for Subscriber Payment Invoice PDF/Print */
   body[data-print-mode="invoice"] * {

@@ -738,11 +738,15 @@ export default function QuestionPaperPreview({
             style={{ lineHeight: layoutSettings.lineHeight ?? 1.5 }}
           >
             <div
-              className="block"
+              className="block question-paper-columns"
               style={{
                 columnCount: layoutSettings.columns,
                 columnGap: `${layoutSettings.columnGap || 15}px`,
                 columnRule: "none",
+                "--print-column-rule":
+                  layoutSettings.columns > 1 && layoutSettings.columnDivider
+                    ? `${layoutSettings.columnDividerWidth ?? 0.25}px solid ${layoutSettings.columnDividerColor || "#cbd5e1"}`
+                    : "none",
               }}
             >
               {groupedQuestions.map((group) => {
@@ -1760,7 +1764,7 @@ export default function QuestionPaperPreview({
                   return (
                     <div
                       key={idx}
-                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 pointer-events-none print:block"
+                      className="pdf-keep-divider absolute top-1/2 -translate-y-1/2 -translate-x-1/2 pointer-events-none"
                       style={{
                         left: `${leftPercent}%`,
                         height: `${layoutSettings.columnDividerHeight ?? 100}%`,
@@ -1872,7 +1876,7 @@ export default function QuestionPaperPreview({
 
             if (entries.length === 0) return null;
 
-            const pairsPerRow = Math.min(5, entries.length);
+            const pairsPerRow = layoutSettings?.paperSize === "A5" ? 6 : 10;
             const rowCount = Math.ceil(entries.length / pairsPerRow);
             const rows = Array.from({ length: rowCount }, (_, rIdx) =>
               Array.from(
@@ -1880,69 +1884,68 @@ export default function QuestionPaperPreview({
                 (_, cIdx) => entries[rIdx * pairsPerRow + cIdx] || null,
               ),
             );
-            const tableFontSize = Math.max(12, baseFontSize - 1);
+            const tableFontSize = Math.max(11, baseFontSize - 2);
+
+            const cellBorderStyle = {
+              border: "1px solid #000000",
+              padding: "2px 1px",
+              textAlign: "center",
+              verticalAlign: "middle",
+              color: "#000000",
+              whiteSpace: "nowrap",
+              lineHeight: 1.35,
+            };
 
             return (
               <div
-                className="mt-6 pt-3 border-t border-dashed border-slate-400 text-black font-bengali"
+                className="w-full mt-6 pt-3 border-t border-dashed border-slate-400 text-black font-bengali"
                 style={{
+                  width: "100%",
                   breakInside: "avoid",
                   pageBreakInside: "avoid",
                 }}
               >
                 <div
-                  className="text-center font-bold text-black mb-2"
-                  style={{ fontSize: `${baseFontSize}px` }}
+                  className="w-full text-center font-bold text-black mb-2"
+                  style={{ fontSize: `${baseFontSize}px`, fontWeight: 700 }}
                 >
                   উত্তরমালা (বহুনির্বাচনি প্রশ্ন)
                 </div>
                 <table
                   className="w-full border-collapse text-center text-black"
                   style={{
+                    width: "100%",
+                    maxWidth: "100%",
+                    borderCollapse: "collapse",
+                    margin: 0,
                     fontSize: `${tableFontSize}px`,
                     tableLayout: "fixed",
                   }}
                 >
-                  <thead>
-                    <tr
-                      className="bg-slate-100 print:bg-slate-100"
-                      style={{
-                        WebkitPrintColorAdjust: "exact",
-                        printColorAdjust: "exact",
-                      }}
-                    >
-                      {Array.from({ length: pairsPerRow }).map((_, idx) => (
-                        <th
-                          key={`h-q-${idx}`}
-                          colSpan={1}
-                          className="border border-black px-1.5 py-1 font-bold text-black"
-                        >
-                          প্রশ্ন
-                        </th>
-                      )).reduce((acc, qTh, idx) => {
-                        acc.push(qTh);
-                        acc.push(
-                          <th
-                            key={`h-a-${idx}`}
-                            colSpan={1}
-                            className="border border-black px-1.5 py-1 font-bold text-black"
-                          >
-                            উত্তর
-                          </th>,
-                        );
-                        return acc;
-                      }, [])}
-                    </tr>
-                  </thead>
                   <tbody>
                     {rows.map((row, rIdx) => (
                       <tr key={`row-${rIdx}`}>
                         {row.map((cell, cIdx) => (
-                          <Fragment key={cell ? cell.id : `empty-${rIdx}-${cIdx}`}>
-                            <td className="border border-black px-1.5 py-1 font-normal">
+                          <Fragment
+                            key={cell ? cell.id : `empty-${rIdx}-${cIdx}`}
+                          >
+                            <td
+                              style={{
+                                ...cellBorderStyle,
+                                fontWeight: 400,
+                                backgroundColor: cell ? "#f8fafc" : "#ffffff",
+                                WebkitPrintColorAdjust: "exact",
+                                printColorAdjust: "exact",
+                              }}
+                            >
                               {cell ? cell.serialText : ""}
                             </td>
-                            <td className="border border-black px-1.5 py-1 font-bold">
+                            <td
+                              style={{
+                                ...cellBorderStyle,
+                                fontWeight: 700,
+                              }}
+                            >
                               {cell ? cell.answerLetter : ""}
                             </td>
                           </Fragment>
