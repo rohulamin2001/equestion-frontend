@@ -23,6 +23,13 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/native-select";
 import {
@@ -40,6 +47,7 @@ import {
   Laptop,
   Loader2,
   Lock,
+  MoreVertical,
   RotateCcw,
   Search,
   Shield,
@@ -307,7 +315,7 @@ export default function StaffManagement() {
                   <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
                     অ্যাক্টিভিটি ও ডিভাইস
                   </th>
-                  <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans">
+                  <th className="px-6 py-4 text-xs font-medium text-slate-500 uppercase tracking-wider font-sans text-right">
                     অ্যাকশন
                   </th>
                 </tr>
@@ -337,6 +345,8 @@ export default function StaffManagement() {
                     userProfile?.role === "Super Admin" &&
                     !isSelf &&
                     member.role !== "Super Admin";
+                  const canDelete =
+                    !isSelf && userProfile?.role === "Super Admin";
                   const suspendedTooltip = member.accountSuspendedReason
                     ? `কারণ: ${member.accountSuspendedReason}`
                     : "এই অ্যাকাউন্টটি স্থগিত করা রয়েছে";
@@ -540,117 +550,131 @@ export default function StaffManagement() {
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center gap-2">
-                          {/* Creator Question Report Button */}
-                          {showStats && (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="text-slate-700 hover:text-primary hover:bg-purple-50 border-slate-200 px-2.5 py-1.5 rounded-lg text-xs font-normal font-bengali flex items-center gap-1.5 cursor-pointer shadow-none"
-                              title="প্রশ্ন তৈরির হিস্ট্রি ও রিপোর্ট দেখুন"
-                              onClick={() => setReportMember(member)}
-                            >
-                              <BarChart3 className="size-3.5" />
-                              <span>রিপোর্ট</span>
-                            </Button>
-                          )}
+                      <td className="px-6 py-4 whitespace-nowrap text-right">
+                        {(() => {
+                          const hasTopActions =
+                            showStats || canPreview || member.twoFactorEnabled;
+                          const hasDangerActions = canSuspend || canDelete;
 
-                          {/* Read-Only Account Preview Button (Super Admin only, excludes self & other Super Admins) */}
-                          {canPreview && (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="text-purple-700 hover:text-purple-800 hover:bg-purple-50 border-purple-200/80 px-2.5 py-1.5 rounded-lg text-xs font-normal font-bengali flex items-center gap-1.5 cursor-pointer shadow-none disabled:opacity-45 disabled:cursor-not-allowed"
-                              title={
-                                isSuspended
-                                  ? "স্থগিত অ্যাকাউন্ট প্রিভিউ করা যাবে না"
-                                  : "এই অ্যাকাউন্টটি Read-Only মোডে প্রিভিউ করুন"
-                              }
-                              disabled={impersonatePending || isSuspended}
-                              onClick={() => handlePreviewAccount(member)}
-                            >
-                              {impersonatePending &&
-                              impersonatingUserId === member._id ? (
-                                <Loader2 className="size-3.5 animate-spin" />
-                              ) : (
-                                <Eye className="size-3.5" />
-                              )}
-                              <span>প্রিভিউ</span>
-                            </Button>
-                          )}
+                          if (!hasTopActions && !hasDangerActions) {
+                            return (
+                              <span className="inline-flex items-center justify-end gap-1 text-slate-400 text-xs font-normal font-bengali">
+                                <Lock className="size-3.5" /> অ্যাকশন লকড
+                              </span>
+                            );
+                          }
 
-                          {/* Suspend / Reactivate Staff Button (Super Admin only) */}
-                          {canSuspend && (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className={`px-2.5 py-1.5 rounded-lg text-xs font-normal font-bengali flex items-center gap-1.5 cursor-pointer shadow-none ${
-                                isSuspended
-                                  ? "text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 border-emerald-200/80"
-                                  : "text-rose-600 hover:text-rose-700 hover:bg-rose-50 border-rose-200/80"
-                              }`}
-                              title={
-                                isSuspended
-                                  ? "এই স্টাফের অ্যাকাউন্ট পুনরায় সচল করুন"
-                                  : "এই স্টাফের অ্যাকাউন্ট সাময়িকভাবে স্থগিত করুন"
-                              }
-                              onClick={() => setStaffToSuspend(member)}
-                            >
-                              {isSuspended ? (
-                                <>
-                                  <CheckCircle2 className="size-3.5" />
-                                  <span>সচল করুন</span>
-                                </>
-                              ) : (
-                                <>
-                                  <Ban className="size-3.5" />
-                                  <span>স্থগিত</span>
-                                </>
-                              )}
-                            </Button>
-                          )}
+                          return (
+                            <div className="inline-flex items-center justify-end">
+                              <DropdownMenu modal={false}>
+                                <DropdownMenuTrigger asChild>
+                                  <button
+                                    type="button"
+                                    className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-800 cursor-pointer transition"
+                                    aria-label="আরও অ্যাকশন"
+                                    title="অ্যাকশন মেনু"
+                                  >
+                                    <MoreVertical className="size-4" />
+                                  </button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent
+                                  align="end"
+                                  className="w-52 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 text-xs sm:text-[13px] font-normal font-bengali z-50"
+                                >
+                                  {showStats && (
+                                    <DropdownMenuItem
+                                      onSelect={() => setReportMember(member)}
+                                      className="flex items-center gap-2 px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 cursor-pointer"
+                                    >
+                                      <BarChart3 className="size-4 text-slate-600 shrink-0" />
+                                      <span>রিপোর্ট</span>
+                                    </DropdownMenuItem>
+                                  )}
 
-                          {/* 2FA Admin Reset Button */}
-                          {member.twoFactorEnabled && (
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="text-amber-600 hover:text-amber-700 hover:bg-amber-50 border-amber-200/80 px-2.5 py-1.5 rounded-lg text-xs font-normal font-bengali flex items-center gap-1.5 cursor-pointer shadow-none"
-                              title="ব্যবহারকারীর ২-স্টেপ ২FA রিসেট করুন"
-                              onClick={() => setUserToReset2FA(member)}
-                            >
-                              <RotateCcw className="size-3.5" />
-                              <span>২FA রিসেট</span>
-                            </Button>
-                          )}
+                                  {canPreview && (
+                                    <DropdownMenuItem
+                                      disabled={
+                                        impersonatePending || isSuspended
+                                      }
+                                      onSelect={() =>
+                                        handlePreviewAccount(member)
+                                      }
+                                      title={
+                                        isSuspended
+                                          ? "স্থগিত অ্যাকাউন্ট প্রিভিউ করা যাবে না"
+                                          : "এই অ্যাকাউন্টটি Read-Only মোডে প্রিভিউ করুন"
+                                      }
+                                      className="flex items-center gap-2 px-3 py-2 rounded-lg text-purple-700 hover:bg-purple-50 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                                    >
+                                      {impersonatePending &&
+                                      impersonatingUserId === member._id ? (
+                                        <Loader2 className="size-4 animate-spin shrink-0" />
+                                      ) : (
+                                        <Eye className="size-4 shrink-0" />
+                                      )}
+                                      <span>প্রিভিউ</span>
+                                    </DropdownMenuItem>
+                                  )}
 
-                          {/* Delete Button for Staff */}
-                          {isSelf ? (
-                            <span className="text-slate-400 text-xs flex items-center gap-1">
-                              <Lock className="size-3.5" /> অ্যাকশন লকড
-                            </span>
-                          ) : userProfile?.role === "Super Admin" ? (
-                            <Button
-                              variant="ghost"
-                              className="text-red-500 hover:text-red-600 hover:bg-red-50 p-2 rounded-lg"
-                              title="স্থায়ীভাবে মুছুন"
-                              onClick={() => handleDeleteStaff(member._id)}
-                              disabled={deleteStaffPending}
-                            >
-                              {deleteStaffPending &&
-                              deleteStaffVariables === member._id ? (
-                                <Loader2 className="size-[18px] animate-spin text-red-500" />
-                              ) : (
-                                <Trash2 className="size-[18px]" />
-                              )}
-                            </Button>
-                          ) : !member.twoFactorEnabled ? (
-                            <span className="text-slate-400 text-xs flex items-center gap-1">
-                              <Lock className="size-3.5" /> অ্যাকশন লকড
-                            </span>
-                          ) : null}
-                        </div>
+                                  {member.twoFactorEnabled && (
+                                    <DropdownMenuItem
+                                      onSelect={() => setUserToReset2FA(member)}
+                                      className="flex items-center gap-2 px-3 py-2 rounded-lg text-amber-700 hover:bg-amber-50 cursor-pointer"
+                                    >
+                                      <RotateCcw className="size-4 shrink-0" />
+                                      <span>২FA রিসেট</span>
+                                    </DropdownMenuItem>
+                                  )}
+
+                                  {hasTopActions && hasDangerActions && (
+                                    <DropdownMenuSeparator className="my-1 bg-slate-100" />
+                                  )}
+
+                                  {canSuspend && (
+                                    <DropdownMenuItem
+                                      onSelect={() => setStaffToSuspend(member)}
+                                      className={`flex items-center gap-2 px-3 py-2 rounded-lg cursor-pointer ${
+                                        isSuspended
+                                          ? "text-emerald-700 hover:bg-emerald-50"
+                                          : "text-rose-600 hover:bg-rose-50"
+                                      }`}
+                                    >
+                                      {isSuspended ? (
+                                        <>
+                                          <CheckCircle2 className="size-4 shrink-0" />
+                                          <span>সচল করুন</span>
+                                        </>
+                                      ) : (
+                                        <>
+                                          <Ban className="size-4 shrink-0" />
+                                          <span>স্থগিত করুন</span>
+                                        </>
+                                      )}
+                                    </DropdownMenuItem>
+                                  )}
+
+                                  {canDelete && (
+                                    <DropdownMenuItem
+                                      disabled={deleteStaffPending}
+                                      onSelect={() =>
+                                        handleDeleteStaff(member._id)
+                                      }
+                                      className="flex items-center gap-2 px-3 py-2 rounded-lg text-red-600 hover:bg-red-50 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                                    >
+                                      {deleteStaffPending &&
+                                      deleteStaffVariables === member._id ? (
+                                        <Loader2 className="size-4 animate-spin shrink-0" />
+                                      ) : (
+                                        <Trash2 className="size-4 shrink-0" />
+                                      )}
+                                      <span>মুছে ফেলুন</span>
+                                    </DropdownMenuItem>
+                                  )}
+                                </DropdownMenuContent>
+                              </DropdownMenu>
+                            </div>
+                          );
+                        })()}
                       </td>
                     </tr>
                   );
