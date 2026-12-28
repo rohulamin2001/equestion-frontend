@@ -28,7 +28,9 @@ export function useStaffManagement() {
   // Filter & Search state
   const [searchQuery, setSearchQuery] = useState("");
   const [roleFilter, setRoleFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("all");
   const [userToReset2FA, setUserToReset2FA] = useState(null);
+  const [staffToSuspend, setStaffToSuspend] = useState(null);
 
   // Fetch staff members query
   const {
@@ -37,7 +39,7 @@ export function useStaffManagement() {
     error: fetchError,
     refetch: fetchStaff,
   } = useQuery({
-    queryKey: ["staffList", searchQuery, roleFilter],
+    queryKey: ["staffList", searchQuery, roleFilter, statusFilter],
     queryFn: async () => {
       const params = {};
       if (searchQuery.trim()) {
@@ -45,6 +47,9 @@ export function useStaffManagement() {
       }
       if (roleFilter && roleFilter !== "all") {
         params.role = roleFilter;
+      }
+      if (statusFilter && statusFilter !== "all") {
+        params.status = statusFilter;
       }
       const response = await apiClient.get("/users/staff", { params });
       return response.data.staff;
@@ -228,6 +233,31 @@ export function useStaffManagement() {
     }
   };
 
+  // Suspend or unsuspend a staff account (Super Admin only)
+  const toggleStaffSuspensionMutation = useMutation({
+    mutationFn: async ({ userId, isAccountSuspended, reason = "" }) => {
+      const response = await apiClient.put(`/users/staff/${userId}/suspend`, {
+        isAccountSuspended,
+        reason,
+      });
+      return response.data;
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["staffList"] });
+      toast.success(
+        data?.message || "স্টাফ অ্যাকাউন্ট স্ট্যাটাস পরিবর্তন করা হয়েছে!",
+      );
+      setStaffToSuspend(null);
+    },
+    onError: (err) => {
+      toast.error(
+        err.response?.data?.error ||
+          err.message ||
+          "স্টাফ অ্যাকাউন্ট স্ট্যাটাস পরিবর্তন করা যায়নি",
+      );
+    },
+  });
+
   // Safe Read-Only account preview (Super Admin only)
   const impersonateStaffMutation = useMutation({
     mutationFn: async (userId) => {
@@ -254,6 +284,8 @@ export function useStaffManagement() {
     setActiveDropdownMemberId,
     userToReset2FA,
     setUserToReset2FA,
+    staffToSuspend,
+    setStaffToSuspend,
     pendingRoleChange,
     isPermissionsGuideOpen,
     setIsPermissionsGuideOpen,
@@ -263,6 +295,8 @@ export function useStaffManagement() {
     setSearchQuery,
     roleFilter,
     setRoleFilter,
+    statusFilter,
+    setStatusFilter,
     // Form fields
     firstName,
     setFirstName,
@@ -287,6 +321,7 @@ export function useStaffManagement() {
     deleteStaffPending: deleteStaffMutation.isPending,
     deleteStaffVariables: deleteStaffMutation.variables,
     reset2FAPending: reset2FAMutation.isPending,
+    suspendStaffPending: toggleStaffSuspensionMutation.isPending,
     updateRolePending: updateRoleMutation.isPending,
     impersonatePending: impersonateStaffMutation.isPending,
     impersonatingUserId: impersonateStaffMutation.variables,
@@ -301,5 +336,6 @@ export function useStaffManagement() {
     handleConfirmReset2FA,
     deleteStaffMutation,
     impersonateStaffMutation,
+    toggleStaffSuspensionMutation,
   };
 }

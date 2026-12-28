@@ -31,7 +31,9 @@ import {
 } from "@/components/ui/ripple-button";
 import {
   AlertCircle,
+  Ban,
   BarChart3,
+  CheckCircle2,
   Eye,
   EyeOff,
   Info,
@@ -56,6 +58,7 @@ import { formatRelativeTime } from "../Subscribers/constants/subscriberConstants
 import CreatorQuestionHistoryModal from "./components/CreatorQuestionHistoryModal";
 import RoleChangeConfirmDialog from "./components/RoleChangeConfirmDialog";
 import RolePermissionsModal from "./components/RolePermissionsModal";
+import StaffSuspendModal from "./components/StaffSuspendModal";
 import { useStaffManagement } from "./hook/useStaffManagement";
 
 const ROLE_COLORS = {
@@ -137,15 +140,21 @@ export default function StaffManagement() {
     deleteStaffMutation,
     userToReset2FA,
     setUserToReset2FA,
+    staffToSuspend,
+    setStaffToSuspend,
     searchQuery,
     setSearchQuery,
     roleFilter,
     setRoleFilter,
+    statusFilter,
+    setStatusFilter,
     reset2FAPending,
+    suspendStaffPending,
     handleConfirmReset2FA,
     impersonateStaffMutation,
     impersonatePending,
     impersonatingUserId,
+    toggleStaffSuspensionMutation,
   } = useStaffManagement();
 
   const handlePreviewAccount = async (member) => {
@@ -207,27 +216,40 @@ export default function StaffManagement() {
             className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-sans focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
           />
         </div>
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 shrink-0">
-          {[
-            { id: "all", label: "সকল" },
-            { id: "Admin", label: "এডমিন" },
-            { id: "Content Manager", label: "কন্টেন্ট ম্যানেজার" },
-            { id: "Question Creator", label: "প্রশ্ন ক্রিয়েটর" },
-            { id: "Support Team", label: "সাপোর্ট টিম" },
-          ].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setRoleFilter(item.id)}
-              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-normal font-bengali transition cursor-pointer whitespace-nowrap ${
-                roleFilter === item.id
-                  ? "bg-primary text-white shadow-xs"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            {[
+              { id: "all", label: "সকল" },
+              { id: "Admin", label: "এডমিন" },
+              { id: "Content Manager", label: "কন্টেন্ট ম্যানেজার" },
+              { id: "Question Creator", label: "প্রশ্ন ক্রিয়েটর" },
+              { id: "Support Team", label: "সাপোর্ট টিম" },
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setRoleFilter(item.id)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-normal font-bengali transition cursor-pointer whitespace-nowrap ${
+                  roleFilter === item.id
+                    ? "bg-primary text-white shadow-xs"
+                    : "bg-slate-100 text-slate-600 hover:bg-slate-200/70"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <NativeSelect
+            aria-label="অ্যাকাউন্ট অবস্থা ফিল্টার"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            wrapperClassName="w-auto min-w-[125px] shrink-0"
+            className="h-9 rounded-lg text-xs sm:text-sm font-bengali"
+          >
+            <option value="all">সব অবস্থা</option>
+            <option value="active">সক্রিয়</option>
+            <option value="suspended">স্থগিত</option>
+          </NativeSelect>
         </div>
       </div>
 
@@ -301,6 +323,7 @@ export default function StaffManagement() {
                     : "US";
 
                   const isSelf = member._id === userProfile?._id;
+                  const isSuspended = Boolean(member.isAccountSuspended);
                   // Restrict updating roles to Super Admin only, and cannot modify oneself
                   const canModifyRole =
                     userProfile?.role === "Super Admin" && !isSelf;
@@ -309,6 +332,14 @@ export default function StaffManagement() {
                     userProfile?.role === "Super Admin" &&
                     !isSelf &&
                     member.role !== "Super Admin";
+                  // Only Super Admin can suspend/unsuspend non-Super-Admin staff accounts (never self)
+                  const canSuspend =
+                    userProfile?.role === "Super Admin" &&
+                    !isSelf &&
+                    member.role !== "Super Admin";
+                  const suspendedTooltip = member.accountSuspendedReason
+                    ? `কারণ: ${member.accountSuspendedReason}`
+                    : "এই অ্যাকাউন্টটি স্থগিত করা রয়েছে";
                   const qStats = staffStatsMap[member._id] || {
                     total: 0,
                     approved: 0,
@@ -371,7 +402,11 @@ export default function StaffManagement() {
                   return (
                     <tr
                       key={member._id}
-                      className="hover:bg-slate-50/50 transition"
+                      className={`transition ${
+                        isSuspended
+                          ? "bg-rose-50/25 hover:bg-rose-50/40"
+                          : "hover:bg-slate-50/50"
+                      }`}
                     >
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-3">
@@ -388,11 +423,21 @@ export default function StaffManagement() {
                             <span className="block font-medium text-slate-800 text-[15px]">
                               {member.fullName}
                             </span>
-                            {isSelf && (
-                              <span className="inline-block bg-slate-100 text-slate-600 text-[10px] px-1.5 py-0.5 rounded font-normal mt-0.5">
-                                আপনি নিজে
-                              </span>
-                            )}
+                            <div className="flex items-center gap-1.5 mt-0.5">
+                              {isSelf && (
+                                <span className="inline-block bg-slate-100 text-slate-600 text-[10px] px-1.5 py-0.5 rounded font-normal">
+                                  আপনি নিজে
+                                </span>
+                              )}
+                              {isSuspended && (
+                                <span
+                                  title={suspendedTooltip}
+                                  className="inline-flex items-center gap-1 bg-rose-50 text-rose-700 border border-rose-200/80 text-[11px] px-1.5 py-0.5 rounded font-normal font-bengali"
+                                >
+                                  <Ban className="size-2.5" /> স্থগিত
+                                </span>
+                              )}
+                            </div>
                           </div>
                         </div>
                       </td>
@@ -516,9 +561,13 @@ export default function StaffManagement() {
                             <Button
                               variant="outline"
                               size="sm"
-                              className="text-purple-700 hover:text-purple-800 hover:bg-purple-50 border-purple-200/80 px-2.5 py-1.5 rounded-lg text-xs font-normal font-bengali flex items-center gap-1.5 cursor-pointer shadow-none"
-                              title="এই অ্যাকাউন্টটি Read-Only মোডে প্রিভিউ করুন"
-                              disabled={impersonatePending}
+                              className="text-purple-700 hover:text-purple-800 hover:bg-purple-50 border-purple-200/80 px-2.5 py-1.5 rounded-lg text-xs font-normal font-bengali flex items-center gap-1.5 cursor-pointer shadow-none disabled:opacity-45 disabled:cursor-not-allowed"
+                              title={
+                                isSuspended
+                                  ? "স্থগিত অ্যাকাউন্ট প্রিভিউ করা যাবে না"
+                                  : "এই অ্যাকাউন্টটি Read-Only মোডে প্রিভিউ করুন"
+                              }
+                              disabled={impersonatePending || isSuspended}
                               onClick={() => handlePreviewAccount(member)}
                             >
                               {impersonatePending &&
@@ -528,6 +577,37 @@ export default function StaffManagement() {
                                 <Eye className="size-3.5" />
                               )}
                               <span>প্রিভিউ</span>
+                            </Button>
+                          )}
+
+                          {/* Suspend / Reactivate Staff Button (Super Admin only) */}
+                          {canSuspend && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className={`px-2.5 py-1.5 rounded-lg text-xs font-normal font-bengali flex items-center gap-1.5 cursor-pointer shadow-none ${
+                                isSuspended
+                                  ? "text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 border-emerald-200/80"
+                                  : "text-rose-600 hover:text-rose-700 hover:bg-rose-50 border-rose-200/80"
+                              }`}
+                              title={
+                                isSuspended
+                                  ? "এই স্টাফের অ্যাকাউন্ট পুনরায় সচল করুন"
+                                  : "এই স্টাফের অ্যাকাউন্ট সাময়িকভাবে স্থগিত করুন"
+                              }
+                              onClick={() => setStaffToSuspend(member)}
+                            >
+                              {isSuspended ? (
+                                <>
+                                  <CheckCircle2 className="size-3.5" />
+                                  <span>সচল করুন</span>
+                                </>
+                              ) : (
+                                <>
+                                  <Ban className="size-3.5" />
+                                  <span>স্থগিত</span>
+                                </>
+                              )}
                             </Button>
                           )}
 
@@ -882,6 +962,16 @@ export default function StaffManagement() {
         member={reportMember}
         open={Boolean(reportMember)}
         onClose={() => setReportMember(null)}
+      />
+
+      {/* Staff Account Suspend / Reactivate Modal */}
+      <StaffSuspendModal
+        key={staffToSuspend?._id || "staff-suspend-modal"}
+        member={staffToSuspend}
+        open={Boolean(staffToSuspend)}
+        onClose={() => setStaffToSuspend(null)}
+        onSubmit={(payload) => toggleStaffSuspensionMutation.mutateAsync(payload)}
+        isPending={suspendStaffPending}
       />
     </div>
   );
