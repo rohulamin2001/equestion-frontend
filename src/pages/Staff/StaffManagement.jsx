@@ -366,8 +366,8 @@ export default function StaffManagement() {
                   const activeDevicesCount =
                     member.activeDevicesCount ?? sessions.length;
                   const lastSessionAt = member.lastSessionActiveAt || null;
-                  const fallbackUpdatedAt =
-                    member.updatedAt || member.createdAt || null;
+                  const lastActivityAt =
+                    member.lastActiveAt || lastSessionAt || null;
                   const latestSession = sessions.reduce((latest, curr) => {
                     const currTime = new Date(
                       curr?.lastActiveAt || curr?.createdAt || 0,
@@ -386,8 +386,8 @@ export default function StaffManagement() {
                           .filter((v) => v && v !== "Unknown")
                           .join(" • ")
                       : "";
-                  const activityTooltip = lastSessionAt
-                    ? `সর্বশেষ সক্রিয়: ${new Date(lastSessionAt).toLocaleString(
+                  const activityTooltip = lastActivityAt
+                    ? `সর্বশেষ সক্রিয়: ${new Date(lastActivityAt).toLocaleString(
                         "bn-BD",
                         {
                           day: "numeric",
@@ -396,18 +396,8 @@ export default function StaffManagement() {
                           hour: "numeric",
                           minute: "2-digit",
                         },
-                      )}`
-                    : fallbackUpdatedAt
-                      ? `সক্রিয় সেশন নেই • সর্বশেষ আপডেট: ${new Date(
-                          fallbackUpdatedAt,
-                        ).toLocaleString("bn-BD", {
-                          day: "numeric",
-                          month: "short",
-                          year: "numeric",
-                          hour: "numeric",
-                          minute: "2-digit",
-                        })}`
-                      : "সক্রিয় সেশন নেই";
+                      )}${activeDevicesCount === 0 ? " (বর্তমানে লগআউট)" : ""}`
+                    : "কোনো অ্যাক্টিভিটি তথ্য নেই";
 
                   return (
                     <tr
@@ -522,13 +512,13 @@ export default function StaffManagement() {
                         >
                           <p
                             className={`text-sm font-normal ${
-                              lastSessionAt
+                              lastActivityAt
                                 ? "text-slate-800"
                                 : "text-slate-400"
                             }`}
                           >
-                            {lastSessionAt
-                              ? formatRelativeTime(lastSessionAt)
+                            {lastActivityAt
+                              ? formatRelativeTime(lastActivityAt)
                               : "সক্রিয় সেশন নেই"}
                           </p>
                           <div className="flex items-center gap-1.5 text-xs text-slate-500">

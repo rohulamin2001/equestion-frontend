@@ -1,5 +1,6 @@
 import axios from "axios";
 import { toast } from "sonner";
+import { getPersistentDeviceId } from "./deviceId";
 
 let inMemoryToken = null;
 let impersonatingFlag = false;
@@ -26,10 +27,14 @@ const apiClient = axios.create({
   withCredentials: true,
 });
 
-// Request Interceptor: Attach Access Token
+// Request Interceptor: Attach Access Token & persistent Device ID
 apiClient.interceptors.request.use((config) => {
   if (inMemoryToken) {
     config.headers.Authorization = `Bearer ${inMemoryToken}`;
+  }
+  const deviceId = getPersistentDeviceId();
+  if (deviceId) {
+    config.headers["X-Device-Id"] = deviceId;
   }
   return config;
 });
