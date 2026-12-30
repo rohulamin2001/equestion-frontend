@@ -17,14 +17,7 @@ const PAPER_PX = {
  * Uses pure CSS custom properties for instant template switching.
  */
 const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
-  {
-    routine,
-    slotMap,
-    swapSource,
-    onCellClick,
-    onDragStartSlot,
-    onDropSlot,
-  },
+  { routine, slotMap, swapSource, onCellClick, onDragStartSlot, onDropSlot },
   ref,
 ) {
   const design = routine?.design || {};
@@ -48,7 +41,9 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
   );
   const metaFontSize = Number(design.metaFontSize ?? Math.max(12, fontSize));
   const tableHeaderFontSize = Number(design.tableHeaderFontSize ?? fontSize);
-  const timeFontSize = Number(design.timeFontSize ?? Math.max(9.5, fontSize - 2.5));
+  const timeFontSize = Number(
+    design.timeFontSize ?? Math.max(9.5, fontSize - 2.5),
+  );
   const dayFontSize = Number(design.dayFontSize ?? fontSize);
   const subjectFontSize = Number(design.subjectFontSize ?? fontSize);
   const teacherFontSize = Number(
@@ -230,19 +225,20 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                       <div className="leading-tight">
                         {isBreak ? "বিরতি" : p.label}
                       </div>
-                      {design.showTime !== false && (p.startTime || p.endTime) && (
-                        <div
-                          className="font-normal mt-0.5 leading-tight"
-                          style={{
-                            fontSize: `${timeFontSize}px`,
-                            opacity: isBreak ? 0.9 : 0.88,
-                          }}
-                        >
-                          {p.startTime}
-                          {p.startTime && p.endTime ? "–" : ""}
-                          {p.endTime}
-                        </div>
-                      )}
+                      {design.showTime !== false &&
+                        (p.startTime || p.endTime) && (
+                          <div
+                            className="font-normal mt-0.5 leading-tight"
+                            style={{
+                              fontSize: `${timeFontSize}px`,
+                              opacity: isBreak ? 0.9 : 0.88,
+                            }}
+                          >
+                            {p.startTime}
+                            {p.startTime && p.endTime ? "–" : ""}
+                            {p.endTime}
+                          </div>
+                        )}
                     </th>
                   );
                 })}
@@ -308,8 +304,8 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                       const slot = slotMap.get(`${dayKey}:${p.key}`) || null;
                       const isSwapSource = Boolean(
                         swapSource &&
-                          swapSource.day === dayKey &&
-                          swapSource.periodKey === p.key,
+                        swapSource.day === dayKey &&
+                        swapSource.periodKey === p.key,
                       );
 
                       return (
@@ -342,7 +338,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
       </div>
 
       {/* Footer Note & Signature Lines */}
-      <div className="pt-8 space-y-5">
+      <div className="pt-16 space-y-5">
         {design.showSignatures !== false && (
           <div
             className="flex items-end justify-between px-4"
