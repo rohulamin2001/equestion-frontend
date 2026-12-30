@@ -12,10 +12,8 @@ import { Button } from "@/components/ui/button";
 import {
   ArrowUpRight,
   CalendarDays,
-  Clock,
   Copy,
   Edit,
-  LayoutGrid,
   Loader2,
   Plus,
   Search,
@@ -342,18 +340,30 @@ export default function ClassRoutineList() {
                   </div>
 
                   {/* Stats row */}
-                  <div className="grid grid-cols-3 gap-1.5">
-                    <div className="flex items-center justify-center gap-1 py-1.5 rounded-lg bg-slate-50/80 border border-slate-100 text-[11px] font-normal text-slate-600">
-                      <CalendarDays className="size-3 text-slate-400 shrink-0" />
-                      <span>{dayCount.toLocaleString("bn-BD")} দিন</span>
+                  <div className="grid grid-cols-3 divide-x divide-purple-200/70 rounded-xl bg-purple-50/60 py-2.5 px-2">
+                    <div className="flex flex-col items-center justify-center gap-0.5 text-center px-1">
+                      <span className="text-lg font-medium text-slate-900 leading-tight tabular-nums">
+                        {dayCount.toLocaleString("bn-BD")}
+                      </span>
+                      <span className="text-[11px] font-normal text-slate-500">
+                        দিন
+                      </span>
                     </div>
-                    <div className="flex items-center justify-center gap-1 py-1.5 rounded-lg bg-slate-50/80 border border-slate-100 text-[11px] font-normal text-slate-600">
-                      <Clock className="size-3 text-slate-400 shrink-0" />
-                      <span>{periodCount.toLocaleString("bn-BD")} পিরিয়ড</span>
+                    <div className="flex flex-col items-center justify-center gap-0.5 text-center px-1">
+                      <span className="text-lg font-medium text-slate-900 leading-tight tabular-nums">
+                        {periodCount.toLocaleString("bn-BD")}
+                      </span>
+                      <span className="text-[11px] font-normal text-slate-500">
+                        পিরিয়ড
+                      </span>
                     </div>
-                    <div className="flex items-center justify-center gap-1 py-1.5 rounded-lg bg-slate-50/80 border border-slate-100 text-[11px] font-normal text-slate-600">
-                      <LayoutGrid className="size-3 text-slate-400 shrink-0" />
-                      <span>{filledCount.toLocaleString("bn-BD")}টি ঘর</span>
+                    <div className="flex flex-col items-center justify-center gap-0.5 text-center px-1">
+                      <span className="text-lg font-medium text-slate-900 leading-tight tabular-nums">
+                        {filledCount.toLocaleString("bn-BD")}
+                      </span>
+                      <span className="text-[11px] font-normal text-slate-500">
+                        ঘর পূরণ
+                      </span>
                     </div>
                   </div>
 
