@@ -64,7 +64,7 @@ export default function RoutineControlsPanel({
   return (
     <div className="flex flex-col h-full bg-white font-bengali">
       {/* Tabs */}
-      <div className="grid grid-cols-4 gap-1 p-2 border-b border-slate-100 bg-slate-50/70 shrink-0">
+      <div className="grid grid-cols-4 gap-1 p-2 h-[72px] border-b border-slate-100 bg-slate-50/70 shrink-0">
         {PANEL_TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;

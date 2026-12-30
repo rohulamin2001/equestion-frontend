@@ -366,16 +366,12 @@ export default function ClassRoutineBuilder() {
             aria-controls="routine-controls-sidebar"
             aria-label={desktopPanelOpen ? "প্যানেল লুকান" : "প্যানেল দেখান"}
             title={desktopPanelOpen ? "প্যানেল লুকান" : "প্যানেল দেখান"}
-            className={`mt-4 size-9 shrink-0 flex items-center justify-center cursor-pointer transition-colors shadow-md border ${
-              desktopPanelOpen
-                ? "-ml-[18px] rounded-full bg-white border-purple-300 text-primary hover:bg-purple-50"
-                : "-ml-9 rounded-l-xl border-r-0 bg-primary border-primary text-white hover:bg-primary/90"
-            }`}
+            className="mt-6 -ml-6 size-6 shrink-0 flex items-center justify-center cursor-pointer transition-colors shadow-sm rounded-l-md rounded-r-none border border-r-0 bg-primary border-primary text-white hover:bg-primary/90"
           >
             {desktopPanelOpen ? (
-              <ChevronRight className="size-4 shrink-0" />
+              <ChevronRight className="size-3.5 shrink-0" />
             ) : (
-              <ChevronLeft className="size-4 shrink-0" />
+              <ChevronLeft className="size-3.5 shrink-0" />
             )}
           </button>
         </div>
