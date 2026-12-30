@@ -92,7 +92,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
         boxSizing: "border-box",
         color: "#0f172a",
       }}
-      className="mx-auto shadow-md border border-slate-200/80 print:border-none print:shadow-none print:m-0 flex flex-col justify-between"
+      className="mx-auto border border-slate-200/80 print:border-none print:m-0 flex flex-col justify-between"
     >
       <div className="space-y-4">
         {/* Header */}

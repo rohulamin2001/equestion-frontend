@@ -6,6 +6,7 @@ import {
   Clock,
   Coffee,
   FileText,
+  Info,
   Palette,
   Plus,
   RotateCcw,
@@ -90,6 +91,15 @@ export default function RoutineControlsPanel({
       <div className="flex-1 overflow-y-auto p-4 space-y-5">
         {activeTab === "design" && (
           <>
+            {/* Quick editing hint */}
+            <div className="flex items-start gap-2.5 rounded-xl border border-purple-200/80 bg-purple-50/70 px-3 py-2.5 text-xs sm:text-[13px] font-normal leading-relaxed text-purple-900">
+              <Info className="size-4 text-primary shrink-0 mt-0.5" />
+              <p>
+                যেকোনো ঘরে ক্লিক করে বিষয়/শিক্ষক/রুম এডিট করুন • ডেস্কটপে টেনে
+                এনে (drag &amp; drop) ঘর অদল-বদল করুন
+              </p>
+            </div>
+
             {/* Templates */}
             <div className="space-y-2.5">
               <label className="text-sm font-medium text-slate-800 block">
