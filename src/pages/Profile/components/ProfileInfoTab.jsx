@@ -125,7 +125,7 @@ export default function ProfileInfoTab({ profile }) {
               <span className="text-xs sm:text-sm font-normal text-slate-500">
                 আপনার রোল:
               </span>
-              <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[11px] sm:text-sm font-normal bg-purple-100/60 text-[var(--purple-700)] border border-purple-200/60 font-sans">
+              <span className="text-xs sm:text-sm font-normal text-[var(--purple-700)] font-sans">
                 {roleLabels[role] || role}
               </span>
             </div>
