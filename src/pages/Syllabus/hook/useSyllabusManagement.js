@@ -205,13 +205,14 @@ export function useSyllabusManagement() {
     refetch: fetchSyllabus,
   } = useQuery({
     queryKey: ["syllabusList", selectedType, selectedLevel, selectedClass],
-    queryFn: async () => {
+    queryFn: async ({ signal }) => {
       const response = await apiClient.get("/syllabus", {
         params: {
           className: selectedClass,
           institutionType: selectedType,
           academicLevel: selectedLevel,
         },
+        signal,
       });
       return response.data.syllabus;
     },

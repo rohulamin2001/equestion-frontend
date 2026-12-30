@@ -203,13 +203,14 @@ export function useSubjectSetup() {
     isFetching: subjectsFetching,
   } = useQuery({
     queryKey: ["subjects", selectedType, selectedLevel, selectedClass],
-    queryFn: async () => {
+    queryFn: async ({ signal }) => {
       const response = await apiClient.get("/subjects", {
         params: {
           className: selectedClass,
           institutionType: selectedType,
           academicLevel: selectedLevel,
         },
+        signal,
       });
       return response.data.subjects;
     },

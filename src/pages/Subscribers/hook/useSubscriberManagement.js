@@ -67,7 +67,7 @@ export function useSubscriberManagement({ isAssignModalOpen = false } = {}) {
       dateTo,
       sortBy,
     ],
-    queryFn: async () => {
+    queryFn: async ({ signal }) => {
       const res = await apiClient.get("/admin/subscribers", {
         params: {
           page,
@@ -81,6 +81,7 @@ export function useSubscriberManagement({ isAssignModalOpen = false } = {}) {
           dateTo: dateTo || undefined,
           sortBy,
         },
+        signal,
       });
       return res.data;
     },
