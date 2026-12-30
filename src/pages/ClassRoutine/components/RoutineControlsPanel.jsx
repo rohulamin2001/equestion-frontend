@@ -5,8 +5,10 @@ import {
   ArrowRight,
   Clock,
   Coffee,
+  FileText,
   Palette,
   Plus,
+  RotateCcw,
   Type,
   X,
 } from "lucide-react";
@@ -22,8 +24,25 @@ import {
 
 const PANEL_TABS = [
   { id: "design", label: "ডিজাইন", icon: Palette },
+  { id: "fonts", label: "ফন্ট সাইজ", icon: Type },
   { id: "schedule", label: "সময়সূচি", icon: Clock },
-  { id: "info", label: "তথ্য", icon: Type },
+  { id: "info", label: "তথ্য", icon: FileText },
+];
+
+const FONT_SIZE_CONTROLS = [
+  { key: "headerFontSize", label: "প্রতিষ্ঠানের নাম (হেডার)", min: 14, max: 40, defaultVal: 22 },
+  { key: "addressFontSize", label: "ঠিকানা (অ্যাড্রেস)", min: 9, max: 24, defaultVal: 12 },
+  { key: "titleFontSize", label: "রুটিনের শিরোনাম", min: 11, max: 28, defaultVal: 16 },
+  { key: "subtitleFontSize", label: "উপ-শিরোনাম", min: 9, max: 24, defaultVal: 12 },
+  { key: "metaFontSize", label: "শ্রেণি / শাখা / শিফট", min: 10, max: 24, defaultVal: 13 },
+  { key: "tableHeaderFontSize", label: "টেবিল হেডার (বার / পিরিয়ড)", min: 9, max: 22, defaultVal: 13 },
+  { key: "timeFontSize", label: "পিরিয়ডের সময়", min: 8, max: 20, defaultVal: 10 },
+  { key: "dayFontSize", label: "বার কলাম (রবি, সোম...)", min: 9, max: 22, defaultVal: 13 },
+  { key: "subjectFontSize", label: "বিষয়ের নাম (ঘর)", min: 9, max: 24, defaultVal: 13 },
+  { key: "teacherFontSize", label: "শিক্ষকের নাম", min: 8, max: 20, defaultVal: 11 },
+  { key: "roomFontSize", label: "রুম নম্বর", min: 8, max: 20, defaultVal: 10 },
+  { key: "breakFontSize", label: "টিফিন বিরতি", min: 9, max: 22, defaultVal: 12 },
+  { key: "footerFontSize", label: "স্বাক্ষর ও ফুটার নোট", min: 9, max: 22, defaultVal: 12 },
 ];
 
 export default function RoutineControlsPanel({
@@ -45,7 +64,7 @@ export default function RoutineControlsPanel({
   return (
     <div className="flex flex-col h-full bg-white font-bengali">
       {/* Tabs */}
-      <div className="grid grid-cols-3 gap-1 p-2 border-b border-slate-100 bg-slate-50/70 shrink-0">
+      <div className="grid grid-cols-4 gap-1 p-2 border-b border-slate-100 bg-slate-50/70 shrink-0">
         {PANEL_TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -54,14 +73,14 @@ export default function RoutineControlsPanel({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg text-xs font-normal cursor-pointer transition ${
+              className={`flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg text-[11px] font-normal cursor-pointer transition ${
                 active
                   ? "bg-white text-primary border border-slate-200/80 shadow-xs font-medium"
                   : "text-slate-600 hover:text-slate-800"
               }`}
             >
               <Icon className="size-3.5 shrink-0" />
-              <span>{tab.label}</span>
+              <span className="truncate max-w-full">{tab.label}</span>
             </button>
           );
         })}
@@ -182,43 +201,25 @@ export default function RoutineControlsPanel({
               </div>
             </div>
 
-            {/* Font Family & Size */}
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-700 block">
-                  ফন্ট
-                </label>
-                <NativeSelect
-                  size="sm"
-                  value={design.fontFamily || "SolaimanLipi"}
-                  onChange={(e) =>
-                    updateDesignField("fontFamily", e.target.value)
-                  }
-                  className="text-xs"
-                >
-                  {ROUTINE_FONT_OPTIONS.map((f) => (
-                    <option key={f.value} value={f.value}>
-                      {f.label}
-                    </option>
-                  ))}
-                </NativeSelect>
-              </div>
-              <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-700 block">
-                  ফন্ট সাইজ ({Number(design.fontSize || 13)}px)
-                </label>
-                <input
-                  type="range"
-                  min={10}
-                  max={18}
-                  step={1}
-                  value={Number(design.fontSize || 13)}
-                  onChange={(e) =>
-                    updateDesignField("fontSize", Number(e.target.value))
-                  }
-                  className="w-full accent-primary cursor-pointer mt-2"
-                />
-              </div>
+            {/* Font Family */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-slate-700 block">
+                ফন্ট
+              </label>
+              <NativeSelect
+                size="sm"
+                value={design.fontFamily || "SolaimanLipi"}
+                onChange={(e) =>
+                  updateDesignField("fontFamily", e.target.value)
+                }
+                className="text-xs"
+              >
+                {ROUTINE_FONT_OPTIONS.map((f) => (
+                  <option key={f.value} value={f.value}>
+                    {f.label}
+                  </option>
+                ))}
+              </NativeSelect>
             </div>
 
             {/* Visibility toggles */}
@@ -260,6 +261,64 @@ export default function RoutineControlsPanel({
               </div>
             </div>
           </>
+        )}
+
+        {activeTab === "fonts" && (
+          <div className="space-y-3.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-slate-700">
+                আলাদাভাবে ফন্ট সাইজ পরিবর্তন
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  FONT_SIZE_CONTROLS.forEach((ctrl) =>
+                    updateDesignField(ctrl.key, ctrl.defaultVal),
+                  );
+                }}
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-normal text-slate-600 cursor-pointer shrink-0"
+              >
+                <RotateCcw className="size-3" />
+                <span>রিসেট</span>
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              {FONT_SIZE_CONTROLS.map((ctrl) => {
+                const value = Number(design[ctrl.key] ?? ctrl.defaultVal);
+                return (
+                  <div
+                    key={ctrl.key}
+                    className="rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <label
+                        htmlFor={`rt-fs-${ctrl.key}`}
+                        className="text-xs font-normal text-slate-700"
+                      >
+                        {ctrl.label}
+                      </label>
+                      <span className="text-[11px] font-normal text-primary tabular-nums bg-white border border-purple-200/70 px-1.5 py-0.5 rounded-md">
+                        {value}px
+                      </span>
+                    </div>
+                    <input
+                      id={`rt-fs-${ctrl.key}`}
+                      type="range"
+                      min={ctrl.min}
+                      max={ctrl.max}
+                      step={1}
+                      value={value}
+                      onChange={(e) =>
+                        updateDesignField(ctrl.key, Number(e.target.value))
+                      }
+                      className="w-full accent-primary cursor-pointer"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         )}
 
         {activeTab === "schedule" && (

@@ -34,6 +34,33 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
   const accentColor = design.accentColor || "#6d28d9";
   const fontFamily = design.fontFamily || "SolaimanLipi";
   const fontSize = Number(design.fontSize || 13);
+  const headerFontSize = Number(
+    design.headerFontSize ?? Math.max(20, fontSize + 9),
+  );
+  const addressFontSize = Number(
+    design.addressFontSize ?? Math.max(11, fontSize - 1),
+  );
+  const titleFontSize = Number(
+    design.titleFontSize ?? Math.max(14, fontSize + 3),
+  );
+  const subtitleFontSize = Number(
+    design.subtitleFontSize ?? Math.max(11, fontSize - 1),
+  );
+  const metaFontSize = Number(design.metaFontSize ?? Math.max(12, fontSize));
+  const tableHeaderFontSize = Number(design.tableHeaderFontSize ?? fontSize);
+  const timeFontSize = Number(design.timeFontSize ?? Math.max(9.5, fontSize - 2.5));
+  const dayFontSize = Number(design.dayFontSize ?? fontSize);
+  const subjectFontSize = Number(design.subjectFontSize ?? fontSize);
+  const teacherFontSize = Number(
+    design.teacherFontSize ?? Math.max(9, fontSize - 2),
+  );
+  const roomFontSize = Number(design.roomFontSize ?? Math.max(9, fontSize - 3));
+  const breakFontSize = Number(
+    design.breakFontSize ?? Math.max(11, fontSize - 0.5),
+  );
+  const footerFontSize = Number(
+    design.footerFontSize ?? Math.max(11, fontSize - 1),
+  );
   const isMinimalBw = templateId === "minimal-bw";
   const isBanner = templateId === "banner";
 
@@ -97,14 +124,14 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
           <div className="min-w-0">
             <h1
               className="font-semibold tracking-tight leading-snug"
-              style={{ fontSize: `${Math.max(20, fontSize + 9)}px` }}
+              style={{ fontSize: `${headerFontSize}px` }}
             >
               {routine?.institutionName || "শিক্ষা প্রতিষ্ঠানের নাম"}
             </h1>
             {design.showAddress !== false && routine?.institutionAddress && (
               <p
                 style={{
-                  fontSize: `${Math.max(11, fontSize - 1)}px`,
+                  fontSize: `${addressFontSize}px`,
                   opacity: isBanner ? 0.9 : 0.72,
                 }}
                 className="mt-0.5 font-normal"
@@ -114,14 +141,14 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
             )}
             <p
               className="mt-1 font-medium"
-              style={{ fontSize: `${Math.max(14, fontSize + 3)}px` }}
+              style={{ fontSize: `${titleFontSize}px` }}
             >
               {routine?.title || "ক্লাস রুটিন"}
             </p>
             {routine?.subtitle && (
               <p
                 style={{
-                  fontSize: `${Math.max(11, fontSize - 1)}px`,
+                  fontSize: `${subtitleFontSize}px`,
                   opacity: isBanner ? 0.9 : 0.75,
                 }}
                 className="font-normal mt-0.5"
@@ -136,7 +163,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
         {metaChips.length > 0 && (
           <div
             className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-slate-800"
-            style={{ fontSize: `${Math.max(12, fontSize)}px` }}
+            style={{ fontSize: `${metaFontSize}px` }}
           >
             {metaChips.map((chip) => (
               <span key={chip} className="font-normal">
@@ -171,6 +198,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                     padding: "7px 3px",
                     textAlign: "center",
                     fontWeight: 600,
+                    fontSize: `${tableHeaderFontSize}px`,
                     WebkitPrintColorAdjust: "exact",
                     printColorAdjust: "exact",
                   }}
@@ -194,6 +222,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                         padding: "6px 3px",
                         textAlign: "center",
                         fontWeight: 600,
+                        fontSize: `${tableHeaderFontSize}px`,
                         WebkitPrintColorAdjust: "exact",
                         printColorAdjust: "exact",
                       }}
@@ -205,7 +234,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                         <div
                           className="font-normal mt-0.5 leading-tight"
                           style={{
-                            fontSize: `${Math.max(9.5, fontSize - 2.5)}px`,
+                            fontSize: `${timeFontSize}px`,
                             opacity: isBreak ? 0.9 : 0.88,
                           }}
                         >
@@ -233,6 +262,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                         padding: "8px 6px",
                         textAlign: "center",
                         fontWeight: 600,
+                        fontSize: `${dayFontSize}px`,
                         whiteSpace: "nowrap",
                         WebkitPrintColorAdjust: "exact",
                         printColorAdjust: "exact",
@@ -265,7 +295,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                                 transform: "rotate(180deg)",
                                 margin: "0 auto",
                                 letterSpacing: "0.06em",
-                                fontSize: `${Math.max(11, fontSize - 0.5)}px`,
+                                fontSize: `${breakFontSize}px`,
                                 whiteSpace: "nowrap",
                               }}
                             >
@@ -290,6 +320,9 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                           slot={slot}
                           showTeacher={design.showTeacher !== false}
                           showRoom={Boolean(design.showRoom)}
+                          subjectFontSize={subjectFontSize}
+                          teacherFontSize={teacherFontSize}
+                          roomFontSize={roomFontSize}
                           isSwapSource={isSwapSource}
                           isSwapMode={Boolean(swapSource)}
                           isMinimalBw={isMinimalBw}
@@ -313,7 +346,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
         {design.showSignatures !== false && (
           <div
             className="flex items-end justify-between px-4"
-            style={{ fontSize: `${Math.max(11, fontSize - 1)}px` }}
+            style={{ fontSize: `${footerFontSize}px` }}
           >
             <div className="text-center w-44">
               <div className="border-t border-slate-700 pt-1">
@@ -331,7 +364,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
         {design.showFooterNote !== false && routine?.footerNote && (
           <p
             className="text-center text-slate-600 font-normal"
-            style={{ fontSize: `${Math.max(10.5, fontSize - 1.5)}px` }}
+            style={{ fontSize: `${Math.max(9, footerFontSize - 0.5)}px` }}
           >
             {routine.footerNote}
           </p>
