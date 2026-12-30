@@ -13,6 +13,9 @@ function RoutineGridCellComponent({
   subjectFontSize = 13,
   teacherFontSize = 11,
   roomFontSize = 10,
+  subjectBold = true,
+  teacherBold = false,
+  roomBold = false,
   isSwapSource = false,
   isSwapMode = false,
   isMinimalBw = false,
@@ -74,24 +77,33 @@ function RoutineGridCellComponent({
         <div className="space-y-0.5 leading-snug select-none">
           {slot.subject && (
             <div
-              className="font-medium text-slate-900 break-words"
-              style={{ fontSize: `${subjectFontSize}px` }}
+              className="text-slate-900 break-words"
+              style={{
+                fontSize: `${subjectFontSize}px`,
+                fontWeight: subjectBold ? 700 : 400,
+              }}
             >
               {slot.subject}
             </div>
           )}
           {showTeacher && slot.teacher && (
             <div
-              className="font-normal text-slate-600 break-words"
-              style={{ fontSize: `${teacherFontSize}px` }}
+              className="text-slate-600 break-words"
+              style={{
+                fontSize: `${teacherFontSize}px`,
+                fontWeight: teacherBold ? 700 : 400,
+              }}
             >
               {slot.teacher}
             </div>
           )}
           {showRoom && slot.room && (
             <div
-              className="font-normal text-slate-500"
-              style={{ fontSize: `${roomFontSize}px` }}
+              className="text-slate-500"
+              style={{
+                fontSize: `${roomFontSize}px`,
+                fontWeight: roomBold ? 700 : 400,
+              }}
             >
               রুম: {slot.room}
             </div>

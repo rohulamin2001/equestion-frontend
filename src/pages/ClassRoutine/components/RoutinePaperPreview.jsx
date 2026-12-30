@@ -56,6 +56,19 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
   const footerFontSize = Number(
     design.footerFontSize ?? Math.max(11, fontSize - 1),
   );
+  const headerBold = typeof design.headerBold === "boolean" ? design.headerBold : true;
+  const addressBold = typeof design.addressBold === "boolean" ? design.addressBold : false;
+  const titleBold = typeof design.titleBold === "boolean" ? design.titleBold : true;
+  const subtitleBold = typeof design.subtitleBold === "boolean" ? design.subtitleBold : false;
+  const metaBold = typeof design.metaBold === "boolean" ? design.metaBold : false;
+  const tableHeaderBold = typeof design.tableHeaderBold === "boolean" ? design.tableHeaderBold : true;
+  const timeBold = typeof design.timeBold === "boolean" ? design.timeBold : false;
+  const dayBold = typeof design.dayBold === "boolean" ? design.dayBold : true;
+  const subjectBold = typeof design.subjectBold === "boolean" ? design.subjectBold : true;
+  const teacherBold = typeof design.teacherBold === "boolean" ? design.teacherBold : false;
+  const roomBold = typeof design.roomBold === "boolean" ? design.roomBold : false;
+  const breakBold = typeof design.breakBold === "boolean" ? design.breakBold : true;
+  const footerBold = typeof design.footerBold === "boolean" ? design.footerBold : false;
   const isMinimalBw = templateId === "minimal-bw";
   const isBanner = templateId === "banner";
 
@@ -118,8 +131,11 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
           )}
           <div className="min-w-0">
             <h1
-              className="font-semibold tracking-tight leading-snug"
-              style={{ fontSize: `${headerFontSize}px` }}
+              className="tracking-tight leading-snug"
+              style={{
+                fontSize: `${headerFontSize}px`,
+                fontWeight: headerBold ? 700 : 400,
+              }}
             >
               {routine?.institutionName || "শিক্ষা প্রতিষ্ঠানের নাম"}
             </h1>
@@ -127,16 +143,20 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
               <p
                 style={{
                   fontSize: `${addressFontSize}px`,
+                  fontWeight: addressBold ? 700 : 400,
                   opacity: isBanner ? 0.9 : 0.72,
                 }}
-                className="mt-0.5 font-normal"
+                className="mt-0.5"
               >
                 {routine.institutionAddress}
               </p>
             )}
             <p
-              className="mt-1 font-medium"
-              style={{ fontSize: `${titleFontSize}px` }}
+              className="mt-1"
+              style={{
+                fontSize: `${titleFontSize}px`,
+                fontWeight: titleBold ? 700 : 400,
+              }}
             >
               {routine?.title || "ক্লাস রুটিন"}
             </p>
@@ -144,9 +164,10 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
               <p
                 style={{
                   fontSize: `${subtitleFontSize}px`,
+                  fontWeight: subtitleBold ? 700 : 400,
                   opacity: isBanner ? 0.9 : 0.75,
                 }}
-                className="font-normal mt-0.5"
+                className="mt-0.5"
               >
                 {routine.subtitle}
               </p>
@@ -158,12 +179,13 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
         {metaChips.length > 0 && (
           <div
             className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-slate-800"
-            style={{ fontSize: `${metaFontSize}px` }}
+            style={{
+              fontSize: `${metaFontSize}px`,
+              fontWeight: metaBold ? 700 : 400,
+            }}
           >
             {metaChips.map((chip) => (
-              <span key={chip} className="font-normal">
-                {chip}
-              </span>
+              <span key={chip}>{chip}</span>
             ))}
           </div>
         )}
@@ -192,7 +214,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                     color: "var(--rt-th-text)",
                     padding: "7px 3px",
                     textAlign: "center",
-                    fontWeight: 600,
+                    fontWeight: tableHeaderBold ? 700 : 400,
                     fontSize: `${tableHeaderFontSize}px`,
                     WebkitPrintColorAdjust: "exact",
                     printColorAdjust: "exact",
@@ -216,7 +238,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                           : "var(--rt-th-text)",
                         padding: "6px 3px",
                         textAlign: "center",
-                        fontWeight: 600,
+                        fontWeight: tableHeaderBold ? 700 : 400,
                         fontSize: `${tableHeaderFontSize}px`,
                         WebkitPrintColorAdjust: "exact",
                         printColorAdjust: "exact",
@@ -228,9 +250,10 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                       {design.showTime !== false &&
                         (p.startTime || p.endTime) && (
                           <div
-                            className="font-normal mt-0.5 leading-tight"
+                            className="mt-0.5 leading-tight"
                             style={{
                               fontSize: `${timeFontSize}px`,
+                              fontWeight: timeBold ? 700 : 400,
                               opacity: isBreak ? 0.9 : 0.88,
                             }}
                           >
@@ -257,7 +280,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                         color: "var(--rt-day-text)",
                         padding: "8px 6px",
                         textAlign: "center",
-                        fontWeight: 600,
+                        fontWeight: dayBold ? 700 : 400,
                         fontSize: `${dayFontSize}px`,
                         whiteSpace: "nowrap",
                         WebkitPrintColorAdjust: "exact",
@@ -280,7 +303,7 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                               padding: "6px 2px",
                               textAlign: "center",
                               verticalAlign: "middle",
-                              fontWeight: 600,
+                              fontWeight: breakBold ? 700 : 400,
                               WebkitPrintColorAdjust: "exact",
                               printColorAdjust: "exact",
                             }}
@@ -319,6 +342,9 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                           subjectFontSize={subjectFontSize}
                           teacherFontSize={teacherFontSize}
                           roomFontSize={roomFontSize}
+                          subjectBold={subjectBold}
+                          teacherBold={teacherBold}
+                          roomBold={roomBold}
                           isSwapSource={isSwapSource}
                           isSwapMode={Boolean(swapSource)}
                           isMinimalBw={isMinimalBw}
@@ -342,7 +368,10 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
         {design.showSignatures !== false && (
           <div
             className="flex items-end justify-between px-4"
-            style={{ fontSize: `${footerFontSize}px` }}
+            style={{
+              fontSize: `${footerFontSize}px`,
+              fontWeight: footerBold ? 700 : 400,
+            }}
           >
             <div className="text-center w-44">
               <div className="border-t border-slate-700 pt-1">
@@ -359,8 +388,11 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
 
         {design.showFooterNote !== false && routine?.footerNote && (
           <p
-            className="text-center text-slate-600 font-normal"
-            style={{ fontSize: `${Math.max(9, footerFontSize - 0.5)}px` }}
+            className="text-center text-slate-600"
+            style={{
+              fontSize: `${Math.max(9, footerFontSize - 0.5)}px`,
+              fontWeight: footerBold ? 700 : 400,
+            }}
           >
             {routine.footerNote}
           </p>

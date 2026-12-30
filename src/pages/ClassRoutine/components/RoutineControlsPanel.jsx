@@ -25,25 +25,25 @@ import {
 
 const PANEL_TABS = [
   { id: "design", label: "ডিজাইন", icon: Palette },
-  { id: "fonts", label: "ফন্ট সাইজ", icon: Type },
+  { id: "fonts", label: "ফন্ট", icon: Type },
   { id: "schedule", label: "সময়সূচি", icon: Clock },
   { id: "info", label: "তথ্য", icon: FileText },
 ];
 
 const FONT_SIZE_CONTROLS = [
-  { key: "headerFontSize", label: "প্রতিষ্ঠানের নাম (হেডার)", min: 14, max: 40, defaultVal: 22 },
-  { key: "addressFontSize", label: "ঠিকানা (অ্যাড্রেস)", min: 9, max: 24, defaultVal: 12 },
-  { key: "titleFontSize", label: "রুটিনের শিরোনাম", min: 11, max: 28, defaultVal: 16 },
-  { key: "subtitleFontSize", label: "উপ-শিরোনাম", min: 9, max: 24, defaultVal: 12 },
-  { key: "metaFontSize", label: "শ্রেণি / শাখা / শিফট", min: 10, max: 24, defaultVal: 13 },
-  { key: "tableHeaderFontSize", label: "টেবিল হেডার (বার / পিরিয়ড)", min: 9, max: 22, defaultVal: 13 },
-  { key: "timeFontSize", label: "পিরিয়ডের সময়", min: 8, max: 20, defaultVal: 10 },
-  { key: "dayFontSize", label: "বার কলাম (রবি, সোম...)", min: 9, max: 22, defaultVal: 13 },
-  { key: "subjectFontSize", label: "বিষয়ের নাম (ঘর)", min: 9, max: 24, defaultVal: 13 },
-  { key: "teacherFontSize", label: "শিক্ষকের নাম", min: 8, max: 20, defaultVal: 11 },
-  { key: "roomFontSize", label: "রুম নম্বর", min: 8, max: 20, defaultVal: 10 },
-  { key: "breakFontSize", label: "টিফিন বিরতি", min: 9, max: 22, defaultVal: 12 },
-  { key: "footerFontSize", label: "স্বাক্ষর ও ফুটার নোট", min: 9, max: 22, defaultVal: 12 },
+  { key: "headerFontSize", boldKey: "headerBold", defaultBold: true, label: "প্রতিষ্ঠানের নাম (হেডার)", min: 14, max: 40, defaultVal: 22 },
+  { key: "addressFontSize", boldKey: "addressBold", defaultBold: false, label: "ঠিকানা (অ্যাড্রেস)", min: 9, max: 24, defaultVal: 12 },
+  { key: "titleFontSize", boldKey: "titleBold", defaultBold: true, label: "রুটিনের শিরোনাম", min: 11, max: 28, defaultVal: 16 },
+  { key: "subtitleFontSize", boldKey: "subtitleBold", defaultBold: false, label: "উপ-শিরোনাম", min: 9, max: 24, defaultVal: 12 },
+  { key: "metaFontSize", boldKey: "metaBold", defaultBold: false, label: "শ্রেণি / শাখা / শিফট", min: 10, max: 24, defaultVal: 13 },
+  { key: "tableHeaderFontSize", boldKey: "tableHeaderBold", defaultBold: true, label: "টেবিল হেডার (বার / পিরিয়ড)", min: 9, max: 22, defaultVal: 13 },
+  { key: "timeFontSize", boldKey: "timeBold", defaultBold: false, label: "পিরিয়ডের সময়", min: 8, max: 20, defaultVal: 10 },
+  { key: "dayFontSize", boldKey: "dayBold", defaultBold: true, label: "বার কলাম (রবি, সোম...)", min: 9, max: 22, defaultVal: 13 },
+  { key: "subjectFontSize", boldKey: "subjectBold", defaultBold: true, label: "বিষয়ের নাম (ঘর)", min: 9, max: 24, defaultVal: 13 },
+  { key: "teacherFontSize", boldKey: "teacherBold", defaultBold: false, label: "শিক্ষকের নাম", min: 8, max: 20, defaultVal: 11 },
+  { key: "roomFontSize", boldKey: "roomBold", defaultBold: false, label: "রুম নম্বর", min: 8, max: 20, defaultVal: 10 },
+  { key: "breakFontSize", boldKey: "breakBold", defaultBold: true, label: "টিফিন বিরতি", min: 9, max: 22, defaultVal: 12 },
+  { key: "footerFontSize", boldKey: "footerBold", defaultBold: false, label: "স্বাক্ষর ও ফুটার নোট", min: 9, max: 22, defaultVal: 12 },
 ];
 
 export default function RoutineControlsPanel({
@@ -277,14 +277,15 @@ export default function RoutineControlsPanel({
           <div className="space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-medium text-slate-800">
-                আলাদাভাবে ফন্ট সাইজ পরিবর্তন
+                আলাদাভাবে ফন্ট সাইজ ও বোল্ড
               </span>
               <button
                 type="button"
                 onClick={() => {
-                  FONT_SIZE_CONTROLS.forEach((ctrl) =>
-                    updateDesignField(ctrl.key, ctrl.defaultVal),
-                  );
+                  FONT_SIZE_CONTROLS.forEach((ctrl) => {
+                    updateDesignField(ctrl.key, ctrl.defaultVal);
+                    updateDesignField(ctrl.boldKey, ctrl.defaultBold);
+                  });
                 }}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-normal text-slate-600 cursor-pointer shrink-0"
               >
@@ -296,10 +297,14 @@ export default function RoutineControlsPanel({
             <div className="space-y-2.5">
               {FONT_SIZE_CONTROLS.map((ctrl) => {
                 const value = Number(design[ctrl.key] ?? ctrl.defaultVal);
+                const isBold =
+                  typeof design[ctrl.boldKey] === "boolean"
+                    ? design[ctrl.boldKey]
+                    : ctrl.defaultBold;
                 return (
                   <div
                     key={ctrl.key}
-                    className="rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5 space-y-1.5"
+                    className="rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <label
@@ -312,18 +317,50 @@ export default function RoutineControlsPanel({
                         {value}px
                       </span>
                     </div>
-                    <input
-                      id={`rt-fs-${ctrl.key}`}
-                      type="range"
-                      min={ctrl.min}
-                      max={ctrl.max}
-                      step={1}
-                      value={value}
-                      onChange={(e) =>
-                        updateDesignField(ctrl.key, Number(e.target.value))
-                      }
-                      className="w-full accent-primary cursor-pointer"
-                    />
+                    <div className="flex items-center gap-2">
+                      <input
+                        id={`rt-fs-${ctrl.key}`}
+                        type="range"
+                        min={ctrl.min}
+                        max={ctrl.max}
+                        step={1}
+                        value={value}
+                        onChange={(e) =>
+                          updateDesignField(ctrl.key, Number(e.target.value))
+                        }
+                        className="flex-1 min-w-0 accent-primary cursor-pointer"
+                      />
+                      <div
+                        role="group"
+                        aria-label={`${ctrl.label} ফন্ট স্টাইল`}
+                        className="inline-flex items-center rounded-full border border-slate-200/90 bg-slate-200/60 p-0.5 shrink-0"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => updateDesignField(ctrl.boldKey, false)}
+                          aria-pressed={!isBold}
+                          className={`px-2.5 py-1 rounded-full text-[11px] leading-none font-normal cursor-pointer transition-all duration-150 ${
+                            !isBold
+                              ? "bg-white text-slate-800 shadow-xs ring-1 ring-slate-200/90"
+                              : "text-slate-500 hover:text-slate-700"
+                          }`}
+                        >
+                          নরমাল
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => updateDesignField(ctrl.boldKey, true)}
+                          aria-pressed={isBold}
+                          className={`px-2.5 py-1 rounded-full text-[11px] leading-none font-bold cursor-pointer transition-all duration-150 ${
+                            isBold
+                              ? "bg-gradient-to-b from-purple-500 to-primary text-white shadow-xs ring-1 ring-purple-700/20"
+                              : "text-slate-500 hover:text-slate-700"
+                          }`}
+                        >
+                          বোল্ড
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 );
               })}
