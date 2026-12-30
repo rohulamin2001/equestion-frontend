@@ -65,7 +65,9 @@ export default function ClassRoutineBuilder() {
           ? res.data
           : [];
       return Array.from(
-        new Set(list.map((s) => String(s?.subjectName || "").trim()).filter(Boolean)),
+        new Set(
+          list.map((s) => String(s?.subjectName || "").trim()).filter(Boolean),
+        ),
       );
     },
     staleTime: 5 * 60_000,
@@ -336,40 +338,6 @@ export default function ClassRoutineBuilder() {
 
       {/* Workspace Body */}
       <div className="flex flex-1 min-h-0 overflow-hidden print:overflow-visible print:block">
-        {/* Desktop Controls Sidebar */}
-        <aside
-          id="routine-controls-sidebar"
-          aria-hidden={!desktopPanelOpen}
-          className={`hidden ${
-            desktopPanelOpen ? "lg:flex" : "lg:hidden"
-          } w-[300px] xl:w-[330px] 2xl:w-[350px] shrink-0 border-r border-slate-200 bg-white flex-col overflow-hidden print:hidden`}
-        >
-          <RoutineControlsPanel {...controlsProps} />
-        </aside>
-
-        {/* Outside Top Seam Toggle Handle (Desktop) */}
-        <div className="hidden lg:flex relative w-0 shrink-0 items-start z-20 print:hidden">
-          <button
-            type="button"
-            onClick={() => setDesktopPanelOpen((prev) => !prev)}
-            aria-expanded={desktopPanelOpen}
-            aria-controls="routine-controls-sidebar"
-            aria-label={desktopPanelOpen ? "প্যানেল লুকান" : "প্যানেল দেখান"}
-            title={desktopPanelOpen ? "প্যানেল লুকান" : "প্যানেল দেখান"}
-            className={`mt-4 size-9 shrink-0 flex items-center justify-center cursor-pointer transition-colors shadow-md border ${
-              desktopPanelOpen
-                ? "-ml-[18px] rounded-full bg-white border-purple-300 text-primary hover:bg-purple-50"
-                : "ml-0 rounded-r-xl border-l-0 bg-primary border-primary text-white hover:bg-primary/90"
-            }`}
-          >
-            {desktopPanelOpen ? (
-              <ChevronLeft className="size-4 shrink-0" />
-            ) : (
-              <ChevronRight className="size-4 shrink-0" />
-            )}
-          </button>
-        </div>
-
         {/* Scrollable Paper Preview Area */}
         <main className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8 print:p-0 print:overflow-visible">
           <p className="text-center text-xs text-slate-500 mb-3 print:hidden">
@@ -388,12 +356,46 @@ export default function ClassRoutineBuilder() {
             />
           </div>
         </main>
+
+        {/* Outside Top Seam Toggle Handle (Desktop) */}
+        <div className="hidden lg:flex relative w-0 shrink-0 items-start z-20 print:hidden">
+          <button
+            type="button"
+            onClick={() => setDesktopPanelOpen((prev) => !prev)}
+            aria-expanded={desktopPanelOpen}
+            aria-controls="routine-controls-sidebar"
+            aria-label={desktopPanelOpen ? "প্যানেল লুকান" : "প্যানেল দেখান"}
+            title={desktopPanelOpen ? "প্যানেল লুকান" : "প্যানেল দেখান"}
+            className={`mt-4 size-9 shrink-0 flex items-center justify-center cursor-pointer transition-colors shadow-md border ${
+              desktopPanelOpen
+                ? "-ml-[18px] rounded-full bg-white border-purple-300 text-primary hover:bg-purple-50"
+                : "-ml-9 rounded-l-xl border-r-0 bg-primary border-primary text-white hover:bg-primary/90"
+            }`}
+          >
+            {desktopPanelOpen ? (
+              <ChevronRight className="size-4 shrink-0" />
+            ) : (
+              <ChevronLeft className="size-4 shrink-0" />
+            )}
+          </button>
+        </div>
+
+        {/* Desktop Controls Sidebar (Right) */}
+        <aside
+          id="routine-controls-sidebar"
+          aria-hidden={!desktopPanelOpen}
+          className={`hidden ${
+            desktopPanelOpen ? "lg:flex" : "lg:hidden"
+          } w-[300px] xl:w-[330px] 2xl:w-[350px] shrink-0 border-l border-slate-200 bg-white flex-col overflow-hidden print:hidden`}
+        >
+          <RoutineControlsPanel {...controlsProps} />
+        </aside>
       </div>
 
       {/* Mobile Controls Drawer (lightweight zero-portal slide-over) */}
       {mobilePanelOpen && (
         <div
-          className="fixed inset-0 z-50 lg:hidden flex print:hidden"
+          className="fixed inset-0 z-50 lg:hidden flex justify-end print:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="রুটিন ডিজাইন ও সময়সূচি"
