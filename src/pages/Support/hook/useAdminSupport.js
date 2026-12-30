@@ -80,6 +80,7 @@ export function useAdminSupport() {
       return response.data;
     },
     enabled: Boolean(activeTicketId),
+    staleTime: 0,
   });
 
   // Fetch canned response templates

@@ -22,6 +22,16 @@ export default function SubscriberManagement() {
   const navigate = useNavigate();
   const isSuperAdmin = userProfile?.role === "Super Admin";
 
+  // Modal State (declared before hook so assign modal queries load strictly on demand)
+  const [assignModalUser, setAssignModalUser] = useState(null);
+  const [extendTarget, setExtendTarget] = useState(null);
+  const [bulkExtendOpen, setBulkExtendOpen] = useState(false);
+  const [smsRecipients, setSmsRecipients] = useState(null);
+  const [editProfileUser, setEditProfileUser] = useState(null);
+  const [resetPassUser, setResetPassUser] = useState(null);
+  const [suspendAccountUser, setSuspendAccountUser] = useState(null);
+  const [invoiceContext, setInvoiceContext] = useState(null);
+
   const {
     subscribers,
     stats,
@@ -74,17 +84,9 @@ export default function SubscriberManagement() {
     impersonate,
     handleExportCsv,
     exporting,
-  } = useSubscriberManagement();
-
-  // Modal State
-  const [assignModalUser, setAssignModalUser] = useState(null);
-  const [extendTarget, setExtendTarget] = useState(null);
-  const [bulkExtendOpen, setBulkExtendOpen] = useState(false);
-  const [smsRecipients, setSmsRecipients] = useState(null);
-  const [editProfileUser, setEditProfileUser] = useState(null);
-  const [resetPassUser, setResetPassUser] = useState(null);
-  const [suspendAccountUser, setSuspendAccountUser] = useState(null);
-  const [invoiceContext, setInvoiceContext] = useState(null);
+  } = useSubscriberManagement({
+    isAssignModalOpen: Boolean(assignModalUser),
+  });
 
   const selectedSubscribersOnPage = subscribers.filter((s) =>
     selectedIds.includes(s._id),

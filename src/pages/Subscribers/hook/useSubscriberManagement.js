@@ -1,9 +1,10 @@
+import { useAcademicConfig } from "@/hooks/useAcademicConfig";
 import apiClient from "@/lib/apiClient";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
-export function useSubscriberManagement() {
+export function useSubscriberManagement({ isAssignModalOpen = false } = {}) {
   const queryClient = useQueryClient();
 
   // Filters & Pagination
@@ -95,14 +96,9 @@ export function useSubscriberManagement() {
     enabled: Boolean(activeSubscriberId),
   });
 
-  // 3. Academic Config & Subjects (for Assign Subscription Modal)
-  const academicQuery = useQuery({
-    queryKey: ["academicConfig"],
-    queryFn: async () => {
-      const res = await apiClient.get("/academic-config");
-      return res.data;
-    },
-    staleTime: 10 * 60 * 1000,
+  // 3. Academic Config & Subjects (on-demand only when Assign Subscription Modal is open)
+  const { config: academicConfig } = useAcademicConfig({
+    enabled: isAssignModalOpen,
   });
 
   const subjectsQuery = useQuery({
@@ -111,6 +107,7 @@ export function useSubscriberManagement() {
       const res = await apiClient.get("/subjects");
       return res.data?.subjects || res.data || [];
     },
+    enabled: isAssignModalOpen,
     staleTime: 10 * 60 * 1000,
   });
 
@@ -419,7 +416,7 @@ export function useSubscriberManagement() {
     loadingDetails: detailsQuery.isLoading,
 
     // Academic Reference
-    academicConfig: academicQuery.data?.config || academicQuery.data || null,
+    academicConfig: academicConfig || null,
     allSubjects: Array.isArray(subjectsQuery.data) ? subjectsQuery.data : [],
 
     // Mutations & Export

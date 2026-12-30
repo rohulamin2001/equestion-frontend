@@ -11,7 +11,7 @@ import {
 } from "../constants/classes";
 import apiClient from "../lib/apiClient";
 
-export function useAcademicConfig() {
+export function useAcademicConfig({ enabled = true } = {}) {
 
   const {
     data: config,
@@ -23,6 +23,7 @@ export function useAcademicConfig() {
       const response = await apiClient.get("/academic-config");
       return response.data.config;
     },
+    enabled,
     staleTime: 5 * 60 * 1000, // Cache for 5 minutes
   });
 

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster } from "sonner";
 import AffiliateCouponListener from "./components/AffiliateCouponListener";
+import RouteErrorBoundary from "./components/loading/RouteErrorBoundary";
 import RoleRouteGuard from "./components/RoleRouteGuard";
 import { Skeleton } from "./components/ui/skeleton";
 import DashboardLayout from "./pages/DashboardLayout/DashboardLayout";
@@ -98,8 +99,9 @@ export default function App() {
       <Toaster richColors position="top-center" />
       <AffiliateCouponListener />
       <AuthDrawer />
-      <Suspense fallback={<PublicRouteFallback />}>
-        <Routes>
+      <RouteErrorBoundary>
+        <Suspense fallback={<PublicRouteFallback />}>
+          <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/books" element={<Books />} />
@@ -531,7 +533,8 @@ export default function App() {
 
         <Route path="*" element={<NotFound />} />
       </Routes>
-      </Suspense>
+        </Suspense>
+      </RouteErrorBoundary>
     </BrowserRouter>
   );
 }

@@ -181,7 +181,8 @@ export function useSyllabusManagement() {
       });
       return response.data.subjects;
     },
-    enabled: !!formClass,
+    enabled: isModalOpen && Boolean(formClass),
+    staleTime: 5 * 60 * 1000,
   });
 
   const handleAddYear = (year) => {

@@ -5,12 +5,11 @@ import {
 } from "@/components/animate-ui/components/radix/sidebar";
 import { Suspense } from "react";
 import ImpersonationBanner from "@/components/ImpersonationBanner";
+import RouteErrorBoundary from "@/components/loading/RouteErrorBoundary";
+import RouteLoadingFallback from "@/components/loading/RouteLoadingFallback";
 import OnboardingModal from "@/components/OnboardingModal";
 import { RadixSidebar } from "@/components/RadixSidebar";
 import DashboardShellSkeleton from "@/components/skeletons/DashboardShellSkeleton";
-import QuestionListSkeleton from "@/components/skeletons/QuestionListSkeleton";
-import DashboardSkeleton from "@/pages/Overview/components/subscriber/DashboardSkeleton";
-import { QUESTION_LIST_ROUTES } from "@/utils/routePreloaders";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -155,17 +154,15 @@ export default function DashboardLayout() {
                     : "flex-1 overflow-y-auto p-6 lg:p-8 w-full relative z-10 print:overflow-visible print:p-0"
               }
             >
-              <Suspense
-                fallback={
-                  QUESTION_LIST_ROUTES.has(location.pathname) ? (
-                    <QuestionListSkeleton />
-                  ) : (
-                    <DashboardSkeleton />
-                  )
-                }
-              >
-                <Outlet />
-              </Suspense>
+              <RouteErrorBoundary resetKey={location.pathname}>
+                <Suspense
+                  fallback={
+                    <RouteLoadingFallback pathname={location.pathname} />
+                  }
+                >
+                  <Outlet />
+                </Suspense>
+              </RouteErrorBoundary>
             </main>
           </SidebarInset>
         </div>

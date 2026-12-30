@@ -18,7 +18,6 @@ import { BACKGROUND_TEMPLATES, BOARD_TOOLS } from "./constants/boardDefaults";
 import { computeFitViewport } from "./engine/coordinateSystem";
 import { useOffscreenCardExport } from "./hooks/useOffscreenCardExport";
 import { smartboardApi } from "./services/smartboardApi";
-import { downloadLessonPdf } from "./utils/exportBoard";
 
 export default function SmartboardPublicNote() {
   const { shareToken } = useParams();
@@ -143,6 +142,9 @@ export default function SmartboardPublicNote() {
               onClick={async () => {
                 setExporting(true);
                 try {
+                  const { downloadLessonPdf } = await import(
+                    "./utils/exportBoard"
+                  );
                   await downloadLessonPdf(
                     {
                       title: data.lesson.title,

@@ -53,6 +53,7 @@ export function useSupport() {
       return response.data;
     },
     enabled: Boolean(activeTicketId),
+    staleTime: 0,
   });
 
   // Create Ticket Mutation

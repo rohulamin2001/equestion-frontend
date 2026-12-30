@@ -17,7 +17,6 @@ import {
   swapOrPairInSlots,
 } from "../../../utils/categorySequenceUtils";
 import { validatePasswordPair } from "../../PdfProtect/utils/validatePassword.js";
-import { exportQuestionPaperPdf } from "../utils/exportQuestionPaperPdf";
 import { useQuestions } from "./useQuestions";
 
 const DEFAULT_SETTINGS = {
@@ -463,6 +462,9 @@ export function useQuestionPreview() {
       }
     });
     try {
+      const { exportQuestionPaperPdf } = await import(
+        "../utils/exportQuestionPaperPdf"
+      );
       await exportQuestionPaperPdf({
         paperElement,
         layoutSettings,

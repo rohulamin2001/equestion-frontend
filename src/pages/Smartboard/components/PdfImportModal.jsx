@@ -1,7 +1,6 @@
 import { FileText, Loader2, Upload, X } from "lucide-react";
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { loadPdfDocument, renderPdfPageToBlob } from "../utils/pdfImport";
 
 export default function PdfImportModal({
   open,
@@ -26,6 +25,7 @@ export default function PdfImportModal({
     setLoadingPdf(true);
     setFileName(file.name);
     try {
+      const { loadPdfDocument } = await import("../utils/pdfImport");
       const doc = await loadPdfDocument(file);
       setPdfDoc(doc);
       setNumPages(doc.numPages);
@@ -59,6 +59,7 @@ export default function PdfImportModal({
     try {
       const sorted = Array.from(selectedPages).sort((a, b) => a - b);
       const rendered = [];
+      const { renderPdfPageToBlob } = await import("../utils/pdfImport");
       for (let i = 0; i < sorted.length; i += 1) {
         const pageNum = sorted[i];
         setProgressText(

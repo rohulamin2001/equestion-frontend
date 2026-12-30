@@ -45,7 +45,6 @@ import {
 } from "./engine/objectFactory";
 import { useOffscreenCardExport } from "./hooks/useOffscreenCardExport";
 import { smartboardApi } from "./services/smartboardApi";
-import { downloadLessonPdf, downloadSlidePng } from "./utils/exportBoard";
 import {
   deleteOfflineDraft,
   getOfflineDraft,
@@ -755,6 +754,7 @@ export default function Smartboard() {
         onExportPng={async () => {
           setExporting(true);
           try {
+            const { downloadSlidePng } = await import("./utils/exportBoard");
             await downloadSlidePng(activeSlide, {
               questionCardNodesMap: questionCardNodesRef.current,
             });
@@ -768,6 +768,7 @@ export default function Smartboard() {
         onExportPdf={async () => {
           setExporting(true);
           try {
+            const { downloadLessonPdf } = await import("./utils/exportBoard");
             await downloadLessonPdf(lesson, {
               questionCardNodesMap: questionCardNodesRef.current,
               resolveCardNodesForSlide,

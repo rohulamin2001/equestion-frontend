@@ -203,8 +203,8 @@ export const UserProvider = ({ children }) => {
       if (!isImpersonation) {
         setIsAuthDrawerOpen(false);
         setAccessToken(null);
+        queryClient.clear();
         queryClient.setQueryData(["userProfile", null], null);
-        queryClient.invalidateQueries();
       }
     }
   };
