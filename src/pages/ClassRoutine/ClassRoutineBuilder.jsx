@@ -5,6 +5,8 @@ import {
   ArrowLeft,
   ArrowLeftRight,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Download,
   ImageDown,
   Loader2,
@@ -30,6 +32,7 @@ export default function ClassRoutineBuilder() {
   const [swapSource, setSwapSource] = useState(null); // { day, periodKey }
   const [dragSource, setDragSource] = useState(null);
   const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
+  const [desktopPanelOpen, setDesktopPanelOpen] = useState(true);
   const [exportingType, setExportingType] = useState(""); // "" | "png" | "pdf"
 
   const {
@@ -225,7 +228,7 @@ export default function ClassRoutineBuilder() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-4rem)] -m-4 sm:-m-6 bg-slate-100/70 font-bengali print:m-0 print:h-auto print:bg-white">
+    <div className="flex flex-col h-[calc(100vh-4rem)] -m-6 lg:-m-8 bg-slate-100/70 font-bengali print:m-0 print:h-auto print:bg-white">
       {/* Top Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2.5 bg-white border-b border-slate-200 shrink-0 print:hidden">
         <div className="flex items-center gap-2 min-w-0">
@@ -334,9 +337,38 @@ export default function ClassRoutineBuilder() {
       {/* Workspace Body */}
       <div className="flex flex-1 min-h-0 overflow-hidden print:overflow-visible print:block">
         {/* Desktop Controls Sidebar */}
-        <aside className="hidden lg:flex w-[300px] xl:w-[320px] shrink-0 border-r border-slate-200 bg-white flex-col overflow-hidden print:hidden">
+        <aside
+          id="routine-controls-sidebar"
+          aria-hidden={!desktopPanelOpen}
+          className={`hidden ${
+            desktopPanelOpen ? "lg:flex" : "lg:hidden"
+          } w-[300px] xl:w-[330px] 2xl:w-[350px] shrink-0 border-r border-slate-200 bg-white flex-col overflow-hidden print:hidden`}
+        >
           <RoutineControlsPanel {...controlsProps} />
         </aside>
+
+        {/* Outside Top Seam Toggle Handle (Desktop) */}
+        <div className="hidden lg:flex relative w-0 shrink-0 items-start z-20 print:hidden">
+          <button
+            type="button"
+            onClick={() => setDesktopPanelOpen((prev) => !prev)}
+            aria-expanded={desktopPanelOpen}
+            aria-controls="routine-controls-sidebar"
+            aria-label={desktopPanelOpen ? "প্যানেল লুকান" : "প্যানেল দেখান"}
+            title={desktopPanelOpen ? "প্যানেল লুকান" : "প্যানেল দেখান"}
+            className={`mt-4 size-9 shrink-0 flex items-center justify-center cursor-pointer transition-colors shadow-md border ${
+              desktopPanelOpen
+                ? "-ml-[18px] rounded-full bg-white border-purple-300 text-primary hover:bg-purple-50"
+                : "ml-0 rounded-r-xl border-l-0 bg-primary border-primary text-white hover:bg-primary/90"
+            }`}
+          >
+            {desktopPanelOpen ? (
+              <ChevronLeft className="size-4 shrink-0" />
+            ) : (
+              <ChevronRight className="size-4 shrink-0" />
+            )}
+          </button>
+        </div>
 
         {/* Scrollable Paper Preview Area */}
         <main className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8 print:p-0 print:overflow-visible">
@@ -370,9 +402,9 @@ export default function ClassRoutineBuilder() {
             className="fixed inset-0 bg-black/40"
             onClick={() => setMobilePanelOpen(false)}
           />
-          <div className="relative z-10 w-[300px] max-w-[88vw] h-full bg-white shadow-2xl flex flex-col">
+          <div className="relative z-10 w-[300px] max-w-[90vw] h-full bg-white shadow-2xl flex flex-col">
             <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 shrink-0">
-              <span className="text-sm font-medium text-slate-800 font-bengali">
+              <span className="text-base font-medium text-slate-800 font-bengali">
                 রুটিন ডিজাইন ও সময়সূচি
               </span>
               <button

@@ -73,13 +73,13 @@ export default function RoutineControlsPanel({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-lg text-[11px] font-normal cursor-pointer transition ${
+              className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-lg text-[13px] font-normal cursor-pointer transition ${
                 active
                   ? "bg-white text-primary border border-slate-200/80 shadow-xs font-medium"
                   : "text-slate-600 hover:text-slate-800"
               }`}
             >
-              <Icon className="size-3.5 shrink-0" />
+              <Icon className="size-4 shrink-0" />
               <span className="truncate max-w-full">{tab.label}</span>
             </button>
           );
@@ -91,11 +91,11 @@ export default function RoutineControlsPanel({
         {activeTab === "design" && (
           <>
             {/* Templates */}
-            <div className="space-y-2">
-              <label className="text-xs font-medium text-slate-700 block">
+            <div className="space-y-2.5">
+              <label className="text-sm font-medium text-slate-800 block">
                 রুটিন টেমপ্লেট
               </label>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {ROUTINE_TEMPLATES.map((tpl) => {
                   const selected = (design.templateId || "modern") === tpl.id;
                   return (
@@ -103,7 +103,7 @@ export default function RoutineControlsPanel({
                       key={tpl.id}
                       type="button"
                       onClick={() => updateDesignField("templateId", tpl.id)}
-                      className={`w-full flex items-center gap-2.5 p-2.5 rounded-xl border text-left cursor-pointer transition ${
+                      className={`w-full flex items-center gap-3 p-3 rounded-xl border text-left cursor-pointer transition ${
                         selected
                           ? "border-primary bg-purple-50/60"
                           : "border-slate-200/80 bg-white hover:border-slate-300"
@@ -114,10 +114,10 @@ export default function RoutineControlsPanel({
                         style={{ backgroundColor: tpl.swatch }}
                       />
                       <div className="min-w-0">
-                        <div className="text-xs sm:text-[13px] font-medium text-slate-800 truncate">
+                        <div className="text-sm font-medium text-slate-800 truncate">
                           {tpl.name}
                         </div>
-                        <div className="text-[11px] font-normal text-slate-500 truncate">
+                        <div className="text-xs font-normal text-slate-500 truncate">
                           {tpl.description}
                         </div>
                       </div>
@@ -128,8 +128,8 @@ export default function RoutineControlsPanel({
             </div>
 
             {/* Accent Color */}
-            <div className="space-y-2">
-              <label className="text-xs font-medium text-slate-700 block">
+            <div className="space-y-2.5">
+              <label className="text-sm font-medium text-slate-800 block">
                 থিম কালার
               </label>
               <div className="flex flex-wrap items-center gap-2">
@@ -144,7 +144,7 @@ export default function RoutineControlsPanel({
                       aria-label={c.label}
                       onClick={() => updateDesignField("accentColor", c.value)}
                       style={{ backgroundColor: c.value }}
-                      className={`size-7 rounded-full cursor-pointer transition ${
+                      className={`size-8 rounded-full cursor-pointer transition ${
                         selected ? "ring-2 ring-offset-2 ring-primary" : ""
                       }`}
                     />
@@ -157,7 +157,7 @@ export default function RoutineControlsPanel({
                   onChange={(e) =>
                     updateDesignField("accentColor", e.target.value)
                   }
-                  className="size-7 rounded-full border border-slate-200 cursor-pointer bg-transparent p-0"
+                  className="size-8 rounded-full border border-slate-200 cursor-pointer bg-transparent p-0"
                 />
               </div>
             </div>
@@ -165,16 +165,16 @@ export default function RoutineControlsPanel({
             {/* Paper Size & Orientation */}
             <div className="grid grid-cols-2 gap-2.5">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-700 block">
+                <label className="text-sm font-medium text-slate-800 block">
                   পেপার সাইজ
                 </label>
                 <NativeSelect
-                  size="sm"
+                  size="md"
                   value={design.paperSize || "A4"}
                   onChange={(e) =>
                     updateDesignField("paperSize", e.target.value)
                   }
-                  className="text-xs"
+                  className="text-sm [&>option]:text-sm"
                 >
                   {PAPER_SIZE_OPTIONS.map((p) => (
                     <option key={p.value} value={p.value}>
@@ -184,16 +184,16 @@ export default function RoutineControlsPanel({
                 </NativeSelect>
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-700 block">
+                <label className="text-sm font-medium text-slate-800 block">
                   ওরিয়েন্টেশন
                 </label>
                 <NativeSelect
-                  size="sm"
+                  size="md"
                   value={design.orientation || "landscape"}
                   onChange={(e) =>
                     updateDesignField("orientation", e.target.value)
                   }
-                  className="text-xs"
+                  className="text-sm [&>option]:text-sm"
                 >
                   <option value="landscape">ল্যান্ডস্কেপ</option>
                   <option value="portrait">পোর্ট্রেট</option>
@@ -203,16 +203,16 @@ export default function RoutineControlsPanel({
 
             {/* Font Family */}
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-700 block">
+              <label className="text-sm font-medium text-slate-800 block">
                 ফন্ট
               </label>
               <NativeSelect
-                size="sm"
+                size="md"
                 value={design.fontFamily || "SolaimanLipi"}
                 onChange={(e) =>
                   updateDesignField("fontFamily", e.target.value)
                 }
-                className="text-xs"
+                className="text-sm [&>option]:text-sm"
               >
                 {ROUTINE_FONT_OPTIONS.map((f) => (
                   <option key={f.value} value={f.value}>
@@ -223,11 +223,11 @@ export default function RoutineControlsPanel({
             </div>
 
             {/* Visibility toggles */}
-            <div className="space-y-2">
-              <label className="text-xs font-medium text-slate-700 block">
+            <div className="space-y-2.5">
+              <label className="text-sm font-medium text-slate-800 block">
                 কী কী দেখাবেন
               </label>
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {[
                   { key: "showLogo", label: "প্রতিষ্ঠানের লোগো" },
                   { key: "showAddress", label: "ঠিকানা" },
@@ -244,7 +244,7 @@ export default function RoutineControlsPanel({
                   return (
                     <label
                       key={item.key}
-                      className="flex items-center justify-between px-2.5 py-2 rounded-lg border border-slate-100 bg-slate-50/50 text-xs font-normal text-slate-700 cursor-pointer"
+                      className="flex items-center justify-between px-3 py-2.5 rounded-lg border border-slate-100 bg-slate-50/50 text-sm font-normal text-slate-700 cursor-pointer"
                     >
                       <span>{item.label}</span>
                       <input
@@ -266,7 +266,7 @@ export default function RoutineControlsPanel({
         {activeTab === "fonts" && (
           <div className="space-y-3.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-medium text-slate-700">
+              <span className="text-sm font-medium text-slate-800">
                 আলাদাভাবে ফন্ট সাইজ পরিবর্তন
               </span>
               <button
@@ -276,29 +276,29 @@ export default function RoutineControlsPanel({
                     updateDesignField(ctrl.key, ctrl.defaultVal),
                   );
                 }}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-normal text-slate-600 cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-normal text-slate-600 cursor-pointer shrink-0"
               >
-                <RotateCcw className="size-3" />
+                <RotateCcw className="size-3.5" />
                 <span>রিসেট</span>
               </button>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {FONT_SIZE_CONTROLS.map((ctrl) => {
                 const value = Number(design[ctrl.key] ?? ctrl.defaultVal);
                 return (
                   <div
                     key={ctrl.key}
-                    className="rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2 space-y-1.5"
+                    className="rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5 space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <label
                         htmlFor={`rt-fs-${ctrl.key}`}
-                        className="text-xs font-normal text-slate-700"
+                        className="text-sm font-normal text-slate-700 leading-snug"
                       >
                         {ctrl.label}
                       </label>
-                      <span className="text-[11px] font-normal text-primary tabular-nums bg-white border border-purple-200/70 px-1.5 py-0.5 rounded-md">
+                      <span className="text-xs font-normal text-primary tabular-nums bg-white border border-purple-200/70 px-2 py-0.5 rounded-md shrink-0">
                         {value}px
                       </span>
                     </div>
@@ -324,8 +324,8 @@ export default function RoutineControlsPanel({
         {activeTab === "schedule" && (
           <>
             {/* Working Days */}
-            <div className="space-y-2">
-              <label className="text-xs font-medium text-slate-700 block">
+            <div className="space-y-2.5">
+              <label className="text-sm font-medium text-slate-800 block">
                 সাপ্তাহিক কার্যদিবস
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -334,7 +334,7 @@ export default function RoutineControlsPanel({
                     key={preset.id}
                     type="button"
                     onClick={() => setWorkingDaysPreset(preset.days)}
-                    className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-purple-50 hover:border-purple-200 text-[11px] font-normal text-slate-700 cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-purple-50 hover:border-purple-200 text-xs sm:text-[13px] font-normal text-slate-700 cursor-pointer"
                   >
                     {preset.label}
                   </button>
@@ -348,7 +348,7 @@ export default function RoutineControlsPanel({
                       key={day.key}
                       type="button"
                       onClick={() => toggleWorkingDay(day.key)}
-                      className={`py-1.5 px-1 rounded-lg border text-xs font-normal cursor-pointer transition ${
+                      className={`py-2 px-1 rounded-lg border text-sm font-normal cursor-pointer transition ${
                         active
                           ? "bg-primary text-white border-primary"
                           : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
@@ -362,75 +362,75 @@ export default function RoutineControlsPanel({
             </div>
 
             {/* Periods & Breaks */}
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <label className="text-xs font-medium text-slate-700">
+                <label className="text-sm font-medium text-slate-800">
                   পিরিয়ড ও বিরতি ({periods.length}/১৪)
                 </label>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => addPeriodColumn("period")}
-                  className="flex-1 inline-flex items-center justify-center gap-1 py-1.5 rounded-lg border border-purple-200 bg-purple-50/70 hover:bg-purple-100 text-xs font-normal text-primary cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-lg border border-purple-200 bg-purple-50/70 hover:bg-purple-100 text-sm font-normal text-primary cursor-pointer"
                 >
-                  <Plus className="size-3.5" />
+                  <Plus className="size-4" />
                   <span>পিরিয়ড যোগ</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => addPeriodColumn("break")}
-                  className="flex-1 inline-flex items-center justify-center gap-1 py-1.5 rounded-lg border border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-xs font-normal text-amber-800 cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-lg border border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-sm font-normal text-amber-800 cursor-pointer"
                 >
-                  <Coffee className="size-3.5" />
+                  <Coffee className="size-4" />
                   <span>টিফিন বিরতি</span>
                 </button>
               </div>
 
-              <div className="space-y-2 pt-1">
+              <div className="space-y-2.5 pt-1">
                 {periods.map((p, idx) => (
                   <div
                     key={p.key}
-                    className={`rounded-xl border p-2 space-y-1.5 ${
+                    className={`rounded-xl border p-2.5 space-y-2 ${
                       p.type === "break"
                         ? "border-amber-200/80 bg-amber-50/40"
                         : "border-slate-200/80 bg-white"
                     }`}
                   >
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1.5">
                       <Input
                         value={p.label}
                         onChange={(e) =>
                           updatePeriod(p.key, { label: e.target.value })
                         }
                         placeholder="লেবেল"
-                        className="h-8 text-xs font-normal flex-1 rounded-lg"
+                        className="h-9 text-sm font-normal flex-1 rounded-lg"
                       />
                       <button
                         type="button"
                         disabled={idx === 0}
                         onClick={() => movePeriodColumn(idx, -1)}
                         title="বামে নিন"
-                        className="size-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 cursor-pointer disabled:opacity-35"
+                        className="size-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 cursor-pointer disabled:opacity-35"
                       >
-                        <ArrowLeft className="size-3.5" />
+                        <ArrowLeft className="size-4" />
                       </button>
                       <button
                         type="button"
                         disabled={idx === periods.length - 1}
                         onClick={() => movePeriodColumn(idx, 1)}
                         title="ডানে নিন"
-                        className="size-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 cursor-pointer disabled:opacity-35"
+                        className="size-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 flex items-center justify-center text-slate-600 cursor-pointer disabled:opacity-35"
                       >
-                        <ArrowRight className="size-3.5" />
+                        <ArrowRight className="size-4" />
                       </button>
                       <button
                         type="button"
                         onClick={() => removePeriodColumn(p.key)}
                         title="মুছুন"
-                        className="size-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:text-rose-600 flex items-center justify-center text-slate-500 cursor-pointer"
+                        className="size-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:text-rose-600 flex items-center justify-center text-slate-500 cursor-pointer"
                       >
-                        <X className="size-3.5" />
+                        <X className="size-4" />
                       </button>
                     </div>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -440,7 +440,7 @@ export default function RoutineControlsPanel({
                           updatePeriod(p.key, { startTime: e.target.value })
                         }
                         placeholder="শুরু (যেমন: ১০:০০)"
-                        className="h-7 text-[11px] font-normal rounded-lg"
+                        className="h-8 text-xs sm:text-[13px] font-normal rounded-lg"
                       />
                       <Input
                         value={p.endTime || ""}
@@ -448,7 +448,7 @@ export default function RoutineControlsPanel({
                           updatePeriod(p.key, { endTime: e.target.value })
                         }
                         placeholder="শেষ (যেমন: ১০:৪৫)"
-                        className="h-7 text-[11px] font-normal rounded-lg"
+                        className="h-8 text-xs sm:text-[13px] font-normal rounded-lg"
                       />
                     </div>
                   </div>
@@ -479,10 +479,10 @@ export default function RoutineControlsPanel({
               { field: "subtitle", label: "উপ-শিরোনাম (ঐচ্ছিক)", max: 160 },
               { field: "footerNote", label: "ফুটার নোট", max: 220 },
             ].map((item) => (
-              <div key={item.field} className="space-y-1">
+              <div key={item.field} className="space-y-1.5">
                 <label
                   htmlFor={`rt-meta-${item.field}`}
-                  className="text-xs font-medium text-slate-600 block"
+                  className="text-sm font-medium text-slate-700 block"
                 >
                   {item.label}
                 </label>
@@ -491,7 +491,7 @@ export default function RoutineControlsPanel({
                   value={routine?.[item.field] || ""}
                   maxLength={item.max}
                   onChange={(e) => updateMetaField(item.field, e.target.value)}
-                  className="h-9 text-xs sm:text-sm font-normal rounded-xl"
+                  className="h-10 text-sm font-normal rounded-xl"
                 />
               </div>
             ))}
