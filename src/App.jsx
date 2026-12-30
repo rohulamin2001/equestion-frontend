@@ -11,6 +11,8 @@ import Overview from "./pages/Overview/Overview";
 import { lazyWithRetry } from "./utils/lazyWithRetry";
 import {
   loadAddQuestion,
+  loadClassRoutineBuilder,
+  loadClassRoutineList,
   loadMyQuestions,
   loadQuestionApproval,
   loadQuestionBank,
@@ -30,6 +32,8 @@ const Career = lazyWithRetry(() => import("./pages/Company/Career"), "company-ca
 const MediaPress = lazyWithRetry(() => import("./pages/Company/MediaPress"), "company-media-press");
 const Partnership = lazyWithRetry(() => import("./pages/Company/Partnership"), "company-partnership");
 const CampaignSettings = lazyWithRetry(() => import("./pages/Campaign/CampaignSettings"), "campaign-settings");
+const ClassRoutineList = lazyWithRetry(loadClassRoutineList, "class-routine-list");
+const ClassRoutineBuilder = lazyWithRetry(loadClassRoutineBuilder, "class-routine-builder");
 const Contact = lazyWithRetry(() => import("./pages/Contact/Contact"), "contact");
 const CreatedQuestions = lazyWithRetry(() => import("./pages/CreatedQuestions/CreatedQuestions"), "created-questions");
 const Exams = lazyWithRetry(() => import("./pages/Exams/Exams"), "exams");
@@ -299,6 +303,28 @@ export default function App() {
             element={
               <RoleRouteGuard allowedRoles={["Subscriber"]}>
                 <Exams />
+              </RoleRouteGuard>
+            }
+          />
+
+          <Route
+            path="class-routine"
+            element={
+              <RoleRouteGuard
+                allowedRoles={["Subscriber", "Admin", "Super Admin"]}
+              >
+                <ClassRoutineList />
+              </RoleRouteGuard>
+            }
+          />
+
+          <Route
+            path="class-routine/:routineId"
+            element={
+              <RoleRouteGuard
+                allowedRoles={["Subscriber", "Admin", "Super Admin"]}
+              >
+                <ClassRoutineBuilder />
               </RoleRouteGuard>
             }
           />

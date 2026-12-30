@@ -27,6 +27,7 @@ import {
   BadgeCheck,
   Bell,
   BookOpen,
+  CalendarDays,
   ChevronLeft,
   ChevronsUpDown,
   CreditCard,
@@ -187,6 +188,12 @@ const DATA = {
           title: "তৈরিকৃত প্রশ্ন",
           url: "/dashboard/created-questions",
           icon: FolderOpen,
+          roles: ["Super Admin", "Admin", "Subscriber"],
+        },
+        {
+          title: "ক্লাস রুটিন",
+          url: "/dashboard/class-routine",
+          icon: CalendarDays,
           roles: ["Super Admin", "Admin", "Subscriber"],
         },
         {

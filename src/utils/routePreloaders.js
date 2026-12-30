@@ -7,12 +7,17 @@ export const loadMyQuestions = () =>
   import("@/pages/MyQuestions/MyQuestions");
 export const loadAddQuestion = () =>
   import("@/pages/AddQuestion/AddQuestion");
+export const loadClassRoutineList = () =>
+  import("@/pages/ClassRoutine/ClassRoutineList");
+export const loadClassRoutineBuilder = () =>
+  import("@/pages/ClassRoutine/ClassRoutineBuilder");
 
 const ROUTE_PRELOADERS = {
   "/dashboard/bank": loadQuestionBank,
   "/dashboard/question-approval": loadQuestionApproval,
   "/dashboard/my-questions": loadMyQuestions,
   "/dashboard/add-question": loadAddQuestion,
+  "/dashboard/class-routine": loadClassRoutineList,
 };
 
 const ROLE_PREFETCH_ROUTES = {

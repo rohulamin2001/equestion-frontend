@@ -32,6 +32,7 @@ const ROUTE_TITLES = {
   "/dashboard/smartboard": "স্মার্টবোর্ড",
   "/dashboard/board-question-bank": "বোর্ড প্রশ্ন ব্যাংক",
   "/dashboard/created-questions": "তৈরিকৃত প্রশ্ন",
+  "/dashboard/class-routine": "ক্লাস রুটিন",
   "/dashboard/bank": "প্রশ্ন",
   "/dashboard/question-approval": "প্রশ্ন অনুমোদন",
   "/dashboard/my-questions": "আমার তৈরি প্রশ্ন",
@@ -88,9 +89,14 @@ export default function DashboardLayout() {
   );
   const isQuestionSelectRoute =
     location.pathname === "/dashboard/questions/select";
+  const isClassRoutineBuilderRoute =
+    location.pathname.startsWith("/dashboard/class-routine/") &&
+    location.pathname !== "/dashboard/class-routine/";
   const currentTitle = isSmartboardRoute
     ? "স্মার্টবোর্ড"
-    : ROUTE_TITLES[location.pathname] || "ড্যাশবোর্ড";
+    : isClassRoutineBuilderRoute
+      ? "ক্লাস রুটিন বিল্ডার"
+      : ROUTE_TITLES[location.pathname] || "ড্যাশবোর্ড";
 
   return (
     <TooltipProvider>

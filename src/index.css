@@ -1120,6 +1120,26 @@ img[class*="question-image"],
     box-shadow: none !important;
     border: none !important;
   }
+
+  /* Scoped isolation for Class Routine Print */
+  body[data-print-mode="class-routine"] * {
+    visibility: hidden !important;
+  }
+  body[data-print-mode="class-routine"] #class-routine-printable,
+  body[data-print-mode="class-routine"] #class-routine-printable * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body[data-print-mode="class-routine"] #class-routine-printable {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
   .katex {
     font-size: 1.05em;
     text-rendering: optimizeLegibility;
