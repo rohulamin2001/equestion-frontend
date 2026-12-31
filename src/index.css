@@ -1132,13 +1132,14 @@ img[class*="question-image"],
     print-color-adjust: exact !important;
   }
   body[data-print-mode="class-routine"] #class-routine-printable {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
-    margin: 0 !important;
+    position: static !important;
+    min-height: var(--rt-print-min-height, 0) !important;
+    height: auto !important;
+    padding: 12px 16px !important;
+    margin: 0 auto !important;
     box-shadow: none !important;
     border: none !important;
+    zoom: var(--rt-print-zoom, 1) !important;
   }
   .katex {
     font-size: 1.05em;

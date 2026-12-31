@@ -182,7 +182,7 @@ export default function ClassRoutineList() {
           </h1>
           <p className="text-slate-500 text-xs sm:text-sm mt-1 font-normal">
             প্রতিটি শ্রেণির জন্য সুন্দর ডিজাইনে রুটিন তৈরি, এডিট, কপি এবং
-            PNG/PDF ডাউনলোড বা প্রিন্ট করুন।
+            প্রিন্ট করুন।
           </p>
         </div>
         <Button

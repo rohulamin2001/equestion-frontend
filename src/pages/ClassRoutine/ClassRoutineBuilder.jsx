@@ -7,8 +7,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Download,
-  ImageDown,
   Loader2,
   Printer,
   Save,
@@ -33,7 +31,6 @@ export default function ClassRoutineBuilder() {
   const [dragSource, setDragSource] = useState(null);
   const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
   const [desktopPanelOpen, setDesktopPanelOpen] = useState(true);
-  const [exportingType, setExportingType] = useState(""); // "" | "png" | "pdf"
 
   const {
     routine,
@@ -85,7 +82,7 @@ export default function ClassRoutineBuilder() {
       styleEl.id = styleId;
       document.head.appendChild(styleEl);
     }
-    styleEl.textContent = `@media print { @page { size: ${paperSize} ${orientation}; margin: 8mm; } }`;
+    styleEl.textContent = `@media print { @page { size: ${paperSize} ${orientation}; margin: 6mm; } }`;
     return () => {
       styleEl?.remove();
     };
@@ -134,47 +131,58 @@ export default function ClassRoutineBuilder() {
     [upsertSlot],
   );
 
-  const handleExport = async (type) => {
-    if (!paperRef.current || exportingType) return;
-    setExportingType(type);
-    const toastId = toast.loading(
-      type === "png"
-        ? "PNG ছবি তৈরি হচ্ছে..."
-        : "PDF তৈরি হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...",
-    );
-    try {
-      // Dynamically imported on demand so initial page bundle stays ultra-light
-      const mod = await import("./utils/exportRoutine");
-      if (type === "png") {
-        await mod.exportRoutinePng({
-          element: paperRef.current,
-          title: routine?.title || "class-routine",
-          fontFamily: routine?.design?.fontFamily || "SolaimanLipi",
-        });
-        toast.success("PNG ছবি ডাউনলোড হয়েছে!", { id: toastId });
-      } else {
-        await mod.exportRoutinePdf({
-          element: paperRef.current,
-          title: routine?.title || "class-routine",
-          fontFamily: routine?.design?.fontFamily || "SolaimanLipi",
-          paperSize: routine?.design?.paperSize || "A4",
-          orientation: routine?.design?.orientation || "landscape",
-        });
-        toast.success("PDF সফলভাবে ডাউনলোড হয়েছে!", { id: toastId });
-      }
-    } catch (err) {
-      toast.error(err?.message || "ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।", {
-        id: toastId,
-      });
-    } finally {
-      setExportingType("");
-    }
-  };
-
   const handlePrint = () => {
+    const el = paperRef.current;
+    const paperMmMap = {
+      A4: { w: 210, h: 297 },
+      Legal: { w: 215.9, h: 355.6 },
+      Letter: { w: 215.9, h: 279.4 },
+    };
+    const base = paperMmMap[paperSize] || paperMmMap.A4;
+    const isLandscape = orientation !== "portrait";
+    const mmToPx = 96 / 25.4;
+    const marginMm = 6;
+    const availW = ((isLandscape ? base.h : base.w) - marginMm * 2) * mmToPx;
+    const availH = ((isLandscape ? base.w : base.h) - marginMm * 2) * mmToPx;
+
+    if (el) {
+      // Temporarily measure natural unpadded height so tall routines scale cleanly onto 1 print page
+      const prevMinHeight = el.style.minHeight;
+      const prevPadding = el.style.padding;
+      el.style.minHeight = "0px";
+      el.style.padding = "12px 16px";
+      const naturalW = Math.max(
+        parseFloat(el.style.width) || 0,
+        el.scrollWidth || 0,
+        el.getBoundingClientRect().width || 1,
+      );
+      const naturalH = Math.max(
+        el.scrollHeight || 0,
+        el.getBoundingClientRect().height || 1,
+      );
+      el.style.minHeight = prevMinHeight;
+      el.style.padding = prevPadding;
+      const printZoom = Math.min(1, availW / naturalW, availH / naturalH);
+      // Match full printable page height after zoom so justify-between pins signatures/footer to the bottom like the preview
+      const printMinHeightPx = Math.max(
+        0,
+        Math.floor(availH / printZoom) - 2,
+      );
+      document.documentElement.style.setProperty(
+        "--rt-print-zoom",
+        String(Number(printZoom.toFixed(4))),
+      );
+      document.documentElement.style.setProperty(
+        "--rt-print-min-height",
+        `${printMinHeightPx}px`,
+      );
+    }
+
     document.body.setAttribute("data-print-mode", "class-routine");
     const cleanup = () => {
       document.body.removeAttribute("data-print-mode");
+      document.documentElement.style.removeProperty("--rt-print-zoom");
+      document.documentElement.style.removeProperty("--rt-print-min-height");
       window.removeEventListener("afterprint", cleanup);
     };
     window.addEventListener("afterprint", cleanup);
@@ -282,37 +290,11 @@ export default function ClassRoutineBuilder() {
           </button>
           <button
             type="button"
-            disabled={Boolean(exportingType)}
-            onClick={() => handleExport("png")}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-xs font-normal text-emerald-800 cursor-pointer disabled:opacity-50"
-          >
-            {exportingType === "png" ? (
-              <Loader2 className="size-3.5 animate-spin" />
-            ) : (
-              <ImageDown className="size-3.5" />
-            )}
-            <span>PNG</span>
-          </button>
-          <button
-            type="button"
-            disabled={Boolean(exportingType)}
-            onClick={() => handleExport("pdf")}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-xs font-normal text-white cursor-pointer disabled:opacity-50"
-          >
-            {exportingType === "pdf" ? (
-              <Loader2 className="size-3.5 animate-spin" />
-            ) : (
-              <Download className="size-3.5" />
-            )}
-            <span>PDF</span>
-          </button>
-          <button
-            type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-purple-200 bg-white hover:bg-purple-50 text-xs font-normal text-purple-800 cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-xs font-normal text-white cursor-pointer"
           >
             <Printer className="size-3.5" />
-            <span className="hidden sm:inline">প্রিন্ট</span>
+            <span>প্রিন্ট</span>
           </button>
         </div>
       </div>
