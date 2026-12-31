@@ -371,37 +371,70 @@ export default function RoutineControlsPanel({
         {activeTab === "schedule" && (
           <>
             {/* Working Days */}
-            <div className="space-y-2.5">
-              <label className="text-sm font-medium text-slate-800 block">
-                সাপ্তাহিক কার্যদিবস
-              </label>
-              <div className="flex flex-wrap gap-1.5">
-                {WORKING_DAY_PRESETS.map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => setWorkingDaysPreset(preset.days)}
-                    className="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-purple-50 hover:border-purple-200 text-xs sm:text-[13px] font-normal text-slate-700 cursor-pointer"
-                  >
-                    {preset.label}
-                  </button>
-                ))}
+            <div className="rounded-[20px] border border-[#e8e4f0] bg-white p-4 text-[#1f1533]">
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <h3 className="text-[15px] font-semibold text-[#1f1533]">
+                  সাপ্তাহিক কার্যদিবস
+                </h3>
+                <span
+                  aria-live="polite"
+                  className="text-xs font-semibold text-[#8b0fb0] bg-[#f5e8fa] rounded-full px-2.5 py-0.5 tabular-nums shrink-0"
+                >
+                  {workingDays.length.toLocaleString("bn-BD")} দিন
+                </span>
               </div>
-              <div className="grid grid-cols-4 gap-1.5 pt-1">
+
+              <div className="grid grid-cols-2 gap-1 rounded-[14px] bg-[#f3f0f8] p-1">
+                {WORKING_DAY_PRESETS.map((preset) => {
+                  const isActivePreset =
+                    preset.days.length === workingDays.length &&
+                    preset.days.every((d) => workingDays.includes(d));
+                  const rangeLabel = preset.label.replace(/\s*\([^)]*\)\s*$/, "");
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      aria-pressed={isActivePreset}
+                      onClick={() => setWorkingDaysPreset(preset.days)}
+                      className={`rounded-[11px] py-2 px-1 text-center cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#c48be0]/70 focus-visible:ring-offset-1 ${
+                        isActivePreset
+                          ? "bg-white text-[#8b0fb0] shadow-[0_2px_8px_-2px_rgba(70,20,110,0.2)]"
+                          : "bg-transparent text-[#6d6482] hover:text-[#1f1533]"
+                      }`}
+                    >
+                      <span className="block text-[13px] font-semibold leading-snug">
+                        {preset.days.length.toLocaleString("bn-BD")} দিন
+                      </span>
+                      <span className="block text-[11px] font-normal leading-tight mt-0.5">
+                        {rangeLabel}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-4 gap-2 mt-3">
                 {DAY_OPTIONS.map((day) => {
                   const active = workingDays.includes(day.key);
                   return (
                     <button
                       key={day.key}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => toggleWorkingDay(day.key)}
-                      className={`py-2 px-1 rounded-lg border text-sm font-normal cursor-pointer transition ${
+                      className={`h-[42px] rounded-[14px] border p-0 flex items-center justify-center gap-1.5 text-[13px] xl:text-sm font-semibold whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#c48be0]/70 focus-visible:ring-offset-1 ${
                         active
-                          ? "bg-primary text-white border-primary"
-                          : "bg-white text-slate-600 border-slate-200 hover:border-slate-300"
+                          ? "bg-[#8b0fb0] border-[#8b0fb0] text-white"
+                          : "bg-white border-[#e3ddec] text-[#6d6482] hover:border-[#c48be0]/70"
                       }`}
                     >
-                      {day.shortLabel}
+                      <span>{day.shortLabel}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`size-1.5 rounded-full transition-colors ${
+                          active ? "bg-white" : "bg-[#d8d1e3]"
+                        }`}
+                      />
                     </button>
                   );
                 })}
