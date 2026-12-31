@@ -1131,6 +1131,9 @@ img[class*="question-image"],
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
+  body[data-print-mode="class-routine"] [data-routine-zoom-wrapper="true"] {
+    zoom: 1 !important;
+  }
   body[data-print-mode="class-routine"] #class-routine-printable {
     position: static !important;
     min-height: var(--rt-print-min-height, 0) !important;

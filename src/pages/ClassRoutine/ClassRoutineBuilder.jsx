@@ -8,10 +8,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Loader2,
+  Maximize2,
   Printer,
   Save,
   SlidersHorizontal,
   X,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -25,12 +28,15 @@ export default function ClassRoutineBuilder() {
   const { routineId } = useParams();
   const navigate = useNavigate();
   const paperRef = useRef(null);
+  const previewMainRef = useRef(null);
+  const zoomWrapperRef = useRef(null);
 
   const [editingCell, setEditingCell] = useState(null); // { day, periodKey }
   const [swapSource, setSwapSource] = useState(null); // { day, periodKey }
   const [dragSource, setDragSource] = useState(null);
   const [mobilePanelOpen, setMobilePanelOpen] = useState(false);
   const [desktopPanelOpen, setDesktopPanelOpen] = useState(true);
+  const [previewZoom, setPreviewZoom] = useState(1);
 
   const {
     routine,
@@ -131,8 +137,34 @@ export default function ClassRoutineBuilder() {
     [upsertSlot],
   );
 
+  const handleZoomOut = () => {
+    setPreviewZoom((z) => Math.max(0.5, Number((z - 0.1).toFixed(2))));
+  };
+
+  const handleZoomIn = () => {
+    setPreviewZoom((z) => Math.min(1.5, Number((z + 0.1).toFixed(2))));
+  };
+
+  const handleZoomReset = () => {
+    setPreviewZoom(1);
+  };
+
+  const handleZoomFit = () => {
+    const mainEl = previewMainRef.current;
+    const paperEl = paperRef.current;
+    if (!mainEl || !paperEl) return;
+    const availW = Math.max(200, mainEl.clientWidth - 48);
+    const paperW = Math.max(
+      parseFloat(paperEl.style.width) || 0,
+      paperEl.scrollWidth || 1,
+    );
+    const fit = Math.max(0.5, Math.min(1.2, availW / paperW));
+    setPreviewZoom(Number((Math.round(fit * 20) / 20).toFixed(2)));
+  };
+
   const handlePrint = () => {
     const el = paperRef.current;
+    const zoomEl = zoomWrapperRef.current;
     const paperMmMap = {
       A4: { w: 210, h: 297 },
       Legal: { w: 215.9, h: 355.6 },
@@ -146,9 +178,11 @@ export default function ClassRoutineBuilder() {
     const availH = ((isLandscape ? base.w : base.h) - marginMm * 2) * mmToPx;
 
     if (el) {
-      // Temporarily measure natural unpadded height so tall routines scale cleanly onto 1 print page
+      // Temporarily reset zoom & minHeight to measure exact unzoomed natural size for 1-page print fit
+      const prevWrapperZoom = zoomEl ? zoomEl.style.zoom : "";
       const prevMinHeight = el.style.minHeight;
       const prevPadding = el.style.padding;
+      if (zoomEl) zoomEl.style.zoom = "1";
       el.style.minHeight = "0px";
       el.style.padding = "12px 16px";
       const naturalW = Math.max(
@@ -160,6 +194,7 @@ export default function ClassRoutineBuilder() {
         el.scrollHeight || 0,
         el.getBoundingClientRect().height || 1,
       );
+      if (zoomEl) zoomEl.style.zoom = prevWrapperZoom;
       el.style.minHeight = prevMinHeight;
       el.style.padding = prevPadding;
       const printZoom = Math.min(1, availW / naturalW, availH / naturalH);
@@ -320,20 +355,79 @@ export default function ClassRoutineBuilder() {
 
       {/* Workspace Body */}
       <div className="flex flex-1 min-h-0 overflow-hidden print:overflow-visible print:block">
-        {/* Scrollable Paper Preview Area */}
-        <main className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8 print:p-0 print:overflow-visible">
-          <div className="w-fit min-w-full flex justify-center print:block">
-            <RoutinePaperPreview
-              ref={paperRef}
-              routine={routine}
-              slotMap={slotMap}
-              swapSource={swapSource}
-              onCellClick={handleCellClick}
-              onDragStartSlot={handleDragStartSlot}
-              onDropSlot={handleDropSlot}
-            />
+        {/* Scrollable Paper Preview Area with pinned floating zoom pill */}
+        <div className="relative flex-1 min-w-0 flex flex-col overflow-hidden print:block print:overflow-visible">
+          <main
+            ref={previewMainRef}
+            className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8 pb-20 print:p-0 print:overflow-visible"
+          >
+            <div className="w-fit min-w-full flex justify-center print:block">
+              <div
+                ref={zoomWrapperRef}
+                data-routine-zoom-wrapper="true"
+                style={{ zoom: previewZoom }}
+                className="shrink-0 print:block"
+              >
+                <RoutinePaperPreview
+                  ref={paperRef}
+                  routine={routine}
+                  slotMap={slotMap}
+                  swapSource={swapSource}
+                  onCellClick={handleCellClick}
+                  onDragStartSlot={handleDragStartSlot}
+                  onDropSlot={handleDropSlot}
+                />
+              </div>
+            </div>
+          </main>
+
+          {/* Floating Bottom-Right Zoom Pill */}
+          <div
+            role="group"
+            aria-label="রুটিন প্রিভিউ জুম কন্ট্রোল"
+            className="absolute bottom-4 right-4 z-20 inline-flex items-center gap-0.5 rounded-full border border-slate-200/90 bg-white/95 backdrop-blur-xs shadow-md px-1.5 py-1 text-xs font-normal text-slate-700 print:hidden"
+          >
+            <button
+              type="button"
+              onClick={handleZoomOut}
+              disabled={previewZoom <= 0.5}
+              title="জুম আউট"
+              aria-label="জুম আউট"
+              className="size-7 rounded-full flex items-center justify-center hover:bg-purple-50 hover:text-primary disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+            >
+              <ZoomOut className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={handleZoomReset}
+              title="১০০%-এ রিসেট করুন"
+              aria-label="জুম ১০০% রিসেট"
+              className="min-w-[44px] px-1.5 py-1 rounded-full hover:bg-slate-100 tabular-nums text-center cursor-pointer transition-colors"
+            >
+              {Math.round(previewZoom * 100).toLocaleString("bn-BD")}%
+            </button>
+            <button
+              type="button"
+              onClick={handleZoomIn}
+              disabled={previewZoom >= 1.5}
+              title="জুম ইন"
+              aria-label="জুম ইন"
+              className="size-7 rounded-full flex items-center justify-center hover:bg-purple-50 hover:text-primary disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+            >
+              <ZoomIn className="size-3.5" />
+            </button>
+            <span className="w-px h-4 bg-slate-200 mx-0.5" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={handleZoomFit}
+              title="স্ক্রিন অনুযায়ী ফিট করুন"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-full hover:bg-purple-50 hover:text-primary cursor-pointer transition-colors"
+            >
+              <Maximize2 className="size-3" />
+              <span>ফিট</span>
+            </button>
           </div>
-        </main>
+        </div>
 
         {/* Outside Top Seam Toggle Handle (Desktop) */}
         <div className="hidden lg:flex relative w-0 shrink-0 items-start z-20 print:hidden">
