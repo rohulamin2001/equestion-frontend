@@ -211,6 +211,53 @@ export default function RoutineControlsPanel({
               </div>
             </div>
 
+            {/* Table Layout Mode (Horizontal Toggle) */}
+            <div className="space-y-1.5">
+              <label className="text-sm font-medium text-slate-800 block">
+                রুটিন লেআউট
+              </label>
+              <div
+                role="group"
+                aria-label="রুটিন লেআউট নির্বাচন"
+                className="grid grid-cols-2 gap-1 rounded-[14px] bg-[#f3f0f8] p-1"
+              >
+                <button
+                  type="button"
+                  aria-pressed={(design.layoutMode || "days-as-rows") === "days-as-rows"}
+                  onClick={() => updateDesignField("layoutMode", "days-as-rows")}
+                  className={`rounded-[11px] py-2 px-2 text-xs sm:text-[13px] font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#c48be0]/70 focus-visible:ring-offset-1 ${
+                    (design.layoutMode || "days-as-rows") === "days-as-rows"
+                      ? "bg-white text-[#8b0fb0] shadow-[0_2px_8px_-2px_rgba(70,20,110,0.2)]"
+                      : "bg-transparent text-[#6d6482] hover:text-[#1f1533]"
+                  }`}
+                >
+                  বার বামে
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={design.layoutMode === "periods-as-rows"}
+                  onClick={() => {
+                    updateDesignField("layoutMode", "periods-as-rows");
+                    if ((design.orientation || "landscape") !== "portrait") {
+                      updateDesignField("orientation", "portrait");
+                    }
+                  }}
+                  className={`rounded-[11px] py-2 px-2 text-xs sm:text-[13px] font-semibold cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#c48be0]/70 focus-visible:ring-offset-1 ${
+                    design.layoutMode === "periods-as-rows"
+                      ? "bg-white text-[#8b0fb0] shadow-[0_2px_8px_-2px_rgba(70,20,110,0.2)]"
+                      : "bg-transparent text-[#6d6482] hover:text-[#1f1533]"
+                  }`}
+                >
+                  পিরিয়ড বামে
+                </button>
+              </div>
+              {design.layoutMode === "periods-as-rows" && (
+                <p className="text-[11px] font-normal text-slate-500 leading-snug">
+                  পিরিয়ড বামে থাকায় পেপার স্বয়ংক্রিয়ভাবে পোর্ট্রেট করা হয়েছে (উপরের ড্রপডাউন থেকে যেকোনো সময় বদলাতে পারবেন)।
+                </p>
+              )}
+            </div>
+
             {/* Font Family */}
             <div className="space-y-1.5">
               <label className="text-sm font-medium text-slate-800 block">

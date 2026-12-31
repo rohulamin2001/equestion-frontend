@@ -23,6 +23,8 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
   const design = routine?.design || {};
   const templateId = design.templateId || "modern";
   const orientation = design.orientation || "landscape";
+  const layoutMode = design.layoutMode || "days-as-rows";
+  const isPeriodsAsRows = layoutMode === "periods-as-rows";
   const paperSize = design.paperSize || "A4";
   const accentColor = design.accentColor || "#6d28d9";
   const fontFamily = design.fontFamily || "SolaimanLipi";
@@ -204,39 +206,17 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
               fontSize: `${fontSize}px`,
             }}
           >
-            <thead>
-              <tr>
-                <th
-                  style={{
-                    width: "82px",
-                    border: "1px solid var(--rt-border)",
-                    backgroundColor: "var(--rt-th-bg)",
-                    color: "var(--rt-th-text)",
-                    padding: "7px 3px",
-                    textAlign: "center",
-                    fontWeight: tableHeaderBold ? 700 : 400,
-                    fontSize: `${tableHeaderFontSize}px`,
-                    WebkitPrintColorAdjust: "exact",
-                    printColorAdjust: "exact",
-                  }}
-                >
-                  বার / সময়
-                </th>
-                {periods.map((p) => {
-                  const isBreak = p.type === "break";
-                  return (
+            {isPeriodsAsRows ? (
+              <>
+                <thead>
+                  <tr>
                     <th
-                      key={p.key}
                       style={{
-                        width: isBreak ? "38px" : undefined,
+                        width: "118px",
                         border: "1px solid var(--rt-border)",
-                        backgroundColor: isBreak
-                          ? "var(--rt-break-bg)"
-                          : "var(--rt-th-bg)",
-                        color: isBreak
-                          ? "var(--rt-break-text)"
-                          : "var(--rt-th-text)",
-                        padding: "6px 3px",
+                        backgroundColor: "var(--rt-th-bg)",
+                        color: "var(--rt-th-text)",
+                        padding: "7px 4px",
                         textAlign: "center",
                         fontWeight: tableHeaderBold ? 700 : 400,
                         fontSize: `${tableHeaderFontSize}px`,
@@ -244,121 +224,305 @@ const RoutinePaperPreview = forwardRef(function RoutinePaperPreview(
                         printColorAdjust: "exact",
                       }}
                     >
-                      <div className="leading-tight">
-                        {isBreak ? "বিরতি" : p.label}
-                      </div>
-                      {design.showTime !== false &&
-                        (p.startTime || p.endTime) && (
-                          <div
-                            className="mt-0.5 leading-tight"
-                            style={{
-                              fontSize: `${timeFontSize}px`,
-                              fontWeight: timeBold ? 700 : 400,
-                              opacity: isBreak ? 0.9 : 0.88,
-                            }}
-                          >
-                            {p.startTime}
-                            {p.startTime && p.endTime ? "–" : ""}
-                            {p.endTime}
-                          </div>
-                        )}
+                      সময় / বার
                     </th>
-                  );
-                })}
-              </tr>
-            </thead>
-            <tbody>
-              {days.map((dayKey, dayIdx) => {
-                const stripeBg =
-                  dayIdx % 2 === 1 ? "var(--rt-stripe-bg)" : "#ffffff";
-                return (
-                  <tr key={dayKey}>
-                    <td
-                      style={{
-                        border: "1px solid var(--rt-border)",
-                        backgroundColor: "var(--rt-day-bg)",
-                        color: "var(--rt-day-text)",
-                        padding: "8px 6px",
-                        textAlign: "center",
-                        fontWeight: dayBold ? 700 : 400,
-                        fontSize: `${dayFontSize}px`,
-                        whiteSpace: "nowrap",
-                        WebkitPrintColorAdjust: "exact",
-                        printColorAdjust: "exact",
-                      }}
-                    >
-                      {DAY_LABEL_MAP[dayKey] || dayKey}
-                    </td>
-                    {periods.map((p) => {
-                      if (p.type === "break") {
-                        if (dayIdx > 0) return null;
-                        return (
+                    {days.map((dayKey) => (
+                      <th
+                        key={dayKey}
+                        style={{
+                          border: "1px solid var(--rt-border)",
+                          backgroundColor: "var(--rt-th-bg)",
+                          color: "var(--rt-th-text)",
+                          padding: "7px 4px",
+                          textAlign: "center",
+                          fontWeight: dayBold ? 700 : 400,
+                          fontSize: `${dayFontSize}px`,
+                          whiteSpace: "nowrap",
+                          WebkitPrintColorAdjust: "exact",
+                          printColorAdjust: "exact",
+                        }}
+                      >
+                        {DAY_LABEL_MAP[dayKey] || dayKey}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {periods.map((p, periodIdx) => {
+                    const isBreak = p.type === "break";
+                    if (isBreak) {
+                      return (
+                        <tr key={p.key}>
                           <td
-                            key={p.key}
-                            rowSpan={days.length}
+                            colSpan={days.length + 1}
                             style={{
                               border: "1px solid var(--rt-border)",
                               backgroundColor: "var(--rt-break-bg)",
                               color: "var(--rt-break-text)",
-                              padding: "6px 2px",
+                              padding: "8px 10px",
                               textAlign: "center",
                               verticalAlign: "middle",
                               fontWeight: breakBold ? 700 : 400,
+                              fontSize: `${breakFontSize}px`,
                               WebkitPrintColorAdjust: "exact",
                               printColorAdjust: "exact",
                             }}
                           >
-                            <div
-                              style={{
-                                writingMode: "vertical-rl",
-                                transform: "rotate(180deg)",
-                                margin: "0 auto",
-                                letterSpacing: "0.06em",
-                                fontSize: `${breakFontSize}px`,
-                                whiteSpace: "nowrap",
-                              }}
-                            >
-                              {p.label || "টিফিন বিরতি"}
-                            </div>
+                            <span>{p.label || "টিফিন বিরতি"}</span>
+                            {design.showTime !== false &&
+                              (p.startTime || p.endTime) && (
+                                <span
+                                  className="ml-2"
+                                  style={{
+                                    fontSize: `${timeFontSize}px`,
+                                    fontWeight: timeBold ? 700 : 400,
+                                    opacity: 0.9,
+                                  }}
+                                >
+                                  ({p.startTime}
+                                  {p.startTime && p.endTime ? "–" : ""}
+                                  {p.endTime})
+                                </span>
+                              )}
                           </td>
-                        );
-                      }
-
-                      const slot = slotMap.get(`${dayKey}:${p.key}`) || null;
-                      const isSwapSource = Boolean(
-                        swapSource &&
-                        swapSource.day === dayKey &&
-                        swapSource.periodKey === p.key,
+                        </tr>
                       );
+                    }
 
+                    const stripeBg =
+                      periodIdx % 2 === 1 ? "var(--rt-stripe-bg)" : "#ffffff";
+
+                    return (
+                      <tr key={p.key}>
+                        <td
+                          style={{
+                            border: "1px solid var(--rt-border)",
+                            backgroundColor: "var(--rt-day-bg)",
+                            color: "var(--rt-day-text)",
+                            padding: "8px 6px",
+                            textAlign: "center",
+                            verticalAlign: "middle",
+                            fontWeight: tableHeaderBold ? 700 : 400,
+                            fontSize: `${tableHeaderFontSize}px`,
+                            WebkitPrintColorAdjust: "exact",
+                            printColorAdjust: "exact",
+                          }}
+                        >
+                          <div className="leading-tight">{p.label}</div>
+                          {design.showTime !== false &&
+                            (p.startTime || p.endTime) && (
+                              <div
+                                className="mt-0.5 leading-tight"
+                                style={{
+                                  fontSize: `${timeFontSize}px`,
+                                  fontWeight: timeBold ? 700 : 400,
+                                  opacity: 0.88,
+                                }}
+                              >
+                                {p.startTime}
+                                {p.startTime && p.endTime ? "–" : ""}
+                                {p.endTime}
+                              </div>
+                            )}
+                        </td>
+                        {days.map((dayKey) => {
+                          const slot =
+                            slotMap.get(`${dayKey}:${p.key}`) || null;
+                          const isSwapSource = Boolean(
+                            swapSource &&
+                            swapSource.day === dayKey &&
+                            swapSource.periodKey === p.key,
+                          );
+
+                          return (
+                            <RoutineGridCell
+                              key={dayKey}
+                              day={dayKey}
+                              periodKey={p.key}
+                              slot={slot}
+                              showTeacher={design.showTeacher !== false}
+                              showRoom={Boolean(design.showRoom)}
+                              subjectFontSize={subjectFontSize}
+                              teacherFontSize={teacherFontSize}
+                              roomFontSize={roomFontSize}
+                              subjectBold={subjectBold}
+                              teacherBold={teacherBold}
+                              roomBold={roomBold}
+                              isSwapSource={isSwapSource}
+                              isSwapMode={Boolean(swapSource)}
+                              isMinimalBw={isMinimalBw}
+                              stripeBg={stripeBg}
+                              onCellClick={onCellClick}
+                              onDragStartSlot={onDragStartSlot}
+                              onDropSlot={onDropSlot}
+                            />
+                          );
+                        })}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </>
+            ) : (
+              <>
+                <thead>
+                  <tr>
+                    <th
+                      style={{
+                        width: "82px",
+                        border: "1px solid var(--rt-border)",
+                        backgroundColor: "var(--rt-th-bg)",
+                        color: "var(--rt-th-text)",
+                        padding: "7px 3px",
+                        textAlign: "center",
+                        fontWeight: tableHeaderBold ? 700 : 400,
+                        fontSize: `${tableHeaderFontSize}px`,
+                        WebkitPrintColorAdjust: "exact",
+                        printColorAdjust: "exact",
+                      }}
+                    >
+                      বার / সময়
+                    </th>
+                    {periods.map((p) => {
+                      const isBreak = p.type === "break";
                       return (
-                        <RoutineGridCell
+                        <th
                           key={p.key}
-                          day={dayKey}
-                          periodKey={p.key}
-                          slot={slot}
-                          showTeacher={design.showTeacher !== false}
-                          showRoom={Boolean(design.showRoom)}
-                          subjectFontSize={subjectFontSize}
-                          teacherFontSize={teacherFontSize}
-                          roomFontSize={roomFontSize}
-                          subjectBold={subjectBold}
-                          teacherBold={teacherBold}
-                          roomBold={roomBold}
-                          isSwapSource={isSwapSource}
-                          isSwapMode={Boolean(swapSource)}
-                          isMinimalBw={isMinimalBw}
-                          stripeBg={stripeBg}
-                          onCellClick={onCellClick}
-                          onDragStartSlot={onDragStartSlot}
-                          onDropSlot={onDropSlot}
-                        />
+                          style={{
+                            width: isBreak ? "38px" : undefined,
+                            border: "1px solid var(--rt-border)",
+                            backgroundColor: isBreak
+                              ? "var(--rt-break-bg)"
+                              : "var(--rt-th-bg)",
+                            color: isBreak
+                              ? "var(--rt-break-text)"
+                              : "var(--rt-th-text)",
+                            padding: "6px 3px",
+                            textAlign: "center",
+                            fontWeight: tableHeaderBold ? 700 : 400,
+                            fontSize: `${tableHeaderFontSize}px`,
+                            WebkitPrintColorAdjust: "exact",
+                            printColorAdjust: "exact",
+                          }}
+                        >
+                          <div className="leading-tight">
+                            {isBreak ? "বিরতি" : p.label}
+                          </div>
+                          {design.showTime !== false &&
+                            (p.startTime || p.endTime) && (
+                              <div
+                                className="mt-0.5 leading-tight"
+                                style={{
+                                  fontSize: `${timeFontSize}px`,
+                                  fontWeight: timeBold ? 700 : 400,
+                                  opacity: isBreak ? 0.9 : 0.88,
+                                }}
+                              >
+                                {p.startTime}
+                                {p.startTime && p.endTime ? "–" : ""}
+                                {p.endTime}
+                              </div>
+                            )}
+                        </th>
                       );
                     })}
                   </tr>
-                );
-              })}
-            </tbody>
+                </thead>
+                <tbody>
+                  {days.map((dayKey, dayIdx) => {
+                    const stripeBg =
+                      dayIdx % 2 === 1 ? "var(--rt-stripe-bg)" : "#ffffff";
+                    return (
+                      <tr key={dayKey}>
+                        <td
+                          style={{
+                            border: "1px solid var(--rt-border)",
+                            backgroundColor: "var(--rt-day-bg)",
+                            color: "var(--rt-day-text)",
+                            padding: "8px 6px",
+                            textAlign: "center",
+                            fontWeight: dayBold ? 700 : 400,
+                            fontSize: `${dayFontSize}px`,
+                            whiteSpace: "nowrap",
+                            WebkitPrintColorAdjust: "exact",
+                            printColorAdjust: "exact",
+                          }}
+                        >
+                          {DAY_LABEL_MAP[dayKey] || dayKey}
+                        </td>
+                        {periods.map((p) => {
+                          if (p.type === "break") {
+                            if (dayIdx > 0) return null;
+                            return (
+                              <td
+                                key={p.key}
+                                rowSpan={days.length}
+                                style={{
+                                  border: "1px solid var(--rt-border)",
+                                  backgroundColor: "var(--rt-break-bg)",
+                                  color: "var(--rt-break-text)",
+                                  padding: "6px 2px",
+                                  textAlign: "center",
+                                  verticalAlign: "middle",
+                                  fontWeight: breakBold ? 700 : 400,
+                                  WebkitPrintColorAdjust: "exact",
+                                  printColorAdjust: "exact",
+                                }}
+                              >
+                                <div
+                                  style={{
+                                    writingMode: "vertical-rl",
+                                    transform: "rotate(180deg)",
+                                    margin: "0 auto",
+                                    letterSpacing: "0.06em",
+                                    fontSize: `${breakFontSize}px`,
+                                    whiteSpace: "nowrap",
+                                  }}
+                                >
+                                  {p.label || "টিফিন বিরতি"}
+                                </div>
+                              </td>
+                            );
+                          }
+
+                          const slot =
+                            slotMap.get(`${dayKey}:${p.key}`) || null;
+                          const isSwapSource = Boolean(
+                            swapSource &&
+                            swapSource.day === dayKey &&
+                            swapSource.periodKey === p.key,
+                          );
+
+                          return (
+                            <RoutineGridCell
+                              key={p.key}
+                              day={dayKey}
+                              periodKey={p.key}
+                              slot={slot}
+                              showTeacher={design.showTeacher !== false}
+                              showRoom={Boolean(design.showRoom)}
+                              subjectFontSize={subjectFontSize}
+                              teacherFontSize={teacherFontSize}
+                              roomFontSize={roomFontSize}
+                              subjectBold={subjectBold}
+                              teacherBold={teacherBold}
+                              roomBold={roomBold}
+                              isSwapSource={isSwapSource}
+                              isSwapMode={Boolean(swapSource)}
+                              isMinimalBw={isMinimalBw}
+                              stripeBg={stripeBg}
+                              onCellClick={onCellClick}
+                              onDragStartSlot={onDragStartSlot}
+                              onDropSlot={onDropSlot}
+                            />
+                          );
+                        })}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </>
+            )}
           </table>
         </div>
       </div>
