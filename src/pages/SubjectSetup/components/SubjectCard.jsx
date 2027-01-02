@@ -29,6 +29,16 @@ function SubjectCardComponent({
   );
 
   const sequence = resolveSubjectSequence(subject);
+  const individualCategories = [];
+  const seenCats = new Set();
+  for (const slot of sequence) {
+    const keys = [slot.primary, ...getSlotOrOptions(slot)];
+    for (const key of keys) {
+      if (!key || seenCats.has(key)) continue;
+      seenCats.add(key);
+      individualCategories.push(key);
+    }
+  }
   const years = Array.isArray(subject.years) ? subject.years : [];
   const yearsDisplay =
     years.length > 0 ? years.map((yr) => toBengaliDigits(yr)).join(", ") : "—";
@@ -137,7 +147,7 @@ function SubjectCardComponent({
               ক্যাটাগরি
             </dt>
             <dd className="mt-0.5 text-[17px] sm:text-[19px] font-bold leading-snug text-foreground">
-              {toBengaliDigits(sequence.length)}টি
+              {toBengaliDigits(individualCategories.length)}টি
             </dd>
           </div>
         </dl>
@@ -146,7 +156,7 @@ function SubjectCardComponent({
           প্রশ্নের ধরন
         </h3>
 
-        {sequence.length === 0 ? (
+        {individualCategories.length === 0 ? (
           <p className="text-xs text-muted-foreground italic px-0.5">
             কোনোটি নয় (ডিফল্ট)
           </p>
@@ -155,35 +165,18 @@ function SubjectCardComponent({
             lang={isEnglishRow ? "en" : "bn"}
             className="flex flex-wrap gap-2 list-none"
           >
-            {sequence.map((slot, idx) => {
-              const orList = getSlotOrOptions(slot);
-              const isOrSlot = orList.length > 0;
-              const fullText = [
-                getCatLabel(slot.primary),
-                ...orList.map((alt) => getCatLabel(alt)),
-              ].join(" অথবা ");
-
-              return (
-                <li
-                  key={`${slot.primary}-${orList.join("-")}-${idx}`}
-                  className={`inline-flex items-center gap-[7px] rounded-full border px-3 py-[5px] text-[12.5px] leading-snug ${
-                    isOrSlot
-                      ? "border-secondary/40 bg-accent text-purple-900"
-                      : "border-border bg-primary-foreground text-foreground"
-                  }`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`size-[7px] shrink-0 rounded-full ${
-                      isOrSlot
-                        ? "bg-gradient-to-br from-purple-800 to-purple-500"
-                        : "bg-gradient-to-br from-purple-600 to-purple-400"
-                    }`}
-                  />
-                  <span>{fullText}</span>
-                </li>
-              );
-            })}
+            {individualCategories.map((catKey) => (
+              <li
+                key={catKey}
+                className="inline-flex items-center gap-[7px] rounded-full border border-border bg-primary-foreground px-3 py-[5px] text-[12.5px] leading-snug text-foreground"
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-[7px] shrink-0 rounded-full bg-gradient-to-br from-purple-600 to-purple-400"
+                />
+                <span>{getCatLabel(catKey)}</span>
+              </li>
+            ))}
           </ul>
         )}
       </div>
