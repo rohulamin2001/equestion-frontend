@@ -17,12 +17,29 @@ export default function PricingCardGrid({
   if (loading) {
     if (layoutMode === "list") {
       return (
-        <div className="flex flex-col gap-3.5">
+        <div
+          role="status"
+          aria-live="polite"
+          aria-label="প্যাকেজ লোড হচ্ছে"
+          className="flex flex-col gap-3.5"
+        >
           {[1, 2, 3].map((n) => (
             <div
               key={n}
-              className="h-28 w-full animate-pulse rounded-2xl border border-slate-200/60 bg-glass-elevated p-5 shadow-soft"
-            />
+              className="flex min-h-28 w-full animate-pulse items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-[var(--primary-foreground)] p-5 shadow-soft"
+            >
+              <div className="flex flex-1 items-center gap-3.5">
+                <div className="size-11 shrink-0 rounded-xl bg-purple-100/85" />
+                <div className="flex-1 space-y-2">
+                  <div className="h-5 w-2/5 max-w-[200px] rounded-md bg-purple-200/55" />
+                  <div className="h-3.5 w-3/5 max-w-[300px] rounded-md bg-slate-200/85" />
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="h-7 w-20 rounded-md bg-purple-200/65" />
+                <div className="h-9 w-24 rounded-xl bg-purple-100/80" />
+              </div>
+            </div>
           ))}
         </div>
       );

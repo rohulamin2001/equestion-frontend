@@ -63,16 +63,64 @@ export default function AcademicPackagesTab({
   onSelectPackage,
 }) {
   if (loading) {
+    const featureWidths = ["w-5/6", "w-3/4", "w-4/5", "w-2/3"];
     return (
-      <div className="mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5 px-4 pb-10">
-        {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-          <div
-            key={n}
-            className={`h-64 animate-pulse rounded-2xl border border-[var(--fmain-social-border)] bg-[var(--primary-foreground)] p-6 ${
-              n > 4 ? "lg:col-span-4" : "lg:col-span-3"
-            }`}
-          />
-        ))}
+      <div
+        role="status"
+        aria-live="polite"
+        aria-label="প্যাকেজ লোড হচ্ছে"
+        className="relative z-0 mx-auto max-w-[1220px] px-4 sm:px-6 pb-8"
+      >
+        <span className="sr-only">প্যাকেজগুলো লোড হচ্ছে...</span>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12 lg:gap-6 text-left">
+          {[1, 2, 3, 4, 5, 6, 7].map((n) => {
+            const isHighlighted = n === 2;
+            const isWide = n > 4;
+            return (
+              <div
+                key={n}
+                className={`relative flex min-h-[285px] animate-pulse flex-col rounded-[18px] px-5 py-6 ${
+                  isWide ? "lg:col-span-4" : "lg:col-span-3"
+                } ${
+                  isHighlighted
+                    ? "border-2 border-[var(--prc-lavender)] bg-[var(--qbe-purple-sel-bg)] shadow-[0_10px_28px_var(--prc-card-shadow)]"
+                    : "border border-[var(--fmain-social-border)] bg-[var(--primary-foreground)] shadow-[0_4px_14px_var(--prc-card-shadow)]"
+                }`}
+              >
+                {isHighlighted && (
+                  <div className="absolute left-1/2 -top-3.5 h-6 w-28 -translate-x-1/2 rounded-full bg-orange-200/80" />
+                )}
+
+                <div className="h-6 w-2/3 rounded-lg bg-purple-200/55" />
+                <div className="mt-2.5 h-3.5 w-4/5 rounded-md bg-slate-200/85" />
+
+                <div className="mt-5 flex items-baseline gap-2">
+                  <div className="h-8 w-28 rounded-lg bg-purple-200/65" />
+                  <div className="h-4 w-12 rounded-md bg-slate-200/75" />
+                </div>
+
+                <div className="mt-5 mb-6 space-y-2.5">
+                  {featureWidths.map((widthClass, idx) => (
+                    <div key={idx} className="flex items-center gap-2.5">
+                      <span className="size-2 shrink-0 rounded-full bg-purple-200/75" />
+                      <div
+                        className={`h-3 rounded-md bg-slate-200/85 ${widthClass}`}
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div
+                  className={`mt-auto h-10 w-full rounded-[10px] ${
+                    isHighlighted
+                      ? "bg-orange-200/70"
+                      : "border border-purple-200/70 bg-purple-100/80"
+                  }`}
+                />
+              </div>
+            );
+          })}
+        </div>
       </div>
     );
   }

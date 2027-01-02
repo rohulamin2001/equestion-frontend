@@ -81,13 +81,61 @@ export default function ClassPackagesTab({
         />
 
         {loading ? (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-              <div
-                key={n}
-                className="h-[235px] animate-pulse rounded-[14px] border border-[var(--cls-border)] bg-[var(--primary-foreground)] p-4"
-              />
-            ))}
+          <div
+            role="status"
+            aria-live="polite"
+            aria-label="শ্রেণি প্যাকেজ লোড হচ্ছে"
+            className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 text-left"
+          >
+            <span className="sr-only">শ্রেণিভিত্তিক প্যাকেজ লোড হচ্ছে...</span>
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
+              const isHighlighted = n === 4;
+              return (
+                <div
+                  key={n}
+                  className={`relative flex min-h-[235px] animate-pulse flex-col rounded-[14px] px-4 pt-4 pb-3.5 ${
+                    isHighlighted
+                      ? "border-2 border-[var(--cls-shape-lav)] bg-[var(--cls-hot-bg)] shadow-[0_5px_16px_var(--cls-hot-shadow)]"
+                      : "border border-[var(--cls-border)] bg-[var(--primary-foreground)] shadow-[0_2px_8px_rgba(0,0,0,0.05)]"
+                  }`}
+                >
+                  {isHighlighted && (
+                    <div className="absolute -top-3 left-1/2 h-5 w-24 -translate-x-1/2 rounded-full bg-orange-200/80" />
+                  )}
+
+                  <div className="h-5 w-3/4 rounded-md bg-purple-200/55" />
+                  <div className="mt-2 h-3 w-1/2 rounded-md bg-slate-200/85" />
+
+                  <div className="mt-4 flex items-baseline gap-2">
+                    <div className="h-7 w-24 rounded-md bg-purple-200/65" />
+                    <div className="h-3.5 w-10 rounded-md bg-slate-200/75" />
+                  </div>
+
+                  <div className="mt-4 mb-5 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="size-1.5 shrink-0 rounded-full bg-purple-200/75" />
+                      <div className="h-3 w-5/6 rounded-md bg-slate-200/85" />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="size-1.5 shrink-0 rounded-full bg-purple-200/75" />
+                      <div className="h-3 w-2/3 rounded-md bg-slate-200/85" />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="size-1.5 shrink-0 rounded-full bg-purple-200/75" />
+                      <div className="h-3 w-3/4 rounded-md bg-slate-200/85" />
+                    </div>
+                  </div>
+
+                  <div
+                    className={`mt-auto h-8 w-full rounded-[8px] ${
+                      isHighlighted
+                        ? "bg-orange-200/70"
+                        : "border border-purple-200/70 bg-purple-100/80"
+                    }`}
+                  />
+                </div>
+              );
+            })}
           </div>
         ) : filteredPackages.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-[var(--cls-border)] bg-[var(--primary-foreground)] px-6 py-14 text-center">

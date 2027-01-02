@@ -1,4 +1,4 @@
-import { Loader2, Lock, Search, Trash2 } from "lucide-react";
+import { Lock, Search, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { CLASSES_MAP } from "../../../constants/classes";
 import {
@@ -176,12 +176,35 @@ export default function SubjectPackagesTab({
               </div>
 
               {loadingPackages ? (
-                <div className="space-y-2.5 pt-2">
+                <div
+                  role="status"
+                  aria-live="polite"
+                  aria-label="বিষয়ভিত্তিক প্যাকেজ লোড হচ্ছে"
+                  className="space-y-2.5 pt-2"
+                >
+                  <span className="sr-only">
+                    বিষয়ভিত্তিক প্যাকেজগুলো লোড হচ্ছে...
+                  </span>
                   {[1, 2, 3, 4].map((n) => (
                     <div
                       key={n}
-                      className="h-16 animate-pulse rounded-[10px] border border-[var(--subj-border)] bg-[var(--primary-foreground)]"
-                    />
+                      className="grid animate-pulse grid-cols-[18px_39px_minmax(0,1fr)_auto] items-center gap-3 rounded-[10px] border border-[var(--subj-border)] bg-[var(--primary-foreground)] px-3.5 py-3"
+                    >
+                      <div className="size-4 rounded bg-slate-200/85" />
+                      <div className="size-[39px] rounded-[8px] bg-purple-100/85" />
+                      <div className="min-w-0 space-y-2">
+                        <div className="h-4 w-2/5 max-w-[200px] rounded-md bg-purple-200/55" />
+                        <div className="h-3 w-3/5 max-w-[280px] rounded-md bg-slate-200/85" />
+                        <div className="hidden sm:flex gap-1.5 pt-0.5">
+                          <div className="h-4 w-20 rounded-[5px] bg-slate-200/75" />
+                          <div className="h-4 w-16 rounded-[5px] bg-slate-200/75" />
+                        </div>
+                      </div>
+                      <div className="space-y-1.5 text-right">
+                        <div className="ml-auto h-4 w-16 rounded-md bg-purple-200/60" />
+                        <div className="ml-auto h-3 w-12 rounded-md bg-slate-200/80" />
+                      </div>
+                    </div>
                   ))}
                 </div>
               ) : subjectPackages.length === 0 ? (
@@ -347,8 +370,30 @@ export default function SubjectPackagesTab({
               {/* Custom Subject List */}
               <div className="mt-3.5 space-y-2">
                 {subjectsLoading ? (
-                  <div className="flex justify-center py-12 rounded-[10px] border border-[var(--subj-border)] bg-[var(--primary-foreground)]">
-                    <Loader2 className="size-7 animate-spin text-[var(--subj-purple)]" />
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    aria-label="বিষয় তালিকা লোড হচ্ছে"
+                    className="space-y-2"
+                  >
+                    <span className="sr-only">বিষয় তালিকা লোড হচ্ছে...</span>
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <div
+                        key={n}
+                        className="grid animate-pulse grid-cols-[18px_39px_minmax(0,1fr)_auto] items-center gap-3 rounded-[9px] border border-[var(--subj-border)] bg-[var(--primary-foreground)] px-3 py-2.5"
+                      >
+                        <div className="size-4 rounded bg-slate-200/85" />
+                        <div className="size-[39px] rounded-[8px] bg-purple-100/85" />
+                        <div className="min-w-0 space-y-1.5">
+                          <div className="h-3.5 w-3/5 max-w-[220px] rounded-md bg-purple-200/55" />
+                          <div className="h-3 w-2/5 max-w-[150px] rounded-md bg-slate-200/85" />
+                        </div>
+                        <div className="space-y-1.5">
+                          <div className="ml-auto h-4 w-14 rounded-md bg-purple-200/60" />
+                          <div className="ml-auto h-3 w-10 rounded-md bg-slate-200/80" />
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 ) : subjectsError ? (
                   <div className="rounded-[10px] border border-rose-200 bg-rose-50/70 px-4 py-8 text-center text-sm text-rose-600">

@@ -33,6 +33,7 @@ import {
   PACKAGE_CATEGORIES,
 } from "./constants/pricingConstants";
 import { useSubscription } from "./hook/useSubscription";
+import { formatBdt } from "./utils/formatPackagePrice";
 
 export default function Subscription() {
   const { refreshProfile } = useUserContext();
@@ -81,6 +82,7 @@ export default function Subscription() {
   const [appliedCoupon, setAppliedCoupon] = useState(null);
   const [couponError, setCouponError] = useState("");
   const [showCouponInput, setShowCouponInput] = useState(false);
+  const [showCheckoutItems, setShowCheckoutItems] = useState(false);
 
   const couponLoading = validateCoupon.isPending;
   const loading = checkoutMutation.isPending || purchaseSubscription.isPending;
@@ -228,6 +230,7 @@ export default function Subscription() {
         setCheckoutPkg(null);
         setAppliedCoupon(null);
         setCouponCode("");
+        setShowCheckoutItems(false);
         setSelectedSubjects([]);
         refreshProfile();
       } else if (res.redirectUrl) {
@@ -279,12 +282,21 @@ export default function Subscription() {
           ? selectedPacks[0].id
           : selectedPacks.map((p) => p.id).join(","),
       packageIds: selectedPacks.map((p) => p.id),
-      title: selectedPacks.map((p) => p.title).join(" + "),
+      title:
+        selectedPacks.length === 1
+          ? selectedPacks[0].title
+          : `বিষয়ভিত্তিক প্যাকেজ (${formatBdt(selectedPacks.length)}টি)`,
+      items: selectedPacks.map((p) => ({
+        id: p.id,
+        title: p.title,
+        price: Number(p.price || 0),
+      })),
       price: totalPrice,
       originalPrice: totalOriginal,
       version: effectiveVersion,
       isSubjectPackList: true,
     });
+    setShowCheckoutItems(false);
   };
 
   const {
@@ -538,6 +550,7 @@ export default function Subscription() {
             setAppliedCoupon(null);
             setCouponCode("");
             setShowCouponInput(false);
+            setShowCheckoutItems(false);
           }
         }}
       >
@@ -546,11 +559,11 @@ export default function Subscription() {
           showCloseButton={!loading}
           className="max-w-md p-0 border border-slate-200/50 overflow-hidden bg-glass-elevated backdrop-blur-xl shadow-2xl rounded-2xl relative font-sans"
         >
-          <div className="px-6 pt-6 pb-5 border-b border-slate-100 flex items-start gap-4 text-left">
+          <div className="pl-6 pr-12 pt-6 pb-5 border-b border-slate-100 flex items-start gap-4 text-left">
             <div className="p-2.5 bg-purple-50 border border-purple-100 text-primary rounded-xl shrink-0 shadow-sm mt-0.5">
               <CreditCard className="size-5" />
             </div>
-            <div className="space-y-1">
+            <div className="min-w-0 flex-1 space-y-1">
               <DialogTitle className="font-semibold text-slate-800 text-base leading-snug">
                 {checkoutPkg?.title}
               </DialogTitle>
@@ -561,30 +574,70 @@ export default function Subscription() {
           </div>
 
           <div className="p-6 space-y-4">
+            {/* Collapsible Selected Packages List (when buying multiple subject packs) */}
+            {checkoutPkg?.items?.length > 1 && (
+              <div className="space-y-2 text-left">
+                <button
+                  type="button"
+                  aria-expanded={showCheckoutItems}
+                  onClick={() => setShowCheckoutItems((prev) => !prev)}
+                  className="flex w-full items-center justify-between gap-2 rounded-xl border border-purple-100 bg-purple-50/50 px-3.5 py-2.5 text-xs font-semibold text-primary hover:bg-purple-50 transition cursor-pointer"
+                >
+                  <span>
+                    নির্বাচিত প্যাকেজ দেখুন (
+                    {formatBdt(checkoutPkg.items.length)}টি)
+                  </span>
+                  <ChevronRight
+                    className={`size-4 shrink-0 transform transition-transform duration-200 ${
+                      showCheckoutItems ? "rotate-90" : "rotate-0"
+                    }`}
+                  />
+                </button>
+
+                {showCheckoutItems && (
+                  <ul className="max-h-40 overflow-y-auto divide-y divide-slate-100 rounded-xl border border-slate-200/70 bg-white px-3.5 py-1 text-xs">
+                    {checkoutPkg.items.map((item) => (
+                      <li
+                        key={item.id}
+                        className="flex items-center justify-between gap-3 py-2"
+                      >
+                        <span className="min-w-0 truncate text-slate-700">
+                          • {item.title}
+                        </span>
+                        <span className="shrink-0 whitespace-nowrap font-semibold text-slate-800">
+                          ৳ {formatBdt(item.price)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
             {/* Price breakdown */}
             <div className="bg-slate-50/70 p-4 rounded-xl border border-slate-200/60 space-y-2 text-left">
               <div className="flex justify-between text-xs text-slate-500">
                 <span>মূল দাম</span>
                 <span className="font-semibold">
-                  {checkoutPkg?.originalPrice}/- টাকা
+                  ৳ {formatBdt(checkoutPkg?.originalPrice)}
                 </span>
               </div>
               {checkoutPkg?.discount && (
                 <div className="flex justify-between text-xs text-emerald-600 font-semibold">
                   <span>
-                    প্রোমো ডিসকাউন্ট ({checkoutPkg.discount.value}
+                    প্রোমো ডিসকাউন্ট ({formatBdt(checkoutPkg.discount.value)}
                     {checkoutPkg.discount.discountType === "Percentage"
                       ? "%"
-                      : " টাকা"}
+                      : "৳"}
                     )
                   </span>
-                  <span>-{checkoutPkg.discount.amount}/- টাকা</span>
+                  <span>-৳ {formatBdt(checkoutPkg.discount.amount)}</span>
                 </div>
               )}
               {appliedCoupon && (
                 <div className="flex justify-between text-xs text-primary font-semibold">
                   <span>কুপন ডিসকাউন্ট ({appliedCoupon.code})</span>
-                  <span>-{appliedCoupon.discountAmount}/- টাকা</span>
+                  <span>-৳ {formatBdt(appliedCoupon.discountAmount)}</span>
                 </div>
               )}
               <div className="flex justify-between text-sm text-slate-800 font-bold border-t border-slate-200/60 pt-2.5">
@@ -597,7 +650,9 @@ export default function Subscription() {
                           checkoutPkg?.price - appliedCoupon.discountAmount,
                         )
                       : checkoutPkg?.price;
-                    return finalVal === 0 ? "ফ্রি (৳০)" : `${finalVal}/- টাকা`;
+                    return finalVal === 0
+                      ? "ফ্রি (৳ ০)"
+                      : `৳ ${formatBdt(finalVal)}`;
                   })()}
                 </span>
               </div>
@@ -671,6 +726,7 @@ export default function Subscription() {
                   setAppliedCoupon(null);
                   setCouponCode("");
                   setShowCouponInput(false);
+                  setShowCheckoutItems(false);
                 }}
                 className="flex-1 py-2.5 bg-slate-50 hover:bg-slate-100 border border-slate-200/60 transition rounded-xl text-xs font-semibold text-slate-600 cursor-pointer"
               >
