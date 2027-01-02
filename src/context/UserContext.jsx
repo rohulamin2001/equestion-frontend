@@ -4,6 +4,7 @@ import apiClient, {
   getAccessToken,
   setAccessToken,
   setImpersonating,
+  subscribeAccessToken,
 } from "../lib/apiClient";
 
 const ALLOWED_IMPERSONATION_RETURN_PATHS = [
@@ -21,6 +22,7 @@ const UserContext = createContext(null);
 
 export const UserProvider = ({ children }) => {
   const queryClient = useQueryClient();
+  const [authToken, setAuthToken] = useState(() => getAccessToken());
   const [isInitializing, setIsInitializing] = useState(true);
   const [isAuthDrawerOpen, setIsAuthDrawerOpen] = useState(false);
   const [drawerDefaultTab, setDrawerDefaultTab] = useState("login"); // 'login' or 'register'
@@ -30,6 +32,13 @@ export const UserProvider = ({ children }) => {
     DEFAULT_IMPERSONATION_RETURN_PATH,
   );
 
+  // Keep React state synced with in-memory access token updates (including 401 refresh interceptor)
+  useEffect(() => {
+    return subscribeAccessToken((token) => {
+      setAuthToken(token);
+    });
+  }, []);
+
   // Attempt token restore from httpOnly refresh cookie on app init
   useEffect(() => {
     const restoreSession = async () => {
@@ -37,10 +46,10 @@ export const UserProvider = ({ children }) => {
         const response = await apiClient.post("/auth/refresh");
         const token = response.data?.accessToken;
         if (token) {
-          setAccessToken(token);
           if (response.data?.user) {
             queryClient.setQueryData(["userProfile", token], response.data.user);
           }
+          setAccessToken(token);
         }
       } catch {
         // No active session or cookie expired
@@ -58,14 +67,14 @@ export const UserProvider = ({ children }) => {
     isLoading,
     refetch,
   } = useQuery({
-    queryKey: ["userProfile", getAccessToken()],
+    queryKey: ["userProfile", authToken],
     queryFn: async () => {
       const token = getAccessToken();
       if (!token) return null;
       const response = await apiClient.get("/auth/me");
       return response.data.user;
     },
-    enabled: !isInitializing && !!getAccessToken(),
+    enabled: !isInitializing && !!authToken,
     staleTime: 5 * 60 * 1000,
     retry: false,
   });
@@ -138,8 +147,8 @@ export const UserProvider = ({ children }) => {
     setImpersonationReturnTo(resolveReturnPath(returnTo));
     setImpersonating(true);
     setIsImpersonation(true);
-    setAccessToken(impersonationToken);
     queryClient.clear();
+    setAccessToken(impersonationToken);
     try {
       await queryClient.fetchQuery({
         queryKey: ["userProfile", impersonationToken],
@@ -175,8 +184,8 @@ export const UserProvider = ({ children }) => {
       }
     }
     setSavedAdminToken(null);
-    setAccessToken(restoredToken);
     queryClient.clear();
+    setAccessToken(restoredToken);
     if (restoredToken) {
       await queryClient.fetchQuery({
         queryKey: ["userProfile", restoredToken],
@@ -214,7 +223,7 @@ export const UserProvider = ({ children }) => {
       value={{
         userProfile,
         role: userProfile?.role || "Subscriber",
-        loading: isInitializing || (!!getAccessToken() && isLoading),
+        loading: isInitializing || (!!authToken && isLoading),
         refreshProfile: refetch,
         isAuthDrawerOpen,
         drawerDefaultTab,

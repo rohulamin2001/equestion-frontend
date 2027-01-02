@@ -4,9 +4,18 @@ import { getPersistentDeviceId } from "./deviceId";
 
 let inMemoryToken = null;
 let impersonatingFlag = false;
+const accessTokenListeners = new Set();
+
+export const subscribeAccessToken = (listener) => {
+  accessTokenListeners.add(listener);
+  return () => {
+    accessTokenListeners.delete(listener);
+  };
+};
 
 export const setAccessToken = (token) => {
   inMemoryToken = token;
+  accessTokenListeners.forEach((listener) => listener(token));
 };
 
 export const getAccessToken = () => {
