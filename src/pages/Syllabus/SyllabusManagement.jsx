@@ -259,7 +259,7 @@ export default function SyllabusManagement() {
         <Button
           type="button"
           onClick={handleOpenAddModal}
-          className="flex items-center gap-2 px-5 py-3.5 h-auto rounded-xl bg-gradient-to-r from-purple-600 to-purple-800 hover:from-purple-700 hover:to-purple-900 text-white transition-colors font-semibold shadow-sm cursor-pointer"
+          className="flex items-center gap-2 px-5 py-3.5 h-auto rounded-xl bg-gradient-to-r from-purple-600 to-purple-800 hover:from-purple-700 hover:to-purple-900 text-white font-semibold shadow-sm cursor-pointer"
         >
           <FolderPlus className="size-[18px]" />
           <span>নতুন সিলেবাস যোগ করুন</span>
@@ -317,12 +317,12 @@ export default function SyllabusManagement() {
               return (
                 <div
                   key={subject._id}
-                  className="bg-glass border rounded-2xl shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md hover:bg-white/[0.60]"
+                  className="bg-glass border rounded-2xl shadow-sm overflow-hidden"
                 >
                   {/* Subject Title Bar */}
                   <div
                     onClick={() => toggleSubject(subject._id)}
-                    className="flex justify-between items-center px-6 py-5 cursor-pointer select-none hover:bg-white/[0.04] transition-colors"
+                    className="flex justify-between items-center px-6 py-5 cursor-pointer select-none"
                   >
                     <div className="flex items-center gap-4">
                       <div className="p-2.5 bg-purple-50 text-purple-700 rounded-xl shrink-0 border border-purple-200/50">
@@ -391,10 +391,10 @@ export default function SyllabusManagement() {
 
                       <button
                         onClick={() => toggleSubject(subject._id)}
-                        className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 transition-colors cursor-pointer"
+                        className="p-1 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer"
                       >
                         <ChevronDown
-                          className={`size-5 transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}
+                          className={`size-5 ${isExpanded ? "rotate-180" : ""}`}
                         />
                       </button>
                     </div>
