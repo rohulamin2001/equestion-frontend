@@ -17,6 +17,33 @@ import { useUserContext } from "../../context/UserContext";
 import LandingFooter from "../Home/components/LandingFooter";
 import LandingNavbar from "../Home/components/LandingNavbar";
 import { NCTB_BOOKS, NCTB_MASTER_URL } from "./data/nctbBooksData";
+import { NCTB_2027_MASTER_URL, NCTB_BOOKS_2027 } from "./data/nctbBooks2027Data";
+
+const ACADEMIC_YEARS = [
+  {
+    id: "2027",
+    shortLabel: "২০২৭",
+    label: "২০২৭ শিক্ষাবর্ষ",
+    badge: "নতুন",
+    books: NCTB_BOOKS_2027,
+    masterUrl: NCTB_2027_MASTER_URL,
+  },
+  {
+    id: "2026",
+    shortLabel: "২০২৬",
+    label: "২০২৬ শিক্ষাবর্ষ",
+    badge: null,
+    books: NCTB_BOOKS,
+    masterUrl: NCTB_MASTER_URL,
+  },
+];
+
+function getLinkHostLabel(url) {
+  if (!url) return "";
+  if (url.includes("drive.google.com")) return "Google Drive";
+  if (url.includes("egovcloud")) return "eGovCloud";
+  return "ডাউনলোড সার্ভার";
+}
 
 const VERSION_TABS = [
   {
@@ -67,11 +94,16 @@ const formatCompactClassLabel = (className) =>
 
 export default function Books() {
   const { openAuthDrawer } = useUserContext();
+  const [activeYear, setActiveYear] = useState("2027");
   const [activeVersion, setActiveVersion] = useState("Bangla");
   const [selectedLevel, setSelectedLevel] = useState("all");
   const [selectedClass, setSelectedClass] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [previewBook, setPreviewBook] = useState(null);
+
+  const activeYearMeta =
+    ACADEMIC_YEARS.find((y) => y.id === activeYear) || ACADEMIC_YEARS[0];
+  const activeBooks = activeYearMeta.books;
 
   useEffect(() => {
     if (!previewBook) return undefined;
@@ -94,15 +126,15 @@ export default function Books() {
 
   const versionCounts = useMemo(() => {
     const counts = { Bangla: 0, English: 0, Madrasah: 0 };
-    for (const b of NCTB_BOOKS) {
+    for (const b of activeBooks) {
       if (counts[b.version] !== undefined) counts[b.version] += 1;
     }
     return counts;
-  }, []);
+  }, [activeBooks]);
 
   const versionBooks = useMemo(
-    () => NCTB_BOOKS.filter((b) => b.version === activeVersion),
-    [activeVersion],
+    () => activeBooks.filter((b) => b.version === activeVersion),
+    [activeBooks, activeVersion],
   );
 
   const availableLevels = useMemo(() => {
@@ -235,7 +267,7 @@ export default function Books() {
                 "linear-gradient(var(--prc-badge-bg), var(--prc-badge-bg)) padding-box, linear-gradient(90deg, var(--prc-badge-grad-start), var(--prc-badge-grad-end)) border-box",
             }}
           >
-            ✨ জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB) • ২০২৬ শিক্ষাবর্ষ
+            ✨ জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB) • {activeYearMeta.label}
           </div>
 
           <h1 className="text-2xl xs:text-3xl sm:text-[36px] font-extrabold text-[var(--hero-heading)] tracking-tight leading-snug">
@@ -249,19 +281,68 @@ export default function Books() {
             বাংলা ভার্সন, ইংরেজি ভার্সন এবং মাদ্রাসা (ইবতেদায়ি ও দাখিল)
             শিক্ষাক্রমের{" "}
             <strong className="text-[var(--prc-purple)] font-bold">
-              {NCTB_BOOKS.length.toLocaleString("bn-BD")}টি
+              {activeBooks.length.toLocaleString("bn-BD")}টি
             </strong>{" "}
             অফিশিয়াল পাঠ্যবই সরাসরি অনলাইনে পড়ুন অথবা PDF ডাউনলোড করুন।
           </p>
 
-          <div className="pt-0.5">
+          <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5">
+            <div
+              role="group"
+              aria-label="শিক্ষাবর্ষ নির্বাচন"
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--landing-border-soft)] bg-[var(--primary-foreground)] p-1 shadow-xs"
+            >
+              {ACADEMIC_YEARS.map((yr) => {
+                const isSelected = activeYear === yr.id;
+                return (
+                  <button
+                    key={yr.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      setActiveYear(yr.id);
+                      setSelectedLevel("all");
+                      setSelectedClass("all");
+                    }}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                      isSelected
+                        ? "bg-[var(--hero-heading)] text-[var(--primary-foreground)] shadow-xs"
+                        : "text-[var(--cls-ink)] hover:text-[var(--prc-purple)]"
+                    }`}
+                  >
+                    <span>{yr.label}</span>
+                    {yr.badge && (
+                      <span
+                        className={`rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold ${
+                          isSelected
+                            ? "bg-[var(--landing-orange)] text-[var(--primary-foreground)]"
+                            : "bg-[var(--qbe-orange-soft)] text-[var(--qbe-orange-text)]"
+                        }`}
+                      >
+                        {yr.badge}
+                      </span>
+                    )}
+                    <span
+                      className={`text-[10.5px] font-medium ${
+                        isSelected
+                          ? "text-[var(--primary-foreground)]/80"
+                          : "text-[var(--prc-muted)]"
+                      }`}
+                    >
+                      ({yr.books.length.toLocaleString("bn-BD")})
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
             <a
-              href={NCTB_MASTER_URL}
+              href={activeYearMeta.masterUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--landing-border-soft)] bg-[var(--primary-foreground)] px-3.5 py-1.5 text-xs font-semibold text-[var(--prc-purple)] hover:border-[var(--landing-orange)] hover:text-[var(--landing-orange)] shadow-xs transition"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--landing-border-soft)] bg-[var(--primary-foreground)] px-3.5 py-2 text-xs font-semibold text-[var(--prc-purple)] hover:border-[var(--landing-orange)] hover:text-[var(--landing-orange)] shadow-xs transition"
             >
-              <span>এনসিটিবি মূল পোর্টাল ভিজিট করুন</span>
+              <span>এনসিটিবি মূল পাতা ({activeYearMeta.shortLabel})</span>
               <ExternalLink className="size-3.5" />
             </a>
           </div>
@@ -518,6 +599,26 @@ export default function Books() {
           </div>
         ) : (
           <div className="space-y-9">
+            {activeYear === "2027" && activeVersion === "Madrasah" && (
+              <div className="rounded-[12px] border border-[var(--subj-discount-border)] bg-[var(--subj-discount-bg)] px-4 py-2.5 text-xs text-[var(--qbe-orange-text)] flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  নোট: এনসিটিবির ২০২৭ তালিকায় ইবতেদায়ি ৩য় শ্রেণির লিংক এখনো
+                  যুক্ত হয়নি। প্রয়োজনে ২০২৬ শিক্ষাবর্ষ থেকে দেখতে পারবেন।
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveYear("2026");
+                    setSelectedLevel("ইবতেদায়ি");
+                    setSelectedClass("৩য় শ্রেণি");
+                  }}
+                  className="font-semibold underline underline-offset-2 text-[var(--hero-heading)] hover:text-[var(--landing-orange)] cursor-pointer"
+                >
+                  ২০২৬ তালিকা দেখুন
+                </button>
+              </div>
+            )}
+
             {groupedSections.map((section) => (
               <section key={section.className} className="space-y-4">
                 {/* Class Section Header */}
@@ -561,7 +662,7 @@ export default function Books() {
                     return (
                       <article
                         key={book.id}
-                        className="group relative overflow-hidden rounded-[16px] border border-[var(--landing-border-soft)] bg-[var(--primary-foreground)] shadow-[0_4px_14px_var(--prc-card-shadow)] hover:border-[var(--prc-lavender)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_var(--prc-card-shadow)] transition-all duration-200 flex flex-col justify-between"
+                        className="relative overflow-hidden rounded-[16px] border border-[var(--landing-border-soft)] bg-[var(--primary-foreground)] shadow-[0_4px_14px_var(--prc-card-shadow)] flex flex-col justify-between"
                       >
                         {/* Top Dual-Tone Brand Accent */}
                         <span
@@ -584,11 +685,11 @@ export default function Books() {
                           </div>
 
                           <div className="flex items-start gap-3">
-                            <span className="grid size-10 shrink-0 place-items-center rounded-[10px] border border-[var(--prc-lavender)]/40 bg-[var(--qbe-purple-sel-bg)] text-[var(--hero-heading)] group-hover:bg-[var(--hero-heading)] group-hover:text-[var(--primary-foreground)] group-hover:border-[var(--hero-heading)] transition-colors">
+                            <span className="grid size-10 shrink-0 place-items-center rounded-[10px] border border-[var(--prc-lavender)]/40 bg-[var(--qbe-purple-sel-bg)] text-[var(--hero-heading)]">
                               <BookOpen className="size-4.5" />
                             </span>
                             <div className="min-w-0 flex-1">
-                              <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[var(--cls-ink)] group-hover:text-[var(--prc-purple)] transition-colors leading-snug line-clamp-2">
+                              <h4 className="text-[15px] sm:text-[15.5px] font-bold text-[var(--cls-ink)] leading-snug line-clamp-2">
                                 {book.title}
                               </h4>
                               <p className="mt-1 text-[11.5px] text-[var(--prc-muted)]">
@@ -599,45 +700,65 @@ export default function Books() {
                         </div>
 
                         <div className="px-4 py-3 border-t border-[var(--subj-divider-soft)] bg-[var(--cls-filter-bg)] flex flex-wrap items-center gap-2">
-                          {hasDrivePreview && (
-                            <button
-                              type="button"
-                              onClick={() => setPreviewBook(book)}
-                              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[8px] bg-[var(--hero-heading)] hover:bg-[var(--hero-purple-deep)] text-[var(--primary-foreground)] text-xs font-medium transition shadow-xs cursor-pointer"
-                            >
-                              <Eye className="size-3.5" />
-                              <span>অনলাইনে পড়ুন</span>
-                            </button>
-                          )}
-
-                          <a
-                            href={downloadUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[8px] text-xs font-medium border transition ${
-                              hasDrivePreview
-                                ? "bg-[var(--subj-discount-bg)] hover:bg-[var(--landing-orange)] text-[var(--qbe-orange-text)] hover:text-[var(--primary-foreground)] border-[var(--subj-discount-border)] hover:border-[var(--landing-orange)]"
-                                : "flex-1 bg-[var(--landing-orange)] hover:brightness-95 text-[var(--primary-foreground)] border-[var(--landing-orange)]"
-                            }`}
-                            title="ডাউনলোড লিংক-১ (Google Drive)"
-                          >
-                            <Download className="size-3.5" />
-                            <span>
-                              {hasDrivePreview ? "লিংক-১" : "ডাউনলোড"}
+                          {!book.link1 && !book.link2 ? (
+                            <span className="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-[8px] bg-[var(--primary-foreground)] text-[var(--prc-muted)] border border-dashed border-[var(--cls-border)] text-xs font-medium">
+                              এনসিটিবিতে লিংক এখনো যুক্ত হয়নি
                             </span>
-                          </a>
+                          ) : (
+                            <>
+                              {hasDrivePreview && (
+                                <button
+                                  type="button"
+                                  onClick={() => setPreviewBook(book)}
+                                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[8px] bg-[var(--hero-heading)] hover:bg-[var(--hero-purple-deep)] text-[var(--primary-foreground)] text-xs font-medium transition shadow-xs cursor-pointer"
+                                >
+                                  <Eye className="size-3.5" />
+                                  <span>অনলাইনে পড়ুন</span>
+                                </button>
+                              )}
 
-                          {book.link2 && (
-                            <a
-                              href={book.link2}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-[8px] bg-[var(--primary-foreground)] hover:bg-[var(--cls-hot-bg)] text-[var(--prc-muted)] hover:text-[var(--prc-purple)] border border-[var(--cls-border)] hover:border-[var(--prc-lavender)] text-xs font-medium transition"
-                              title="বিকল্প ডাউনলোড লিংক-২ (eGovCloud)"
-                            >
-                              <ExternalLink className="size-3" />
-                              <span>লিংক-২</span>
-                            </a>
+                              {book.link1 && (
+                                <a
+                                  href={downloadUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[8px] text-xs font-medium border transition ${
+                                    hasDrivePreview
+                                      ? "bg-[var(--subj-discount-bg)] hover:bg-[var(--landing-orange)] text-[var(--qbe-orange-text)] hover:text-[var(--primary-foreground)] border-[var(--subj-discount-border)] hover:border-[var(--landing-orange)]"
+                                      : "flex-1 bg-[var(--landing-orange)] hover:brightness-95 text-[var(--primary-foreground)] border-[var(--landing-orange)]"
+                                  }`}
+                                  title={`ডাউনলোড লিংক-১ (${getLinkHostLabel(book.link1)})`}
+                                >
+                                  <Download className="size-3.5" />
+                                  <span>
+                                    {hasDrivePreview ? "লিংক-১" : "ডাউনলোড"}
+                                  </span>
+                                </a>
+                              )}
+
+                              {book.link2 && (
+                                <a
+                                  href={book.link2}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[8px] text-xs font-medium border transition ${
+                                    book.link1
+                                      ? "bg-[var(--primary-foreground)] hover:bg-[var(--cls-hot-bg)] text-[var(--prc-muted)] hover:text-[var(--prc-purple)] border-[var(--cls-border)] hover:border-[var(--prc-lavender)]"
+                                      : "flex-1 bg-[var(--landing-orange)] hover:brightness-95 text-[var(--primary-foreground)] border-[var(--landing-orange)]"
+                                  }`}
+                                  title={`ডাউনলোড লিংক-২ (${getLinkHostLabel(book.link2)})`}
+                                >
+                                  {book.link1 ? (
+                                    <ExternalLink className="size-3" />
+                                  ) : (
+                                    <Download className="size-3.5" />
+                                  )}
+                                  <span>
+                                    {book.link1 ? "লিংক-২" : "ডাউনলোড (লিংক-২)"}
+                                  </span>
+                                </a>
+                              )}
+                            </>
                           )}
                         </div>
                       </article>
@@ -690,7 +811,8 @@ export default function Books() {
                           {previewBook.title}
                         </h2>
                         <p className="text-xs text-[var(--prc-muted)] truncate font-bengali">
-                          {previewBook.className} • {activeTabMeta.title}
+                          {previewBook.className} • {activeTabMeta.title} •{" "}
+                          {activeYearMeta.shortLabel}
                         </p>
                       </div>
                     </div>
