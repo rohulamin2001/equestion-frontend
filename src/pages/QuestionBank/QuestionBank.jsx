@@ -163,6 +163,21 @@ export default function QuestionBank() {
     creatorsList,
     handleDeleteConfirm,
     canManageQuestion,
+    selectedQuestionIds,
+    bulkDeleteConfirmOpen,
+    setBulkDeleteConfirmOpen,
+    bulkDeleteMutation,
+    handleBulkDeleteConfirm,
+    isQuestionDeletable,
+    deletableQuestions,
+    isAllSelected,
+    isSomeSelected,
+    toggleSelectAll,
+    toggleSelectQuestion,
+    clearSelection,
+    isQuestionSelected,
+    isGroupFullySelected,
+    isGroupPartiallySelected,
     formatBengaliDate,
     getActiveCategories,
     totalCount,
@@ -817,12 +832,54 @@ export default function QuestionBank() {
         </div>
       ) : (
         <div className="space-y-4">
-          <div className="flex justify-between items-center bg-white/[0.45] backdrop-blur-md px-4 py-2 rounded-2xl border border-black/[0.04] text-xs font-semibold text-slate-500">
-            <span>
-              মোট {visibleQuestions.length.toLocaleString("bn-BD")} টি প্রশ্ন
-              পাওয়া গেছে
-            </span>
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap justify-between items-center gap-2 bg-white/[0.45] backdrop-blur-md px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl border border-black/[0.04] text-xs font-semibold text-slate-500">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+              {deletableQuestions.length > 0 && (
+                <button
+                  type="button"
+                  onClick={toggleSelectAll}
+                  className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border text-xs font-bold cursor-pointer select-none shrink-0 ${
+                    isAllSelected
+                      ? "bg-[#900EB0] text-white border-[#900EB0] shadow-sm shadow-[#900EB0]/20"
+                      : isSomeSelected
+                        ? "bg-[#900EB0]/10 text-[#900EB0] border-[#900EB0]/30"
+                        : "bg-white/70 text-slate-600 border-black/[0.08] hover:bg-[#900EB0]/5 hover:border-[#900EB0]/20"
+                  }`}
+                  title={
+                    isAllSelected
+                      ? "সব নির্বাচন বাতিল করুন"
+                      : "বর্তমান তালিকার সকল ডিলিটযোগ্য প্রশ্ন নির্বাচন করুন"
+                  }
+                >
+                  <span
+                    className={`size-3.5 sm:size-4 rounded border flex items-center justify-center shrink-0 ${
+                      isAllSelected
+                        ? "border-white bg-white/20"
+                        : isSomeSelected
+                          ? "border-[#900EB0] bg-[#900EB0]/20"
+                          : "border-slate-300 bg-white"
+                    }`}
+                  >
+                    {isAllSelected ? (
+                      <Check className="size-2.5 sm:size-3 stroke-[3]" />
+                    ) : isSomeSelected ? (
+                      <span className="w-1.5 sm:w-2 h-0.5 bg-[#900EB0] rounded-full" />
+                    ) : null}
+                  </span>
+                  <span className="text-[11px] sm:text-xs">
+                    {isAllSelected ? "সব বাতিল" : "সব নির্বাচন করুন"}
+                  </span>
+                  <span className="text-[10px] opacity-80 font-sans">
+                    ({deletableQuestions.length.toLocaleString("bn-BD")})
+                  </span>
+                </button>
+              )}
+              <span className="whitespace-nowrap truncate">
+                মোট {visibleQuestions.length.toLocaleString("bn-BD")} টি প্রশ্ন
+                পাওয়া গেছে
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0 ml-auto">
               <span>প্রদর্শন:</span>
               <NativeSelect
                 aria-label="প্রতি পৃষ্ঠায় প্রশ্নের সংখ্যা"
@@ -854,16 +911,51 @@ export default function QuestionBank() {
                 const classLabel =
                   CLASSES_MAP.find((c) => c.value === qMeta.className)?.label ||
                   qMeta.className;
+                const groupHasDeletable = item.questions.some(isQuestionDeletable);
+                const groupAllSelected = isGroupFullySelected(item.questions);
+                const groupPartSelected = isGroupPartiallySelected(item.questions);
 
                 return (
                   <motion.div
                     key={item.passageGroupId}
                     variants={cardVariants}
-                    className="bg-white/[0.60] hover:bg-white/[0.75] p-3.5 sm:p-6 rounded-2xl border-2 border-[#4F46E5]/25 backdrop-blur-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col space-y-3 sm:space-y-4 relative overflow-hidden"
+                    className={`bg-white/[0.60] hover:bg-white/[0.75] p-3.5 sm:p-6 rounded-2xl border-2 backdrop-blur-md shadow-sm hover:shadow-md transition-all duration-200 flex flex-col space-y-3 sm:space-y-4 relative overflow-hidden ${
+                      groupAllSelected || groupPartSelected
+                        ? "border-[#900EB0] shadow-[#900EB0]/10"
+                        : "border-[#4F46E5]/25"
+                    }`}
                   >
                     {/* Header Row */}
                     <div className="flex flex-wrap justify-between items-center gap-1.5 sm:gap-2 border-b border-black/[0.06] pb-2.5 sm:pb-3">
                       <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-[10px] sm:text-[11px] font-sans font-normal text-slate-500">
+                        {groupHasDeletable && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleSelectQuestion(null, true, item.questions);
+                            }}
+                            aria-label="প্রশ্নগুচ্ছ নির্বাচন করুন"
+                            title={
+                              groupAllSelected
+                                ? "প্রশ্নগুচ্ছের নির্বাচন বাতিল করুন"
+                                : "সম্পূর্ণ প্রশ্নগুচ্ছ নির্বাচন করুন"
+                            }
+                            className={`size-5 rounded-md border flex items-center justify-center shrink-0 cursor-pointer ${
+                              groupAllSelected
+                                ? "bg-[#900EB0] border-[#900EB0] text-white"
+                                : groupPartSelected
+                                  ? "bg-[#900EB0]/15 border-[#900EB0]"
+                                  : "bg-white border-slate-300 hover:border-[#900EB0]"
+                            }`}
+                          >
+                            {groupAllSelected ? (
+                              <Check className="size-3 stroke-[3]" />
+                            ) : groupPartSelected ? (
+                              <span className="w-2 h-0.5 bg-[#900EB0] rounded-full" />
+                            ) : null}
+                          </button>
+                        )}
                         <span className="bg-[#4F46E5]/10 text-[#4F46E5] border border-[#4F46E5]/20 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg flex items-center gap-1 sm:gap-1.5 font-sans text-[11px] sm:text-xs font-normal">
                           <BookOpen className="size-3 sm:size-3.5" />
                           উদ্দীপকভিত্তিক প্রশ্নগুচ্ছ ({item.questions.length}টি
@@ -937,14 +1029,45 @@ export default function QuestionBank() {
                           color: "text-slate-600 border-slate-200 bg-slate-50",
                         };
 
+                        const subIsSelected = isQuestionSelected(q._id);
+                        const subDeletable = isQuestionDeletable(q);
+
                         return (
                           <div
                             key={q._id}
-                            className="p-3 sm:p-4 bg-white/70 rounded-xl border border-slate-200/60 space-y-2.5 sm:space-y-3 relative group/sub shadow-2xs"
+                            className={`p-3 sm:p-4 rounded-xl border space-y-2.5 sm:space-y-3 relative group/sub shadow-2xs ${
+                              subIsSelected
+                                ? "bg-[#900EB0]/[0.04] border-[#900EB0]/40"
+                                : "bg-white/70 border-slate-200/60"
+                            }`}
                           >
                             {/* Sub Question Row Header */}
                             <div className="flex flex-wrap justify-between items-center gap-1.5 sm:gap-2">
                               <div className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold text-slate-600 font-sans">
+                                {subDeletable && (
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      toggleSelectQuestion(q._id);
+                                    }}
+                                    aria-label="প্রশ্নটি নির্বাচন করুন"
+                                    title={
+                                      subIsSelected
+                                        ? "নির্বাচন বাতিল করুন"
+                                        : "ডিলিট করার জন্য নির্বাচন করুন"
+                                    }
+                                    className={`size-4.5 rounded border flex items-center justify-center shrink-0 cursor-pointer ${
+                                      subIsSelected
+                                        ? "bg-[#900EB0] border-[#900EB0] text-white"
+                                        : "bg-white border-slate-300 hover:border-[#900EB0]"
+                                    }`}
+                                  >
+                                    {subIsSelected && (
+                                      <Check className="size-2.5 stroke-[3]" />
+                                    )}
+                                  </button>
+                                )}
                                 <span className="text-[#4F46E5]">
                                   প্রশ্ন{" "}
                                   {(qSubIndex + 1).toLocaleString("bn-BD")}
@@ -1156,12 +1279,18 @@ export default function QuestionBank() {
                 color: "text-slate-600 border-slate-200 bg-slate-50",
               };
               const isAnswerVisible = showAnswers || !!expandedAnswerIds[q._id];
+              const isSelected = isQuestionSelected(q._id);
+              const isDeletable = isQuestionDeletable(q);
 
               return (
                 <motion.div
                   key={q._id}
                   variants={cardVariants}
-                  className="bg-glass border border-black/[0.06] hover:border-black/[0.12] rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-3.5 sm:p-5 flex flex-col gap-3 sm:gap-4 relative overflow-hidden backdrop-blur-md group"
+                  className={`bg-glass border rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 p-3.5 sm:p-5 flex flex-col gap-3 sm:gap-4 relative overflow-hidden backdrop-blur-md group ${
+                    isSelected
+                      ? "border-[#900EB0]/50 ring-1 ring-[#900EB0]/20 bg-[#900EB0]/[0.03]"
+                      : "border-black/[0.06] hover:border-black/[0.12]"
+                  }`}
                 >
                   {/* Badge Header Row */}
                   <div
@@ -1170,6 +1299,30 @@ export default function QuestionBank() {
                   >
                     {/* Left Badges Group */}
                     <div className="flex items-center gap-1 sm:gap-1.5 text-[9px] sm:text-[11px] font-sans font-bold text-slate-500 shrink-0">
+                      {isDeletable && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleSelectQuestion(q._id);
+                          }}
+                          aria-label="প্রশ্নটি নির্বাচন করুন"
+                          title={
+                            isSelected
+                              ? "নির্বাচন বাতিল করুন"
+                              : "ডিলিট করার জন্য নির্বাচন করুন"
+                          }
+                          className={`size-5 rounded-md border flex items-center justify-center shrink-0 cursor-pointer ${
+                            isSelected
+                              ? "bg-[#900EB0] border-[#900EB0] text-white"
+                              : "bg-white border-slate-300 hover:border-[#900EB0]"
+                          }`}
+                        >
+                          {isSelected && (
+                            <Check className="size-3 stroke-[3]" />
+                          )}
+                        </button>
+                      )}
                       {new Date() - new Date(q.createdAt) <
                         24 * 60 * 60 * 1000 && (
                         <span className="bg-rose-100 text-rose-700 border border-rose-200 px-1 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] flex items-center gap-1 sm:gap-1.5 shrink-0 whitespace-nowrap">
@@ -2534,6 +2687,113 @@ export default function QuestionBank() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Floating Bulk Action Bar */}
+      <AnimatePresence>
+        {selectedQuestionIds.length > 0 && (
+          <motion.div
+            initial={{ y: 80, opacity: 0, scale: 0.95 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 80, opacity: 0, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 350, damping: 28 }}
+            className="fixed bottom-3 sm:bottom-6 left-0 right-0 mx-auto z-50 bg-white/95 backdrop-blur-xl border border-[#900EB0]/25 shadow-[0_10px_35px_-5px_rgba(144,14,176,0.25)] rounded-2xl p-2.5 sm:px-5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 w-[calc(100%-1.5rem)] sm:w-fit sm:max-w-lg"
+          >
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+              <div className="size-7 sm:size-8 rounded-xl bg-[#900EB0]/10 text-[#900EB0] flex items-center justify-center font-normal shrink-0">
+                <CheckSquare className="size-3.5 sm:size-4" />
+              </div>
+              <div className="min-w-0">
+                <span className="text-xs sm:text-sm font-normal text-slate-800 block truncate">
+                  {selectedQuestionIds.length.toLocaleString("bn-BD")} টি প্রশ্ন
+                  নির্বাচিত
+                </span>
+                <span className="text-[10px] sm:text-xs text-slate-400 font-normal hidden sm:block truncate">
+                  বাল্ক অ্যাকশন সক্রিয় রয়েছে
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={clearSelection}
+                className="h-7 sm:h-8 px-2 sm:px-2.5 rounded-xl text-[11px] sm:text-xs font-normal text-slate-500 hover:text-slate-700 hover:bg-slate-100/80 cursor-pointer"
+              >
+                <X className="size-3 sm:size-3.5 mr-0.5 sm:mr-1" />
+                বাতিল
+              </Button>
+
+              <Button
+                type="button"
+                onClick={() => setBulkDeleteConfirmOpen(true)}
+                className="h-7 sm:h-8 px-2.5 sm:px-3.5 rounded-xl text-[11px] sm:text-xs font-normal bg-rose-600 hover:bg-rose-700 text-white shadow-md shadow-rose-600/20 cursor-pointer flex items-center gap-1 sm:gap-1.5 shrink-0"
+              >
+                <Trash2 className="size-3 sm:size-3.5" />
+                <span>মুছে ফেলুন</span>
+                <span className="opacity-90 font-sans">
+                  ({selectedQuestionIds.length.toLocaleString("bn-BD")})
+                </span>
+              </Button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Bulk Delete Confirmation Dialog */}
+      <Dialog
+        open={bulkDeleteConfirmOpen}
+        onOpenChange={(open) =>
+          !open && !bulkDeleteMutation.isPending && setBulkDeleteConfirmOpen(false)
+        }
+      >
+        <DialogContent className="max-w-md w-[calc(100%-2rem)] sm:w-full border border-slate-200/50 bg-glass-elevated backdrop-blur-xl rounded-2xl shadow-xl font-sans p-4 sm:p-6">
+          <DialogHeader className="space-y-1.5 text-left mb-2 sm:mb-4">
+            <DialogTitle className="flex items-center gap-1.5 sm:gap-2 text-red-600 font-bold text-sm sm:text-base">
+              <AlertCircle className="size-4 sm:size-5 shrink-0 animate-pulse" />
+              <span>নির্বাচিত প্রশ্নসমূহ কি মুছে ফেলতে চান?</span>
+            </DialogTitle>
+            <DialogDescription className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal pt-1">
+              আপনি মোট{" "}
+              <span className="text-red-600 font-bold">
+                {selectedQuestionIds.length.toLocaleString("bn-BD")}
+              </span>{" "}
+              টি প্রশ্ন মুছে ফেলতে যাচ্ছেন। মুছে ফেলার পর এগুলো স্থায়ীভাবে
+              হারিয়ে যাবে এবং পরবর্তীতে আর উদ্ধার করা সম্ভব হবে না। আপনি কি
+              নিশ্চিতভাবে এগুলো মুছে ফেলতে চান?
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="mt-4 pt-3 border-t border-slate-100/60 flex flex-row items-center justify-between gap-2.5 sm:gap-3 w-full space-x-0">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={bulkDeleteMutation.isPending}
+              onClick={() => setBulkDeleteConfirmOpen(false)}
+              className="flex-1 sm:flex-initial h-8 sm:h-9 px-3 sm:px-4 border-black/[0.08] text-slate-600 hover:bg-black/[0.02] rounded-xl text-xs sm:text-sm font-semibold cursor-pointer"
+            >
+              বাতিল করুন
+            </Button>
+            <Button
+              type="button"
+              onClick={handleBulkDeleteConfirm}
+              className="flex-1 sm:flex-initial h-8 sm:h-9 px-3 sm:px-4 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs sm:text-sm font-semibold cursor-pointer flex items-center justify-center gap-1.5 shadow-sm shadow-red-500/10"
+              disabled={bulkDeleteMutation.isPending}
+            >
+              {bulkDeleteMutation.isPending ? (
+                <>
+                  <Loader2 className="size-3.5 sm:size-4 animate-spin" />
+                  মুছে ফেলা হচ্ছে...
+                </>
+              ) : (
+                <>
+                  <Trash2 className="size-3.5 sm:size-4" />
+                  হ্যাঁ, মুছে ফেলুন
+                </>
+              )}
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
 

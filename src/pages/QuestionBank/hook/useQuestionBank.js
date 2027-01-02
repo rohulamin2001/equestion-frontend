@@ -3,11 +3,14 @@ import { useUserContext } from "@/context/UserContext";
 import { useQuestionManagement } from "@/hooks/useQuestionManagement";
 import apiClient from "@/lib/apiClient";
 import { useQuestionHierarchy } from "@/pages/MyQuestions/hook/useQuestionHierarchy";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 
 export function useQuestionBank() {
+
+  const queryClient = useQueryClient();
 
   // Fetch stats from backend
   const { data: statsData } = useQuery({
@@ -137,6 +140,7 @@ export function useQuestionBank() {
     );
   };
   const [selectedQuestionIds, setSelectedQuestionIds] = useState([]);
+  const [bulkDeleteConfirmOpen, setBulkDeleteConfirmOpen] = useState(false);
 
   const handleToggleSelect = (id) => {
     setSelectedQuestionIds((prev) =>
@@ -255,6 +259,7 @@ export function useQuestionBank() {
     qm.setFilterCreatorId("");
     qm.setFilterStartDate("");
     qm.setFilterEndDate("");
+    setSelectedQuestionIds([]);
     if (
       searchParams.has("creatorId") ||
       searchParams.has("startDate") ||
@@ -284,6 +289,10 @@ export function useQuestionBank() {
     try {
       await qm.deleteQuestionMutation.mutateAsync(deleteConfirmId);
       setDeleteConfirmId(null);
+      setSelectedQuestionIds([]);
+      queryClient.invalidateQueries({ queryKey: ["questionStats"] });
+      queryClient.invalidateQueries({ queryKey: ["questionHierarchyStats"] });
+      hierarchy.refetch();
     } catch (err) {
       console.error(err);
     }
@@ -294,8 +303,136 @@ export function useQuestionBank() {
     if (!q || !userProfile) return false;
     const isCreator =
       q.creatorId?._id === userProfile._id || q.creatorId === userProfile._id;
-    const isAdmin = ["Super Admin", "Admin"].includes(role);
+    const isAdmin = ["Super Admin", "Admin"].includes(currentRole);
     return isCreator || isAdmin;
+  };
+
+  // Bulk delete permission check — mirrors backend bulkDeleteQuestions rules:
+  // Super Admin / Admin can delete any question; creators only their own non-Approved ones.
+  const isQuestionDeletable = (q) => {
+    if (!q || !userProfile) return false;
+    const isAdmin = ["Super Admin", "Admin"].includes(currentRole);
+    if (isAdmin) return true;
+    const isCreator =
+      q.creatorId?._id === userProfile._id || q.creatorId === userProfile._id;
+    return isCreator && q.status !== "Approved";
+  };
+
+  const deletableQuestions = questions.filter(isQuestionDeletable);
+
+  const isAllSelected =
+    deletableQuestions.length > 0 &&
+    deletableQuestions.every((q) => selectedQuestionIds.includes(q._id));
+
+  const isSomeSelected = selectedQuestionIds.length > 0 && !isAllSelected;
+
+  const toggleSelectAll = () => {
+    if (isAllSelected) {
+      const deletableIdSet = new Set(deletableQuestions.map((q) => q._id));
+      setSelectedQuestionIds((prev) =>
+        prev.filter((id) => !deletableIdSet.has(id)),
+      );
+    } else {
+      const deletableIds = deletableQuestions.map((q) => q._id);
+      setSelectedQuestionIds((prev) =>
+        Array.from(new Set([...prev, ...deletableIds])),
+      );
+    }
+  };
+
+  const toggleSelectQuestion = (id, isGroup = false, groupQuestions = []) => {
+    if (isGroup && Array.isArray(groupQuestions)) {
+      const deletableGroupIds = groupQuestions
+        .filter(isQuestionDeletable)
+        .map((q) => q._id);
+      if (deletableGroupIds.length === 0) return;
+      const allGroupSelected = deletableGroupIds.every((gId) =>
+        selectedQuestionIds.includes(gId),
+      );
+      setSelectedQuestionIds((prev) => {
+        if (allGroupSelected) {
+          const groupSet = new Set(deletableGroupIds);
+          return prev.filter((qId) => !groupSet.has(qId));
+        }
+        return Array.from(new Set([...prev, ...deletableGroupIds]));
+      });
+      return;
+    }
+
+    const targetQ = questions.find((q) => q._id === id);
+    if (targetQ && !isQuestionDeletable(targetQ)) return;
+    handleToggleSelect(id);
+  };
+
+  const clearSelection = () => {
+    setSelectedQuestionIds([]);
+  };
+
+  const isQuestionSelected = (id) => selectedQuestionIds.includes(id);
+
+  const isGroupFullySelected = (groupQuestions = []) => {
+    const deletableGroup = groupQuestions.filter(isQuestionDeletable);
+    return (
+      deletableGroup.length > 0 &&
+      deletableGroup.every((q) => selectedQuestionIds.includes(q._id))
+    );
+  };
+
+  const isGroupPartiallySelected = (groupQuestions = []) => {
+    const deletableGroup = groupQuestions.filter(isQuestionDeletable);
+    const count = deletableGroup.filter((q) =>
+      selectedQuestionIds.includes(q._id),
+    ).length;
+    return count > 0 && count < deletableGroup.length;
+  };
+
+  // Bulk Delete Mutation
+  const bulkDeleteMutation = useMutation({
+    mutationFn: async (ids) => {
+      const response = await apiClient.post("/questions/bulk-delete", {
+        questionIds: ids,
+      });
+      return response.data;
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["globalQuestionsList"] });
+      queryClient.invalidateQueries({ queryKey: ["myQuestionsList"] });
+      queryClient.invalidateQueries({ queryKey: ["questionStats"] });
+      queryClient.invalidateQueries({ queryKey: ["personalQuestionStats"] });
+      queryClient.invalidateQueries({ queryKey: ["questionHierarchyStats"] });
+      toast.success(
+        data?.message || "নির্বাচিত প্রশ্নসমূহ সফলভাবে মুছে ফেলা হয়েছে!",
+      );
+      setSelectedQuestionIds([]);
+      setBulkDeleteConfirmOpen(false);
+      refetch();
+      hierarchy.refetch();
+    },
+    onError: (err) => {
+      toast.error(
+        err.response?.data?.error ||
+          err.message ||
+          "বাল্ক ডিলিট সম্পন্ন করতে ব্যর্থ হয়েছে",
+      );
+    },
+  });
+
+  const handleBulkDeleteConfirm = async () => {
+    if (selectedQuestionIds.length === 0) return;
+    const safeIds = selectedQuestionIds.filter((id) => {
+      const q = questions.find((item) => item._id === id);
+      return q ? isQuestionDeletable(q) : false;
+    });
+    if (safeIds.length === 0) {
+      setSelectedQuestionIds([]);
+      setBulkDeleteConfirmOpen(false);
+      return;
+    }
+    try {
+      await bulkDeleteMutation.mutateAsync(safeIds);
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   // Bengali Date helper
@@ -381,6 +518,7 @@ export function useQuestionBank() {
 
   const setPageSize = (size) => {
     setPageSizeState(size);
+    setSelectedQuestionIds([]);
   };
 
   const visibleQuestions = questions;
@@ -403,7 +541,21 @@ export function useQuestionBank() {
     setShowFilters,
     selectedQuestionIds,
     setSelectedQuestionIds,
+    bulkDeleteConfirmOpen,
+    setBulkDeleteConfirmOpen,
+    bulkDeleteMutation,
+    handleBulkDeleteConfirm,
     handleToggleSelect,
+    isQuestionDeletable,
+    deletableQuestions,
+    isAllSelected,
+    isSomeSelected,
+    toggleSelectAll,
+    toggleSelectQuestion,
+    clearSelection,
+    isQuestionSelected,
+    isGroupFullySelected,
+    isGroupPartiallySelected,
     filterActiveTypes,
     filterActiveLevels,
     filterActiveClasses,
