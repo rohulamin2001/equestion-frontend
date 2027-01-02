@@ -548,30 +548,37 @@ export default function SubjectSetup() {
               {Array.from({ length: 4 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="bg-white border border-slate-200/80 p-5 rounded-2xl shadow-sm space-y-4"
+                  className="rounded-[26px] border border-border bg-primary-foreground p-2 shadow-sm space-y-3"
                 >
-                  <div className="flex justify-between items-center">
-                    <div className="flex gap-2">
-                      <Skeleton className="h-6 w-20 rounded-lg" />
-                      <Skeleton className="h-5 w-14 rounded-md" />
+                  <div className="rounded-[20px] bg-muted p-5 space-y-5">
+                    <div className="flex justify-between items-center">
+                      <Skeleton className="h-6 w-20 rounded-full" />
+                      <div className="flex gap-1.5">
+                        <Skeleton className="size-9 rounded-full" />
+                        <Skeleton className="size-9 rounded-full" />
+                      </div>
                     </div>
-                    <div className="flex gap-1.5">
-                      <Skeleton className="size-8 rounded-lg" />
-                      <Skeleton className="size-8 rounded-lg" />
+                    <div className="space-y-2">
+                      <Skeleton className="h-7 w-3/4 rounded-lg" />
+                      <Skeleton className="h-4 w-28 rounded-md" />
                     </div>
                   </div>
-                  <div className="space-y-2">
-                    <Skeleton className="h-5 w-40 rounded-md" />
-                    <Skeleton className="h-3.5 w-52 rounded-md" />
-                  </div>
-                  <div className="pt-2 border-t border-slate-100 flex gap-2">
-                    <Skeleton className="h-5 w-14 rounded-md" />
-                    <Skeleton className="h-5 w-14 rounded-md" />
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    <Skeleton className="h-5 w-16 rounded-md" />
-                    <Skeleton className="h-5 w-20 rounded-md" />
-                    <Skeleton className="h-5 w-14 rounded-md" />
+                  <div className="px-3 pb-3 space-y-4">
+                    <div className="grid grid-cols-3 divide-x divide-border rounded-[16px] bg-background">
+                      {[0, 1, 2].map((col) => (
+                        <div key={col} className="px-3 py-2.5 space-y-1.5">
+                          <Skeleton className="h-3 w-12 rounded-md" />
+                          <Skeleton className="h-5 w-14 rounded-md" />
+                        </div>
+                      ))}
+                    </div>
+                    <Skeleton className="h-4 w-24 rounded-md" />
+                    <div className="flex flex-wrap gap-2">
+                      <Skeleton className="h-7 w-24 rounded-full" />
+                      <Skeleton className="h-7 w-28 rounded-full" />
+                      <Skeleton className="h-7 w-20 rounded-full" />
+                      <Skeleton className="h-7 w-24 rounded-full" />
+                    </div>
                   </div>
                 </div>
               ))}
